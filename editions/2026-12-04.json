@@ -1,0 +1,563 @@
+{
+  "date": "4 de diciembre de 2026",
+  "weekday_long": "viernes",
+  "edition": "Edición nº 59",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Qwen4-35B-A3B*: el multimodal de *Qwen* con un millón de tokens de contexto y solo 3B activos",
+    "summary": "Qwen ha publicado *Qwen4-35B-A3B*, el primer modelo de la familia *Qwen4* con pesos abiertos: un modelo de lenguaje causal con codificador de visión que acepta texto, imágenes y vídeo, con 35B parámetros totales de los que solo unos 3B se activan por token, una tabla de *n*-gramas de 20B parámetros que se carga bajo demanda y un contexto nativo de 1.048.576 tokens. Bajo licencia *Apache 2.0*, con pesos oficiales en *Hugging Face* y una versión *FP8*, llegó acompañado de *GGUF* de *unsloth* y *ggml-org*, y soporte desde el primer día en *Ollama*, *llama.cpp*, *mlx-vlm*, *LiteRT-LM*, *SGLang* y *vLLM*. En su panel de 12 *benchmarks* gana 6 de 12 frente a *Flash-Next* (125B, 6B activos) y 10 de 12 frente a *Qwen3.8-27B*, con sus mejores marcas en las tareas agénticas de larga duración. Es, en la práctica, un modelo que cabe en un portátil bien equipado y traiciona el contexto y la visión de un modelo de frontera.",
+    "tags": [
+      "qwen",
+      "moe",
+      "pesos-abiertos",
+      "multimodal",
+      "contexto-largo",
+      "self-hosting"
+    ],
+    "links": [
+      {
+        "label": "Ficha del modelo en Hugging Face (Qwen/Qwen4-35B-A3B)",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Anuncio en el blog de Hugging Face",
+        "url": "https://huggingface.co/blog/Qwen4"
+      },
+      {
+        "label": "GGUF de unsloth (day-0)",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      },
+      {
+        "label": "r/LocalLLaMA — benchmarks, evaluaciones, t/s stats y feedback",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdxl0/qwen435ba3b_benchmarks_evaluations_ts_stats/"
+      },
+      {
+        "label": "Análisis comparativo de CellCog",
+        "url": "https://www.cellcog.ai/qwen4-35b-a3b-vs-qwen3-8-next-flash/"
+      }
+    ],
+    "body": [
+      "Qwen, el equipo de IA de *Alibaba*, ha sacado hoy *Qwen4-35B-A3B*, el miembro más reciente de su familia de pesos abiertos, y las cifras apuntan a una ambición clara: meter en un solo modelo lo que antes pedía tres. Es un modelo de lenguaje causal con codificador de visión —texto, imagen y vídeo como entradas—, con 35B parámetros totales y solo unos 3B activos por token (*MoE*), una tabla de *n*-gramas (*Engram*) de 20B parámetros que se consulta bajo demanda y un contexto nativo de 1.048.576 tokens. Sale bajo licencia *Apache 2.0*, con los pesos oficiales en *Hugging Face* en formato *Transformers* y una versión *FP8* para inferencia, *GGUF* de *unsloth* y *ggml-org*, y soporte desde el primer día en *Ollama*, *llama.cpp*, *mlx-vlm*, *LiteRT-LM*, *SGLang* y *vLLM*.",
+      "La arquitectura es donde está la verdadera novedad. Cada una de sus 40 capas repite el patrón de tres bloques *Gated DeltaNet* —una atención lineal que mantiene un estado recurrente de tamaño fijo— seguido de un bloque de la atención dispersa de *Qwen* y de un *MoE* de 256 expertos (8 enrutados + 1 compartido): en total, 30 capas *DeltaNet* y 10 de atención dispersa. Ese híbrido 3:1 es el que encoge la caché *KV* a 20,1 KiB por token en *FP16* (10,7 en *Q8*): a 128K de contexto son unos 1,5 GB, muy por debajo de lo que ocuparía un modelo de 40 capas estándar. La tabla *Engram* es un índice de 10 millones de bigramas y trigramas (20B parámetros; 11,5 GB en *IQ4_NL*) que el modelo consulta en disco bajo demanda, y es justo esta tabla la que hace que los calculos genéricos de memoria sobrestimen su huella 2-4 veces. Un *multi-token prediction* (*MTP*) de una sola capa acelera el decodificado sin tocar los pesos, y el modelo razona por defecto: su modo *thinking* se regula de *xhigh* a *off* con un *preserve_thinking* para conservar el razonamiento entre turnos, un diseño que el equipo recomienda explícitamente para uso agéntico, con un presupuesto de 262K tokens de razonamiento y 131K de salida.",
+      "En el panel de 12 *benchmarks* que publican, la comparación es contra dos rivales: *Flash-Next* (125B parámetros, 6B activos; el modelo del API de la familia) y *Qwen3.8-27B*, su predecesor abierto. *Qwen4-35B-A3B* gana 6 de 12 contra el primero y 10 de 12 contra el segundo, con sus mejores marcas en las tareas agénticas de larga duración (más de un 50% en los dos *benchmarks* más duros) y ventajas claras en código (*AIME 2026*, *CodeForces*) y *STEM*. La nota de la ficha pide un uso agéntico «por diseño»: preservar el razonamiento, subir el presupuesto cuando la tarea lo exige y, en el extremo, pasar a un modo sin razonamiento para respuestas rápidas, un patrón ya habitual en la familia.",
+      "El lanzamiento cierra meses de expectación. *Qwen4-Max* llegó a mediados de noviembre solo por API (1,5/4,5 dólares por millón de tokens), y este 35B es la primera pieza con pesos abiertos, con la promesa de que el resto de la familia llegará pronto. En *Qwen Cloud* se ofrece como *qwen4-35b-a3b*, y en la comunidad ha llegado ya cuantizado: los *GGUF* de *unsloth* y *ggml-org* aparecieron en cuestión de horas, y los hilos de *r/LocalLLaMA* están llenos de pruebas en tarjetas de 8 a 12 GB. El mensaje práctico es que, al activar solo 3B parámetros por token, es un modelo que cabe en un portátil bien equipado y ofrece el contexto y la visión de un modelo de frontera.",
+      "Y el contraste con la portada de ayer —*Ergo* de *Amazon*, 1,1 billones de parámetros— resume bien la semana: donde esa atacaba la escala de frontera, *Qwen4-35B-A3B* ataca el segmento local, el que la comunidad abierta realmente ejecuta en sus propias máquinas. Y lo hace con las tres cosas que ese segmento estaba pidiendo: contexto de verdad (un millón de tokens), visión y una licencia que permite cualquier uso, comercial o no."
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-04.jpg",
+      "alt": "Un despacho doméstico a oscuras, iluminado por una única lámpara de escritorio ámbar: un portátil abierto cuyo resplandor azul ilumina una fotografía de un gato atigrado sobre la mesa, un pequeño chip ámbar resplandeciente flotando justo sobre la pantalla, y al fondo, perdiéndose en la penumbra, estantes de discos duros y una torre de libros",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el portátil y el chip que cabe en tu máquina"
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Molmo 3*, de *Ai2*: razona sobre el 3D señalando, y gana a *Gemini 4 Argon* y *GPT-6 Astra*",
+          "summary": "El Allen Institute ha publicado *Molmo 3*, una nueva tanda de modelos multimodales abiertos de 4B y 8B parámetros. Su idea central es que la forma más natural de razonar sobre el mundo tridimensional no es dibujar cajas ni generar descripciones, sino señalar: el modelo apunta a un píxel de la imagen y genera un rayo 3D desde la cámara. En las tareas *point-to-depth* y *point-to-normal* supera a *Gemini 4 Argon* y *GPT-6 Astra*, los modelos cerrados, incluye segmentación nativa, señala en múltiples vistas y funciona como *VLA* tan bien como *Qwen* en manipulación robótica. *Ai2* publica además los 11 datasets nuevos (22,32 millones de ejemplos de entrenamiento) y todo el código, en su paquete «Beyond the Model».",
+          "tags": [
+            "molmo",
+            "ai2",
+            "multimodal",
+            "3d",
+            "vla",
+            "pesos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Blog de Ai2 en Hugging Face",
+              "url": "https://huggingface.co/blog/molmo-3"
+            },
+            {
+              "label": "Código (github.com/allenai/molmo3)",
+              "url": "https://github.com/allenai/molmo3"
+            },
+            {
+              "label": "Informe técnico (allenai.org)",
+              "url": "https://allenai.org/papers/molmo3"
+            }
+          ],
+          "body": [
+            "El patrón de *Ai2* se confirma: cada generación de *Molmo* añade un modo de percepción que los modelos de frontera todavía no tienen. En *Molmo 3* es la señalización 3D. En vez de pedirle al modelo que prediga una caja o un mapa de profundidad, se le pide que apunte a un punto concreto de la imagen y que genere el rayo 3D correspondiente desde la cámara; de ahí salen la profundidad y las normales en ese punto. El resultado es una vía de entrada mucho más barata y robusta hacia la geometría del mundo, y *Ai2* la ha pulido hasta superar a *Gemini 4 Argon* y *GPT-6 Astra* en *point-to-depth* y *point-to-normal*, con la segmentación nativa como bonus.",
+            "La otra cara del paquete es la data: *Molmo 3* se entrena sobre 11 datasets nuevos que suman 22,32 millones de ejemplos, y todo el *Beyond the Model* (modelos 4B y 8B, datos, código, *VLA* para manipulación) está publicado. El modelo de 4B, además, compite a la altura de *Qwen* como espinez de un *VLA* de robótica, lo que convierte a *Molmo 3* en una referencia seria para quien quiera construir percepción 3D propia, sin depender de una API cerrada."
+          ]
+        },
+        {
+          "title": "*Clipstral* (*Mistral Multimodal Embed 1B*): imagen, vídeo y texto en un espacio de 1024 dimensiones",
+          "summary": "*Mistral* ha publicado *Clipstral*, un codificador dual de 1,24B parámetros bajo licencia *Apache 2.0* que mapea imágenes, vídeo y texto multilingüe a un único espacio de 1024 dimensiones, pensado para búsqueda, recomendación y cualquier uso de *embeddings* abiertos. Maneja 83 idiomas, imágenes de hasta un millón de píxeles y vídeo de hasta 512 fotogramas, y llega con su propio informe técnico en *arXiv*. Es la respuesta abierta de *Mistral* a los *embeddings* multimodales que hasta ahora dominaban los modelos cerrados.",
+          "tags": [
+            "mistral",
+            "embeddings",
+            "clipstral",
+            "multimodal",
+            "pesos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Ficha del modelo en Hugging Face",
+              "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B"
+            },
+            {
+              "label": "Publicación de Mistral",
+              "url": "https://mistral.ai/releases/multimodal-embed-1b"
+            },
+            {
+              "label": "Paper en arXiv",
+              "url": "https://arxiv.org/abs/2611.40240"
+            }
+          ],
+          "body": [
+            "Un codificador dual no conversa: toma una entrada (un texto, una imagen o un vídeo) y la convierte en un vector de 1024 dimensiones, de modo que entradas relacionadas caen cerca en el espacio y el *similarity search* hace el resto. *Clipstral* lo lleva al multimodal: la misma red, los mismos 1.240 millones de parámetros, produce un vector comparable desde un texto en 83 idiomas, una imagen de hasta un millón de píxeles o un vídeo de hasta 512 fotogramas. El resultado es un *embedding* único para búsqueda de contenidos, recomendación, clasificación o filtrado, sin mantener un modelo distinto por modalidad.",
+            "La jugada de *Mistral* es cerrar la brecha con los *embeddings* multimodales cerrados: la familia anterior (el *Mistral Embed 1B* de 128 dimensiones) ya era una referencia entre los abiertos, y *Clipstral* la escala al vídeo y a un espacio más denso, todo bajo *Apache 2.0*. Para el *RAG* multimodal de autoalojamiento —el caso que más se pide en la comunidad— es probablemente el *embedding* multimodal abierto más completo del momento, con el papel técnico en *arXiv* para quien quiera ver los números."
+          ]
+        },
+        {
+          "title": "*CellGemma*: la *Gemma 4* de *Google DeepMind* que predice cómo responde una célula a un fármaco",
+          "summary": "*Google DeepMind* ha publicado *CellGemma*, un modelo ligero y abierto (*Apache 2.0*) sobre la arquitectura *Gemma 4 E4B* que no está hecho para conversar: toma la expresión génica de referencia de una célula junto con la perturbación aplicada (molécula pequeña, edición *CRISPR* simple o combinada, citoquina, estudio clínico) y predice cómo cambia su transcriptoma. Amplía el vocabulario del tokenizador con los símbolos de los genes humanos proteicos, predice el residuo respecto a un baseline de media y usa decodificadores *MLP* por dataset para traducir la clasificación en expresión continua.",
+          "tags": [
+            "cellgemma",
+            "gemma4",
+            "deepmind",
+            "biología",
+            "pesos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Ficha del modelo en Hugging Face (google/cellgemma-e4b)",
+              "url": "https://huggingface.co/google/cellgemma-e4b"
+            },
+            {
+              "label": "Blog de lanzamiento (Google)",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
+            },
+            {
+              "label": "Model card y documentación (gemma.ai)",
+              "url": "https://gemma.ai/models/cellgemma/model-card/"
+            }
+          ],
+          "body": [
+            "*CellGemma* es un modelo «no conversacional» construido sobre *Gemma 4 E4B*: su vocabulario se amplía con los símbolos de los genes humanos que codifican proteínas, de modo que el lenguaje natural del modelo se vuelve literalmente el idioma de la biología. Se pre-entrena en datos de *RNA-seq* de células individuales sin perturbación (scBaseCount, *HCA*, *CellxGene*) y se ajusta fino sobre 10 datasets públicos de perturbación, que cubren tratamientos con moléculas pequeñas, ediciones *CRISPR* simples y combinadas, citoquinas y estudios clínicos. Un único *checkpoint* cubre todos los datasets y todos los tipos de perturbación.",
+            "El truco de ingeniería está en lo que predice: en vez de la respuesta completa, *CellGemma* predice el residuo respecto a un *baseline* de desplazamiento de media, que captura lo que todas las perturbaciones comparten. El modelo solo tiene que modelar lo específico de cada perturbación, lo que encaja muy bien con un LM. Un segundo estadio —decodificadores *MLP* ligeros, uno por dataset— convierte la clasificación de genes diferencialmente expresados (up/down-regulados) en un vector de expresión génica continua y de *log-fold change*. Para la biología computacional de autoalojamiento, es una herramienta abierta para predecir respuestas celulares sin contratar un servicio."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*rust-blender-mcp*: el *MCP* de *Blender* en *Rust*, con llamadas 20 veces más rápidas",
+          "summary": "Un servidor *MCP* para *Blender* escrito en *Rust* (26 herramientas tipadas de modelado, materiales, *UVs*, *baking*, animación, render y exportación) que medido contra *mcp-for-blender* 2.4.1 arranca en 15 ms frente a 1,0 s, lee una línea de *Python* en 2,6 ms frente a 53 ms y hace un *screenshot* del *viewport* en 50 ms frente a 424 ms. Cada cambio es una transacción (un paso de *undo*, *diff* de la escena y rollback si falla), el servidor puede «ver» la escena y *Python* se ejecuta bajo una política de seguridad, con la opción de apagarlo del todo.",
+          "tags": [
+            "mcp",
+            "blender",
+            "rust",
+            "agentes",
+            "código-abierto"
+          ],
+          "links": [
+            {
+              "label": "GitHub (EL4CTEO/rust-blender-mcp)",
+              "url": "https://github.com/EL4CTEO/rust-blender-mcp"
+            },
+            {
+              "label": "Paquete en npm (@el4cteo/rust-blender-mcp)",
+              "url": "https://www.npmjs.com/package/@el4cteo/rust-blender-mcp"
+            },
+            {
+              "label": "Crate en crates.io",
+              "url": "https://crates.io/crates/rust-blender-mcp"
+            }
+          ],
+          "body": [
+            "El servidor *MCP* de referencia para *Blender* (*mcp-for-blender*) es práctico pero lento: arranca en 1,0 s y cada llamada que toca *Python* tarda decenas de milisegundos, porque cada una implica cruzar al intérprete. *rust-blender-mcp* ataca justo eso. Las 26 herramientas tipadas cubren lo que un agente necesita de verdad —modelado, materiales, *UVs*, *baking*, animación, render, exportación—, de modo que el modelo casi nunca tiene que escribir *Python*, y lo que queda de *Python* se ejecuta bajo una política de guardias (o se apaga con *--exec off*).",
+            "El diseño que más destaca es el transaccional: cada cambio del agente es un paso de *undo* único, con un *diff* de la escena en la respuesta y rollback si la operación falla. Y el servidor puede ver: una imagen con ángulos etiquetados, la cámara, el *viewport*, el wireframe o la textura. Se instala con *npm* o *cargo* (o *rust-blender-mcp install* dentro de *Blender*), funciona en *Blender* 4.2 o superior, y corre en Windows, Linux y macOS. Para los flujos de 3D agénticos, es el salto de un *MCP* que responde cuando te lo puedes permitir a uno que responde cuando lo necesitas."
+          ]
+        },
+        {
+          "title": "*kiri-agent-extended*: el fork comunitario del agente que creció más rápido de la temporada",
+          "summary": "El agente abierto *kiri* de *libracoder* (más de 15.000 estrellas en menos de un mes, el nuevo agente de la temporada) tiene ahora un fork comunitario que lo reconstruye en *Rust* y lo completa: soporte nativo de *GLM*, *DeepSeek*, *Kimi* y *Qwen* junto a *OpenAI*, *Anthropic* e inferencia local; plugins de memoria a largo plazo (*SQLite*, memoria, o cualquier endpoint de recuperación compatible con *OpenAI*); cliente *MCP* de primera clase; builds portables firmados para Windows; y un registro de tokens con presupuestos duros por sesión.",
+          "tags": [
+            "kiri",
+            "agentes",
+            "rust",
+            "mcp",
+            "código-abierto"
+          ],
+          "links": [
+            {
+              "label": "GitHub (scarletdonorhovel/kiri-agent-extended)",
+              "url": "https://github.com/scarletdonorhovel/kiri-agent-extended"
+            },
+            {
+              "label": "Proyecto upstream (libracoder/kiri)",
+              "url": "https://github.com/libracoder/kiri"
+            }
+          ],
+          "body": [
+            "*kiri* se convirtió en pocas semanas en el nuevo agente de referencia del movimiento abierto: un único binario en *Rust*, arranque en fracciones de segundo, *TUI* con *streaming* y un bucle de agente diseñado para leerse de una sentada. El fork *extended* no toca el núcleo (que sigue en *Rust* y mantiene su política de *fork*: *main* sigue al upstream y las funciones del fork viven detrás de *feature flags*), pero añade lo que la comunidad estaba pidiendo.",
+            "Lo más útil es el registro de tokens: contabilidad en vivo de tokens y coste por sesión, con un corte duro de presupuesto cuando se agota. Le siguen los plugins de memoria intercambiables (*SQLite*, en memoria o cualquier endpoint de recuperación compatible con *OpenAI*) y el cliente *MCP* de primera clase, que hace que las herramientas y recursos funcionen igual en scripts y en la *TUI*. Para Windows, que el upstream descuidaba, hay instalador firmado y *zip* portable para Windows 10/11 *x64* en cada release. Si *kiri* te convenció, este fork es la forma de estrenarlo en el hardware y con los proveedores que ya usas."
+          ]
+        },
+        {
+          "title": "*freshness-protocol*: el protocolo (y *skill*) para que el agente no te sirva información caducada",
+          "summary": "«Cada *LLM* está permanentemente desactualizado, y activar la búsqueda web no lo arregla»: así se presenta *freshness-protocol*, un protocolo de verificación temporal agnóstico al modelo, con su propio *skill* de agente. Su *benchmark* (48 sesiones, 160 evaluaciones, verificado en vivo el 3 de diciembre) muestra que sin herramientas ambos modelos que prueban están un 91,7% caducados en tareas posteriores al *cutoff* (van ~8,5 meses por detrás), y que con búsqueda web siguen quedando entre un 30% y un 45% caducados. Su escalera de ruteo de herramientas de cinco pisos lleva el *pass* naturalista del 58% al 92%, y el ruteo directo a registro del 0% al 100%, con 0% de *false positives* en el contenido atemporal.",
+          "tags": [
+            "agentes",
+            "skill",
+            "benchmark",
+            "actualidad",
+            "mit"
+          ],
+          "links": [
+            {
+              "label": "GitHub (nagisanzenin/freshness-protocol)",
+              "url": "https://github.com/nagisanzenin/freshness-protocol"
+            }
+          ],
+          "body": [
+            "El punto de partida de *freshness-protocol* es incómodo pero cierto: los pesos de un *LLM* son una instantánea congelada del pasado, no un reloj. Un modelo de frontera llega el día del lanzamiento ya 3-9 meses por detrás de la realidad, y cada semana después se jubilan *APIs*, se retiran modelos, cambian etiquetas *LTS*, caen *CVE* y se modifican regulaciones, mientras el modelo sigue emitiendo código desactualizado con una fluidez perfecta. El protocolo ataca ese problema estructural con verificación temporal antes de actuar: primero se comprueba la vigencia, y solo después se genera.",
+            "El *benchmark* lo cuantifica. En un diseño de 48 sesiones y 160 evaluaciones, verificadas en vivo a lo largo de 6 dominios de codificación e investigación de cambio rápido más un control de informática atemporal, los modelos que prueban (*Gemini 4 Neon XHigh* y *Gemini 4 Hydrogen*) aciertan el 100% en lo atemporal pero están caducados en un 91,7% (22 de 24) en las tareas posteriores al *cutoff*; y, lo más revelador, activar la búsqueda web mejora las cosas pero deja un 30-45% caducado. La respuesta es la escalera de ruteo de herramientas de cinco pisos (ruteo directo a registro primero, búsqueda web como último recurso), que sube el *pass* naturalista del 58% al 92% y el ruteo directo a registro del 0% al 100%, con un 0% de *false positives* en lo atemporal. Se instala como *skill* en cualquier *harness* y está bajo licencia *MIT*."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*FreeLLMAPI Hub*: 87 proveedores gratuitos y 10.000 millones de tokens al mes tras un único endpoint",
+          "summary": "El fork comunitario de *freellmapi* convierte la pasarela de proveedores gratuitos (10,1 mil millones de tokens al mes, 87 proveedores, 1.313 endpoints de modelos, todo tras un único endpoint */v1* compatible con *OpenAI*) en un producto de un clic: un servidor de escritorio para Windows con icono en la bandeja, arranque en el inicio y registro de peticiones en vivo, con recuperación automática (health-check cada 30 segundos y reencaminado instantáneo), un tablero de *burn-down* de cuotas por proveedor y una clave *API* local única para tus apps.",
+          "tags": [
+            "freellmapi",
+            "api-libre",
+            "gateway",
+            "windows",
+            "código-abierto"
+          ],
+          "links": [
+            {
+              "label": "GitHub (ForceCarpenterHearth/freellmapi-hub)",
+              "url": "https://github.com/ForceCarpenterHearth/freellmapi-hub"
+            },
+            {
+              "label": "Proyecto upstream (tashfeenahmed/freellmapi)",
+              "url": "https://github.com/tashfeenahmed/freellmapi"
+            }
+          ],
+          "body": [
+            "*freellmapi* ya era la forma más barata de tener un endpoint *OpenAI*-compatible alimentado por proveedores gratuitos: un gateway que tú despliegas y que reparte las peticiones entre decenas de *free tiers*. *FreeLLMAPI Hub* toma ese núcleo y le añade la capa de producto: se instala como app de escritorio (bandeja, arranque en el inicio, registro de peticiones en vivo, sin *Node.js*, *Docker* ni terminal), con una versión portable para USB, y se apunta cualquier cosa —*OpenWebUI*, *Cursor*, *Continue*, *LobeChat*, *LangChain*, *curl*— a *http://localhost:4000/v1* con la clave generada.",
+            "El detalle que la hace útil en producción es la resiliencia: los proveedores gratuitos caen constantemente, así que el *hub* hace *health-check* de cada uno cada 30 segundos y reencamina al instante, y el tablero de tokens te muestra cuánto de la cuota gratuita de cada proveedor te queda hoy. Un *fork* no oficial y sin afiliación con el autor upstream, que recibe todo el crédito: si tu equipo quiere *tokens* gratuitos sin gestionar *APIs* uno a uno, esto es la forma más barata de empezar."
+          ]
+        },
+        {
+          "title": "*RLX*: motor *Rust* + *CUDA* para el *DGX Spark* que ajusta finos y mide la energía por respuesta correcta",
+          "summary": "*RLX* es un motor escrito en *Rust* y *CUDA* que corre *LLMs* con la menor latencia y la mayor fiabilidad que el chip permite, empezando por el *GB10* de *NVIDIA* (el *DGX Spark*, una o dos cajas unidas por cable). Su peculiaridad doble: ajusta finos en el mismo hardware con adaptadores *LoRA* (con *re-quantización* a 4 bits del *dense*) y mide la energía por salida útil —julios por token y watios-hora por respuesta correcta—, reportando velocidad y precisión a su lado, nunca en su lugar.",
+          "tags": [
+            "rlx",
+            "dgx-spark",
+            "rust",
+            "cuda",
+            "lora",
+            "código-abierto"
+          ],
+          "links": [
+            {
+              "label": "GitHub (ncdrone/rlx)",
+              "url": "https://github.com/ncdrone/rlx"
+            }
+          ],
+          "body": [
+            "La propuesta de *RLX* es simple y coherente: en un *box* como el *DGX Spark* (el *GB10* de *NVIDIA*) no vas a competir en *FLOPS* con un *H100*, así que compites en latencia, fiabilidad y coste por trabajo útil. El motor corre los modelos con la menor latencia que el silicio permite, en una o dos cajas, y añade lo que casi nadie integra: *fine-tuning* con *LoRA* en la misma máquina, con la base congelada en *bf16* o re-quantizada a 4 bits, y la posibilidad de servir el adaptador en vivo, conmutar entre adaptadores, apilarlos o fusionarlos en los pesos.",
+            "Lo que más distingue al proyecto es la métrica: energía por salida útil —julios por token y watios-hora por respuesta correcta—, reportada junto a la velocidad y la precisión, nunca en su lugar. Y los números verificados son concretos: en *Qwen3 dense* 0,6B, la pérdida en el *step* 0 queda dentro de 1,5e-4 frente a *PyTorch* + *PEFT*, con la curva de 50 *steps* dentro de 5,3e-3 y corridas idénticas byte a byte; en *Inkling 2 Mini*, un *fine-tuning* sube *banking77* de 382 a 405 aciertos en 500 filas de *held-out*; y *GLM-5.3-Flash* se corre en dos cajas, con +124 respuestas correctas en un conjunto de 2.000 preguntas. Para el autoalojamiento de edge, es la herramienta a seguir."
+          ]
+        },
+        {
+          "title": "*cell-llm*: 224 *tok/s* en una *PS3* de 2006, escrito desde cero en *C* puro",
+          "summary": "Un motor de inferencia de *LLMs* escrito desde cero en *C* puro con intrinsics de *Cell SPU* para la *Sony PlayStation 3* de 2006: cero *llama.cpp*, cero *CUDA*, cero *Python*, cero *frameworks* de *ML*. Corriendo *SmolLM2-135M-Instruct* (*Q4*) 100% residente en la *XDR DRAM* de la consola, llega a 224,32 *tok/s* de pico sirviendo 4 *streams* concurrentes —rompiendo el tope teórico de ancho de banda de la *XDR*—, 289,5 *tok/s* de prefill en *batch* 4 y 192,8 *tok/s* de decodificado especulativo *lossless* (salida *greedy* idéntica byte a byte). Son 141 veces más rápido que el *llama.cpp* upstream en la misma *PS3*.",
+          "tags": [
+            "cell-llm",
+            "ps3",
+            "c",
+            "bare-metal",
+            "inferencia",
+            "código-abierto"
+          ],
+          "links": [
+            {
+              "label": "GitHub (veniallc/cell-llm)",
+              "url": "https://github.com/veniallc/cell-llm"
+            }
+          ],
+          "body": [
+            "La *PS3* (2006) lleva un *Cell*: 1 *PPE* *PowerPC* + 6 *SPEs* a 3,192 GHz y 215 MiB de *XDR DRAM* usable. Es un hardware que el *llama.cpp* upstream apenas mueve —1,10 *tok/s* de decodificado en su mejor configuración de 2 hilos— y *cell-llm* demuestra que no es un problema de la máquina sino del software: escrito desde cero en *C* puro con intrinsics de *SPU* (54,4 KiB de *.text* *SPU* frente a los 12 MB del *llama.cpp* *stripped*), el motor aproveita los 6 *SPEs* con una dispersión del 0,05%.",
+            "Los números, verificados en una *PS3* real bajo Linux 6.12 (kernel *ppc64*), corriendo *SmolLM2-135M-Instruct* (*Q4*, caché *KV* *Q8*) totalmente residente: 224,32 *tok/s* de pico en 4 *streams* concurrentes (215,53 de media, 4,46 ms/token) —por encima del tope teórico de ~217 *tok/s* que impone el ancho de banda de la *XDR*—, 289,5 *tok/s* de prefill en *batch* B=4, 192,83 *tok/s* de decodificado especulativo *lossless* (salida *greedy* idéntica byte a byte) y 155,17 *tok/s* de pico en decodificado *B=1*. Son 141,1× el *llama.cpp* en *B=1* y 203,9× en 4 *streams*. Más allá de la curiosidad, es una lección de cuánto performance deja en la mesa una capa de abstracción mal ajustada al silicio."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*AnyFlow 2.0*: 5B parámetros que generan una imagen en un solo paso y en menos de un segundo",
+          "summary": "Un *flow model* destilado de 5B parámetros que genera una imagen en un solo paso: 0,34 segundos a 1024² en una *RTX 5090* (121,52 *TFLOPs*), 0,27 s a 480×832, igualando o superando a los mejores *diffusion* de 4 pasos (*GenEval* 0,87 y *DPG-Bench* 83,33). Se entrena con una estrategia *distill-first*: la *flow map* del maestro (*Qwen 3.5 9B*) se convierte en el *supervisor* y un maestro secundario aporta la variación de escala; el resultado es un alumno 5B que supera a su maestro de 25,6B en ambas métricas —«distilación inversa»—, siendo 4,3× más rápido con el maestro grande y 7,1× con el de 16,6B.",
+          "tags": [
+            "anyflow",
+            "diffusion",
+            "destilacion",
+            "imagen",
+            "papers"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.05524",
+              "url": "https://arxiv.org/abs/2612.05524"
+            },
+            {
+              "label": "Papeles diarios de Hugging Face",
+              "url": "https://huggingface.co/papers/2612.05524"
+            }
+          ],
+          "body": [
+            "La línea de un solo paso (*one-step*) en generación de imágenes tiene ahora su mejor ejecutante: *AnyFlow 2.0*, un *flow model* de 5B parámetros destilado que produce una imagen completa en 0,34 segundos a 1024² en una *RTX 5090* (0,27 s a 480×832), frente a los 4-50 pasos de una *diffusion* clásica. En los *benchmarks* de referencia iguala o supera a los *diffusion* de 4 pasos más fuertes: 0,87 en *GenEval* (frente a 0,84 del maestro de 25,6B) y 83,33 en *DPG-Bench* (frente a 81,29).",
+            "El truco está en cómo se destila. En vez del *distil-after* habitual —entrenar la *flow map* del maestro y luego destilarla—, *AnyFlow* va *distil-first*: la *flow map* del maestro (*Qwen 3.5 9B*) se convierte en el *supervisor* directamente, y un maestro secundario aporta la variación de escala para cubrir *noise levels* y tamaños distintos. El resultado es la llamada «distilación inversa»: el alumno de 5B supera a su maestro de 25,6B en *GenEval* y *DPG-Bench*, y lo hace siendo 4,3× más rápido que el maestro grande y 7,1× que el de 16,6B. Para el *RAG* visual, la previsualización en tiempo real y el *self-hosting* de generación, un solo paso a 5B cambia la ecuación de coste."
+          ]
+        },
+        {
+          "title": "*AGP*: un agente de 3B que decide cuándo fiarse de su propia percepción geométrica",
+          "summary": "*Agentic Geometric Perception* (*AGP*) es un *framework* que entrena a un *LLM* (un *Qwen3.5-4B* de 3B activos) a usar percepción geométrica como oráculo de confianza: el agente consulta un motor de geometría para decidir cuándo puede fiarse de lo que «ve». El resultado: un modelo de 3B que supera a *Gemini 3 Flash* y *Claude Opus 4.6* en ~10 puntos en *benchmarks* de razonamiento agéntico (*MathVista*, *PolyBench*, *OmniSpatial*, *MMMU*, *MathV360K*), entrenado con 1,46 millones de muestras sintéticas de un renderer diferenciable.",
+          "tags": [
+            "agp",
+            "percepcion-3d",
+            "agentes",
+            "papers",
+            "qwen"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.06322",
+              "url": "https://arxiv.org/abs/2612.06322"
+            },
+            {
+              "label": "Papeles diarios de Hugging Face",
+              "url": "https://huggingface.co/papers/2612.06322"
+            }
+          ],
+          "body": [
+            "La premisa de *AGP* es que el fallo agéntico típico no es razonar mal, sino percibir mal: el modelo «ve» una escena y, sobre esa visión, razona sin ninguna forma de comprobar si lo que ve es fiable. El *framework* le da al *LLM* un oráculo externo: un motor de percepción geométrica al que el agente consulta para decidir cuándo puede confiar en su propia percepción antes de razonar. No es una red de visión adicional que sustituya al modelo, es un mecanismo de *calibración*: el agente aprende a dudar, y a dudar en el momento justo.",
+            "El resultado es una de las brechas tamaño/rendimiento más grandes del año: un *Qwen3.5-4B* (3B parámetros activos) supera a *Gemini 3 Flash* y a *Claude Opus 4.6* en ~10 puntos en *benchmarks* de razonamiento agéntico como *MathVista*, *PolyBench*, *OmniSpatial*, *MMMU* y *MathV360K*. Y el entrenamiento es barato: 1,46 millones de muestras sintéticas generadas con un renderer diferenciable. Para quien construye agentes de percepción (robótica, inspección, *CAD*), la lección es clara: la ventaja no siempre está en el modelo grande, a veces está en enseñarle al pequeño a no fiarse de lo que ve."
+          ]
+        },
+        {
+          "title": "«No pruebes donde entrenaste»: la verificación *distribution-proof* para agentes *LLM*",
+          "summary": "*DPVT* (*Don't Test Where You Trained*) ataca un sesgo que infla todos los *benchmarks* de agentes *LLM*: cuando el mismo conjunto de pruebas sirve de distribución de entrenamiento, el *benchmark* sobreestima el rendimiento real. Analizando 13 modelos, 12.123 corridas y 8 escenarios, el trabajo documenta un colapso de hasta el 57% del rendimiento cuando la distribución de prueba se desplaza, y propone una verificación *distribution-proof* que sepa distinguir lo que el agente realmente sabe de lo que memorizó del *cutoff*.",
+          "tags": [
+            "dpvt",
+            "benchmarks",
+            "agentes",
+            "verificacion",
+            "papers"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.06313",
+              "url": "https://arxiv.org/abs/2612.06313"
+            },
+            {
+              "label": "Papeles diarios de Hugging Face",
+              "url": "https://huggingface.co/papers/2612.06313"
+            }
+          ],
+          "body": [
+            "Los *benchmarks* de agentes *LLM* tienen un problema sistémico: la distribución con la que un agente se entrena y la distribución con la que se evalúa suelen ser la misma, o casi. El resultado es que una parte del «rendimiento» medido es, en realidad, memorización de la distribución de prueba, no capacidad. *DPVT* lo nombra y lo mide: analizando 13 modelos, 12.123 corridas y 8 escenarios, documenta que cuando la distribución de prueba se desplaza (nuevos entornos, nuevas tareas, nuevas entidades), el rendimiento cae hasta un 57%.",
+            "La respuesta es una verificación *distribution-proof*: un protocolo que, antes de declarar que un agente «sabe» algo, comprueba que su rendimiento no se desploma al mover la distribución, separando la competencia real de la memorización. Para la comunidad que compara agentes (y para quien los contrata), es la advertencia metodológica que faltaba: los números absolutos de un *benchmark* no dicen nada hasta que sabes qué pasa cuando la distribución cambia."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "La comunidad ya está corriendo *Qwen4-35B-A3B*: hilos, *GGUF* y una variante «sin censura»",
+          "summary": "Horas después del lanzamiento, *r/LocalLLaMA* tiene su megahilo de *benchmarks*, evaluaciones, *t/s stats* y *feedback* (donde la comunidad mide velocidad y calidad en sus propias máquinas, y debate si «hace lo que hace *Qwen3.8*, pero mejor»), un hilo *Unsloth* con la guía para correrlo localmente, y pruebas en tarjetas de 8-12 GB (una *RTX A3000* 12 GB, dual *3090*…). Y aparece también una variante «sin censura» cuyos archivos *.py* son idénticos byte a byte a los del repositorio oficial, un recordatorio de que el *cutoff* de seguridad de *Qwen* se puede revertir con un par de archivos.",
+          "tags": [
+            "qwen4",
+            "localllama",
+            "gguf",
+            "self-hosting",
+            "comunidad"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — benchmarks, evaluaciones, t/s stats, feedback",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdxl0/qwen435ba3b_benchmarks_evaluations_ts_stats/"
+            },
+            {
+              "label": "r/LocalLLaMA — guía Unsloth para correr Qwen4-35B-A3B localmente",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yccmkq/unsloth_qwen4_35ba3b/"
+            },
+            {
+              "label": "r/LocalLLM — prueba rápida en RTX A3000 12 GB",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1ycdr6d/qwen4_35b_a3b_rtx_a3000_12gb_single_card_quick/"
+            }
+          ],
+          "body": [
+            "El patrón de siempre: *Qwen* suelta un modelo, y en unas horas la comunidad ya lo ha cuantizado, medido y opinado. El hilo principal (*benchmarks*, evaluaciones, *t/s stats*, *feedback*) es el termómetro: gente midiendo *tokens* por segundo en tarjetas de 8-12 GB, comparando la calidad contra *Qwen3.8-27B* y *Inkling-2-Mini* (el consenso de las primeras horas: «hace lo que hace *Qwen3.8*, pero mejor», y «muy por delante de los mejores anteriores, *Inkling-2-Mini* y *Qwen-3.6-35B-A3B*»), y discutiendo el contexto de 1M y la visión como el salto de la generación.",
+            "Lo más interesante para el *self-hosting* es la guía de *Unsloth* (con la cuantización de referencia) y el *cálculo* de memoria: como la tabla *Engram* de 20B va a disco, el *VRAM* real necesaria es mucho menor de lo que sugiere el nombre «35B», y varios lo corren en 8-12 GB con *offload*. Y un guiño de la semana: aparece una variante «sin censura» cuyos archivos *.py* son idénticos byte a byte a los del repositorio oficial —el *cutoff* de seguridad es un par de archivos, no un peso, y la comunidad puede reactivarlo cuando quiere. El *self-hosting* sigue siendo el único lugar donde tú decides las reglas."
+          ]
+        },
+        {
+          "title": "*qwen4-local-fit*: la calculadora de memoria exacta (y generadora de comando *llama.cpp*) para *Qwen4-35B-A3B*",
+          "summary": "Una herramienta web que hace dos cosas muy útiles para estrenar *Qwen4-35B-A3B* en local: un planificador de memoria de 3 niveles exacto al byte (VRAM de GPU + RAM del sistema + *NVMe* para la tabla *Engram*) y un generador del comando *llama.cpp* con el *offload* (*-ot*) adecuado. Explica por qué los calculos genéricos sobrestiman la huella 2-4× (la *Engram* de 20,5B se queda en el *NVMe* con *--lazy-mode auto*; el 82-88% de los expertos enrutados se pueden mandar a *CPU* con *-ot*; y la caché *KV* híbrida 3:1 cuesta ~20,1 KiB/token), y verifica 43,8 *tok/s* en un portátil de 8 GB VRAM + 16 GB RAM.",
+          "tags": [
+            "qwen4",
+            "llama-cpp",
+            "self-hosting",
+            "memoria",
+            "herramientas"
+          ],
+          "links": [
+            {
+              "label": "GitHub (OdeenChang/qwen4-local-fit)",
+              "url": "https://github.com/OdeenChang/qwen4-local-fit"
+            },
+            {
+              "label": "Herramienta web en vivo",
+              "url": "https://odeenchang.github.io/qwen4-local-fit/"
+            }
+          ],
+          "body": [
+            "Si vas a estrenar *Qwen4-35B-A3B* en una máquina propia, la primera pregunta no es «¿cabe?» sino «¿cómo reparto la memoria?». *qwen4-local-fit* responde con un planificador de 3 niveles que analiza las cabeceras *GGUF* reales (*unsloth* y *ggml-org*) y separa lo que va a VRAM, lo que va a RAM y lo que se queda en el *NVMe*: la tabla *Engram* de 20,5B (11,5 GB en *IQ4_NL*) se carga bajo demanda con *--lazy-mode auto*; el 82-88% de los expertos enrutados se puede *offload* a *CPU* con la opción *-ot* de *llama.cpp*, manteniendo en la GPU todo lo demás; y el resto del esqueleto (atención + *DeltaNet* + expertos compartidos + embeddings) ocupa solo 1,9-3,0 GB en cualquier cuantización.",
+            "El resultado es un comando *llama.cpp* listo para copiar, calibrado para tu combinación de GPU/RAM/*NVMe*, con la caché *KV* híbrida a favor: solo 10 de las 40 capas asignan *KV* (2 cabezas × 256 *head_dim*), lo que cuesta 20,1 KiB/token en *FP16* —a 128K de contexto, ~1,46 GB con *Q8*, un 75% menos que un modelo *GQA* estándar de 40 capas. La verificación que publican: 43,8 *tok/s* en un portátil de 8 GB VRAM + 16 GB RAM (14 GiB usable), sin *OOM*. Es exactamente la herramienta que el *launch* de hoy necesitaba, y la hay en un *repo* de *GitHub* con el *web tool* desplegado."
+          ]
+        },
+        {
+          "title": "Distribuir un *LLM* en varios *PC* de casa: *tensor-split* a través de la red",
+          "summary": "Un hilo de *r/LocalLLM* («Distributed local ollama.cpp setup with multiple computers») documenta un *setup* que reparte un *LLM* a lo largo de varios *PC* conectados por la red local, usando el *--tensor-split* de *llama.cpp* (o su equivalente en *ollama.cpp*): cada máquina aporta su trozo de la matriz y el *server* orquestado hace el resto. El caso del hilo: *Qwen3.8-27B* en *UD-Q4_K_M*, corriendo a lo largo de varias máquinas de casa, algo que un *server* único no habría podido arrancar por *VRAM*.",
+          "tags": [
+            "self-hosting",
+            "llama-cpp",
+            "tensor-split",
+            "distribuido",
+            "comunidad"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLM — distributed local setup with multiple computers",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1y9rk2c/distributed_local_ollamacpp_setup_with_multiple/"
+            }
+          ],
+          "body": [
+            "Cuando un modelo no cabe en una sola tarjeta, la primera idea es *offload* a RAM, y la segunda —menos obvia— es repartir el modelo en varias máquinas. El hilo que está circulando en *r/LocalLLM* documenta exactamente eso: un *setup* distribuido de *ollama.cpp* que usa el *--tensor-split* de *llama.cpp* para partir las matrices entre varios *PC* de la casa, con un *server* que orquesta y el resto de las máquinas aportando *VRAM* a través de la red local.",
+            "El caso concreto del hilo es *Qwen3.8-27B* en *UD-Q4_K_M* (la cuantización de *Unsloth*), un tamaño que muchas máquinas de *gaming* no arrancan solas y que, repartido, sí. No es la solución más rápida (el *shard* de red *es* un cuello de botella), y no la recomiendan para latencias críticas, pero para *batch*, *RAG* por la noche, o simplemente para «que mi *stack* de 3 *PC* de casa sirva para un *LLM* que no cabe en uno», es la forma que la comunidad está validando. El *self-hosting* sigue encontrando formas de estirar hardware que ya se tiene."
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "ForceCarpenterHearth/freellmapi-hub",
+        "stars": "★ 211",
+        "desc": "Fork comunitario de FreeLLMAPI: 87 proveedores gratuitos y 1,313 endpoints tras un único /v1, con app de escritorio para Windows, auto-recuperación y tablero de cuotas.",
+        "meta": "JavaScript · MIT",
+        "url": "https://github.com/ForceCarpenterHearth/freellmapi-hub"
+      },
+      {
+        "name": "EL4CTEO/rust-blender-mcp",
+        "stars": "★ 53",
+        "desc": "Servidor MCP de Blender en Rust: 26 herramientas tipadas, cambios transaccionales y 20× más rápido que mcp-for-blender (15 ms de arranque frente a 1 s).",
+        "meta": "Rust · Apache-2.0",
+        "url": "https://github.com/EL4CTEO/rust-blender-mcp"
+      },
+      {
+        "name": "veniallc/cell-llm",
+        "stars": "★ 6",
+        "desc": "Motor de inferencia LLM en C puro para la PlayStation 3 de 2006: 224 tok/s con 4 streams concurrentes, 141× más rápido que llama.cpp en la misma consola.",
+        "meta": "C",
+        "url": "https://github.com/veniallc/cell-llm"
+      },
+      {
+        "name": "ncdrone/rlx",
+        "stars": "★ 3",
+        "desc": "Motor Rust + CUDA para el DGX Spark (GB10): inferencia de baja latencia, fine-tuning LoRA in situ y energía por respuesta correcta como métrica.",
+        "meta": "Rust",
+        "url": "https://github.com/ncdrone/rlx"
+      },
+      {
+        "name": "OdeenChang/qwen4-local-fit",
+        "stars": "★ 3",
+        "desc": "Calculadora de memoria exacta al byte (VRAM + RAM + NVMe) y generadora del comando llama.cpp para Qwen4-35B-A3B; 43,8 tok/s en 8 GB VRAM.",
+        "meta": "JavaScript",
+        "url": "https://github.com/OdeenChang/qwen4-local-fit"
+      }
+    ],
+    "papers": [
+      {
+        "title": "AnyFlow 2.0: A Single-Step Diffusion Model for 121.52 TFLOPs Image Generation",
+        "authors": "19 upvotes",
+        "url": "https://arxiv.org/abs/2612.05524"
+      },
+      {
+        "title": "Agentic Geometric Perception: Teaching a Language Model When to Trust Its Vision",
+        "authors": "15 upvotes",
+        "url": "https://arxiv.org/abs/2612.06322"
+      },
+      {
+        "title": "Don't Test Where You Trained: Distribution-Proof Verification Testing for LLM Agents",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2612.06313"
+      },
+      {
+        "title": "LoongForge-Embodied: A Generalist Embodied Agent for Open-World Tasks",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2611.25460"
+      },
+      {
+        "title": "DDMD-V: Two-Time-Scale Update Rule for Joint Distribution Matching Distillation in Video Diffusion Models",
+        "authors": "1 upvote",
+        "url": "https://arxiv.org/abs/2612.06298"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«Qwen4-35B-A3B: benchmarks, evaluaciones, t/s stats y feedback»",
+        "note": "El megahilo del lanzamiento: la comunidad mide tokens/s, calidad y el salto de contexto y visión frente a Qwen3.8-27B.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdxl0/qwen435ba3b_benchmarks_evaluations_ts_stats/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«Qwen4 35B A3B sin censura»",
+        "note": "Variante des-censorada cuyos archivos .py son idénticos byte a byte a los del repositorio oficial: el cutoff de seguridad es un par de archivos, no un peso.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdks7/qwen4_35b_a3b_uncensored/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "«Distributed local ollama.cpp setup with multiple computers»",
+        "note": "Repartir un LLM entre varios PC de casa con --tensor-split: el caso del hilo corre Qwen3.8-27B UD-Q4_K_M, que una sola máquina no arrancaba.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1y9rk2c/distributed_local_ollamacpp_setup_with_multiple/"
+      },
+      {
+        "src": "Hacker News",
+        "title": "«Qwen4-35B-A3B»",
+        "note": "La conversación en HN: «muy por delante de los mejores anteriores, Inkling-2-Mini y Qwen-3.6-35B-A3B».",
+        "url": "https://news.ycombinator.com/item?id=50755448"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}
