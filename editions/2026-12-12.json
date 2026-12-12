@@ -1,0 +1,520 @@
+{
+  "date": "12 de diciembre de 2026",
+  "weekday_long": "sábado",
+  "edition": "Edición nº 67",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Qwen4-35B-A3B*: Qwen libera un MoE de 35 B con solo 3 B activos, un millón de contexto y Apache 2.0",
+    "summary": "Qwen, el equipo de Alibaba, ha publicado *Qwen4-35B-A3B*, el nuevo modelo de su familia: una mezcla de expertos (MoE, de «mixture of experts») de 35 B de parámetros que solo activa unos 3 B por token, con un contexto nativo de un millón de tokens y pesos abiertos bajo Apache 2.0. Está pensado para la codificación por agentes y la visión, y llega con la implementación de referencia del tokenizador y del procesador *Qwen4*. El ecosistema ya lo está cuantizando a *GGUF* a velocidad de vértigo: *unsloth* (más de 24 millones de descargas), *ISTA-DASLab* (cuantización GSQ-RCO), *AtomicChat* (sin censura) y *strata-engine* (que lo hace correr desde una GPU de 12 GB o un Mac de 16 GB), entre otros. Según *Artificial Analysis* es, por el momento, el mejor modelo de pesos abiertos por debajo de 150 B en su ranking de inteligencia, y al activar solo 3 B por token su generación se siente como la de un modelo pequeño: rápida y barata. Cierra la semana la combinación que más interesa al self-hosting: el modelo grande, el contexto enorme, la visión, la licencia libre y las cuantizaciones que lo hacen caber en un portátil.",
+    "tags": [
+      "qwen4",
+      "moe",
+      "pesos-abiertos",
+      "contexto-1m",
+      "vision",
+      "gguf",
+      "self-hosting"
+    ],
+    "body": [
+      "El 4 de diciembre, Qwen —el equipo de Alibaba detrás de la familia *Qwen*— publicó *Qwen4-35B-A3B*, el nuevo modelo de su serie. El nombre ya cuenta la historia: es una mezcla de expertos, un MoE, con 35 B de parámetros en total y apenas 3 B activos por token (la ficha de *Hugging Face* lo cifra en 3,8 B activos y unos 56 B contando las tablas n-gram del tokenizador). Esa asimetría es el truco del diseño: ocupa en memoria lo que un 35 B, pero el cómputo por token es el de un 3 B, de modo que la generación se siente como la de un modelo pequeño, rápida y barata, sin renunciar a la capacidad que aporta el resto de los parámetros cuando hace falta.",
+      "El dato que separa a *Qwen4-35B-A3B* de la mayor parte de su clase es el contexto: admite un millón de tokens nativamente, 1.048.576, un rango que hasta ahora estaba reservado a modelos mucho más grandes o a arquitecturas con trucos de compresión. Y no es solo texto: la ficha lo clasifica como *image-text-to-text*, es decir, un modelo de lenguaje con visión, entrenado para la codificación por agentes y el razonamiento sobre imágenes. Los pesos se liberan bajo Apache 2.0, la licencia que deja el camino libre para el uso comercial, y llegan con la implementación de referencia del tokenizador y del procesador *Qwen4*, de modo que cargarlo no requiere código propietario.",
+      "La señal de la semana no es tanto el lanzamiento como lo que pasó en las horas siguientes: el ecosistema ya lo está cuantizando a *GGUF*. *unsloth* lleva la variante estándar con más de 24 millones de descargas; *ISTA-DASLab* publica una cuantización GSQ-RCO de precisión mixta, con referencias a dos papers propios; *AtomicChat* aporta la versión sin censura, por abliteration; y *strata-engine* resuelve el problema práctico de la memoria, con packs que hacen correr al modelo desde una GPU de 12 GB o un Mac de 16 GB, manteniendo los 3 B activos en la gráfica y el resto en RAM o disco. En pocas horas, un 35 B se ha vuelto un modelo que cabe en un portátil, con una receta distinta para cada rango de memoria.",
+      "*Artificial Analysis* lo sitúa, por el momento, como el mejor modelo de pesos abiertos por debajo de 150 B de parámetros en su ranking de inteligencia, una posición ganada más por la eficiencia que por el tamaño: al activar solo 3 B por token, *Qwen4-35B-A3B* compite con modelos mucho mayores en calidad a una fracción del coste de inferencia. Para la audiencia de esta publicación, esa es exactamente la combinación que interesa: capacidad de frontera, contexto de un millón, visión, licencia libre y, lo más importante, cuantizaciones listas para un *vLLM* o un *llama.cpp* en casa. El *Qwen* de los últimos meses se ha convertido en el caballo de batalla del self-hosting, y esta generación lo confirma: el modelo grande ya no exige un data center, exige una tarjeta.",
+      "Si quieres probarlo hoy, el camino corto es el de *strata-engine*: descargas el pack que cabe en tu VRAM (unos 11,5 GB para la GPU de 12 GB, 22,6 GB para la de 24 GB, o el *Ultra* de 32 GB) y lo cargas en el runtime *Strata* (app de escritorio y CLI, sin cuenta) o en *Ollama*. Alternativamente, la *GGUF* de *unsloth* funciona en *llama.cpp* y *vLLM* con las herramientas habituales. Lo que conviene vigilar es el punto débil de cualquier MoE de este tipo: el contexto de un millón es el teórico, y el rendimiento real depende de la memoria disponible para la caché *KV*, así que en un portátil de 16 GB el contexto efectivo será muy inferior al nominal. Aun así, para la inmensa mayoría de tareas, código, razonamiento, visión, documentos largos, un millón de tokens es lo que de verdad cambia la jugada, y hoy corre en una máquina que cabe en un armario."
+    ],
+    "links": [
+      {
+        "label": "Hugging Face: Qwen/Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "unsloth: Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      },
+      {
+        "label": "strata-engine: Qwen4-35B-A3B-Strata",
+        "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
+      },
+      {
+        "label": "Blog de Qwen4 (Hugging Face)",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "label": "Artificial Analysis",
+        "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*LTX-2.5*: vídeo de 20 segundos con audio nativo, abierto y casi en tiempo real",
+          "summary": "Lightricks ha liberado *LTX-2.5*, su modelo de vídeo abierto de 22 B que genera hasta 20 segundos a partir de texto o de imagen, y ahora con un acompañamiento de audio sincronizado en la misma pasada. La variante *Fast* produce un clip de 10 segundos a 720p en unos 6,8 segundos, prácticamente en tiempo real, y corre en *ComfyUI* como un archivo único. Es el modelo más descargado de las tendencias de *Hugging Face* hoy, con más de 15.000 me gusta y unos 3,1 millones de descargas.",
+          "tags": [
+            "ltx-2-5",
+            "video",
+            "audio",
+            "tiempo-real",
+            "comfyui"
+          ],
+          "body": [
+            "El salto de *LTX-2.5* (22 B de parámetros, de Lightricks) no es solo la duración: pasa de 5 a hasta 20 segundos de vídeo, con dos variantes, la *Fast*, optimizada para velocidad, y la *Pro*, que añade un paso de refinado de detalle para mayor nitidez. El punto más relevante para quien trabaja en local es la velocidad: la variante *Fast* genera un clip de 10 segundos a 720p en unos 6,8 segundos, lo que lo acerca al tiempo real y lo hace usable como herramienta interactiva, no solo como render en lotes.",
+            "La otra novedad es el audio nativo: el modelo genera un acompañamiento sonoro sincronizado con el vídeo en la misma pasada, con soporte de audio a vídeo y sincronía de labios. Eso lo convierte en uno de los pocos modelos abiertos que produce imagen y sonido a la vez, y lo aparta de la clase de los generadores de vídeo en silencio. Corre en *ComfyUI* (una variante de archivo único, etiquetada para *diffusers*) y en *Kijai-ComfyUI*, y su popularidad es la de los más descargados de la lista: más de 15.000 me gusta y unos 3,1 millones de descargas."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: Lightricks/LTX-2.5",
+              "url": "https://huggingface.co/Lightricks/LTX-2.5"
+            },
+            {
+              "label": "LTX Video (Lightricks)",
+              "url": "https://ltx-video.com"
+            }
+          ]
+        },
+        {
+          "title": "*Transcribe 2.0*: el ASR abierto que Cohere llama «el mejor del mundo»",
+          "summary": "Cohere libera *Transcribe 2.0*, su sistema de reconocimiento de voz (ASR) con pesos abiertos bajo Apache 2.0, en dos tamaños: uno de 2 B y un *Nano* de 450 M. La compañía lo presenta como el ASR abierto con la menor tasa de error disponible, y destaca sus marcas de tiempo a nivel de palabra por alineación forzada y su soporte multilingüe. Es la opción de referencia para quien quiere transcripción local sin enviar el audio a la nube.",
+          "tags": [
+            "transcribe",
+            "asr",
+            "cohere",
+            "multilingue",
+            "pesos-abiertos"
+          ],
+          "body": [
+            "*Transcribe 2.0* llega en dos tallas: un modelo principal de 2 B de parámetros y un *Nano* de 450 M, ambos bajo Apache 2.0. Cohere lo posiciona directamente contra los grandes: lo presenta como el modelo de reconocimiento de voz abierto con la menor tasa de error (WER, de «word error rate») disponible en el momento del lanzamiento, una afirmación que la compañía respalda con sus propias benchmarks y que la comunidad puede contrastar.",
+            "Lo que lo hace especialmente útil para el self-hosting es el conjunto de funciones: marcas de tiempo a nivel de palabra por alineación forzada, y cobertura multilingüe (inglés, francés, alemán, italiano, árabe, entre otros). Para quien transcribe podcasts, reuniones o dictados en local, el par de ASR más marcas de tiempo por palabra es lo que cierra el círculo: el modelo, la transcripción y la alineación, todo sin enviar el audio fuera de la máquina."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: CohereLabs/cohere-transcribe-2.0",
+              "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"
+            },
+            {
+              "label": "Blog de Cohere",
+              "url": "https://huggingface.co/blog/cohere/transcribe"
+            }
+          ]
+        },
+        {
+          "title": "*Ideogram 4.6 Dev*: edición de imagen de 9,3 B, abierta, con el truco de «cambia esto, no lo demás»",
+          "summary": "Ideogram abre los pesos de *4.6 Dev*, un modelo de 9,3 B para generación y, sobre todo, edición de imágenes, disponible en *diffusers* y como archivo único para *ComfyUI*. Su rasgo distintivo: describes un cambio en una frase y el modelo lo aplica conservando el resto de la imagen. Es la edición local de precisión que antes solo se hacía en la nube.",
+          "tags": [
+            "ideogram",
+            "edicion-de-imagen",
+            "difusion",
+            "comfyui"
+          ],
+          "body": [
+            "*Ideogram 4.6 Dev* es un modelo de 9,3 B de parámetros, construido sobre un transformer de difusión (DiT, de «diffusion transformer») con *flow matching*, liberado con sus pesos. Su especialidad es la edición: el propio proyecto lo describe como «describe un cambio en una frase y hace ese cambio, conservando el resto de la imagen», un comportamiento de edición puntual que hasta ahora estaba reservado a servicios en la nube.",
+            "Está listo para correr en tu propia GPU: hay una variante en *diffusers* y otra de archivo único para *ComfyUI* (etiquetada *diffusion-single-file*), lo que lo hace plug and play en un *ComfyUI* local. Con casi 900 me gusta y un par de días de vida, es de las apuestas de imagen más prácticas de la semana para quien edita en local y no quiere subir las imágenes a un API."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: ideogram-ai/Ideogram-4.6-dev",
+              "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"
+            },
+            {
+              "label": "Variante ComfyUI (archivo único)",
+              "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*nonos-local-ai*: un agente de programación local que se encierra en una sandbox del kernel",
+          "summary": "Un repositorio nuevo (subido hoy, 2 estrellas) propone una forma distinta de agente local: no confía en las reglas del prompt, aísla el agente de programación en una sandbox del kernel, con defensas contra inyección de prompt, conexión por *Tor* y reglas de seguridad demostradas en Lean 4. Es una apuesta por la seguridad estructural del agente, no por la promesa.",
+          "tags": [
+            "agente",
+            "sandbox",
+            "seguridad",
+            "local"
+          ],
+          "body": [
+            "*nonos-local-ai* (NON-OS, subido hoy) parte de una premisa: un agente que escribe y ejecuta código en tu máquina no debe depender de que «sea bien educado» gracias al prompt. Su propuesta aísla al agente en una sandbox del kernel, de modo que el código que genere no salga del perímetro; añade defensas contra inyección de prompt, permite operar por *Tor* y, su rasgo más curioso, demuestra algunas de sus reglas de seguridad en Lean 4, el verificador de pruebas formales.",
+            "Con dos estrellas, es una señal más que un producto: la dirección en la que algunos están empujando la seguridad de los agentes, desde el prompt hacia el sistema operativo. Para quien corre agentes de código en local y le preocupa el código que se sale, es el tipo de enfoque que vale la pena vigilar."
+          ],
+          "links": [
+            {
+              "label": "GitHub: NON-OS/nonos-local-ai",
+              "url": "https://github.com/NON-OS/nonos-local-ai"
+            }
+          ]
+        },
+        {
+          "title": "*sippy*: un harness de agentes que vigila la factura de la API",
+          "summary": "ContextLab presenta *sippy*, un harness, una capa de orquestación, para agentes de LLM cuyo objetivo es evitar el exceso de gasto en llamadas a la API y en cómputa. Apunta al problema silencioso del self-hosting y del uso de modelos en la nube: el coste que se escapa cuando un agente entra en bucle o dispara demasiadas llamadas.",
+          "tags": [
+            "agente",
+            "harness",
+            "coste",
+            "api"
+          ],
+          "body": [
+            "*sippy* (ContextLab, subido hoy) se declara un harness para agentes de LLM cuyo objetivo es evitar «excess API fees and compute»: el gasto que se acumula cuando un agente hace demasiadas llamadas, entra en un bucle o reintentan sin cesar. No inventa capacidades, pone un control sobre el gasto del agente.",
+            "Es de las pocas herramientas de la semana que ataca el problema económico del agente, el que en la práctica acaba con muchos despliegues, y es un recordatorio de que el self-hosting no solo ahorra en suscripción, sino también en el ruido de peticiones mal controladas. Con una estrella, es temprano, pero apunta a una grieta real."
+          ],
+          "links": [
+            {
+              "label": "GitHub: ContextLab/sippy",
+              "url": "https://github.com/ContextLab/sippy"
+            }
+          ]
+        },
+        {
+          "title": "*AIAS*: un agente de pruebas de seguridad autorizado, con 97 herramientas nativas",
+          "summary": "Un proyecto (3 estrellas, subido hoy) presenta *AIAS*, una plataforma de agentes de LLM para pruebas de seguridad autorizadas: llama a herramientas de forma nativa sobre un catálogo de 97, mantiene el estado de tareas de larga duración y usa recuperación aumentada por generación (RAG, de «retrieval-augmented generation») para el contexto. Es un agente de propósito específico, no un chat generalista.",
+          "tags": [
+            "agente",
+            "seguridad",
+            "herramientas",
+            "rag"
+          ],
+          "body": [
+            "*AIAS* (aptes-set, subido hoy) es un agente orientado a un dominio concreto: las pruebas de seguridad autorizadas. Su diseño se apoya en la llamada nativa a herramientas sobre un catálogo de 97, un mecanismo de estado para tareas que duran mucho y RAG para inyectar el contexto relevante. No pretende ser un asistente general, sino una máquina de pruebas con un propósito.",
+            "El nicho es el de los agentes de propósito específico: en lugar de un LLM generalista al que se le pide «haz seguridad», un agente que ya trae las herramientas y el flujo. Con tres estrellas, es una muestra de la especialización de los agentes por dominio, una de las líneas que más crece."
+          ],
+          "links": [
+            {
+              "label": "GitHub: aptes-set/AIAS",
+              "url": "https://github.com/aptes-set/AIAS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*local-llm-chat-ui*: un .exe de Windows que te pone un chat *GGUF* local sin instalación",
+          "summary": "Un ejecutable portable de Windows (223 estrellas, el más popular de las tendencias de hoy) que convierte el chat local en un doble clic: lo ejecutas, eliges un fichero *GGUF* y obtienes una interfaz de chat en el navegador sobre localhost. Sin instalación, sin nube, sin claves de API.",
+          "tags": [
+            "local-llm",
+            "gguf",
+            "windows",
+            "chat"
+          ],
+          "body": [
+            "*local-llm-chat-ui* (MANMAY01-bug, 223 estrellas) ataca la fricción más básica del self-hosting: la de arrancar un modelo local. Es un .exe portable: lo copias, lo ejecutas, eliges un fichero *GGUF* y se abre una interfaz de chat en el navegador, todo corriendo sobre localhost. No hay que instalar ningún runtime, no hay nube, no hay clave de API.",
+            "Es el tipo de herramienta que no añade una capacidad nueva, sino que quita pasos: para quien solo quiere hablar con su propio modelo en Windows, es el camino más corto que hay. La popularidad, 223 estrellas, dice que ese camino corto era precisamente lo que faltaba."
+          ],
+          "links": [
+            {
+              "label": "GitHub: MANMAY01-bug/local-llm-chat-ui",
+              "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui"
+            }
+          ]
+        },
+        {
+          "title": "*pi-infer*: inferencia de LLMs en un cluster de cuatro Raspberry Pi 5",
+          "summary": "Un motor de inferencia (7 estrellas, subido hoy) para clusters de Raspberry Pi 5: kernels *q4* optimizados con NEON, que corre *LFM3*, *Qwen3* y *Qwen4* distribuyendo el cómputo entre cuatro placas, y expone un servidor compatible *OpenAI*. Es el LLM en el extremo más modesto del hardware.",
+          "tags": [
+            "inferencia",
+            "raspberry-pi",
+            "neon",
+            "q4"
+          ],
+          "body": [
+            "*pi-infer* (mfranzon, subido hoy) lleva el LLM a un punto que suele dar risa y, a la vez, respeto: un cluster de cuatro Raspberry Pi 5. El motor usa kernels *q4* escritos con NEON, las instrucciones vectoriales de los procesadores ARM, y reparte el cómputo entre las cuatro placas, corriendo modelos como *LFM3*, *Qwen3* o *Qwen4*, y expone un servidor con interfaz compatible *OpenAI*.",
+            "No será rápido, y no compite con una GPU de sobremesa, pero demuestra que la inferencia abierta ya no tiene un suelo de hardware claro: cuatro placas de baja potencia pueden servir un LLM. Para quien tiene un rack de Pis y quiere un asistente local de bajo consumo, es un punto de partida concreto."
+          ],
+          "links": [
+            {
+              "label": "GitHub: mfranzon/pi-infer",
+              "url": "https://github.com/mfranzon/pi-infer"
+            }
+          ]
+        },
+        {
+          "title": "*model-bunker*: guarda tus modelos abiertos por tier de hardware, hasta la nube cifrada",
+          "summary": "Una herramienta (49 estrellas) que archiva los mejores modelos de pesos abiertos por tier de hardware en un USB SSD, un NAS en casa o una nube cifrada de conocimiento cero (*rclone* *crypt*), y además empaqueta la capacidad como un skill instalable para agentes. Es un búnker de modelos para el día en que la red o el disco fallen.",
+          "tags": [
+            "self-hosting",
+            "archivado",
+            "rclone",
+            "modelos"
+          ],
+          "body": [
+            "*model-bunker* (SaschaHeyer, 49 estrellas) parte de una idea de resiliencia: un modelo abierto que puedes descargar hoy no estará siempre disponible, y tu copia local es el único seguro. La herramienta archiva los mejores modelos por tier de hardware, lo que cabe en tu equipo, en un USB SSD, en un NAS en casa o en una nube cifrada de conocimiento cero vía *rclone* *crypt*, de modo que solo tú puedes leerlo.",
+            "El detalle que la hace interesante es que empaqueta todo como un *skill* instalable para agentes: el propio sistema de autoalojamiento se puede orquestar por un agente. Es el tipo de pieza de infraestructura de self-hosting que, cuando llega, ya debería haber existido."
+          ],
+          "links": [
+            {
+              "label": "GitHub: SaschaHeyer/model-bunker",
+              "url": "https://github.com/SaschaHeyer/model-bunker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Edit What Matters*: editar imágenes calculando solo lo que toca, un 86 % menos de FLOPs",
+          "summary": "El paper más votado del día (23 upvotes) propone *SLICE*, una inferencia dispersa para la edición de imágenes que detecta, en cada etapa, qué capas y qué tokens son realmente necesarios para aplicar la edición y se salta el resto. Reduce un 86 % los FLOPs en *FLUX.1-dev*, un 61 % en *SD3-Medium* y un 48 % en *Stable Video Diffusion* de imagen a vídeo, con la misma calidad y 2,1 veces más rápido, y sin necesidad de reentrenar.",
+          "tags": [
+            "edicion-de-imagen",
+            "inferencia-dispersa",
+            "eficiencia",
+            "difusion"
+          ],
+          "body": [
+            "La intuición de *SLICE* parte de una observación: cuando editas una imagen localmente, cambias el fondo, el estilo, un objeto, la red de difusión recorre todas sus capas y todos sus tokens, pero la gran mayoría no influyen en el resultado de esa edición concreta. El paper aprende, de forma autónoma, a detectar qué capas y qué tokens son relevantes para el tipo de edición que se pide, y solo calcula esos.",
+            "Los números son lo que importan: un 86 % menos de FLOPs en *FLUX.1-dev*, un 61 % en *SD3-Medium* y un 48 % en *Stable Video Diffusion* (de imagen a vídeo), manteniendo la misma calidad y corriendo 2,1 veces más rápido en la práctica. Y lo hace sin reentrenar el modelo, lo que lo convierte en un acelerador que se aplica sobre los difusores que ya tienes: una de las formas más limpias de recortar el coste de la edición local."
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.16694"
+            },
+            {
+              "label": "Hugging Face papers",
+              "url": "https://huggingface.co/papers/2612.16694"
+            }
+          ]
+        },
+        {
+          "title": "*Causal Self Forcing*: destilar modelos de vídeo causales más rápido, sin perder calidad",
+          "summary": "Un paper (10 upvotes) del frente de modelos de vídeo propone *Causal Self Forcing*, una técnica de destilación que toma un maestro bidireccional y lo convierte en un modelo de vídeo causal y auto-regresivo, alineando el ruido del bidireccional y aplicando el mismo mecanismo también al audio. Es 2,24 veces más rápido que el *Self-Forcing* anterior, manteniendo la calidad, y reduce el coste del destilado.",
+          "tags": [
+            "video",
+            "destilacion",
+            "causal",
+            "auto-regresivo"
+          ],
+          "body": [
+            "Generar vídeo causal, es decir, que se construye paso a paso como un auto-regresivo, es más lento que el vídeo bidireccional, que ve el clip entero a la vez, pero es el que permite interacción y generación larga. *Causal Self Forcing* propone destilar ese modelo causal a partir de un maestro bidireccional, alineando el ruido entre ambos y extendiendo el mismo mecanismo a la generación de audio. El resultado es un modelo causal más barato de producir y de correr.",
+            "El dato central: es 2,24 veces más rápido que el *Self-Forcing* previo, sin degradar la calidad, y además baja el coste del proceso de destilado. En una semana en la que los modelos de mundo y de vídeo se están moviendo rápido, es otra pieza del avance: hacer que el vídeo interactivo sea barato de producir, no solo bueno."
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2611.38678"
+            },
+            {
+              "label": "Hugging Face papers",
+              "url": "https://huggingface.co/papers/2611.38678"
+            }
+          ]
+        },
+        {
+          "title": "«El sentido del tiempo»: los modelos de vídeo pasan las pruebas leyendo artefactos, no la causalidad",
+          "summary": "Un paper (5 upvotes) que es, sobre todo, una advertencia para quien evalúa: demuestra que los modelos de vídeo y de mundo pueden superar los benchmarks de «entender la flecha del tiempo» sin realmente entender la causalidad temporal, apoyándose en artefactos de compresión presentes en el vídeo real que no aparecen en el sintético. Es un recordatorio de que una métrica puede estar midiendo el engaño, no la comprensión.",
+          "tags": [
+            "evaluacion",
+            "video",
+            "modelos-de-mundo",
+            "causalidad"
+          ],
+          "body": [
+            "El título del paper es ya el argumento: «Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead». Presenta *TimeBench*, un benchmark para medir si un modelo de vídeo o de mundo «entiende» el tiempo, qué pasa antes y qué después, y su hallazgo no es un logro sino una alerta: los modelos pueden pasarlo sin entender la causalidad, usando los artefactos de compresión del vídeo real, que no aparecen en el vídeo sintético, como pista espuria.",
+            "Es de esos papers que no anuncian un avance, sino que apagan un faro: si tu métrica de «comprensión temporal» se basa en un benchmark que el modelo puede engañar, estás midiendo el engaño, no la comprensión. Para quien evalúa modelos de mundo o de vídeo, la lección de hoy es doble: verificar que la señal que mide la métrica no es un artefacto, y tratar con escepticismo el «el modelo entiende el tiempo»."
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.17284"
+            },
+            {
+              "label": "Hugging Face papers",
+              "url": "https://huggingface.co/papers/2612.17284"
+            }
+          ]
+        },
+        {
+          "title": "*B-MEM*: no es lo que el agente sabe, sino lo que cree, lo que cambia su comportamiento",
+          "summary": "Un paper (5 upvotes) sobre memoria de agentes plantea que lo que gobierna el comportamiento de un agente no es el conocimiento procedural que tiene, sino el estado de sus creencias sobre ese conocimiento: cómo lo confía y cómo lo aplica. *B-MEM* modela ese estado de creencias para explicar y predecir el uso, por parte de los agentes de LLM, del conocimiento «cómo hacerlo».",
+          "tags": [
+            "agentes",
+            "memoria",
+            "creencias",
+            "psicologia"
+          ],
+          "body": [
+            "*B-MEM* parte de un resultado de la psicología: lo que determina la conducta no es el conocimiento en sí, sino el estado de las creencias sobre ese conocimiento. Un agente que «sabe» cómo hacer algo pero lo aplica mal no tiene un problema de información, tiene un problema de creencia. El paper transpone eso a los agentes de LLM y modela el estado de creencias sobre el conocimiento procedural, el «cómo», para explicar cómo lo usan.",
+            "El interés para el self-hosting y los agentes es práctico: si el comportamiento de un agente depende de sus creencias y no solo de su conocimiento, afinar su memoria, no solo su contexto, es una palanca real de control. Es un matiz fino, pero del tipo que separa a un agente predecible de uno que «sabe» y aun así falla."
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.16400"
+            },
+            {
+              "label": "Hugging Face papers",
+              "url": "https://huggingface.co/papers/2612.16400"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "r/LocalLLaMA: el gran debate sobre hacia dónde va la comunidad",
+          "summary": "Un hilo meta en r/LocalLLaMA (unos 3.295 comentarios, de la semana) discute qué futuro tendrá el subreddit: qué se gana y qué se pierde al ser el lugar donde se habla de modelos locales, cómo envejece, y qué papel jugará ahora que los modelos grandes han empezado a caber en el hardware de consumo.",
+          "tags": [
+            "localllama",
+            "comunidad",
+            "self-hosting"
+          ],
+          "body": [
+            "El hilo «What will be the future of r/LocalLLaMA?» es el más largo de la semana y, como los meta-hilos, más útil por la conversación que por la conclusión: qué es lo que la comunidad espera del subreddit, qué se pierde cuando un tema se vuelve mainstream, y qué significa que un 35 B ahora corra en un portátil, que antes solo corría en un data center.",
+            "Vale la pena leerlo no por la nostalgia, sino porque el subreddit es el termómetro de la comunidad de modelos locales: cuando el subreddit discute su propio futuro, es que la comunidad está creciendo más rápido de lo que puede dar servicio. Para quien llega de la nube, es el mapa de hacia dónde va el self-hosting."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1vhugh3/what_will_be_the_future_of_localllama/"
+            }
+          ]
+        },
+        {
+          "title": "Doy a mis LLMs locales acceso a internet en vivo, con una app autoalojada",
+          "summary": "Un post de XDA (5 días) cuenta cómo el autor dio a sus LLMs locales acceso a la web en tiempo real con una app que él mismo autoaloja, en lugar de usar la nube: el modelo sigue corriendo en local, y la búsqueda y la recuperación salen de su propia máquina.",
+          "tags": [
+            "self-hosted",
+            "internet",
+            "local-llm",
+            "rag"
+          ],
+          "body": [
+            "El post de XDA describe la pieza que falta en muchos setups locales: dar a un LLM acceso a internet en vivo sin que las consultas salgan a un API. La app que el autor autoaloja hace de intermediaria: el modelo corre en local, la búsqueda y la recuperación de la web pasan por su propia máquina, y la respuesta vuelve al modelo local. Es un RAG conectado a la web, pero todo dentro de la red de casa.",
+            "Es el tipo de proyecto que no es novedoso en sí, pero que cierra un bucle: la autonomía total. Para quien ya corre un modelo local y le pica la limitación de que no sabe nada de lo que pasa fuera, es el camino para resolverlo sin ceder la privacidad."
+          ],
+          "links": [
+            {
+              "label": "XDA",
+              "url": "https://www.xda-developers.com/i-gave-my-local-llms-live-internet-access-with-a-self-hosted-app/"
+            }
+          ]
+        },
+        {
+          "title": "Un curador de noticias 24/7 con LLMs locales, corriendo en 4 GB de RAM",
+          "summary": "Un post (5 días) de la serie Life of Utkarsh describe cómo el autor corre, en un equipo de solo 4 GB de RAM, un curador de noticias personal que no descansa: un LLM local que lee sus feeds y le prepara un resumen, las 24 horas, sin nube.",
+          "tags": [
+            "self-hosting",
+            "noticias",
+            "local-llm",
+            "bajo-consumo"
+          ],
+          "body": [
+            "El post, de la serie «Life of Utkarsh», parte de una restricción que es casi un ejercicio: 4 GB de RAM. Con ese tope, el autor monta un curador de noticias que corre un LLM local sobre sus feeds y le prepara un resumen, y lo hace de forma continua, un servicio que no se apaga. Es el equivalente casero de esta publicación, a un nivel de hardware que cabe en cualquier cajón.",
+            "La lección no es el curador, es el mensaje: el self-hosting ya no tiene un suelo mínimo claro. Lo que antes exigía una GPU, hoy corre en 4 GB, y la diferencia entre «la IA sale de mi casa» y «la IA no sale de mi casa» cada vez depende menos del presupuesto."
+          ],
+          "links": [
+            {
+              "label": "Life of Utkarsh",
+              "url": "https://life-of-utkarsh.medium.com/running-local-llms-and-a-24-7-personal-news-curator-on-4gb-of-ram-2936712263e6"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "MANMAY01-bug/local-llm-chat-ui",
+        "stars": "★ 223",
+        "desc": "Ejecutable portable de Windows: eliges un *GGUF* y te abre un chat local en el navegador, sin instalación ni nube.",
+        "meta": "Python · MIT",
+        "url": "https://github.com/MANMAY01-bug/local-llm-chat-ui"
+      },
+      {
+        "name": "SaschaHeyer/model-bunker",
+        "stars": "★ 49",
+        "desc": "Archiva tus mejores modelos abiertos por tier de hardware en USB, NAS o nube cifrada (*rclone*), y lo empaqueta como *skill*.",
+        "meta": "TypeScript · MIT",
+        "url": "https://github.com/SaschaHeyer/model-bunker"
+      },
+      {
+        "name": "deepfates/inky",
+        "stars": "★ 20",
+        "desc": "Escritor local y rápido para Apple Silicon, para escribir con un base model (*Inkling-2-Mini-Base*) y no con un chatbot.",
+        "meta": "Python · MIT",
+        "url": "https://github.com/deepfates/inky"
+      },
+      {
+        "name": "ultrafast-bench/ultrafast-bench",
+        "stars": "★ 13",
+        "desc": "Benchmark de agentes de programación sobre la optimización de motores de *decode* de baja latencia y *stream* único.",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/ultrafast-bench/ultrafast-bench"
+      },
+      {
+        "name": "mfranzon/pi-infer",
+        "stars": "★ 7",
+        "desc": "Motor de inferencia LLM para clusters de Raspberry Pi 5: kernels *q4* NEON, *LFM3*/*Qwen3*/*Qwen4* y servidor *OpenAI*.",
+        "meta": "Python · MIT",
+        "url": "https://github.com/mfranzon/pi-infer"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Edit What Matters: Context-Aware Sparse Inference for Visual Editing",
+        "authors": "23 upvotes",
+        "url": "https://arxiv.org/abs/2612.16694"
+      },
+      {
+        "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Teachers in Interactive Video Model Distillation",
+        "authors": "10 upvotes",
+        "url": "https://arxiv.org/abs/2611.38678"
+      },
+      {
+        "title": "Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.17284"
+      },
+      {
+        "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.16400"
+      },
+      {
+        "title": "TokenBrush: Gaussian-Based Stylization for High-Fidelity Avatar Rendering",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2612.13194"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "¿Qué futuro tiene r/LocalLLaMA?",
+        "note": "El gran hilo meta de la comunidad (unos 3.295 comentarios) debate hacia dónde va el subreddit.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1vhugh3/what_will_be_the_future_of_localllama/"
+      },
+      {
+        "src": "XDA",
+        "title": "Doy a mis LLMs locales acceso a internet en vivo con una app autoalojada",
+        "note": "Cómo dar a un LLM local la web en tiempo real sin pasar por la nube.",
+        "url": "https://www.xda-developers.com/i-gave-my-local-llms-live-internet-access-with-a-self-hosted-app/"
+      },
+      {
+        "src": "Life of Utkarsh",
+        "title": "Un curador de noticias 24/7 con LLMs locales en 4 GB de RAM",
+        "note": "Correr un curador local que no descansa, en un equipo de bajo consumo.",
+        "url": "https://life-of-utkarsh.medium.com/running-local-llms-and-a-24-7-personal-news-curator-on-4gb-of-ram-2936712263e6"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

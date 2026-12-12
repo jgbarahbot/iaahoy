@@ -1,0 +1,289 @@
+{
+  "date": "9 de diciembre de 2026",
+  "weekday_long": "miércoles",
+  "edition": "Edición nº 64",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Qwen4-35B-A3B*: la familia *Qwen4* abre sus pesos con un *MoE* eficiente, visión y un millón de tokens de contexto",
+    "summary": "Tras meses solo en la API, *Qwen* (Alibaba) publica *Qwen4-35B-A3B*, el primer modelo de la familia *Qwen4* con pesos abiertos, bajo licencia *Apache 2.0*. Es un *MoE* de 35.000 M de parámetros que solo activa 3.000 M por token, con codificador de visión, ventana de contexto nativa de 1.048.576 tokens y una arquitectura híbrida de atención que achica la huella de la caché *KV*. El objetivo declarado es el trabajo agéntico de horizonte largo, con un razonamiento más breve y ajustable. En *Hugging Face* ya acumula 7.160 me gusta y 155.467 descargas, y las cuantizaciones *GGUF* (más de 17 millones de descargas solo en *Unsloth*) apuntan a un despliegue masivo en el propio equipo. El blog de *Hugging Face* lo presenta como «inteligencia de punta en el dispositivo»: corre en *llama.cpp*, *Ollama*, *MLX* y hasta en el móvil con *LiteRT-LM*.",
+    "illustration": {
+      "file": "lead-illo-2026-12-09.jpg",
+      "alt": "Escritorio de trabajo en casa de noche: a la izquierda una torre de PC con la tapa lateral quitada y una tarjeta gráfica a la vista; en el centro, un monitor curvo con un esquema de red donde la mayoría de los nodos apenas se intuyen y solo un pequeño grupo central brilla intensamente; a la derecha, un móvil en soporte con el mismo patrón de nodos en miniatura; luz cálida de la lámpara y resplandor azul del monitor",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el *MoE* de *Qwen4-35B-A3B* corriendo en el propio equipo, con solo una pequeña fracción de sus parámetros activos por token"
+    },
+    "body": [
+      "Hasta ahora, la arquitectura *Qwen4* solo existía en la API: el *Qwen3.8-Flash-Next* y el *Qwen4-Max*, la insignia ultra-dispersa de la serie. Con *Qwen4-35B-A3B*, Alibaba entrega por fin la primera pieza con pesos abiertos: un modelo causal con codificador de visión (acepta imágenes y vídeo, y produce texto), publicado bajo licencia *Apache 2.0* en su repositorio de *Hugging Face* y servido a la vez en la nube (*Qwen Cloud*, como *qwen4-35b-a3b*) y en los motores de inferencia modernos.",
+      "La receta arquitectónica explica el nombre: 35.000 M de parámetros en total, de los que solo 3.000 M se activan por token. El bloque básico es un *MoE* con 256 expertos (8 enrutados por token, más un experto compartido), y las 40 capas se organizan en 10 repeticiones de tres capas de atención lineal (*Gated DeltaNet*) más una capa de atención dispersa (*Qwen Sparse Attention*), cada una seguida de su *MoE*. Esa combinación híbrida es la que reduce drásticamente la huella de la caché *KV* y hace posible una ventana de contexto nativa de 1.048.576 tokens. A esto se suman 20.000 M de parámetros de incrustación *n-gram* (bigramas y trigramas que mejoran la calidad sin coste computacional) y un módulo de predicción de múltiples tokens (*MTP*) de 2.000 M, actualizado el 7 de diciembre para acelerar la generación sin tocar los pesos principales.",
+      "El foco declarado del modelo es el trabajo agéntico de horizonte largo: flujos de trabajo de conocimiento, tareas sostenidas en el tiempo, y también código visual y creativo (front-end, modelado 3D, desarrollo de juegos). En eficiencia, *Qwen* promete menos rondas de interacción por tarea y un razonamiento notablemente más breve en todos los niveles. La API expone cuatro niveles de esfuerzo de razonamiento —*xhigh*, *high* (el por defecto), *low* y *off*— junto con un interruptor que preserva el razonamiento entre turnos, pensado para tareas agénticas de varios turnos.",
+      "El despliegue local es el gran reclamo. El blog de *Hugging Face* («Welcome Qwen 4: Cutting-edge intelligence on-device») lo resume: el modelo corre en *llama.cpp*, *Ollama*, *Unsloth* (con sus cuantizaciones), *mlx-vlm* para silicio de Apple, *LiteRT-LM* para móviles, y en los motores de producción *SGLang*, *vLLM* y *TokenSpeed*. Se acompaña de un tokenizador de referencia (vocabulario *BPE* original, con dependencia de *tiktoken*) y de parámetros de muestreo recomendados por modo. En la práctica, las cuantizaciones a 4 bits caben en tarjetas de 24 a 32 GB, lo que sitúa a la «insignia» de la familia en el terreno de la máquina de sobremesa.",
+      "La recepción fue inmediata. En *Hugging Face*, el repositorio principal acumula 7.160 me gusta y 155.467 descargas; la variante *FP8* suma otras 118.414. El ecosistema de cuantizaciones se movió en cuestión de horas: *Unsloth* ya reparte su *GGUF* con más de 17 millones de descargas, *AtomicChat* una versión «sin censura» con 4,29 millones, e *ISTA-DASLab* una cuantización mixta de precisión (*GSQ-RCO*) con casi un millón. En los hilos de *r/LocalLLaMA*, el veredicto general es entusiasta —hay quien pasó un *benchmark* interno de finalización de unas dos horas con *Qwen3.8-27B* en *llama.cpp* a ocho minutos—, aunque también hay críticas: un hilo con 117 votos denuncia un manejo «terrible» del texto no inglés, y otro recoge bucles de fallo en tareas agénticas largas.",
+      "Pese a esas grietas, la jugada es importante. *Qwen4-35B-A3B* es el primer miembro de la familia *Qwen4* con pesos abiertos, y lo hace con una combinación que hasta ayer solo existía en modelos de frontera: atención híbrida lineal-dispersa, un millón de tokens de contexto nativos, multimodalidad y *MoE* ultra-eficiente, todo bajo una licencia comercialmente usable. Junto con lo que publican hoy *Thinking Machines*, *OpenBMB* y *Amazon* (abajo, en esta edición), el espacio de los pesos abiertos vuelve a apretar: la eficiencia por parámetro activo se ha convertido en la variable decisiva de 2026."
+    ],
+    "tags": ["qwen4", "moe", "pesos-abiertos", "vision", "contexto-1m", "agente", "self-hosting"],
+    "links": [
+      {"label": "Qwen4-35B-A3B en Hugging Face", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
+      {"label": "Blog: Welcome Qwen 4: Cutting-edge intelligence on-device", "url": "https://huggingface.co/blog/qwen4"},
+      {"label": "Cuantizaciones GGUF (Unsloth)", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"},
+      {"label": "Qwen4-Max, la insignia (API)", "url": "https://qwen.ai/blog?id=qwen4-max"}
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Unlimited-SVG*: el modelo de *Baidu* que convierte fotos en *SVG* editables",
+          "summary": "*Baidu* publica (1 de diciembre) *Unlimited-SVG*, un modelo de visión *MoE* de 3.340 M (0,5B activos) bajo licencia *MIT* que convierte imágenes *PNG*/*JPG* en vectoriales *SVG* con capas, trazados y texto real. Corre en unos 12 GB de memoria en *BF16* y ya suma 2.880 me gusta.",
+          "body": [
+            "La familia multimodal de *Baidu* (la línea *ERNIE*) añade un modelo con una promesa concreta: dar salida vectorial. *Unlimited-SVG* toma una imagen corriente —*PNG* o *JPG*— y produce un *SVG* con capas, trazados y etiquetas de texto como elementos reales y editables, en lugar de píxeles. Arquitectónicamente es un *MoE* de 3.340 M de parámetros, de los que solo unos 500 M se activan por token, construido sobre la base *deepseek_vl_v2*.",
+            "Tres cosas lo diferencian del resto de la semana. Primera, la licencia *MIT*, la más abierta de la jornada. Segunda, el coste: en precisión *BF16* pide unos 12 GB de memoria gráfica, por lo que cabe en una tarjeta de sobremesa actual. Tercera, la salida: un *SVG* editable, lo que lo convierte en una herramienta natural para logotipos, diagramas, interfases y cualquier caso donde el ráster no sirve. En *Hugging Face* acumula 2.880 me gusta y 30.993 descargas desde el 1 de diciembre, y sigue la estela de los modelos visuales abiertos que *Baidu* viene liberando desde la era *ERNIE 4.5*."
+          ],
+          "tags": ["baidu", "svg", "vision", "mit"],
+          "links": [
+            {"label": "baidu/Unlimited-SVG en Hugging Face", "url": "https://huggingface.co/baidu/Unlimited-SVG"}
+          ]
+        },
+        {
+          "title": "*Inkling 2 Mini* de *Thinking Machines*: 26.000 M totales, 3.400 M activos y capas que se repiten",
+          "summary": "Publicado el 20 de noviembre bajo *Apache 2.0*, es el modelo multimodal de *Thinking Machines*: un transformador *MoE* de 26.400 M de parámetros en el que las 12 capas centrales se ejecutan tres veces con pesos compartidos. Un único punto de control de ~20 GB en precisión mixta (*NVFP4*+*MXFP8*) corre en *DGX Spark*, en silicio de Apple de 32 GB o en una GPU de 32 GB.",
+          "body": [
+            "*Inkling 2 Mini* acepta texto e imágenes y produce texto; está pensado para aplicaciones agénticas y uso de herramientas, asistentes de código, chat y generación aumentada por recuperación (RAG). La curiosidad arquitectónica es el «bucle»: son 24 capas, pero las 12 centrales se recorren tres veces reutilizando los mismos pesos, lo que da 48 aplicaciones de capa por token con una única copia de pesos. Con *MoE* de 128 expertos (8 por token) y atención híbrida local/global, cada token termina usando unos 5.400 M de parámetros efectivos.",
+            "Se distribuye como un único punto de control de unos 20 GB, en precisión mixta *NVFP4* y *MXFP8*: cabe en un *DGX Spark*, en un *MacBook*, *Mac mini* o *Mac Studio* con 32 GB o más, o en cualquier GPU de 32 GB o más. El ecosistema es amplio: *Hugging Face*, *SGLang*, *vLLM*, *TokenSpeed*, *NIM* y *Dynamo* de *NVIDIA*, *Unsloth* (con *GGUF*), *llama.cpp*, *Llama App*, y *Ollama* y *Exo Labs* en silicio de Apple. En *Hugging Face* lleva 4.169 me gusta y 382.728 descargas, y se puede ajustar con *Miles* y *SkyRL*."
+          ],
+          "tags": ["thinking-machines", "multimodal", "moe", "looped-transformer"],
+          "links": [
+            {"label": "thinkingmachines/Inkling-2-Mini en Hugging Face", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"}
+          ]
+        },
+        {
+          "title": "*MiniCPM5-15B-A2.5B*: el agente para tu teléfono, con medalla de oro olímpica en matemáticas",
+          "summary": "El nuevo *MoE* de *OpenBMB* (15.000 M totales, 2.500 M activos) apunta al agente que corre en el propio móvil: 52 tokens por segundo en un *iPhone 18 Pro Max* y apenas ~3 GB de memoria. Es el top de los modelos de menos de 20B y el primero en el dispositivo que roza el nivel de oro olímpico en matemáticas.",
+          "body": [
+            "*MiniCPM5-15B-A2.5B* se presenta como el modelo base para agentes en el dispositivo: corre localmente en el móvil, es compatible con arneses de agentes como *Codex*, *Claude Code* o *DeepSeek Harness*, y mantiene los datos personales en el equipo. La velocidad es el otro reclamo: 52 tokens por segundo de decodificación en un *iPhone 18 Pro Max* sin límite de memoria, y 30 tokens por segundo con solo unos 3 GB de memoria, gracias a un «prefetch» de expertos entrenado nativamente que mejora en ~11 % la predicción de qué experto será necesario.",
+            "En capacidad, *OpenBMB* lo sitúa por delante de *Qwen3.6-35B-A3B* con la mitad de parámetros, y encabeza la clasificación de los modelos de menos de 20B con un *AA-Index* de 11. Lo más llamativo es matemático: el modelo compitió oficialmente en la final de la Olimpiada Matemática China de 2026 (*CMO*) y ganó la medalla de oro (123/126), y en una autoevaluación sobre la Olimpiada Internacional de 2026 (*IMO*) marcó 32 puntos, por encima del corte de oro (29). Es el primer modelo en el dispositivo en llegar a ese nivel. Licencia *Apache 2.0*, 1.093 me gusta y 22.164 descargas."
+          ],
+          "tags": ["minicpm", "on-device", "moe", "agentes"],
+          "links": [
+            {"label": "openbmb/MiniCPM5-15B-A2.5B en Hugging Face", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"},
+            {"label": "Repositorio GitHub de OpenBMB/MiniCPM", "url": "https://github.com/OpenBMB/MiniCPM"}
+          ]
+        },
+        {
+          "title": "*Amazon Ergo*: 1,1 billón de parámetros abiertos para ingeniería de software",
+          "summary": "El modelo frontera de *Amazon FMR* combina un *MoE* (1,1 billón de parámetros totales, 55.000 M activos), un millón de tokens de contexto y pesos abiertos bajo la licencia propia de Amazon. En *Bedrock* supera los 400 tokens por segundo y marca 74,2 % en *DeepSWE*.",
+          "body": [
+            "*Ergo* se centra en tareas largas de ingeniería de software y flujos agénticos: 74,2 % en *DeepSWE*, 31,5 % en *FrontierSWE v2*, 46,2 % en *Terminal-Bench 4.0* y 65,4 % en su propio *FMR-Bench AI SWE*, donde supera a *Kimi K3.1 Pro*, *GLM 5.3* y *Mistral Large 4* en su tabla comparativa. En *Bedrock* genera a más de 400 tokens por segundo (un modo «turbo» limitado alcanza 2.200), con precios de 1 $ por millón de tokens de entrada, 0,03 $ de entrada en caché y 3 $ de salida, retención cero de datos y ejecución sobre el sistema *Nitro* de *AWS*.",
+            "La parte «abierta» tiene matices: la licencia no es *Apache* sino la «Amazon Ergo Open Weight License», y los pesos son enormes: 626 GB en *MXFP4*, 1,17 TB en *MXFP8* y 2,22 TB en *BF16* —self-hosting al alcance de un clúster, no de una máquina. *SGLang* y *vLLM* lo soportan desde el día uno. En *Hugging Face* acumula 2.790 me gusta y 31.798 descargas."
+          ],
+          "tags": ["amazon", "moe", "ingenieria-software", "open-weights"],
+          "links": [
+            {"label": "Amazon-FMR/Ergo en Hugging Face", "url": "https://huggingface.co/Amazon-FMR/Ergo"},
+            {"label": "Anuncio oficial (aboutamazon.com)", "url": "https://www.aboutamazon.com/amazon-ergo"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Artex*: pentesting autónomo con un enjambre de agentes y evidencia vinculada",
+          "summary": "Aplicación en Go bajo *AGPL-3.0* (fork de *Autumn-27/artex*) que orquesta un enjambre de agentes con LLM locales para hacer pruebas de intrusión de punta a punta: un planificador y trabajadores exploran dos grafos del objetivo, y cada hallazgo queda ligado a evidencia real vía proxy *MITM* y extensión de navegador.",
+          "body": [
+            "*Artex* separa el «cerebro» (un planificador que decide qué explorar) de las «manos» (agentes trabajadores que ejecutan). El sistema construye y explora dos grafos en paralelo: uno de la superficie del objetivo y otro de las vulnerabilidades confirmadas. Lo que lo distingue de otros marcos de pentesting es el control de la evidencia: un proxy «hombre en el medio» (*MITM*) y una extensión de navegador capturan el tráfico real, de modo que cada hallazgo queda ligado a un artefacto verificable, no a la palabra de un agente.",
+            "Lleva unas 50 habilidades (skills) listas para usar, funciona con LLM propios (self-hosted) y se mantiene como código abierto bajo *AGPL-3.0*. Es la pieza que cierra el círculo del self-hosting en seguridad: no envías tus objetivos a una API externa, y el registro de evidencia es revisable. Pensado tanto para equipos de seguridad como para auditar las propias aplicaciones."
+          ],
+          "tags": ["pentesting", "agentes", "go", "agpl"],
+          "links": [
+            {"label": "anonartex/artex en GitHub", "url": "https://github.com/anonartex/artex"}
+          ]
+        },
+        {
+          "title": "*codex-supervisor*: reglas de supervisión para los subagentes de *Codex*, evaluadas a ciegas",
+          "summary": "Repositorio (en chino) que aporta reglas de supervisión y un script *verify-codex-turn.mjs* para auditar lo que hacen los subagentes de *Codex*/*GPT*: *try-catch* que ocultan errores, ediciones fuera de alcance y pruebas que se eternizan. El autor evaluó a ciegas 8 modelos, entre 94,9 y 89,1 puntos.",
+          "body": [
+            "Cuando un agente como *Codex* delega en subagentes, nadie mira por encima del hombro: el subagente puede envolver un error en un *try-catch* para «resolverlo», tocar archivos que no le estaban asignados, o añadir pruebas que nunca terminan. *codex-supervisor* es un conjunto de reglas de supervisión más un script de Node (*verify-codex-turn.mjs*) que examina cada turno del subagente y señala esos tres patrones: ocultar errores, editar fuera del alcance y ralentizar la suite de pruebas.",
+            "El autor, que compite en la pista 1 de un hackathon de 11.000 $, evaluó la supervisión a ciegas con 8 modelos (usando *codex::gpt-6.2-sol* en modo *high*): los experimentos dieron 94,9 / 96,6 / 95,6 y 89,1. Son cifras auto-referenciadas en su propio repositorio, así que conviene tomarlas con cautela; el planteamiento —un «capataz» que lee cada turno del subagente antes de aceptarlo— es una pieza útil para cualquier pipeline que ya use *Codex* o *GPT* con subagentes."
+          ],
+          "tags": ["codex", "supervision", "subagentes"],
+          "links": [
+            {"label": "a-zou666/codex-supervisor en GitHub", "url": "https://github.com/a-zou666/codex-supervisor"}
+          ]
+        },
+        {
+          "title": "*sleepytoken*: tus agentes no duermen mientras tú, gastando tus tokens sobrantes",
+          "summary": "Herramienta en Rust (también en *npm*), bajo *MIT*, con el lema «tú duermes, tus agentes no»: cuando el uso de tu suscripción de IA se reinicia (a las 3 de la madrugada), gasta la cuota sobrante de la noche para convertir las ideas de tus notas en pequeños proyectos. Versión 1.0.4, 313 estrellas.",
+          "body": [
+            "La premisa explota un detalle de las suscripciones por cuota: el uso se reseta a las 3 de la madrugada, y lo que no gastas en el día se pierde. *sleepytoken* vigila ese reset y, durante la noche, encadena agentes que toman las notas que hayas escrito (ideas, pendientes, bocetos) y las convierten en código: un script, un prototipo, un repositorio. Cuando despiertas, el trabajo ya está hecho o al menos empezado.",
+            "Está escrita en Rust (publicada también como paquete en *npm*) bajo licencia *MIT*, en su versión 1.0.4, y lleva 313 estrellas. No es el primero en la idea de «agentes nocturnos», pero es el que mejor encadena los tres ingredientes: cuota que se reseta, una fuente de ideas (tus propias notas) y agentes locales que ejecutan. Útil para quien tiene un plan de pago con tokens que le caducan sin usar."
+          ],
+          "tags": ["rust", "agentes", "self-hosting"],
+          "links": [
+            {"label": "erkamyaman/sleepytoken en GitHub", "url": "https://github.com/erkamyaman/sleepytoken"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*ZenQwen-4*: un comando para acelerar *Qwen4-35B-A3B* en *Blackwell* con *SGLang*",
+          "summary": "Capa de aceleración (Apache-2.0) que integra dos pull requests de *SGLang* (*ZenQSA* y *ZenMoE*) para servir la versión *NVFP4* de *Qwen4-35B-A3B* en *RTX 5090*/SM120: mejora de 1,34× a 1,44× el tiempo hasta el primer token (416,7 → 289,8 ms a 8K; 7.017,5 → 5.256,2 ms a 128K) y hasta 194,6 tokens por segundo en lote de uno, sin pérdida de calidad (*NIAH* 13/13, *GSM8K* 94,31 %).",
+          "body": [
+            "*ZenQwen-4* no es un motor: es la unión de dos mejoras de *SGLang* —*ZenQSA* (pull request 55960, para la atención) y *ZenMoE* (pull request 56196, para los expertos)— empaquetadas en una instalación de un solo comando, sin tocar la configuración. El objetivo es el despliegue eficiente de la versión *NVFP4* de *Qwen4-35B-A3B* (de *RadixArk*) en tarjetas *Blackwell* (capacidad de cómputo 12.0, SM120, como la *RTX 5090*).",
+            "Los números publicados: el tiempo hasta el primer token baja un 1,34×–1,44× (a 8K de contexto, de 416,7 ms a 289,8 ms; a 128K, de 7.017,5 ms a 5.256,2 ms), la decodificación llega a 194,6 tokens por segundo en lote de uno, y todo cabe en 32 GB (23,47 GB de modelo + 140K de caché *KV*). La fidelidad se comprueba con *NIAH* (búsqueda de la aguja en el heno) a 13/13 y *GSM8K* al 94,31 %. Suma a lo de ayer —*rhyolite*, *NVFP4* bit a bit en *RTX 5060 Ti* a 585 tokens por segundo— la confirmación de que el ecosistema *Qwen4* sobre hardware de consumo madura a velocidad de crucero."
+          ],
+          "tags": ["sglang", "blackwell", "nvfp4", "qwen4"],
+          "links": [
+            {"label": "ZenCompute/ZenQwen-4 en GitHub", "url": "https://github.com/ZenCompute/ZenQwen-4"},
+            {"label": "PR SGLang 55960 (ZenQSA)", "url": "https://github.com/sgl-project/sglang/pull/55960"},
+            {"label": "PR SGLang 56196 (ZenMoE)", "url": "https://github.com/sgl-project/sglang/pull/56196"}
+          ]
+        },
+        {
+          "title": "*agentpulse*: observabilidad *OpenTelemetry* para tus agentes, en un solo contenedor",
+          "summary": "Monitor autoalojado (Apache-2.0, v0.1 alfa) para aplicaciones y agentes de IA: traza cada llamada (agentes, LLM, herramientas) con las convenciones *OpenTelemetry GenAI*, con vistas en cascada, presupuestos de coste y errores agrupados. SDK para TypeScript (Node ≥ 22.12) y Python (3.9–3.13).",
+          "body": [
+            "Cuando un agente llama a un LLM, que este llama a una herramienta, y esa herramienta vuelve a llamar al LLM, la pila de llamadas se vuelve ilegible. *agentpulse* la resuelve con el estándar *OpenTelemetry* (convenciones *GenAI*): cada invocación queda trazada y se dibuja en vistas en cascada que muestran quién llamó a quién, cuánto tardó y cuánto costó. Se despliega como un solo contenedor + *PostgreSQL*.",
+            "Además de las trazas, trae presupuestos de coste (aviso cuando un agente pasa el presupuesto) y agrupación de errores. Está en versión 0.1 alfa, bajo *Apache 2.0*, y ofrece SDKs para TypeScript (Node ≥ 22.12) y Python (3.9–3.13). Es la pieza que faltaba en el trío autoalojado: el modelo, el agente, y ahora quien mira por encima del hombro."
+          ],
+          "tags": ["observabilidad", "agentes", "opentelemetry", "self-hosting"],
+          "links": [
+            {"label": "aijacob/agentpulse en GitHub", "url": "https://github.com/aijacob/agentpulse"}
+          ]
+        },
+        {
+          "title": "*Looped-Qwen4-35B-A3B*: la recurrencia entre pasos de la comunidad, con los pesos base 100 % congelados",
+          "summary": "«Puente» recurrente entre pasos (24,4 MB, 12,8 M de parámetros) que la comunidad añade a *Qwen4-35B-A3B* para *MLX* y *vLLM*: en la versión 2.2 los pesos base quedan bit a bit idénticos, y el resultado a esfuerzo alto es un empate técnico (82,57 % frente a 81,98 %), con hasta un 48,9 % menos de tokens de razonamiento y 90 tokens por segundo a 4 bits.",
+          "body": [
+            "La «recurrencia entre pasos» consiste en añadir una conexión entre el paso actual y el anterior, de modo que el modelo pueda reutilizar trabajo ya hecho. *sliderforthewin* la implementa como un puente de apenas 24,4 MB (12,8 M de parámetros) sobre *Qwen4-35B-A3B*, para *MLX* (Apple) y *vLLM*. El detalle de la versión 2.2: el rango del adaptador es cero (*lora_rank=0*) y los pesos base quedan 100 % congelados —a T=1 la salida es bit a bit idéntica al original—, de modo que el adaptador no degrada el modelo, solo le «da vueltas».",
+            "La evaluación controlada (5 brazos, 4.305 ejecuciones) da: un empate con el modo *xhigh* de referencia (82,57 % frente a 81,98 % de macro, p=0,795); superioridad frente al modo de esfuerzo bajo (79,82 %, +2,75 puntos, p=0,0088) y frente a T=2 (81,03 %, p=0,0334); y una reducción de los tokens de razonamiento del 48,9 % en *Agentic State Planner* y del 45,8 % en *HumanEvalFix*. Velocidades: 90/68/54 tokens por segundo en *MLX* a 4 bits (T=1/2/3) y 106 en dos *RTX 3080* (T=3). Licencia *MIT*."
+          ],
+          "tags": ["mlx", "qwen4", "recurrencia", "comunidad"],
+          "links": [
+            {"label": "jasontitus/loopedqwen en GitHub", "url": "https://github.com/jasontitus/loopedqwen"},
+            {"label": "Reanálisis controlado (blog tiltastech)", "url": "https://blog.tiltastech.com/projects/looped-qwen4-controlled-reanalysis/"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "¿Qué memoria necesitan los modelos de mundo? *AptMem*, la memoria a medida por cabeza de atención",
+          "summary": "El paper más votado del día en *Hugging Face* (11 votos): los modelos de mundo de vídeo interactivo deben conservar la apariencia y el layout de una escena cuando la cámara regresa, y retener todo el historial se vuelve cada vez más caro. La solución, *AptMem*, asigna a cada cabeza de atención su propia forma de memoria: un resumen compacto de largo alcance, los ejemplos originales, o ambos.",
+          "body": [
+            "Un «modelo de mundo» interactivo genera vídeo a medida que la cámara explora una escena, y el problema clásico es la coherencia al volver: si la cámara se va y regresa a la misma esquina, la escena debe verse igual. Retener los fotogramas históricos garantiza el detalle, pero el historial crece sin límite y el coste se dispara. La alternativa aprendida —comprimir el contexto de largo alcance en estados compactos— puede perder detalle fino y consistencia espacial; y la selección sin entrenamiento de historial conserva el detalle, pero puede descartar justo lo que se necesitará en una revisitación posterior.",
+            "*AptMem* combina las dos fortalezas de forma selectiva: un «Summary Codec» aprende un resumen compacto en clave-valor (*KV*) del contexto de largo alcance, y un «Exemplar Selector» conserva entradas *KV* originales representativas para el detalle visual. En cada cómputo de atención, cada cabeza lee la forma de memoria asignada —ejemplos, resumen, o ambos—, de modo que cabezas distintas pueden apoyarse en formas complementarias del mismo historial sin competir por atención. La asignación por cabeza se decide midiendo cómo cambia la respuesta de atención de cada cabeza al usar solo ejemplos, solo resumen, o ambos, comparado con el historial completo. Un planteamiento que habla directo a la memoria de largo plazo de los agentes."
+          ],
+          "tags": ["modelos-de-mundo", "memoria", "video", "atencion"],
+          "links": [
+            {"label": "arXiv 2612.13504 (Cui, Zhang, Lu, Wang)", "url": "https://arxiv.org/abs/2612.13504"}
+          ]
+        },
+        {
+          "title": "*ECOS*: la auto-destilación on-policy, calibrada por la entropía para que no colapse",
+          "summary": "Con 10 votos: la auto-destilación sobre la propia política (*OPSD*) da supervisión densa a nivel de token, y la extrapolación de recompensa amplifica la brecha de log-probabilidad entre maestro y estudiante —pero puede colapsar en pocos pasos, con entropía que se desploma y salidas degeneradas. *ECOS* filtra y recalibra los objetivos según su efecto sobre la entropía de la generación.",
+          "body": [
+            "En el post-entrenamiento por refuerzo, la señal de recompensa es escasa: una por episodio. La auto-destilación on-policy (*OPSD*) la densifica: el propio modelo, ya entrenado, actúa de maestro sobre sus propias trayectorias y da supervisión token a token. Ampliar la brecha de log-probabilidad entre maestro y estudiante (extrapolación de recompensa) produce objetivos más discriminativos y mejora el aprendizaje del estudiante, pero los autores observan que entrenar con esos objetivos extrapolados es muy inestable entre semillas aleatorias: algunas corridas colapsan en pocos pasos, con la entropía de la generación cayendo en picado, el muestreo volviéndose casi determinista y salidas cortas y degeneradas.",
+            "*ECOS* mitiga esa inestabilidad midiendo el efecto de cada objetivo extrapolado sobre la entropía de la generación: conserva los objetivos cuya reducción de entropía es coherente con la del maestro, y recalibra los que la recortan en exceso. En quince configuraciones de tarea-escala, *ECOS* logra un rendimiento de tarea superior con mejor estabilidad entre semillas. Un paper práctico para quien hace post-entrenamiento propio y quiere la densidad de *OPSD* sin la lotería de la entropía."
+          ],
+          "tags": ["rl", "auto-destilacion", "post-entrenamiento", "estabilidad"],
+          "links": [
+            {"label": "arXiv 2612.09310 (Huang, Zhang, Dai, Liu)", "url": "https://arxiv.org/abs/2612.09310"}
+          ]
+        },
+        {
+          "title": "*DreamLite2*: generación y edición de imágenes en el móvil con un *DiT* híbrido de 390 M",
+          "summary": "Con 10 votos: un transformador de difusión (*DiT*) compacto y híbrido (atención lineal + atención completa) que unifica la generación texto-imagen y la edición guiada por instrucciones (una o varias imágenes) en el dispositivo móvil, con 4 pasos y menos de 3 segundos para 1024×1024 en un *iPhone 17 Pro*.",
+          "body": [
+            "Generar una imagen en el móvil ya es viable; editarla —cambiar un objeto, reestilizar, combinar varias imágenes— manteniendo calidad alta sigue siendo el problema. *DreamLite2* lo aborda con un *DiT* de solo 390 M de parámetros que combina atención lineal y completa para equilibrar eficiencia y capacidad de modelado, y un módulo ligero que subsamplifica los latentes del VAE hasta un factor espacial total de 32×, reduciendo el coste por paso.",
+            "El entrenamiento es por etapas: preentrenamiento progresivo «omni» + ajuste fino supervisado para establecer capacidades complementarias de generación y edición; post-entrenamiento específico —el experto de generación por destilación on-policy (OPD) de un maestro fuerte en el servidor, y el experto de edición por refuerzo—; y una unificación por OPD de varios maestros con enrutado de tareas. La destilación de dos etapas por pasos termina en 4 pasos: generación y edición de 1024×1024 en menos de 3 segundos en un *iPhone 17 Pro*, superando a los modelos on-device existentes."
+          ],
+          "tags": ["on-device", "difusion", "dit", "imagen"],
+          "links": [
+            {"label": "arXiv 2612.12225 (Rao, Feng, Wei, Chen)", "url": "https://arxiv.org/abs/2612.12225"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "El veredicto de *r/LocalLLaMA* sobre *Qwen4-35B-A3B*: de dos horas a ocho minutos",
+          "summary": "El hilo «¿Cuál es el veredicto de *Qwen 4 35B-A3B?*» concentra el ánimo del día: el modelo funciona muy bien en inglés, y un usuario pasó un *benchmark* interno de finalización de tareas de unas 2 horas (con *Qwen3.8-27B* en *llama.cpp*) a 8 minutos. En un equipo *Radeon 9070 XT* + Ryzen 9 5900X + 128 GB de *DDR4*, corre la cuantización *UD-Q4_K_XL* a través de *RustingStrata* 1.5.2.",
+          "body": [
+            "Después del lanzamiento, *r/LocalLLaMA* se llenó de hilos con títulos que no dejan lugar a dudas: «increíble», «genial», «imparable», «brutal», y «el primer modelo a esta escala que se siente como [algo mucho mayor]». El hilo de veredicto y el de reflexiones (76 votos, 71 comentarios) aportan las cifras duras.",
+            "Lo más citado: un usuario que hacía un *benchmark* interno de finalización de tareas en unas 2 horas con *Qwen3.8-27B* en *llama.cpp* lo terminó en 8 minutos con *Qwen4-35B-A3B*. Otro cuenta su configuración: *Radeon 9070 XT*, Ryzen 9 5900X y 128 GB de *DDR4*, corriendo la cuantización *UD-Q4_K_XL* (la versión «Unbound» de *Unsloth*) con el runtime *RustingStrata* 1.5.2. El patrón del día: la eficiencia por parámetro activo se siente en el reloj, no solo en la tabla de *benchmarks*."
+          ],
+          "tags": ["qwen4", "self-hosting", "veredicto"],
+          "links": [
+            {"label": "r/LocalLLaMA: el veredicto de Qwen 4 35B-A3B", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yet7o6/whats_the_verdict_of_qwen_4_35ba3b/"},
+            {"label": "r/LocalLLaMA: reflexiones sobre Qwen4-35B-A3B", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ye44q1/thoughts_on_qwen435ba3b/"}
+          ]
+        },
+        {
+          "title": "La cara oscura del día: *Qwen4-35B-A3B* «terrible» con texto que no sea inglés",
+          "summary": "Un hilo con 117 votos y 68 comentarios («*Qwen4-35B-A3B*: Terrible con texto que no sea en inglés») reporta, tras probar varias cuantizaciones, que el manejo de idiomas no ingleses es débil. Para el lector hispanohablante que quiere autoalojarlo, es la advertencia del día.",
+          "body": [
+            "El contrapunto llegó pronto. El hilo «*Qwen4-35B-A3B*: Terrible con texto que no sea en inglés» (117 votos, 68 comentarios) describe una degradación clara al trabajar en otros idiomas, y su autor lo probó con varias cuantizaciones para descartar que fuera un artefacto del *GGUF*. En la misma dirección, otro hilo reporta que el modelo «se mete en un bucle que lo lleva al fracaso» en tareas agénticas largas.",
+            "¿Qué significa esto en la práctica? Para el usuario hispanohablante, el modelo en su peso bruto sigue siendo una apuesta mejor en inglés, o con un ajuste fino encima; y la comunidad que ya lo prueba en español lo confirma: las cuantizaciones no arreglan un déficit del entrenamiento. *Qwen* tiene históricamente una base fuerte en chino e inglés; si la familia *Qwen4* quiere ser la «inteligencia en el dispositivo» universal, el próximo hito a vigilar es el rendimiento multilingüe, no la velocidad."
+          ],
+          "tags": ["qwen4", "multilingue", "critica"],
+          "links": [
+            {"label": "r/LocalLLaMA: terrible con texto no inglés", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yeip4g/qwen435ba3b_terrible_at_nonenglish_text/"}
+          ]
+        },
+        {
+          "title": "*Qwen4* en el navegador, voz en vivo y el módulo *MTP* actualizado",
+          "summary": "La creatividad local no para: un usuario corre *Qwen4-35B-A3B* íntegramente en el navegador, otro monta un chat de voz «como experimento divertido», y un tercero deja que el modelo dirija un cortometraje. En el frente técnico, *Qwen* actualizó el módulo *MTP* (mismos pesos, más rápido) e *ISTA-DASLab* publicó la cuantización *GSQ-RCO* (casi un millón de descargas).",
+          "body": [
+            "Tres experimentos resumen el espíritu del día. Primero, *Qwen4-35B-A3B* corriendo localmente en el propio navegador, sin servidor —el on-device llevado al extremo. Segundo, un chat de voz en vivo con el modelo, presentado como «solo un experimento divertido». Tercero, *Qwen4-35B-A3B* dirigiendo un cortometraje (guión y dirección), el modelo como director.",
+            "En el frente técnico: el 7 de diciembre *Qwen* actualizó el módulo *MTP* (predicción de múltiples tokens) del modelo —mismos pesos principales, pero decodificación más rápida—, y *ISTA-DASLab* publicó su cuantización *GSQ-RCO* (de precisión mixta) en *GGUF*, que ya suma 951.905 descargas. La curva de madurez de *Qwen4* en el terreno del self-hosting es, literalmente, diaria."
+          ],
+          "tags": ["qwen4", "navegador", "mtp", "cuantizacion"],
+          "links": [
+            {"label": "r/LocalLLaMA: Qwen4-35B-A3B en el navegador", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yd63hh/qwen435ba3b_running_locally_in_your_browser_using/"},
+            {"label": "r/LocalLLaMA: módulo MTP actualizado", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yf212f/qwen435ba3b_was_updated_with_an_improved_mtp/"},
+            {"label": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {"name": "erkamyaman/sleepytoken", "stars": "★ 313", "desc": "Gasta la cuota de IA que te sobra cada noche (el reset es a las 3 a. m.) y convierte las ideas de tus notas en proyectos.", "meta": "Rust · MIT", "url": "https://github.com/erkamyaman/sleepytoken"},
+      {"name": "ZenCompute/ZenQwen-4", "stars": "★ 3", "desc": "Un solo comando para servir *Qwen4-35B-A3B* en *NVFP4* sobre *Blackwell* con *SGLang*, con ~1,4× mejor tiempo hasta el primer token.", "meta": "Python · Apache-2.0", "url": "https://github.com/ZenCompute/ZenQwen-4"},
+      {"name": "aijacob/agentpulse", "stars": "★ 2", "desc": "Observabilidad autoalojada para agentes y apps de IA: trazas *OpenTelemetry*, presupuestos de coste y errores agrupados, en un contenedor.", "meta": "TypeScript · Apache-2.0", "url": "https://github.com/aijacob/agentpulse"},
+      {"name": "anonartex/Artex", "stars": "★ 3", "desc": "Pentesting autónomo con un enjambre de agentes de LLM locales; cada hallazgo queda ligado a evidencia real.", "meta": "Go · AGPL-3.0", "url": "https://github.com/anonartex/artex"},
+      {"name": "a-zou666/codex-supervisor", "stars": "★ 3", "desc": "Reglas y un script de auditoría por turno para los subagentes de *Codex*: *try-catch* que ocultan, ediciones fuera de alcance, pruebas lentas.", "meta": "JavaScript", "url": "https://github.com/a-zou666/codex-supervisor"}
+    ],
+    "papers": [
+      {"title": "What Memory Do World Models Need?", "authors": "11 upvotes", "url": "https://arxiv.org/abs/2612.13504"},
+      {"title": "ECOS: Exploration-Calibrated On-Policy Self-Distillation", "authors": "10 upvotes", "url": "https://arxiv.org/abs/2612.09310"},
+      {"title": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer", "authors": "10 upvotes", "url": "https://arxiv.org/abs/2612.12225"},
+      {"title": "JanusWorld: Your World Generator is Also a World Memorizer", "authors": "4 upvotes", "url": "https://arxiv.org/abs/2612.13205"},
+      {"title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths", "authors": "3 upvotes", "url": "https://arxiv.org/abs/2612.11172"}
+    ],
+    "community": [
+      {"src": "r/LocalLLaMA", "title": "El veredicto de *Qwen4-35B-A3B*: de 2 horas a 8 minutos", "note": "el hilo principal del día, con configuraciones reales de sobremesa", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yet7o6/whats_the_verdict_of_qwen_4_35ba3b/"},
+      {"src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B*: terrible con texto que no sea inglés", "note": "117 votos de decepción multilingüe, probado en varios quants", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yeip4g/qwen435ba3b_terrible_at_nonenglish_text/"},
+      {"src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B* corriendo localmente en el navegador", "note": "el on-device llevado al extremo, sin servidor", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yd63hh/qwen435ba3b_running_locally_in_your_browser_using/"},
+      {"src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B*: módulo *MTP* mejorado", "note": "mismos pesos, decodificación más rápida (7 de diciembre)", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yf212f/qwen435ba3b_was_updated_with_an_improved_mtp/"}
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

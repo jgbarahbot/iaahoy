@@ -1,0 +1,354 @@
+{
+  "date": "7 de diciembre de 2026",
+  "weekday_long": "lunes",
+  "edition": "Edición nº 62",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Qwen 4 llega a la comunidad: *Qwen4-35B-A3B*, el primer modelo abierto de la nueva arquitectura, con un millón de tokens de contexto y *Apache 2.0*",
+    "summary": "Qwen publicó *Qwen4-35B-A3B*, el primer modelo de la familia *Qwen 4* con pesos abiertos bajo *Apache 2.0*: un *MoE* (mixture of experts, mezcla de expertos) multimodal nativo de 35B parámetros en total, de los que solo 3B se activan por token, y una ventana de un millón de tokens de contexto gracias a una arquitectura híbrida de atención lineal y atención dispersa. En menos de 48 horas se ha convertido en el fenómeno de la semana: 6.000 me gusta, más de 100.000 descargas de la versión oficial y 11,2 millones de la cuantización *GGUF* de *unsloth*, con hilos y mediciones apareciendo cada hora. Lo notable no es solo el tamaño: la misma arquitectura que la comunidad ya había probado en *Qwen3.8-Flash-Next* —y que alimenta también al *Qwen4-Max* comercial— llega con embeddings *n-gram* que mejoran la calidad sin coste extra, con un énfasis claro en agentes de larga duración y en código visual (frontend, 3D, videojuegos). Para quien corre modelos en casa, es el heredero directo de la familia con la que muchos ya programamos todos los días: *Strata* lo hace volar a 87 tokens por segundo en una *RTX 3060*, un usuario lo lleva en un *Ryzen* con 128 GB de *DDR4*, y ya hay portadas para *AMD* y para el *DGX Spark*.",
+    "illustration": {
+      "file": "lead-illo-2026-12-07.jpg",
+      "alt": "Un pequeño PC de sobremesa con el panel lateral abierto sobre un escritorio de madera, en una tranquila oficina de casa: en la placa base, un chip grande en forma de cuadrícula de pequeños cuadrados, solo algunos de los cuales brillan en dorado mientras el resto permanece oscuro; al lado, una estantería hasta el techo repleta de pilas de libros y documentos; en el escritorio, un teclado mecánico y un cuaderno abierto; luz fresca de la tarde entrando por la ventana.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un PC doméstico con el chip de un modelo de expertos, donde solo una fracción se activa (en dorado), junto a la biblioteca que representa el millón de tokens de contexto."
+    },
+    "body": [
+      "Qwen publicó *Qwen4-35B-A3B* el 3 de diciembre (UTC), un día antes del anuncio público en el blog de *Hugging Face* del 4 («Welcome *Qwen 4*: Cutting-edge intelligence on-device»). Es el primer modelo abierto de la nueva generación: el mismo diseño que Qwen ya había probado en *Qwen3.8-Flash-Next* —un *MoE* de 35B parámetros totales con 3B activos— y que, según la propia ficha del modelo, es la base también del *Qwen4-Max*, el insignia comercial «ultra-esparso» pensado para agentes. La reacción de la comunidad fue inmediata: al cierre de esta edición la tarjeta oficial lleva 6.010 me gusta y 102.783 descargas, la variante *FP8* y un segundo modelo de la familia (de 15B) le acompañan en las tendencias, y la cuantización *GGUF* de *unsloth* —disponible desde el primer día— acumula ya 11,2 millones de descargas. Los hilos de *r/LocalLLaMA* se llenaron en el fin de semana de comparativas entre cuantizaciones (*Q4_K* frente a *Q6* y *Q8*, y frente al *Qwen3.8-27B*) y de mediciones en hardware doméstico: *Strata* lo ejecuta a 87 tokens por segundo en una *RTX 3060* (con la memoria compartida, el *KV* se reparte entre *VRAM* y *RAM*), y hay usuarios corriendo la variante *UD-Q4_K_XL* en un *Ryzen 5900X* con 128 GB de *DDR4* y una *9070 XT*.",
+      "La ficha técnica detalla un diseño que Qwen llama «híbrido»: un modelo causal de lenguaje con codificador visual (multimodal nativo, no un *wrapper*) de 40 capas organizadas como 10 repeticiones de un bloque con tres capas de *Gated DeltaNet* —atención lineal— seguidas de una capa de *Qwen Sparse Attention* —atención dispersa—, cada una conectando a un *MoE*. A eso se añaden 20B de parámetros de embeddings *n-gram* (bigramas y trigramas en la capa 2) y 2B de *MTP* (multi-token prediction, predicción de varios tokens), sobre una dimensión oculta de 2.048. El efecto de la combinación de atención lineal y dispersa es doble: la huella de la caché *KV* se reduce drásticamente, lo que habilita la ventana de un millón de tokens de forma nativa, y la inferencia en secuencias largas se acelera. Los embeddings *n-gram* son el otro truco: según Qwen, mejoran la calidad del modelo sin exigir más cómputo ni memoria de acelerador. El objetivo declarado del post-entrenado es «un asistente de trabajo verdaderamente capaz»: capacidades agénticas de larga duración (tareas que se sostienen a lo largo de muchas horas), mejor código para entregables visuales y creativos (frontend, modelado 3D, desarrollo de videojuegos con herramientas profesionales) y una eficiencia de token notable —menos rondas de interacción por tarea y un razonamiento más conciso en todos los niveles de esfuerzo, con los niveles ahora «claramente mejor separados». En la práctica, menos coste por tarea completada.",
+      "La versión oficial es compatible con *Transformers*, *vLLM*, *SGLang* y *TokenSpeed*; hay además la *FP8* oficial y media docena de cuantizaciones comunitarias (*GGUF*, *MLX*, *GGSF*, variantes sin censura de *AtomicChat*…). El ecosistema de inferencia se está moviendo a la velocidad del modelo: *hon6* adapta *llama.cpp* al *Ryzen AI Max+ 395* de *AMD* (kernels *HIP* escritos a mano más borradores *MTP* para el decodificado), *qwen4-sm121a-native* activó el caché *KV* *NVFP4* en un *DGX Spark* con *vLLM* nativo, y *Strata* —reseñado ayer— sigue siendo el camino más sencillo en *NVIDIA* de consumo. Para quien no quiera infraestructura, Qwen ofrece el servicio *Qwen Cloud* con la versión *API* y herramientas oficiales. El contraste con la portada de ayer es inevitable y revelador: donde *Prelude 9B* apostaba por la independencia de Europa y un modelo denso de 9B, *Qwen 4* apostará —con 35B y un millón de tokens— por mover otra vez la frontera de lo razonable en local, y que la comunidad ya lo domara en el fin de semana del lanzamiento dice que la dirección de la familia sigue siendo la del software que la gente se queda en casa."
+    ],
+    "tags": ["qwen4", "moe", "open_weights", "long_context", "on_device"],
+    "links": [
+      {"label": "Ficha del modelo en Hugging Face", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
+      {"label": "Blog de Hugging Face: Welcome Qwen 4", "url": "https://huggingface.co/blog/qwen4"},
+      {"label": "Cuantización GGUF de unsloth", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"},
+      {"label": "Strata en GitHub", "url": "https://github.com/wiseaser/Strata"},
+      {"label": "Hilo en r/LocalLLaMA: veredicto sobre las cuantizaciones", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yet7o6/whats_the_verdict_of_qwen_4_35ba3b/"}
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Inkling 2 Mini*, el modelo multimodal abierto de *Thinking Machines*, corre en un *DGX Spark* o un *MacBook* con 32 GB",
+          "summary": "El laboratorio *Thinking Machines* (de *Mira Murati*) liberó el 20 de noviembre *Inkling 2 Mini*: un *MoE* multimodal de uso general —texto e imágenes de entrada, texto de salida— con pesos abiertos bajo *Apache 2.0*. Se distribuye como un único *checkpoint* de unos 20 GB en precisiones mixtas *NVFP4*/*MXFP8*, y la ficha documenta el arranque en una *DGX Spark* o en equipos *Apple silicon* con 32 GB o más. Está pensado para desarrolladores que construyen agentes, asistentes de código, *chatbots* y sistemas *RAG*, y ya acumula 4.064 me gusta y 350.000 descargas en *Hugging Face*.",
+          "body": [
+            "*Inkling 2 Mini* es la continuación de la familia *Inkling*, la línea de modelos del laboratorio que dirige *Mira Murati*. Apunta al uso generalista: acepta texto e imágenes, genera texto, sigue instrucciones, usa herramientas y cubre varios idiomas y lenguajes de programación. La ficha, publicada en *Hugging Face*, lo describe como apto para agentes y sistemas de uso de herramientas, asistentes de código, *chatbots* y sistemas de generación aumentada por recuperación (*RAG*, de «retrieval-augmented generation»), y lo libera «con pesos abiertos para apoyar investigación, ajuste fino e integración en productos de terceros por parte de desarrolladores downstream».",
+            "Lo práctico: el *checkpoint* completo cabe en unos 20 GB porque combina precisiones mixtas (*NVFP4* y *MXFP8*), y el laboratorio documenta el soporte en una *NVIDIA DGX Spark* y en *Apple silicon* con 32 GB o más (MacBooks, Mac minis, Studios); recomienda 32 GB o más de *VRAM* en cualquier otra *GPU*. El acceso no se limita a *Hugging Face*: *Thinking Machines* ofrece el modelo a través de su plataforma *Tinker* —con acceso *API* de solo inferencia en su *playground*, y ajuste fino a través del *Tinker Cookbook* y el paquete *tml-renderers*—. Con 4.064 me gusta y 350.000 descargas en poco más de un mes, el modelo ha encendido la conversación sobre qué significa un «modelo mini» de laboratorio con pesos abiertos: pequeño para la clase, pero el primero de esa familia en llegar a manos de la comunidad."
+          ],
+          "tags": ["thinking-machines", "moe", "multimodal", "open_weights"],
+          "links": [
+            {"label": "Ficha del modelo en Hugging Face", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"},
+            {"label": "Tinker Cookbook en GitHub", "url": "https://github.com/thinking-machines-lab/tinker-cookbook"}
+          ]
+        },
+        {
+          "title": "*Amazon Ergo*: 1,1 billones de parámetros, 55.000 millones activos y un millón de contexto para ingeniería de software",
+          "summary": "Amazon publicó el 1 de diciembre, en *re:Invent 2026*, su primer modelo propio con pesos abiertos: *Ergo*, un *MoE* de 1,1 billones de parámetros con 55.000 millones activos y un millón de tokens de contexto, diseñado para ingeniería de software y flujos agénticos. Marca 74,2% en *DeepSWE* y 65,4% en su propio *FMR-Bench AI SWE*; está disponible en *Bedrock* a 1$ por millón de tokens de entrada y 3$ de salida, con retención nula de datos, y los pesos —en *MXFP4*, *MXFP8* y *BF16*— se pueden correr en hardware propio con *SGLang* o *vLLM*. Dos semanas después, el modelo sigue subiendo en las tendencias de *Hugging Face*.",
+          "body": [
+            "*Ergo* se presenta como el primer modelo propio de Amazon con pesos abiertos, nacido en Amazon Frontier Model Research (el equipo *FMR*) y anunciado el 1 de diciembre, en el marco de *re:Invent 2026*. Es un *MoE* de 1,1 billones de parámetros en total, de los que 55.000 millones se activan por token, con un millón de tokens de ventana de contexto, y está diseñado para el terreno que el equipo domina: ingeniería de software y trabajo agéntico de larga duración, con énfasis en velocidad y coste. Los números de su página de lanzamiento: 74,2% en *DeepSWE*, 31,5% en *FrontierSWE v2*, 46,2% en *Terminal-Bench 4.0* y 65,4% en *FMR-Bench AI SWE*, el *benchmark* interno de tareas de ingeniería reales.",
+            "El acceso es doble. En la nube, *Bedrock* lo sirve a 1$ por millón de tokens de entrada, 0,03$ por millón de entrada en caché y 3$ por millón de salida, con más de 400 tokens de salida por segundo y un modo «turbo» de 2.200 tokens en vista previa limitada; Amazon subraya la retención nula de datos (no guarda *prompts* ni salidas, y no los usa para entrenar) y que el modelo corre sobre su sistema *Nitro* sin acceso de operadores. Los pesos, además, se pueden bajar y correr en hardware propio: hay fichas en *MXFP4*, *MXFP8* y *BF16*, y el *README* documenta el arranque con *SGLang* y *vLLM*. El matiz que todo el mundo discute en los hilos: la licencia es la «Amazon Ergo Open-Weights License», que permite uso comercial y ajuste fino pero no es una licencia *OSI*, y pesa menos que el *Apache 2.0* con el que *Qwen* y *Thinking Machines* liberan sus modelos. Amazon lo ha evaluado bajo su *Frontier Model Safety Framework* y anuncia un informe de seguridad «inminente»."
+          ],
+          "tags": ["amazon", "moe", "coding", "agentic"],
+          "links": [
+            {"label": "Ficha del modelo en Hugging Face", "url": "https://huggingface.co/Amazon-FMR/Ergo"},
+            {"label": "Anuncio oficial de Amazon", "url": "https://www.aboutamazon.com/amazon-ergo"},
+            {"label": "Model card en Amazon Bedrock", "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"}
+          ]
+        },
+        {
+          "title": "*Unlimited SVG Works*: Baidu convierte el mundo visual en vectores *SVG* «*SVG-Anything*»",
+          "summary": "Baidu publicó el 1 de diciembre *Unlimited SVG Works*, un modelo de visión-lenguaje bajo licencia *MIT* que traduce el mundo visual a código: dado un trazo o una imagen, genera la representación *SVG* equivalente —lo que el proyecto llama «*SVG-Anything*»—. Se construye sobre *DeepSeek-VL*, se libera en *Hugging Face* (con demo en *Spaces* a cargo de *AKH*, sin necesidad de *GPU*) y en *ModelScope*, y el código vive en el repositorio *baidu/Unlimited-SVG*.",
+          "body": [
+            "La idea de fondo es la que más interesa a quien trabaja con diseño: en vez de generar píxeles, el modelo proyecta la imagen en el espacio de vectores, es decir, emite el código *SVG* (Graphics Scalable Vector, gráficos por vectores) que la describe. El proyecto lo resume en su eslogan, «Trace On — Projection of Visual Worlds into *SVG-Anything*»: un trazo, una figura, una escena, y el modelo produce la estructura vectorial equivalente, con la ventaja de siempre de los vectores: escalan sin perder calidad, pesan poco y se editan en cualquier herramienta de diseño.",
+            "*Unlimited SVG Works* se construye sobre *DeepSeek-VL* (el modelo de visión-lenguaje de *DeepSeek*), así que hereda la base perceptiva y añade la capacidad de «salir» a formato vectorial. Baidu liberó el 1 de diciembre los pesos en *Hugging Face* (2.583 me gusta y 17.900 descargas al cierre de esta edición) y en *ModelScope*, junto con el código en *GitHub*, un blog propio y, por si alguien no quiere montar nada, una demo en *Hugging Face Spaces* cortesía de *AKH* que corre sin *GPU* (*ZeroGPU*). La licencia es *MIT*, la más libre del catálogo, así que el proyecto está pensado para ser integrado: iconos, exportación de gráficos para publicaciones, plantillas de diseño a partir de bocetos."
+          ],
+          "tags": ["baidu", "svg", "vision-language", "mit"],
+          "links": [
+            {"label": "Repositorio baidu/Unlimited-SVG en GitHub", "url": "https://github.com/baidu/Unlimited-SVG"},
+            {"label": "Ficha del modelo en Hugging Face", "url": "https://huggingface.co/baidu/Unlimited-SVG"},
+            {"label": "Blog del proyecto", "url": "https://Unlimited-SVG.github.io"}
+          ]
+        },
+        {
+          "title": "*MiniCPM5-15B-A2.5B*: el *MoE* para agentes del teléfono, compatible con *Codex* y *Claude Code*",
+          "summary": "OpenBMB actualizó esta semana su línea *MiniCPM* con un nuevo *MoE* esparso para agentes en el dispositivo: 15B de parámetros en total, 2,5B activos, *Apache 2.0*, y una ficha que promete trabajar como agente de trabajo general y agente de código sobre el teléfono o el PC, con los datos privados «enteramente en el dispositivo». El modelo declara compatibilidad con los arneses de agentes más extendidos (*Codex*, *Claude Code*, *DeepSeek Harness*, *WorkBuddy*) y se apoya en los conjuntos *UltraData* de la casa, incluidos los de ajuste fino y refuerzo para agentes.",
+          "body": [
+            "*MiniCPM* es la familia de modelos ligeros de OpenBMB, la comunidad académica china que ha llevado el «mini» al extremo: modelos útiles que caben en hardware de bolsillo. La quinta generación, cuya base tecnológica documenta un *tech report* (arXiv 2506.07900), llega ahora con un punto claro: agentes en el dispositivo. El *MiniCPM5-15B-A2.5B* es un *MoE* esparso —15B de parámetros, 2,5B activos por token— pensado para inferencia eficiente en teléfonos y PCs, con ventana de contexto larga y llamada de herramientas nativa, y la promesa del proyecto de que el servicio agéntico se mantenga con los datos privados completamente locales.",
+            "El detalle que más llama la atención en la ficha es la lista de arneses con los que declara compatibilidad: *Codex*, *Claude Code*, *DeepSeek Harness* y *WorkBuddy* —es decir, los mismos clientes con los que mucha gente ya trabaja contra la nube. El objetivo es claro: que un agente que hoy corre contra una *API* pueda correr contra un modelo local de 15B, sin cambiar de herramienta. El entrenamiento se apoya en los conjuntos *UltraData* de OpenBMB (*Ultra-FineWeb*, *UltraX-Preview*, *UltraData-Math*, *UltraData-Code* y, más recientemente, *SFT-2605*, *SFT-Agent-2609* y *RL-2609*), y hay demo en línea en *Hugging Face Spaces*. Con 921 me gusta y 7.700 descargas al cierre de esta edición, el modelo se ha colado en las tendencias justo cuando la conversación del sector se centra en qué tamaño «basta» para un agente que no mande datos a la nube."
+          ],
+          "tags": ["openbmb", "moe", "on_device", "agents"],
+          "links": [
+            {"label": "Ficha del modelo en Hugging Face", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B"},
+            {"label": "Repositorio OpenBMB/MiniCPM en GitHub", "url": "https://github.com/OpenBMB/MiniCPM"},
+            {"label": "MiniCPM Tech Report en arXiv", "url": "https://arxiv.org/abs/2506.07900"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Game-Anything*: cualquier cosa que quieras aprender, convertida en un videojuego",
+          "summary": "HKUDS (el laboratorio de la Universidad de Hong Kong detrás de *LightRAG* y *RAG-Anything*) ha liberado *Game-Anything*, *MIT*, JavaScript: un framework que convierte cualquier tema que quieras aprender en un videojuego interactivo con IA —«Play Games. Learn Anything»—. El proyecto se apoya en *AGX*, «una plataforma de gaming nativa de agentes para aprender», y ya permite jugar a una galería de juegos en *GameHub* (una extensión de navegador) o generar los propios desde la *CLI*.",
+          "body": [
+            "La premisa es vieja y el enfoque es nuevo: aprender jugando. *Game-Anything* toma un tema (historia, química, matemáticas, lo que sea) y, con la ayuda de un modelo, lo transforma en un videojuego interactivo donde la mecánica de juego encierra el contenido a aprender. El lema del proyecto lo dice todo: «Play Games. Learn Anything» (y, en chino, 寓教于乐: «enseñar a través del juego»). El repositorio, del laboratorio HKUDS —el mismo que mantiene *LightRAG*, *RAG-Anything* y *Agent-Store*—, pide *Node.js* 20.10 o superior y *Python* 3.10, y se licencia bajo *MIT*.",
+            "Lo más interesante es la capa de agentes: el framework se apoya en *AGX*, que el proyecto describe como «una plataforma de gaming nativa de agentes para aprender» —es decir, un entorno donde agentes de IA pueden jugar y, jugando, aprender o hacer aprender. Ya hay dos entradas prácticas: *GameHub*, un espacio en el navegador (extensión) para jugar a la galería de juegos generados, y un comando de la *CLI* para crear el tuyo («make your own»). Con 1.196 estrellas en pocos días, es de los proyectos que más rápido crece ahora en *GitHub*, y encaja justo en la corriente de «agentes que aprenden haciendo»."
+          ],
+          "tags": ["hkuds", "agents", "learning", "games"],
+          "links": [
+            {"label": "Repositorio HKUDS/Game-Anything en GitHub", "url": "https://github.com/HKUDS/Game-Anything"},
+            {"label": "AGX: la plataforma de gaming nativa de agentes", "url": "https://agx.cool/"}
+          ]
+        },
+        {
+          "title": "*persona-loop*: un skill de agente que afina la «persona» de un *chatbot* hasta que habla como un humano",
+          "summary": "Eas00000n ha publicado *persona-loop*, un skill (compatible con *Claude Code* y *Codex*) que ataca un problema clásico de los roles de IA: que la persona suene a IA. El skill no escribe la persona; la afina: corre cientos de respuestas reales con el modelo que va a producción, las hace revisar a ciegas por un agente «revisor» que no conoce la persona, y señala qué frase concreta de la persona produce cada vicio (el «ay» de cada frase, la carita por respuesta, la pregunta al final).",
+          "body": [
+            "Todo el que ha afinado la «persona» de un asistente ha visto el mismo fallo: el texto de la persona se lee bien, pero las respuestas reales delatan al robot —un «ay» por frase, tres emojis por respuesta, y una pregunta al final de todo. *persona-loop* parte de que esos vicios no se detectan leyendo la persona: hay que comparar cientos de respuestas. Su método: generar una muestra de respuestas con el modelo real que va a producción, pasarlas a un agente revisor que no tiene acceso a la persona, y pedirle que localice qué línea concreta del texto produce cada patrón repetido.",
+            "El repositorio (con *README* en chino e inglés) incluye una tabla de antes y después que resume el efecto: de un v0 de cuatro líneas —«¡Ay ay, querido, ¿no te satisface esto? 🥺»— a un v8 después de diez rondas de ajuste, donde el mismo personaje responde «Eso es todo, ¿qué más quieres ver?» y «Tumbado mirando el teléfono». Es el tipo de proyecto que muestra cómo los skills de agentes —la extensión de *Claude Code* y *Codex*— empiezan a abarcar no solo la ingeniería de software, sino el pulido fino de la experiencia de un producto de IA."
+          ],
+          "tags": ["skills", "claud-code", "codex", "personas"],
+          "links": [
+            {"label": "Repositorio Eas00000n/persona-loop en GitHub", "url": "https://github.com/Eas00000n/persona-loop"}
+          ]
+        },
+        {
+          "title": "*research-for-me*: el skill que hace que el agente estudie el estado del arte antes de programar",
+          "summary": "Amcrumbs ha liberado *research-for-me* (*MIT*, alfa), un skill para *Claude Code* y *Codex* que se interpone antes de construir una función no trivial: el agente investiga primero cómo lo hace realmente la industria —documentación oficial, código de proyectos maduros, informes de fallos, cambios recientes— y entrega un diseño desde el que empezar a codificar. «Haz tus deberes antes de programar».",
+          "body": [
+            "El nombre es un manifiesto: «*research-for-me* — Do your homework before you code». El skill, en alfa y escrito solo con la librería estándar de *Python* 3 (sin dependencias), se instala como cualquier skill de *Claude Code* o *Codex* (un *SKILL.md* + un *script* de ayuda). Cuando pides al agente que construya una función no trivial, en vez de lanzarse a escribir código, primero busca cómo lo resuelve el mundo real: lee la documentación oficial, estudia el código de proyectos maduros, recolecta informes de fallos conocidos y mira los cambios recientes del ecosistema.",
+            "Lo que entrega es un diseño «desde el que se puede empezar a codificar», no un artículo: la investigación se volca en un formato que el propio agente usa como base del siguiente paso. El proyecto se enmarca en la corriente de skills que convierten a los agentes de código en procesos más completos (investigar → diseñar → implementar), y su valor está en la disciplina: el fallo más caro de un agente de código suele ser saltarse el «¿cómo lo hace la industria?» y escribir desde cero lo que ya existe."
+          ],
+          "tags": ["skills", "claude-code", "codex", "research"],
+          "links": [
+            {"label": "Repositorio Amcrumbs/research-for-me en GitHub", "url": "https://github.com/Amcrumbs/research-for-me"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*xylem-gateway*: un punto de entrada local para todos tus proveedores de modelos",
+          "summary": "eomecon ha publicado *xylem-gateway*, una pasarela local escrita en Go que unifica múltiples proveedores de modelos en un único endpoint: el cliente solo conoce una dirección, y las claves de los proveedores no salen de la máquina. Implementa tres protocolos de entrada (OpenAI *Chat Completions*, *Anthropic Messages* y OpenAI *Responses*) y añade un *TUI* con detección de agentes instalados y actualización con un Enter.",
+          "body": [
+            "Quien corre varios agentes de código (*Claude Code*, *Codex CLI*, *OpenCode*, *omp*, *Hermes Agent*…) acaba acumulando un montón de claves de proveedores y endpoints distintos. *xylem-gateway* es la capa que lo simplifica: un proceso local, escrito en Go, que expone un único endpoint y se encarga de traducir entre protocolos de entrada (OpenAI *Chat Completions*, *Anthropic Messages* y OpenAI *Responses*, el que usa *Codex CLI*), de seleccionar el modelo y de custodiar las credenciales de los proveedores en la propia máquina. El cliente no necesita más que una dirección.",
+            "El truco de venta es el *TUI*: el comando «*xylem agents*» compara las versiones de los agentes instalados en el equipo con las disponibles (registro *npm* y releases de *GitHub*), marca los que faltan o pueden actualizarse, y permite instalar o actualizar con un Enter. Es de los proyectos pequeños que resumen bien la dirección del *self-hosting* de agentes: menos piezas movibles, una puerta única, y las claves sin salir de casa. Con apenas unos días de vida ya ha entrado en las tendencias de *GitHub*."
+          ],
+          "tags": ["gateway", "go", "multi-vendor", "agents"],
+          "links": [
+            {"label": "Repositorio eomecon/xylem-gateway en GitHub", "url": "https://github.com/eomecon/xylem-gateway"},
+            {"label": "Documentación en inglés", "url": "https://github.com/eomecon/xylem-gateway/blob/main/docs/en/README.md"}
+          ]
+        },
+        {
+          "title": "*hon6*: *llama.cpp* modificado para exprimir *Qwen4-35B-A3B* en *Ryzen AI Max+* de *AMD*",
+          "summary": "*hon6* es una rama de *llama.cpp* dedicada a un solo objetivo: hacer que *Qwen4-35B-A3B* (arquitectura *qwen4exp*) vuele en el *AMD Ryzen AI Max+ 395* (*Strix Halo*, *gfx1151*). Combina un backend *HIP* con el grafo del modelo (para el *prefill*, compatible con *llama-server*, *llama-bench*, *llama-perplexity*) con un generador propio de un solo paso, *hon6t*, que usa kernels *HIP* escritos a mano y borradores *MTP* para el decodificado.",
+          "body": [
+            "Cuando un modelo nuevo cambia de familia arquitectónica, la primera ola de optimización es casi siempre comunitaria, y la de *Qwen4* no ha sido la excepción. *hon6* parte de *llama.cpp* y trabaja en dos frentes: por un lado, un backend *ggml* con kernels *HIP* (la librería de *AMD* para *GPU*) y el grafo del modelo *qwen4exp*, que da soporte al *prefill* y mantiene operativa toda la batería de herramientas de *llama.cpp* (*llama-server*, *llama-bench*, *llama-perplexity*); por otro, un generador de decodificado escrito desde cero, *hon6t*, con kernels *HIP* a mano y borradores *MTP* (multi-token prediction), es decir, la predicción especulativa de varios tokens que la arquitectura de *Qwen4* incluye.",
+            "El alcance es deliberadamente estrecho: solo está validado en el *Ryzen AI Max+ 395* (*Strix Halo*, *gfx1151*, *iGPU* RDNA 3.5); en otros RDNA3/3.5 los kernels se compilan pero no se han probado, y no hay soporte para CDNA/Instinct, *NVIDIA* ni Vulkan. Es el tipo de proyecto que, aunque pequeño, marca el camino: los equipos de *AMD* de escritorio y portátiles con gran *iGPU* empiezan a ser un destino de primera para los modelos abiertos."
+          ],
+          "tags": ["amd", "llama-cpp", "qwen4", "hip"],
+          "links": [
+            {"label": "Repositorio hon6/hon6-qwen4-inference en GitHub", "url": "https://github.com/hon6/hon6-qwen4-inference"}
+          ]
+        },
+        {
+          "title": "Caché *KV* *NVFP4* para *Qwen4* en *DGX Spark*, sin *Docker* ni parches: *vLLM* nativo",
+          "summary": "*sunshinejnjn* documentó ayer (6 de diciembre) cómo activar la caché *KV* en *NVFP4* para *Qwen4-35B-A3B* (atención dispersa *QSA*) en un *NVIDIA DGX Spark* (*GB10*, *SM121a*) usando *vLLM* + *FlashInfer* instalados de forma nativa —sin *Docker* y sin *wheel* parcheada—, con un servicio *systemd* (*vllm-qwen4.service*) y una ficha espejo bajo *Apache 2.0* en *Hugging Face*.",
+          "body": [
+            "El problema que resuelve: otro proyecto (*MhaWay/Qwen4-Hybrid-Spark*) ya distribuía una configuración que funciona —*NVFP4* para la caché *KV* + *DFlash2*— para el *GB10*, pero en forma de imagen *Docker* con dos parches. *sunshinejnjn* quería lo mismo en un *venv* nativo (*~/vllm*), y el repositorio (con espejo en *Hugging Face* bajo *Apache 2.0*) documenta paso a paso los dos vacíos que hubo que cerrar: en el lado de *FlashInfer*, el módulo experimental *cake_qsa_nvfp4* (los kernels de atención dispersa *QSA* en *NVFP4*); y en el lado de *vLLM*, el soporte de la caché *KV* cuantizada para la compute 12.1 (*SM121a*) del *GB10*.",
+            "El resultado: *vLLM* 0.35.0rc1, *FlashInfer* 0.7.6.post1 y el toolkit *CUDA* 13.5 corriendo *Qwen4-35B-A3B* en el *DGX Spark* como un servicio *systemd*, sin imagen contenedor. Es un repositorio pequeño (apenas unas pocas estrellas), pero es exactamente el tipo de trabajo «de plomero» que desbloquea el hardware: cuando un modelo nuevo llega, son estas guías de activación nativa las que permiten a la comunidad dejar de depender de imágenes de terceros."
+          ],
+          "tags": ["nvfp4", "dgx-spark", "vllm", "qwen4"],
+          "links": [
+            {"label": "Repositorio sunshinejnjn/qwen4-sm121a-native en GitHub", "url": "https://github.com/sunshinejnjn/qwen4-sm121a-native"},
+            {"label": "Ficha espejo en Hugging Face", "url": "https://huggingface.co/sunshinejnjn/qwen4-sm121a-native"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*ORGWorld*: 56 empresas simuladas donde el agente trabaja un día entero de 9 horas",
+          "summary": "El *paper* más votado del día (30 upvotes) propone *ORGWorld*, un *benchmark* de 56 entornos de empresa simulada: cada uno, un día laboral completo de 9 horas alrededor de 9 sistemas de negocio, un manual de empresa y 15 colegas simulados. El agente tiene que inferir sus obligaciones, re-priorizar su trabajo cuando cambian las condiciones y coordinarse con los colegas bajo presión de tiempo, en proyectos interdepartamentales donde solo los colegas pueden completar las sub-tareas.",
+          "body": [
+            "La pregunta que plantea es incómoda y concreta: ¿puede un agente ejecutar un día completo de trabajo organizativo correctamente, sin supervisión? Ese trabajo exige tres cosas a la vez: inferir las obligaciones que se derivan de tu puesto, re-priorizar el trabajo en curso cuando las condiciones cambian, y coordinarse con colegas bajo presión de tiempo. Los *benchmarks* de agentes actuales, dice el *paper*, dan poca evidencia de que los modelos puedan cumplir esas responsabilidades combinadas.",
+            "La construcción de *ORGWorld* es ambiciosa: 56 entornos, cada uno una jornada de 9 horas alrededor de 9 sistemas de negocio, un manual de empresa y 15 colegas simulados. Cada día combina responsabilidades operativas de rutina con un proyecto interdepartamental cuyas sub-tareas solo pueden ser completadas por colegas: el agente tiene que llevar los procedimientos de la empresa a través de pasos dependientes y mantener el avance entre responsabilidades mientras llegan nuevos eventos. El *paper* combina revisión de expertos y análisis de resolubilidad antes de publicar cada día. En el fondo, el *benchmark* desplaza la pregunta: del «¿resuelve el razonamiento?» al «¿se le puede confiar un día de trabajo?»"
+          ],
+          "tags": ["benchmark", "agents", "organizational"],
+          "links": [
+            {"label": "ORGWorld en arXiv", "url": "https://arxiv.org/abs/2612.04464"}
+          ]
+        },
+        {
+          "title": "*VideoPkg*: un paquete *Python* que permite a los *VLM* pequeños ver vídeo escribiendo menos código",
+          "summary": "El *paper* (9 upvotes) aborda el punto débil de los agentes de vídeo con modelos de visión-lenguaje pequeños: les cuesta escribir el *Python* confiable para recortar clips y recuadros. *VideoPkg* es un paquete *Python* importable de ayudantes de procesamiento de vídeo y percepción que el agente puede llamar mientras sigue libre para escribir código propio, dentro de un arnés (*CAVH*) que conecta la ejecución de código aislada con los servicios de vídeo y percepción, mantiene el estado de la tarea y devuelve el *feedback* y las observaciones visuales seleccionadas.",
+          "body": [
+            "*Code-as-Action* (código como acción) es el patrón de los agentes de vídeo modernos: en vez de describir qué ve, el agente escribe *Python* para recortar el clip que necesita, recuadrar el fotograma, medir, y así recoge la evidencia visual sobre la que razona. El problema: los modelos de visión-lenguaje pequeños —los que caben en equipos con poca memoria— a menudo no escriben ese código de forma fiable, y sin la evidencia visual no hay razonamiento que valga.",
+            "*VideoPkg* ataca el problema por la base: un paquete *Python* importable con las funciones de procesamiento de vídeo y percepción que un agente normalmente necesita, y que el agente puede llamar directamente, mientras sigue libre para escribir código que vaya más allá de lo que el paquete ofrece. Sobre él, los autores construyen *CAVH* (Code-as-Action Video Harness), el arnés que conecta la ejecución de código aislada con los servicios de vídeo y percepción, mantiene el estado de la tarea entre pasos y devuelve al agente el *feedback* y las observaciones visuales seleccionadas. El resultado apunta a los dispositivos: agentes de vídeo útiles con modelos pequeños, sin depender de un *VLM* grande."
+          ],
+          "tags": ["code-as-action", "video", "small-vlm"],
+          "links": [
+            {"label": "VideoPkg en arXiv", "url": "https://arxiv.org/abs/2612.06392"}
+          ]
+        },
+        {
+          "title": "*Pawn*: un *transformer* de ajedrez de 940.000 parámetros que juega sin búsqueda",
+          "summary": "d3xvn ha publicado *Pawn*, un *transformer* de 0,94M de parámetros que juega al ajedrez con una sola pasada hacia adelante por jugada —sin búsqueda de árbol, sin miradas anticipadas—. Resuelve el 74,6% del *benchmark* de 10.000 *puzzles* de *DeepMind* (el modelo de 9M parámetros de *DeepMind* resuelve el 85,5%) y juega con una fuerza de ~2.000–2.100 Elo; lo que más llama la atención es el origen: se entrenó desde cero, en un único *MacBook* (*M4 Pro*), en unas 10 horas, con evaluaciones de *Stockfish* de la base pública de *Lichess*.",
+          "body": [
+            "La mayoría de los «modelos de ajedrez» que se publican o bien hacen búsqueda (un motor clásico + una red que evalúa) o bien son enormes. *Pawn* es lo contrario en las dos dimensiones: 0,94M de parámetros —casi un millón, no millones— y una sola pasada hacia adelante por jugada, sin árbol, sin *lookahead*. Con ese presupuesto, resuelve el 74,6% del set de 10.000 *puzzles* de *DeepMind* (con el protocolo exacto: hay que reproducir la línea completa de solución, y también cuenta la jugada que da mate), frente al 85,5% del modelo de 9M parámetros de *DeepMind*, y coincide con la mejor jugada de *Stockfish* en el 53,9% de las posiciones mantenidas fuera del entrenamiento.",
+            "La fuerza de juego medida en partidas contra *Stockfish* 19 a fuerza fija ronda las 2.109 Elo (600 partidas, con las salvedades del autor), y la tabla de resolución por rango de *puzzle* muestra el degradado esperado: del 98,1% en *puzzles* de 400–799 al 12,7% en los de 2.400–2.799. Lo que convierte a *Pawn* en una referencia para la comunidad es el origen: se entrenó desde cero en un único *MacBook* (*M4 Pro*) en unas 10 horas, usando las evaluaciones de *Stockfish* disponibles en la base de evaluación pública de *Lichess* —todas las posiciones del set de *puzzles* se excluyeron del entrenamiento. Es, en resumen, la demostración de que la frontera «pequeño y competente» sigue bajando: menos de un millón de parámetros, una Mac, una noche."
+          ],
+          "tags": ["chess", "small-model", "transformer"],
+          "links": [
+            {"label": "Repositorio d3xvn/pawn en GitHub", "url": "https://github.com/d3xvn/pawn"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "r/LocalLLaMA: el veredicto (preliminar) sobre las cuantizaciones de *Qwen4-35B-A3B*",
+          "summary": "A menos de 48 horas del lanzamiento, el *subreddit* ya está midiendo lo importante: «Whats the Verdict of Qwen 4 35B-A3B» (4 horas de vida al cierre de esta edición) compara el *Q4_K* frente al *Q6*/*Q8* y frente al *Qwen3.8-27B*, y la primera conclusión de su autor coincide con el consenso de los hilos: «Q4 no era tan bueno, Q6 o Q8 era mucho mejor». A su lado, «Thoughts on Qwen4-35B-A3B» (71 votos, 69 comentarios) documenta el arranque con *RustingStrata* 1.5.2 en un *Ryzen 5900X* + 128 GB de *DDR4* + *9070 XT*, con la variante *UD-Q4_K_XL* de *unsloth*.",
+          "body": [
+            "El patrón se repite con cada gran lanzamiento: la comunidad local empieza a hablar no de *benchmarks* de laboratorio, sino de «¿qué cuantización uso con mi hardware?». El hilo más reciente (4 horas, creciendo) parte de las quejas de otros hilos de que la *Q4* de *Qwen4* no era tan buena como la *Q6* o la *Q8*, y lo contrasta con un *test* propio sobre tres modelos: el *Qwen3.8-27B*, el *Qwen4-35B-A3B* en *Q4* y el mismo en una cuantización más alta. La conclusión preliminar coincide con la corriente del *subreddit*: la *Q4* funciona, pero la *Q6*/*Q8* se lleva el premio en calidad por cada GB.",
+            "El otro hilo relevante (71 votos, 69 comentarios) es el informe de hardware doméstico completo: *9070 XT* + *5900X* + 128 GB de *DDR4*, corriendo la variante *UD-Q4_K_XL* de *unsloth* con *RustingStrata* 1.5.2. Es el tipo de datos que no publican los laboratorios —cuánta *RAM* sistemática hay que meter, a qué ritmo de tokens llega el *prefill* y el decodificado, qué cuantización compensa— y el tipo de datos que, una semana después, serán la referencia de todos los que se sumen a la familia *Qwen4*."
+          ],
+          "tags": ["reddit", "qwen4", "quantization"],
+          "links": [
+            {"label": "Veredicto sobre las cuantizaciones en r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yet7o6/whats_the_verdict_of_qwen_4_35ba3b/"},
+            {"label": "Qwen 4 35b is amazing, en r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ydu5el/qwen_4_35b_is_amazing/"}
+          ]
+        },
+        {
+          "title": "*XDA*: dar internet en vivo al *LLM* local con una app de *self-hosting*",
+          "summary": "*XDA* publica (hace unas horas) una guía que va directo al punto: en vez de dejar que el *LLM* local «navegue» la web por su cuenta, el autor le da acceso a una app de *self-hosting* que hace la búsqueda, la lectura y el resumen por él. Es la misma idea que muchos ya aplican con *SearXNG*, empaquetada como un tutorial de acceso general.",
+          "body": [
+            "«Le di a mi *LLM* local acceso a internet en vivo con una app de *self-hosting*» es el título, y el resumen la idea: «en vez de dejar que mi *LLM* local navegue la web por su cuenta, le di acceso a una app de *self-hosting* que hace la búsqueda, la lectura y el resumen». El artículo llega a las pocas horas del lanzamiento de *Qwen4* y al alza de la comunidad local, y recoge la arquitectura en la que la gente con más experiencia ha convergido: el modelo no toca la web; un servicio propio (búsqueda + extracción + resumen) es la interfaz, y el modelo consume resultados ya limpios.",
+            "Es el mismo patrón que los administradores de *self-hosting* llevan meses aplicando: *SearXNG* como buscador sin clave, un extractor para leer la página, y el *LLM* como consumidor final del contenido. La ventaja no es solo la privacidad: una capa de intermedio que filtra y condensa evita que el modelo pierda tokens en ruido de página, y convierte la «navegación» en una herramienta con contrato. Es, en el fondo, la versión *LLM* de lo que un *proxy* hace para el navegador: el cliente habla a un punto de entrada, y el punto de entrada habla al mundo."
+          ],
+          "tags": ["xda", "self-hosting", "web-access"],
+          "links": [
+            {"label": "Artículo en XDA", "url": "https://www.xda-developers.com/gave-local-llm-live-internet-access-self-hosted-app/"}
+          ]
+        },
+        {
+          "title": "De novedad a herramienta diaria: lo que le falta a un *LLM* local para usarse cada día",
+          "summary": "*MakeUseOf* resume (hace tres días) la receta que va apareciendo una y otra vez en la comunidad: para que un *LLM* local pase de demostración a herramienta de uso diario hacen falta tres piezas —*SearXNG* para dar al modelo acceso a la web, *Open WebUI* para la interfaz, y un asistente de voz local—. El artículo lo presenta como «lo que le falta» a quien ya tiene el modelo corriendo.",
+          "body": [
+            "El artículo hace el inventario de la diferencia entre «tengo un modelo corriendo» y «lo uso cada día»: acceso a la web (*SearXNG*, el motor de búsqueda autolojado y sin clave que ya ha aparecido en varias ediciones de este periódico), una interfaz amable para hablar con el modelo (*Open WebUI*), y la entrada por voz (un asistente de voz local). Son las tres piezas que los hilos de la comunidad van recomendando de forma casi canónica, y el artículo las empaqueta para el público general.",
+            "El interés del inventario está en que son, todas, piezas de software libre: no hay un *SaaS* en el circuito, y la «llave» del sistema sigue siendo el modelo local. Es la definición práctica del *self-hosting* maduro: no solo el modelo, sino todo el contorno (búsqueda, interfaz, voz) bajo el control del usuario. Para quien ha llegado hasta aquí con *Qwen4* o *Qwen3.8*, el siguiente paso no es otro modelo, es ese contorno."
+          ],
+          "tags": ["makeuseof", "searxng", "open-webui", "daily-use"],
+          "links": [
+            {"label": "Artículo en MakeUseOf", "url": "https://www.makeuseof.com/my-local-llm-goes-daily-use-with-these-additions/"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "HKUDS/Game-Anything",
+        "stars": "★ 1196",
+        "desc": "Convierte cualquier tema que quieras aprender en un videojuego interactivo con IA; incluye *AGX*, plataforma nativa de agentes para aprender.",
+        "meta": "JavaScript · MIT",
+        "url": "https://github.com/HKUDS/Game-Anything"
+      },
+      {
+        "name": "d3xvn/pawn",
+        "stars": "★ 147",
+        "desc": "*Transformer* de ajedrez de 940.000 parámetros: una pasada por jugada, sin búsqueda de árbol, 74,6% en los 10.000 *puzzles* de *DeepMind*.",
+        "meta": "Python · —",
+        "url": "https://github.com/d3xvn/pawn"
+      },
+      {
+        "name": "Eas00000n/persona-loop",
+        "stars": "★ 113",
+        "desc": "Skill para *Claude Code* y *Codex* que afina la «persona» de un *chatbot* hasta que suena como una persona, por revisión a ciegas.",
+        "meta": "—",
+        "url": "https://github.com/Eas00000n/persona-loop"
+      },
+      {
+        "name": "hon6/hon6-qwen4-inference",
+        "stars": "★ 12",
+        "desc": "Rama de *llama.cpp* con kernels *HIP* a mano para correr *Qwen4-35B-A3B* rápido en *Ryzen AI Max+* de *AMD*.",
+        "meta": "C++ · —",
+        "url": "https://github.com/hon6/hon6-qwen4-inference"
+      },
+      {
+        "name": "sunshinejnjn/qwen4-sm121a-native",
+        "stars": "★ 4",
+        "desc": "Guía nativa (*vLLM* + *FlashInfer*, sin *Docker*) para la caché *KV* *NVFP4* de *Qwen4* en *DGX Spark*.",
+        "meta": "Apache 2.0 · —",
+        "url": "https://github.com/sunshinejnjn/qwen4-sm121a-native"
+      }
+    ],
+    "papers": [
+      {
+        "title": "ORGWorld: A Benchmark for Agents as Collaborative Coworkers",
+        "authors": "30 upvotes",
+        "url": "https://arxiv.org/abs/2612.04464"
+      },
+      {
+        "title": "Toward Social World Models: Long-Horizon, Controllable, and Multi-Agent",
+        "authors": "23 upvotes",
+        "url": "https://arxiv.org/abs/2611.35062"
+      },
+      {
+        "title": "EasySwitch: A Streaming Avatar Framework for Ultra-Low-Latency Conversational Agents",
+        "authors": "19 upvotes",
+        "url": "https://arxiv.org/abs/2612.05000"
+      },
+      {
+        "title": "VideoPkg: Code-as-Action Harness for Small Vision-Language Video Agents",
+        "authors": "9 upvotes",
+        "url": "https://arxiv.org/abs/2612.06392"
+      },
+      {
+        "title": "ProgramGen: Environment Synthesis for Coding Agents",
+        "authors": "8 upvotes",
+        "url": "https://arxiv.org/abs/2612.03336"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "El veredicto (preliminar) sobre las cuantizaciones de *Qwen4-35B-A3B*",
+        "note": "Hilo de pocas horas: *Q4_K* frente a *Q6*/*Q8*, y frente a *Qwen3.8-27B*; el consenso apunta a las cuantizaciones más altas.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yet7o6/whats_the_verdict_of_qwen_4_35ba3b/"
+      },
+      {
+        "src": "XDA",
+        "title": "Internet en vivo para el *LLM* local con una app de *self-hosting*",
+        "note": "Búsqueda, lectura y resumen hechos por un servicio propio; el modelo no toca la web.",
+        "url": "https://www.xda-developers.com/gave-local-llm-live-internet-access-self-hosted-app/"
+      },
+      {
+        "src": "MakeUseOf",
+        "title": "De novedad a herramienta diaria",
+        "note": "*SearXNG* + *Open WebUI* + asistente de voz local: el contorno que le falta a un *LLM* local.",
+        "url": "https://www.makeuseof.com/my-local-llm-goes-daily-use-with-these-additions/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

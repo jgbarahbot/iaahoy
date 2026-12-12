@@ -1,0 +1,529 @@
+{
+  "date": "30 de noviembre de 2026",
+  "weekday_long": "lunes",
+  "edition": "Edición nº 55",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*LTX-2.5* sobre *Trainium3*: video y sonido en 23 segundos, sin una GPU",
+    "summary": "*Lightricks* ha convertido *LTX-2.5*, un *transformer* de difusión (DiT, de «diffusion transformer») de 22.000 millones de parámetros con pesos abiertos, en el modelo más seguido de *Hugging Face*: 14.000 me gusta y 3 millones de descargas. El modelo genera vídeo y sonido sincronizado a la vez, y esta semana ha aterrizado en *Trainium3*, el chip de IA de tercera generación de *AWS*: *Hugging Face* ha demostrado un clip de 10 segundos con sonido, a 2048×1024, generado en 22–23 segundos usando apenas la mitad del chip (16 núcleos). Según *Tech Planet*, fueron cinco días de optimización para pasar de los 5 minutos 20 segundos iniciales a esos 23 segundos. La demostración se pilota con un *storyboard* en JSON —una secuencia de planos con prompts, fotogramas de inicio y fin, y subtítulos—, y el blog la ilustra con un cortometraje de un sello que se despierta cuando una ola lo empapa.",
+    "body": [
+      "La familia *LTX* ha sido de las pocas capaces de generar vídeo y audio sincronizado desde un solo modelo, y *LTX-2.5*, su miembro de 22.000 millones de parámetros, es ya el modelo más en tendencia de *Hugging Face*, con 14.000 me gusta y 3 millones de descargas. Los pesos están publicados abiertamente por *Lightricks*, y la comunidad ya los ha corrido en ordenadores de trabajo y en portátiles (la sección de comunidad de esta edición recoge los primeros informes). Lo que faltaba —una inferencia barata y reproducible en la nube— es exactamente lo que aporta la demostración de hoy.",
+      "El blog de *Hugging Face* del 27 de noviembre muestra *LTX-2.5* corriendo en *Trainium3*, el chip de IA de tercera generación de *AWS*: un clip de 10 segundos con sonido a 2048×1024, generado en 22–23 segundos después de cargar el modelo, y usando solo la mitad del chip, es decir, 16 núcleos. *Tech Planet* cuenta el camino: cinco días de optimización para pasar de un primer tiempo de 5 minutos 20 segundos a 23 segundos. A título de referencia, el servicio online propio de *Lightricks* produce un clip de 10 segundos a 1080p en 23,7 segundos, y en 6,8 segundos sobre cuatro GPU *B200*. El mensaje no es la velocidad bruta —ahí las *B200* siguen dominando—, sino el ecosistema: generación de vídeo corriendo sobre un chip que no es de *NVIDIA*, en una instancia estándar y con una API estándar.",
+      "Lo más interesante es la entrada: el modelo consume un *storyboard* en JSON, una lista de planos en los que cada uno lleva un nombre, un prompt y una semilla. El plano 1 se ejecuta desde su fotograma inicial, y los siguientes usan *from* para arrancar desde el último fotograma del plano anterior, de modo que la secuencia no salta; *to* permite terminar un plano en el primer fotograma de otro, para transiciones limpias; *trim* recorta el clip; y *captions* añade la pista de audio. En el demo del blog, esta maquinaria produce un cortometraje de un sello: un sueño, una siesta, un iceberg que gira y una ola que empapa al sello, y el despertar final.",
+      "La demostración importa más por lo que abre que por sus números: si un modelo de vídeo de 22.000 millones de parámetros puede correr en una instancia *Trainium* de tercera generación, el coste de generar vídeo en la nube dejará de depender de un único fabricante de chips, y *Hugging Face* se consolida como laboratorio de pruebas donde los nuevos aceleradores demuestrarse con modelos frontera. Para los que se autoalojan, el informe del *M5 Pro* de 48 GB de la sección de comunidad es el complemento local: 22.000 millones de parámetros, pero en un portátil."
+    ],
+    "tags": [
+      "ltx-2-5",
+      "trainium3",
+      "video",
+      "audio",
+      "aws",
+      "difusion",
+      "pesos-abiertos"
+    ],
+    "links": [
+      {
+        "label": "*Hugging Face* — tarjeta de *LTX-2.5*",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5"
+      },
+      {
+        "label": "Blog de *Hugging Face*: el demo en *Trainium3*",
+        "url": "https://huggingface.co/blog/video-trainium3"
+      },
+      {
+        "label": "GitHub — *Lightricks/LTX-2*",
+        "url": "https://github.com/Lightricks/LTX-2"
+      },
+      {
+        "label": "Tech Planet: de 5 min 20 s a 23 segundos",
+        "url": "https://techplanet.es/trainium3-ltx-2-5-video-sonido-22-segundos/"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-11-30.jpg",
+      "alt": "Un sello tumbado sobre un bloque de hielo flotante en un mar azul frío, con una ola que rompe desde la izquierda; luz difusa de un cielo nublado",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el sello del cortometraje del demo, cuando la ola empapa su bloque de hielo"
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*ERNIE 5.5 Flash Preview*: *Baidu* libera un modelo de expertos (MoE) de 280B con 1M de contexto, bajo *Apache 2.0*",
+          "summary": "*Baidu* ha publicado el primer modelo post-entrenado basado en *ERNIE 5.5 Flash Base*: un modelo de expertos mezclados (MoE, de «mixture of experts») de 280.000 millones de parámetros totales, 14.000 millones activos por token, 1M de contexto, y licencia *Apache 2.0*, fuerte en código, modelado 3D y trabajo de conocimiento. Es un checkpoint de vista previa intermedio —*Baidu* sigue haciendo post-entrenamiento y siguiendo el feedback de los usuarios—, pero los pesos ya son públicos en *Hugging Face*, con 474 me gusta.",
+          "body": [
+            "La tarjeta de *Hugging Face* describe un modelo de expertos de 280.000 millones de parámetros totales, con 14.000 millones activados por token, contexto de 1M de tokens —extendido desde 128K en el entrenamiento intermedio—, bilingüe en inglés y chino, y licencia *Apache 2.0*. Se presenta como «un modelo de alto rendimiento, rápido y eficiente para trabajo agéntico y de conocimiento», con especial fortaleza en codificación —desde arreglar repositorios reales hasta desarrollar desde cero— y en modelado 3D, incluido el trabajo con *Unreal Engine*.",
+            "El nombre no es casual: es la *Preview* de la variante *Flash* de *ERNIE 5.5*, es decir, un checkpoint intermedio del post-entrenamiento. *Baidu* dice explícitamente que sigue entrenando y que cerrará la versión final siguiendo el feedback de la comunidad. Lo que ha aterrizado ya son los pesos completos —no solo una API—, y las primeras descargas y comparaciones comienzan a circular en la comunidad."
+          ],
+          "tags": [
+            "ernie",
+            "baidu",
+            "moe",
+            "apache-2-0",
+            "agentes"
+          ],
+          "links": [
+            {
+              "label": "*Hugging Face* — *baidu/ERNIE-5.5-Flash-Preview*",
+              "url": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview"
+            },
+            {
+              "label": "Blog de *ERNIE*: anuncio oficial",
+              "url": "https://ernie.baidu.com/release/ernie-5-5-flash-preview/"
+            }
+          ]
+        },
+        {
+          "title": "*Nemotron-Labs-Image 30B-A3B*: la imagen como artefacto editable, «píxeles como código»",
+          "summary": "*NVIDIA* ha publicado *Nemotron-Labs-VisualCreation*: un modelo *text-to-image* MoE de 30B (3B activos) que trabaja dentro de un framework agéntico para producir no solo imágenes, sino artefactos visuales editables —páginas web, presentaciones, documentos, gráficos, figuras científicas. Los pesos están públicos bajo la licencia *One-Way* de *NVIDIA* (no comercial), y hay un paper que los acompaña.",
+          "body": [
+            "La idea de «Pixel as Code» es el hilo conductor de este trabajo: el objetivo no es rasterizar una descripción, sino generar un artefacto visual que el usuario pueda editar. Para ello, el modelo opera dentro de un framework agéntico que orquesta la producción de imágenes y artefactos editables (páginas web, presentaciones, documentos, gráficos, figuras). En las demos del blog, el flujo va de una petición a un artefacto visual coherente, no a una imagen suelta.",
+            "En arquitectura, un MoE de 30.000 millones de parámetros totales y 3.000 millones activos por token, encajado en la familia *Nemotron*. La tarjeta de *Hugging Face* publica los pesos bajo la licencia *One-Way* de *NVIDIA* —no comercial— y enlaza al paper (arXiv 2610.38095) y a una galería interactiva. Quien quiera correr su propio *text-to-image* con pesos abiertos tiene aquí un nuevo punto de referencia para comparar."
+          ],
+          "tags": [
+            "nvidia",
+            "nemotron",
+            "text-to-image",
+            "moe"
+          ],
+          "links": [
+            {
+              "label": "*Hugging Face* — *nvidia/Nemotron-Labs-Image-30B-A3B*",
+              "url": "https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B"
+            },
+            {
+              "label": "arXiv — el paper",
+              "url": "https://arxiv.org/abs/2610.38095"
+            }
+          ]
+        },
+        {
+          "title": "El ecosistema *GGUF* no duerme: *unsloth*, *ISTA* y *mistral-community* sacan cuantizados",
+          "summary": "Tres de los modelos *GGUF* con más descargas de la semana: *Inkling-2-Mini-GGUF* de *unsloth* (3,9M de descargas, el 10B que aterrizó ayer), *GS-Qwen-3-4B-RCO* del grupo de investigación *ISTA-DASLab* (2,6M) y *Qwen3.5-397B-A17B-GGUF* de *mistral-community* (1,5M). El formato *GGUF* sigue siendo el de facto para la ejecución local.",
+          "body": [
+            "Tres de los modelos con más descargas de la semana en *Hugging Face* son cuantizaciones *GGUF*: *unsloth/Inkling-2-Mini-GGUF* (3,9M de descargas), la versión cuantizada del *Inkling 2 Mini* de 10B que llegó ayer; *ISTA-DASLab/GS-Qwen-3-4B-RCO* (2,6M), un *Qwen 3* de 4B con la cuantización *RCO* de ese grupo de investigación; y *mistral-community/Qwen3.5-397B-A17B-GGUF* (1,5M), un MoE de 397.000 millones —17.000 millones activos— para quien tiene hardware serio."
+          ],
+          "tags": [
+            "gguf",
+            "cuantizacion",
+            "inkling",
+            "qwen3-5"
+          ],
+          "links": [
+            {
+              "label": "*unsloth/Inkling-2-Mini-GGUF*",
+              "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+            },
+            {
+              "label": "*ISTA-DASLab/GS-Qwen-3-4B-RCO*",
+              "url": "https://huggingface.co/ISTA-DASLab/GS-Qwen-3-4B-RCO"
+            },
+            {
+              "label": "*mistral-community/Qwen3.5-397B-A17B-GGUF*",
+              "url": "https://huggingface.co/mistral-community/Qwen3.5-397B-A17B-GGUF"
+            }
+          ]
+        },
+        {
+          "title": "Apple publica *DepthPro2*: estimación de profundidad con un *vision transformer*",
+          "summary": "Apple ha publicado *DepthPro2* en *Hugging Face*, con 1.432 me gusta y un paper (arXiv 2611.26603): un *vision transformer* para la estimación de profundidad, sucesor del anterior *DepthPro* del laboratorio.",
+          "body": [
+            "La tarjeta describe *DepthPro2* como «un *vision transformer* para la estimación de profundidad», publicado bajo *apple/DepthPro2* en *Hugging Face*. Es la sucesora del anterior *DepthPro*, y ya acumula más de 1.400 me gusta en la plataforma. El paper (arXiv 2611.26603) documenta el método; para la comunidad, es una pieza más de visión por ordenador que ya se puede correr en local."
+          ],
+          "tags": [
+            "apple",
+            "depthpro2",
+            "vision-transformer",
+            "profundidad"
+          ],
+          "links": [
+            {
+              "label": "*Hugging Face* — *apple/DepthPro2*",
+              "url": "https://huggingface.co/apple/DepthPro2"
+            },
+            {
+              "label": "arXiv — el paper",
+              "url": "https://arxiv.org/abs/2611.26603"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "Allen Institute: dónde tratan los científicos la línea con los agentes de IA",
+          "summary": "Ai2 (Allen Institute for AI) ha sondeado a 630 científicos de 36 países y entrevistado en profundidad a 17 para cartografiar el límite de confianza con los agentes en el laboratorio. El resultado son cinco dimensiones —validación, privacidad, objetividad, responsabilidad, transparencia— y una división clara a la hora de imaginar el futuro de la ciencia: hay quien ve en el agente un aliado definitivo y quien ve una amenaza existencial.",
+          "body": [
+            "El estudio, publicado en el blog del instituto y retransmitido en el blog de *Hugging Face* (con un paper propio en arXiv), se centra en lo que los científicos están dispuestos a delegar a los agentes de IA, y hasta dónde. La encuesta cubrió a 630 científicos de 36 países, y las 17 entrevistas en profundidad atravesaron ciencias naturales, aplicadas y sociales. De todo ello se desprende que los agentes pueden ya ocuparse del trabajo tedioso —buscar papers, correr experimentos, escribir código—, pero que las personas se quedan con tres decisiones: qué delegar, cómo opera el agente y cómo se evalúa lo que produce.",
+            "Las cinco dimensiones del mapa de confianza son: la validación (comprobar siempre la respuesta contra el paper original), la privacidad, la objetividad —la preocupación de que el agente encuentre lo que buscaba, el sesgo hacia la hipótesis favorita en la recuperación de información—, la responsabilidad (qué significa publicar un resultado producido por un agente) y la transparencia. Y sobre el futuro de la ciencia hay una fractura: unos ven el agente como un aliado definitivo de la disciplina, otros como una amenaza existencial. Ambos bandos, sin embargo, coinciden en el mismo punto de la línea: la validación, el resultado siempre lo firma el científico."
+          ],
+          "tags": [
+            "ai2",
+            "agentes",
+            "ciencia",
+            "evalucion"
+          ],
+          "links": [
+            {
+              "label": "Blog de *Hugging Face* (Allen Institute)",
+              "url": "https://huggingface.co/blog/allenai/where-scientists-draw-the-line-on-ai-agents"
+            },
+            {
+              "label": "Blog de *Ai2*",
+              "url": "https://allenai.org/blog/where-scientists-draw-the-line-on-ai-agents"
+            },
+            {
+              "label": "arXiv — el paper",
+              "url": "https://arxiv.org/abs/2611.23027"
+            }
+          ]
+        },
+        {
+          "title": "*Hugging Face*: cómo construir y mantener una evaluación de agentes",
+          "summary": "El 23 de noviembre, *Hugging Face* ha publicado una guía (76 votos en la plataforma) sobre cómo diseñar y mantener una suite de evaluación de agentes: una disciplina en formación, porque la no determinismo, las trayectorias largas, las herramientas y los entornos hacen la evaluación de agentes mucho más difícil que la de un modelo clásico.",
+          "body": [
+            "La guía (76 votos en *Hugging Face*) ataca el problema que se está convirtiendo en disciplina: cómo construir una evaluación de agentes que no se pudra a medida que el agente evoluciona. El tema es continuación natural de la nota anterior: si los científicos están definiendo sus propias líneas de confianza con los agentes, la ingeniería de la evaluación es la infraestructura que hace verificables esas líneas. El artículo se dirige a los equipos que construyen arneses de agentes y quieren una suite que siga midiendo lo que creen estar midiendo."
+          ],
+          "tags": [
+            "hugging-face",
+            "evaluacion",
+            "agentes"
+          ],
+          "links": [
+            {
+              "label": "Blog de *Hugging Face*: agentic evals",
+              "url": "https://huggingface.co/blog/evals/agentic-evals"
+            }
+          ]
+        },
+        {
+          "title": "28 agentes inversores: una simulación pre-registrada de LLMs en el mercado",
+          "summary": "El repositorio *jimjimxxx/llm-agent-market-sim* lleva 28 agentes inversores —cada uno un LLM pequeño— a un mercado simulado, con el análisis pre-registrado de los resultados. Lo más destacado: el «efecto de disposición inverso» —los agentes venden sistemáticamente demasiado pronto las posiciones ganadoras, justo al revés del sesgo clásico del inversor humano.",
+          "body": [
+            "El repositorio en GitHub describe el experimento: 28 agentes de inversores, cada uno pilotado por un LLM pequeño, comerciando en un mercado simulado, con el análisis pre-registrado de antemano para evitar recolectar solo los resultados que favorecen. El hallazgo que destaca es el «efecto de disposición inverso»: donde el inversor humano clásico se queda demasiado tiempo con las pérdidas y vende pronto las ganancias, los agentes venden sistemáticamente demasiado rápido las posiciones ganadoras. Un paso pequeño pero interesante hacia el uso de los agentes como sujetos de estudio de los mercados."
+          ],
+          "tags": [
+            "simulacion",
+            "agentes",
+            "llm",
+            "finanzas"
+          ],
+          "links": [
+            {
+              "label": "GitHub — *jimjimxxx/llm-agent-market-sim*",
+              "url": "https://github.com/jimjimxxx/llm-agent-market-sim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*llama.cpp* publica un tablero de benchmarks para *AMD*: *Ryzen* y *Radeon* al mismo nivel",
+          "summary": "El blog de *ggml-org* (26 de noviembre) publica un tablero de rendimiento de *llama.cpp* en *AMD*: *Ryzen 8060S* + *Radeon AI Pro R9700S* (*gfx1151*/*gfx1201*), dos pruebas (*PP512* de procesado de entrada, *TG128* de generación), con pestañas por cuantización, compilación y contexto. Los datos son públicos, se actualizan semanalmente con un workflow de *GitHub Actions*, y la comunidad ya pide la *RX 7900 XTX* (*gfx1100*).",
+          "body": [
+            "El rendimiento de la inferencia local cambia con el modelo, el hardware y la configuración; este tablero intenta hacer ese cambio visible en el lado *AMD*. El blog de *ggml-org*, la organización detrás de *llama.cpp*, publica un tablero con el rendimiento de *Ryzen 8060S* + *Radeon AI Pro R9700S* (*gfx1151* y *gfx1201*): dos pruebas estándar, *PP512* (procesar 512 tokens de entrada) y *TG128* (generar 128 tokens), con pestañas por cuantización, compilación y contexto. Un *llama-install.sh* deja un *llama.cpp* pre-compilado en segundos.",
+            "Los datos están publicados en *Hugging Face* y se actualizan cada semana por un workflow de *GitHub Actions*. El primer comentario de la comunidad pide ya una pestaña para la *RX 7900 XTX* (*gfx1100*), la tarjeta más popular entre los que se autoalojan en *AMD*. Para el campo *Ryzen*/*Radeon* es la primera referencia pública mantenida de rendimiento de *llama.cpp*, con datos que cualquiera puede reproducir."
+          ],
+          "tags": [
+            "llamacpp",
+            "amd",
+            "rocm",
+            "benchmark"
+          ],
+          "links": [
+            {
+              "label": "Blog de *Hugging Face* (*ggml-org*)",
+              "url": "https://huggingface.co/blog/ggml-org/llama-cpp-amd-bench"
+            },
+            {
+              "label": "GitHub — *ggml-org/llama.cpp*",
+              "url": "https://github.com/ggml-org/llama.cpp"
+            }
+          ]
+        },
+        {
+          "title": "*TrnRT*: el motor de inferencia de LLMs abierto para *Trainium*",
+          "summary": "El equipo de *RunanywhereAI* ha publicado *TrnRT*, un motor de inferencia de LLMs en código abierto para *AWS Trainium*, que acelera *GLM-5.3-Flash* con kernels *NKI* propios y un servidor compatible con la API de *OpenAI*. Otra pieza del ecosistema que empieza a crecer alrededor del chip de *AWS*.",
+          "body": [
+            "El repositorio describe *TrnRT* como «un motor de inferencia abierto para *AWS Trainium*» —el mismo chip de tercera generación sobre el que *LTX-2.5* se corrió hoy en la portada. El motor acelera *GLM-5.3-Flash* con kernels *NKI* (el lenguaje de kernels del chip) y sirve el modelo a través de una API compatible con *OpenAI*. Juntos con la demostración de *LTX-2.5*, redondean la imagen de un ecosistema *Trainium* que empieza a tener software propio tanto para vídeo como para texto."
+          ],
+          "tags": [
+            "trainium",
+            "aws",
+            "inferencia",
+            "nki"
+          ],
+          "links": [
+            {
+              "label": "GitHub — *RunanywhereAI/trnrt*",
+              "url": "https://github.com/RunanywhereAI/trnrt"
+            },
+            {
+              "label": "AI-TLDR: ficha de *TrnRT*",
+              "url": "https://ai-tldr.dev/tools/trnrt/"
+            }
+          ]
+        },
+        {
+          "title": "*Nemotron 3.5 Parse*: datos abiertos, *RLVR* y decodificación especulativa para leer PDFs",
+          "summary": "El blog de *NVIDIA* (25 de noviembre) detalla lo que han construido sobre *Nemotron 3.5 Parse*: tres datasets abiertos (9,98M de gráficos sintéticos, 1M de tablas, 7,9M de *OCR* multilingüe), *SFT* + *GRPO* (refuerzo con recompensa verificable, *RLVR*), un 77 % menos de salidas repetidas, +5,18 de puntuación general, e inferencia rápida gracias a *NaViT*, un adaptador visual, *GQA-8* y *DFlash2*.",
+          "body": [
+            "El blog es un repaso del post-entrenamiento del modelo *Parse*, que convierte PDFs en salidas estructuradas y utilizables: la base son tres datasets abiertos —9,98M de gráficos sintéticos, 1M de tablas, 7,9M de documentos *OCR* multilingües. Sobre el ajuste fino supervisado (SFT) de base se aplica *GRPO*, refuerzo con recompensa verificable (*RLVR*), que reduce las salidas en bucle un 77 % y mejora la puntuación general en 5,18 puntos.",
+            "El lado de inferencia está igualmente documentado: *NaViT* (patchs de resolución variable), un adaptador visual, *GQA-8* (atención *grouped query* con 8 cabezas por grupo) y *DFlash2* (decodificación especulativa) se combinan para agilizar la inferencia. Todo queda descrito en el blog, y los pesos y los datasets están en *Hugging Face*. Sirve de referencia para quien trabaje la comprensión de *PDFs* con modelos abiertos."
+          ],
+          "tags": [
+            "nvidia",
+            "nemotron",
+            "parse",
+            "rlvr",
+            "open-data"
+          ],
+          "links": [
+            {
+              "label": "Blog de *NVIDIA* en *Hugging Face*",
+              "url": "https://huggingface.co/blog/nvidia/building-on-nemotron-35-parse-open-data-fine-tunin"
+            },
+            {
+              "label": "*Hugging Face* — *nvidia/Nemotron-3.5-Parse*",
+              "url": "https://huggingface.co/nvidia/Nemotron-3.5-Parse"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*LightDecision-1*: un modelo de decisión «sistema 1» multimodal con vocabulario abierto",
+          "summary": "(33 votos en *Hugging Face*) *LightDecision-1* es una familia de modelos de 4B y 27B para decisión «sistema 1» multimodal: en un solo paso de adelante producen una distribución de probabilidad sobre un conjunto variable de opciones en lenguaje natural, que pueden describir acciones o respuestas. El diseño es equivariante a la permutación: reordenar las opciones no cambia la probabilidad asignada a cada una.",
+          "body": [
+            "Un agente visual actúa sobre lo que ve y necesita observar en cada paso para tomar decisiones rápidas y ancladas en la escena, dice el paper. El problema de los modelos de decisión «sistema 1» previos: la reutilización de tokens de vocabulario puede dañar las representaciones visuales-semánticas, las interacciones entre opciones no se capturan con sensibilidad al orden, y escalan mal a conjuntos grandes de opciones.",
+            "*LightDecision-1* (4B y 27B, de vocabulario abierto, multimodal) codifica cada opción en una rama separada que comparte el mismo estado multimodal y la misma consulta, y una cabeza de atención equivariante a la permutación compara las opciones de forma conjunta, de modo que reordenarlas preserva la probabilidad asignada a cada una. El resultado: un solo paso de adelante sobre un conjunto variable de opciones en lenguaje natural, que pueden describir acciones o respuestas."
+          ],
+          "tags": [
+            "lightdecision",
+            "decision-making",
+            "multimodal",
+            "sistema-1"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2611.37375",
+              "url": "https://arxiv.org/abs/2611.37375"
+            }
+          ]
+        },
+        {
+          "title": "*MemoRenderer*: un renderer de mundos generativo con memoria visual alineada a la geometría",
+          "summary": "(13 votos) *MemoRenderer* es un renderer de mundos generativo, pilotado por código, con memoria visual alineada a la geometría: los mapas de normales e instancias que aporta el motor constriñen la estructura de la escena, y los mapas de coordenadas del mundo (WCM) y canónicos por instancia (CCM) establecen correspondencias de superficie entre puntos de vista; la recuperación guiada por código elige parches históricos como contexto, con un banco de memoria persistente que deduplica por instancia.",
+          "body": [
+            "Los mundos pilotados por código usan agentes y motores de programación para controlar la evolución del mundo, mientras los modelos de vídeo sintetizan la apariencia, pero el estado persistente del mundo solo no garantiza una apariencia consistente más allá del contexto reciente del renderer en streaming, argumenta el paper.",
+            "*MemoRenderer* añade memoria visual alineada a la geometría: los mapas de normales y de instancias que aporta el motor constriñen la estructura de la escena, y los mapas de coordenadas del mundo (WCM, de «world coordinate maps») y los mapas de coordenadas canónicas por instancia (CCM, de «canonical coordinate maps») establecen las correspondencias de superficie entre puntos de vista y movimiento de objetos. La recuperación es guiada por código: las correspondencias seleccionan los parches históricos que sirven como contexto de memoria, y logran una mejor consistencia de apariencia que las memorias aprendibles bajo el mismo condicionamiento. Para no tener que buscar en un histórico que crece sin fin, un banco de memoria persistente basado en instancias deduplica las observaciones previas."
+          ],
+          "tags": [
+            "memorenderer",
+            "world-models",
+            "memoria",
+            "generativo"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2611.37359",
+              "url": "https://arxiv.org/abs/2611.37359"
+            }
+          ]
+        },
+        {
+          "title": "*ALV*: la inteligencia de todo el cuerpo, construida desde el cuerpo hacia arriba",
+          "summary": "(12 votos) *ALV* es un framework progresivo para humanoides que aprende en el orden *Acción* → *Lenguaje* → *Visión*: primero un espacio de movimientos anclado en la ejecución (movimiento verificado por un tracker), luego una política de flujo condicionada por lenguaje, y por último el condicionamiento visual con post-entrenamiento sobre datos teleoperados.",
+          "body": [
+            "Los modelos de visión-lenguaje-acción (VLA, de «vision-language-action») y de mundo-acción han avanzado la manipulación robótica aprendiendo de demostraciones a gran escala, pero extender esa receta a humanoides es difícil: las demostraciones de cuerpo completo son escasas, y un movimiento imperfecto puede comprometer el equilibrio, argumenta el paper. La contrapropuesta: la inteligencia de todo el cuerpo debería construirse desde el cuerpo hacia arriba, estableciendo capacidades motoras fiables antes de introducir lenguaje y visión.",
+            "*ALV* aprende en ese orden: primero, un espacio de acción anclado en la ejecución, construido a partir de movimiento verificado por un tracker; después, una política de flujo condicionada por lenguaje que genera y recondiciona continuamente el movimiento de todo el cuerpo a partir de instrucciones y propiocepción, lo que permite un control interactivo cuando la intención cambia; y por último, el condicionamiento visual, con post-entrenamiento del backbone generativo sobre datos teleoperados."
+          ],
+          "tags": [
+            "alv",
+            "humanoids",
+            "vla",
+            "robotica"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2611.37854",
+              "url": "https://arxiv.org/abs/2611.37854"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*LTX-2.5* en un *M5 Pro* de 48 GB: el vídeo de 22B, en local",
+          "summary": "La comunidad de *r/LocalLLaMA* ya ha conseguido correr *LTX-2.5* —el modelo de vídeo y sonido de 22.000 millones de parámetros de la portada— en local, sobre un *MacBook* *M5 Pro* de 48 GB: el complemento local de la demostración en *Trainium3*.",
+          "body": [
+            "El hilo de *r/LocalLLaMA* cuenta cómo *LTX-2.5* corre en un *MacBook* *M5 Pro* de 48 GB: el modelo de vídeo con audio sincronizado de 22.000 millones de parámetros, sin GPU, en un portátil. Es el complemento local de la demostración en *Trainium3* de la portada: el mismo modelo, dos entornos de ejecución —una instancia de *AWS* y un portátil de trabajo—. Para quien se autoaloja, es la confirmación de que la nueva generación de modelos de vídeo va a caber también en el hardware que ya tiene, y no solo en la nube."
+          ],
+          "tags": [
+            "ltx-2-5",
+            "m5-pro",
+            "local",
+            "macbook"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — el hilo",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x9p6cp/ltx_25_running_locally_on_a_48gb_m5_pro_macbook/"
+            }
+          ]
+        },
+        {
+          "title": "*Qwen3.5-122B-A10B* en *ROCmFP4* con *iMatrix*: cuantización *FP4* para *AMD*",
+          "summary": "Un hilo de *r/LocalLLaMA* discute la cuantización del *Qwen3.5-122B-A10B* a *ROCmFP4* con el método *iMatrix*: el MoE de 122.000 millones (10B activos) en el formato de 4 bits de la pila de *AMD*, para caber en menos memoria.",
+          "body": [
+            "El hilo de *r/LocalLLaMA* discute la cuantización del *Qwen3.5-122B-A10B* a *ROCmFP4*, con el método de cuantización *iMatrix*: el MoE de 122.000 millones —10.000 millones activos por token— en el formato de 4 bits por peso de la pila *ROCm* de *AMD*. Menos bits por peso significa el mismo modelo en menos memoria, el argumento que ya llevó al *FP8* de las pilas *NVIDIA* a ser el formato de referencia para los modelos grandes; en el campo *AMD*, el *FP4* va camino de ser su equivalente."
+          ],
+          "tags": [
+            "qwen3-5",
+            "rocm",
+            "fp4",
+            "amd",
+            "cuantizacion"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — el hilo",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1uxqgke/qwen35_122b_a10b_rocmfp4_imatrix_quantization/"
+            }
+          ]
+        },
+        {
+          "title": "Noticias *self-hosted* con LLM en local: el hilo de *NewsGator* vuelve a lo alto de la comunidad",
+          "summary": "El hilo de *r/LocalLLM* sobre *NewsGator*, un agregador de noticias *self-hosted* que resume tus feeds *RSS* con un LLM en local, vuelve a estar en lo alto de la comunidad esta semana; la misma idea la lleva *cruxwire*, otro agregador pilotado por LLMs locales.",
+          "body": [
+            "El hilo de *NewsGator* —un agregador de noticias *self-hosted* que consume tus feeds *RSS* y los resume con un LLM en local, sin que el contenido salga de tu máquina— vuelve a estar en lo alto de la comunidad esta semana. La idea no es nueva: *cruxwire* hace lo mismo con LLMs locales, y varios proyectos similares la repiten. Es, eso sí, uno de los usos que mejor encajan en la pila local de quien se autoaloja: tus feeds, tu modelo, y nadie lee tus noticias. En una semana en la que esta propia edición es un periódico automatizado, el tema resulta especialmente actual."
+          ],
+          "tags": [
+            "newsgator",
+            "rss",
+            "self-hosting",
+            "llm-local"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLM — el hilo",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1w0tp5s/newsgator_a_selfhosted_news_aggregator_that/"
+            },
+            {
+              "label": "GitHub — *philoking/cruxwire*",
+              "url": "https://github.com/philoking/cruxwire"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "CharlesHoskinson/selune",
+        "stars": "★ 9",
+        "desc": "Plataforma de programación agéntica para el release *MoonBit* 1.0 RC1",
+        "meta": "moonbit · mit",
+        "url": "https://github.com/CharlesHoskinson/selune"
+      },
+      {
+        "name": "zayeralam/rewind-ai",
+        "stars": "★ 4",
+        "desc": "Depurador de viaje en el tiempo y *runtime* de guardarraíles de sub-milisegundo para agentes de IA (en *Rust*)",
+        "meta": "rust",
+        "url": "https://github.com/zayeralam/rewind-ai"
+      },
+      {
+        "name": "ChiefGyk3D/fml-local-models",
+        "stars": "★ 2",
+        "desc": "Fit, Measure, Leak: pruebas de cabida, contexto, capacidad y seguridad para LLMs locales, con puntuación del código",
+        "meta": "python",
+        "url": "https://github.com/ChiefGyk3D/fml-local-models"
+      },
+      {
+        "name": "indraqubit/reaper-llm-dna",
+        "stars": "★ 2",
+        "desc": "Blueprint para que agentes LLM lean y editen sesiones de *REAPER* (el *DAW*) con seguridad, vía *MCP*",
+        "meta": "python",
+        "url": "https://github.com/indraqubit/reaper-llm-dna"
+      },
+      {
+        "name": "jimjimxxx/llm-agent-market-sim",
+        "stars": "★ 1",
+        "desc": "Simulación pre-registrada de 28 agentes inversores (LLMs pequeños) en un mercado simulado",
+        "meta": "typescript",
+        "url": "https://github.com/jimjimxxx/llm-agent-market-sim"
+      }
+    ],
+    "papers": [
+      {
+        "title": "LightDecision-1: An Open-Vocabulary Probabilistic Multimodal Decision Model for System-1 Decision-Making",
+        "authors": "33 upvotes",
+        "url": "https://arxiv.org/abs/2611.37375"
+      },
+      {
+        "title": "MemoRenderer: Geometry-Aligned Visual Memory for Code-Driven Generative World Rendering",
+        "authors": "13 upvotes",
+        "url": "https://arxiv.org/abs/2611.37359"
+      },
+      {
+        "title": "ALV: Building Whole-Body Intelligence from Action to Language to Vision",
+        "authors": "12 upvotes",
+        "url": "https://arxiv.org/abs/2611.37854"
+      },
+      {
+        "title": "Intrinsic Layers of Large Language Models",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2611.37846"
+      },
+      {
+        "title": "Bathys: Deep Search Agents with Hierarchical Belief-State Modeling",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2611.32660"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "*LTX-2.5* corriendo en local en un *M5 Pro* de 48 GB",
+        "note": "el modelo de vídeo de la portada, en un portátil",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x9p6cp/ltx_25_running_locally_on_a_48gb_m5_pro_macbook/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "*Qwen3.5-122B-A10B* con cuantización *ROCmFP4* *iMatrix*",
+        "note": "*FP4* en *AMD*: el 122B en menos memoria",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1uxqgke/qwen35_122b_a10b_rocmfp4_imatrix_quantization/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "*NewsGator*: noticias *self-hosted* con LLM en local",
+        "note": "tus feeds *RSS*, resumidos por tu propio modelo",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1w0tp5s/newsgator_a_selfhosted_news_aggregator_that/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}
