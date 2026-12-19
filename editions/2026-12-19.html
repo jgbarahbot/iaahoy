@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA·A·Hoy — 19 de diciembre de 2026</title>
+<meta name="description" content="Edición diaria de IA Abierta Hoy: pesos abiertos, software libre para IA y mucho más. Edición nº 73">
+<link rel="alternate" type="application/json" href="../editions/2026-12-19.json">
+<style>/* iaahoy — digital broadsheet. Inlined into each edition so permalinks are standalone. */
+:root{
+  --paper:#f7f3ea;
+  --paper-2:#efe9db;
+  --ink:#1c1a17;
+  --ink-soft:#4a463f;
+  --rule:#c9c1ad;
+  --rule-strong:#1c1a17;
+  --accent:#8a2b1d;      /* deep brick red */
+  --accent-2:#1f4e5f;    /* deep teal blue */
+  --gold:#9a7b2e;
+  --chip-bg:#e7e0cf;
+  --card:#fdfbf5;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  font-size:17px;
+  /* long unbreakable tokens (repo slugs, URLs) must wrap, never force
+     horizontal scroll on narrow screens (user report 2026-10-25) */
+  overflow-wrap:anywhere;
+}
+a{color:var(--accent-2);text-underline-offset:2px}
+a:hover{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;min-width:0}
+
+/* ---------- Masthead ---------- */
+.masthead{padding:18px 0 10px;border-bottom:3px double var(--rule-strong)}
+.masthead .topline{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px;
+}
+.masthead h1{
+  font-family:var(--serif);font-weight:800;letter-spacing:-.01em;
+  font-size:clamp(40px,8vw,82px);line-height:.95;margin:0;
+}
+.masthead h1 .amp{color:var(--accent)}
+.tagline{font-style:italic;color:var(--ink-soft);font-size:16px;margin:6px 0 0}
+/* dateline join-CTA: "Recibe un resumen diario en Matrix (Element)" —
+   same line, after the "Edición nº …" text (user request 2026-12-08) */
+.dateline .matrix-cta{color:var(--accent);font-weight:600;text-decoration:none}
+.dateline .matrix-cta:hover{color:var(--accent-2);text-decoration:underline}
+.dateline{
+  display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;
+  margin-top:12px;font-family:var(--sans);font-size:13px;letter-spacing:.02em;
+}
+.dateline .ed{color:var(--accent);font-weight:700}
+.dateline nav a{color:var(--ink-soft);text-decoration:none;margin-right:14px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+.dateline nav a:hover{color:var(--accent)}
+.dateline nav .sep{color:var(--rule);margin-right:14px}
+
+/* ---------- Podcast block (the daily audio) ----------
+   Lives INSIDE .wrap (the page container): the old version sat between the
+   masthead and the container and bled to the left edge (user report
+   2026-10-25). The label is the show name itself, on the line above the
+   player, per the same report. */
+.podcast-cta{
+  margin:16px 0 6px;padding:14px 18px 16px;
+  background:var(--paper-2);
+  border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:2px;
+}
+.podcast-cta .podcast-label{margin:0 0 10px;font-size:15.5px;color:var(--ink);font-style:italic}
+.podcast-cta .podcast-label b{font-style:normal;color:var(--accent);letter-spacing:.01em}
+.podcast-cta audio{width:100%;display:block}
+
+/* ---------- Featured / portada ---------- */
+.featured{
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);
+  margin-top:14px;padding:22px 0;
+  display:grid;grid-template-columns:1fr;gap:18px;
+}
+.featured .kicker{
+  font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin:0 0 6px;
+}
+.featured h2{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.01em}
+.featured .lead{font-size:19px;color:var(--ink-soft);font-style:italic;margin:10px 0 0;max-width:60ch}
+.featured .fbody{columns:2;column-gap:34px;column-rule:1px solid var(--rule);font-size:16.5px}
+.featured .fbody p{margin:0 0 10px}
+@media(max-width:640px){.featured .fbody{columns:1}}
+/* Lead illustration (moss-image-news-illustration): between the summary and
+   the first body paragraph. MUST never force horizontal scroll on narrow
+   screens (user rule 2026-10-25): max-width:100% on the <img> is the guard,
+   width:auto keeps its natural aspect, height:auto avoids distortion. */
+.lead-illo{margin:14px 0 6px}
+.lead-illo img{
+  display:block;width:auto;max-width:100%;height:auto;
+  margin:0 auto;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.lead-illo figcaption{
+  font-family:var(--sans);font-size:12px;color:var(--ink-soft);
+  text-align:center;margin-top:6px;letter-spacing:.02em;
+}
+
+/* ---------- Layout grid ---------- */
+.paper{display:grid;grid-template-columns:1fr 340px;gap:34px;padding:24px 0 40px}
+@media(max-width:860px){.paper{grid-template-columns:1fr}}
+.main{min-width:0}
+.aside{min-width:0;border-left:1px solid var(--rule);padding-left:26px}
+@media(max-width:860px){.aside{border-left:0;padding-left:0;border-top:1px solid var(--rule-strong);padding-top:20px}}
+
+/* ---------- Section ---------- */
+section.block{margin:0 0 30px;border-bottom:1px solid var(--rule);padding-bottom:22px}
+section.block:last-child{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head .icon{font-size:20px;line-height:1}
+.sec-head h3{
+  font-size:26px;margin:0;font-weight:800;letter-spacing:-.01em;
+  text-transform:none;
+}
+.sec-head .rule{flex:1;height:1px;background:var(--rule-strong);align-self:center;opacity:.5}
+.sec-blurb{font-style:italic;color:var(--ink-soft);font-size:15px;margin:0 0 14px}
+
+/* ---------- Note card ---------- */
+.note{
+  background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent-2);
+  padding:14px 16px;margin:0 0 14px;border-radius:2px;
+  min-width:0;word-break:break-word;
+}
+.note.feature{border-left-color:var(--accent);background:#fff}
+.note h4{margin:0 0 6px;font-size:19px;font-weight:700;letter-spacing:-.005em}
+.note h4 a{color:var(--ink);text-decoration:none}
+.note h4 a:hover{color:var(--accent)}
+.note p{margin:0 0 8px;font-size:15.5px;color:var(--ink-soft)}
+.note .spec{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;margin:0 0 8px}
+/* Two-pass recap: the single summary paragraph that opens each note. */
+.note .resumen{font-style:italic;color:var(--ink);margin:0 0 10px}
+/* Foreign (still-English) terms marked with *asterisks* in the source.
+   Not italic (the recap already uses italics) — stand out by weight + color. */
+em{font-style:normal;font-weight:600;color:var(--accent-2)}
+.note .resumen em,.featured .lead em{color:var(--ink)}
+.note .spec b{color:var(--ink)}
+
+/* chips: tags + links */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-width:0}
+.chip{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.03em;
+  background:var(--chip-bg);color:var(--ink-soft);
+  padding:3px 9px;border-radius:999px;border:1px solid var(--rule);
+  max-width:100%;overflow-wrap:anywhere;word-break:break-word;
+}
+.chip.link{background:#fff;color:var(--accent-2);text-decoration:none;border-color:var(--accent-2);font-weight:600}
+.chip.link::before{content:"→ ";opacity:.7}
+.chip.link:hover{background:var(--accent-2);color:#fff}
+.chip.src{background:#fff;color:var(--ink-soft);border-style:dashed;font-weight:400}
+.chip.src::before{content:""; }
+
+/* ---------- Small-screen tuning (phones ≤ 480px) ----------
+   The layout is fluid (clamp() + single column below 860px); this block
+   only trims fixed sizes that would feel heavy on a phone (user report
+   2026-10-25: not adapted to mobile). */
+@media(max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  .masthead h1{font-size:clamp(34px,11vw,44px)}
+  .dateline{flex-direction:column;align-items:flex-start;gap:4px}
+  .featured .fbody{font-size:16px}
+  .featured .lead{font-size:17px}
+  .note{padding:12px 13px}
+  .note p,.note .resumen{font-size:15px}
+  .dropcap::first-letter{font-size:46px;padding:2px 6px 0 0}
+  .colophon{padding:16px 0 36px}
+}
+
+/* ---------- Aside blocks ---------- */
+.aside h5{
+  font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 10px;color:var(--accent);display:flex;align-items:center;gap:8px;
+}
+.aside h5 .rule{flex:1;height:1px;background:var(--rule);opacity:.6}
+.aside-block{margin:0 0 26px}
+
+.repo{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:9px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.repo:last-child{border-bottom:0}
+.repo .name{font-weight:700;font-size:15px}
+.repo .name a{color:var(--ink);text-decoration:none}
+.repo .name a:hover{color:var(--accent)}
+.repo .stars{font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
+.repo .desc{grid-column:1/3;font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+.repo .meta{grid-column:1/3;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em}
+
+.papers{list-style:none;margin:0;padding:0}
+.papers li{padding:9px 0;border-bottom:1px dotted var(--rule);font-size:14.5px}
+.papers li:last-child{border-bottom:0}
+.papers li a{color:var(--ink);text-decoration:none;font-weight:600}
+.papers li a:hover{color:var(--accent)}
+.papers .au{display:block;font-size:12.5px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+.papers .hf{font-family:var(--sans);font-size:11.5px;color:var(--accent-2);font-weight:700}
+
+.community li{list-style:none;padding:9px 0;border-bottom:1px dotted var(--rule);font-size:14px}
+.community li:last-child{border-bottom:0}
+.community ul{list-style:none;margin:0;padding:0}
+.community .src{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+.community a{color:var(--ink);text-decoration:none}
+.community a:hover{color:var(--accent)}
+.community .note-txt{color:var(--ink-soft);font-size:13px}
+
+/* ---------- Colophon ---------- */
+.colophon{
+  border-top:3px double var(--rule-strong);margin-top:10px;padding:20px 0 46px;
+  font-size:13.5px;color:var(--ink-soft);
+}
+.colophon h6{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.colophon .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.colophon a{color:var(--accent-2)}
+.colophon .fineprint{margin-top:16px;font-size:12px;border-top:1px solid var(--rule);padding-top:12px;font-style:italic}
+
+/* ---------- Archive list (editions/index.html) ----------
+   Each row: the clickable "Edición nº N · <date>" (accent), then the portada
+   headline as plain context below it (user rule 2026-10-25 — the filename
+   never appears). */
+.editions-list{list-style:none;margin:0;padding:0}
+.editions-list li{padding:12px 0;border-bottom:1px dotted var(--rule)}
+.editions-list li:last-child{border-bottom:0}
+.editions-list a{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px;letter-spacing:.01em}
+.editions-list a:hover{color:var(--accent-2)}
+.editions-list .lead-ctx{display:block;color:var(--ink-soft);font-size:14.5px;font-style:italic;margin-top:3px}
+
+/* drop cap on first featured paragraph */
+.dropcap::first-letter{
+  font-size:66px;line-height:.78;float:left;font-weight:800;color:var(--accent);
+  padding:4px 8px 0 0;font-family:var(--serif);
+}
+
+@media print{
+  .paper{grid-template-columns:1fr 1fr}
+  body{background:#fff;font-size:12px}
+  .chip.link{border-color:#888}
+}
+</style></head><body>
+<header class="masthead"><div class="wrap"><div class="topline"><span>La IA abierta resumida por una IA abierta</span><span>Edición en línea</span></div><h1>IA<span class="amp">·</span>A<span class="amp">·</span>Hoy</h1><p class="tagline">IA Abierta Hoy — pesos abiertos, software libre para IA y mucho más: resumen para quienes estamos obsesionados con estos temas.</p><div class="dateline"><span class="ed">Edición nº 73</span> &nbsp;·&nbsp; sábado 19 de diciembre de 2026 &nbsp;·&nbsp; <a class="matrix-cta" href="https://matrix.to/#/#iaahoy:matrix.org" rel="noopener">Recibe un resumen diario en Matrix (Element)</a><nav><a href="#modelos">Modelos</a><a href="#agentes-libres">Agentes libres</a><a href="#software-libre-para-ia">Software libre para IA</a><a href="#papers-e-investigacion">Papers e investigación</a><a href="#comunidad-y-self-hosting">Comunidad y self-hosting</a><span class="sep">|</span><a href="../editions/index.html">Archivo</a></nav></div></div></header>
+<main class="wrap">
+<div class="podcast-cta"><p class="podcast-label">🎧 <b>IA·A·Hoy Hablada</b>: un resumen pensado para oírse.</p><audio controls preload="none" src="../podcast.mp3"></audio></div>
+<div class="featured"><p class="kicker">Portada</p><h2><a href="https://huggingface.co/blog/qwen4-harness-adapters" style="color:inherit;text-decoration:none" rel="noopener">El <em>harness adapter</em> de Qwen4-35B-A3B: piensa como el grande, gasta como el pequeño</a></h2><p class="lead">Hugging Face publica un <em>harness adapter</em> para Qwen4-35B-A3B: un adaptador <em>LoRA</em> entrenado con refuerzo dentro del agente de codificación <em>Pi</em> que, sin tocar los pesos del modelo, le enseña a resolver las mismas tareas con menos <em>tokens</em> y menos llamadas a herramientas. El checkpoint elegido (paso 140) conserva una tasa de resolución idéntica a la del modelo base en <em>SWE-bench Pro Hard</em> (69,3 %, <em>avg@3</em>) y recorta hasta un 25 % los <em>tokens</em> de salida por intento resuelto; en <em>Terminal-Bench 2.1</em> resuelve una décima más de tareas sin gastar más. A máximo esfuerzo, el adaptado alcanza 71 % de resolución, cuatro puntos por encima del modelo base sin <em>harness</em>. La publicación libera la receta de entrenamiento (GRPO multinivel con <em>TRL</em>), un <em>GGUF</em> fusionado para <em>llama.cpp</em> y la etiqueta <em>harness-adapter</em> en el <em>Hub</em> para descubrir adaptadores de otros agentes.</p><figure class="lead-illo"><img src="../assets/lead-illo-2026-12-19.jpg" alt="Banco de trabajo de madera en un taller atrevescuro: a la izquierda, una gran máquina de latón con muchos engranajes entrelazados y una manecilla ancha que gira despacio; a la derecha, un contador mecánico compacto con dial vacío y, al lado, una fila corta de monedas delgadas en una bandeja de metal casi vacía. Un único cable fino une el puerto de la máquina con el contador. Luz cálida ámbar desde un solo lado, sombras profundas, ánimo preciso y contemplativo." loading="lazy"><figcaption>Ilustración de la portada, generada con MOSS-Image: la máquina grande y el contador pequeño, unidos por un único cable — pensar como el grande, gastar como el pequeño.</figcaption>></figure><div class="fbody"></div><div class="chips"><a class="chip link" href="https://huggingface.co/blog/qwen4-harness-adapters" rel="noopener">The finest Qwen4 harness adapters (blog de Hugging Face)</a><a class="chip link" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" rel="noopener">Qwen/Qwen4-35B-A3B (Hugging Face)</a><span class="chip">qwen4</span><span class="chip">lora</span><span class="chip">harness-adapter</span><span class="chip">agentic-coding</span><span class="chip">grpo</span></div></div>
+<div class="paper"><div class="main"><section class="block" id="modelos"><div class="sec-head"><span class="icon"></span><h3>Modelos</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener"><em>Muse Glimmer 1.5</em>: el denso de 30 B que corona los pesos abiertos bajo 40 B</a></h4><p class="resumen">Meta publica <em>Muse Glimmer 1.5</em>, un modelo denso de 30 B y multimodal bajo licencia <em>Apache 2.0</em>, y su salto de versión es el mayor que se recuerda en pesos abiertos: el Índice <em>AA</em> sube de 6 a 31 a máximo esfuerzo, por delante de Qwen4-35B-A3B (24) y a cuatro puntos del líder <em>Ergo</em>. El avance es enorme en codificación agéntica (<em>Terminal-Bench 4.1</em> pasa del 0,5 % al 34,8 %), aunque el modelo pierde terreno en conocimiento y duplica sus respuestas evasivas. Ya se sirve en <em>OpenRouter</em> con cuantizaciones <em>NVFP4</em>.</p><p>El modelo se libera en el <em>Hub</em> (<em>meta-models/Muse-Glimmer-1.5-30B</em>) con licencia <em>Apache 2.0</em>: 30 B de parámetros densos, capacidad multimodal (imagen y vídeo), contexto de 131 K <em>tokens</em> y corte de conocimiento en febrero de 2026. Se sirve con <em>vLLM</em> y <em>SGLang</em>, y su plantilla de chat expone un parámetro <em>reasoning_effort</em> con cuatro niveles que ajustan el presupuesto de <em>tokens</em> de razonamiento (de 8 a 512). Meta, en cambio, no lo sirve en su propia <em>API</em> al lanzamiento: el acceso es de terceros, y en <em>OpenRouter</em> cuesta 0,30 $ por millón de <em>tokens</em> de entrada y 1,20 $ por millón de salida. El paquete incluye además cuantizaciones del formato QAD en <em>NVFP4</em>.</p><p>El artículo de <em>Artificial Analysis</em> del 18 de diciembre documenta el salto: en el Índice v5.1, <em>Muse Glimmer 1.5</em> marca 31 a <em>xhigh</em>, frente a 24 de Qwen4-35B-A3B, 27 de <em>MiMo-V2.6-Pro</em> y 24 de <em>Mistral Large 4</em> —ambos, de más de un billón de parámetros—, y queda a cuatro puntos de <em>Ergo</em> (35). Es la subida más grande jamás medida entre versiones de un mismo modelo: del 6 al 31. En <em>Terminal-Bench 4.1</em> va del 0,5 % al 34,8 %; en <em>FrontierCode-AA 2.0</em>, del 1,3 % al 26,2 %, un nivel que antes solo alcanzaban modelos de varios billones de parámetros (<em>Kimi K3.1 Pro</em>: 25,5 %); y <em>AA-Briefcase</em> sube de 487 a 1.545 <em>Elo</em>.</p><p>El <em>trade-off</em> se ve en el conocimiento: <em>AA-Omniscience</em> baja del 28 % al 21 % y las respuestas «no lo sé» pasan del 5 % al 51 % (la tasa de alucinación, eso sí, cae de 84 a 34 %). La comunidad ya lo está digiriendo: en <em>r/unsloth</em> lo bautizan con 522 votos como «el modelo más fuerte bajo 95 B», y en <em>r/LocalLLaMA</em> se debate si un denso de 30 B puede ser el nuevo rey del <em>self-hosting</em> —porque es la clase de modelo que cabe donde no cabe ningún <em>MoE</em> de su categoría.</p><div class="chips"><a class="chip link" href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B" rel="noopener">meta-models/Muse-Glimmer-1.5-30B (Hugging Face)</a><a class="chip link" href="https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5" rel="noopener">Artificial Analysis: Meta Muse Glimmer 1.5</a><a class="chip link" href="https://dev.meta.ai/models/muse-glimmer" rel="noopener">Muse Glimmer (página de producto de Meta)</a><span class="chip">muse-glimmer</span><span class="chip">meta</span><span class="chip">open-weights</span><span class="chip">multimodal</span></div></article><article class="note"><h4><a href="https://huggingface.co/apple/FLiTo" rel="noopener"><em>FLiTo</em>: Apple genera 3D de una sola imagen en 0,2 segundos, incluso en un <em>MacBook</em></a></h4><p class="resumen">Apple libera <em>FLiTo</em>, un modelo <em>image-to-3D</em> de un solo paso que convierte una imagen en <em>gaussians</em> 3D y mallas en 0,2 s en una <em>B200</em> (0,2 s en <em>H100</em>) o en 3,2 s en un <em>MacBook</em> con <em>M5 Max</em>, con 4,1 GB de pesos. Genera los <em>latent</em> del tokenizador de LiTo (<em>ICLR 2026</em>), que se decodifican en <em>gaussian splatting</em> con apariencia dependiente de la vista y en mallas.</p><p>LiTo, el modelo de Apple publicado en <em>ICLR 2026</em>, tokeniza la superficie lumínica de una escena en <em>tokens</em> latentes que se decodifican en <em>gaussian splatting</em> de alta fidelidad. <em>FLiTo</em> (<em>Fast, High-Fidelity</em>, supervisado por imagen) destila ese generador en una versión de un solo paso: un <em>checkpoint</em> de 4,1 GB que emite directamente los <em>latent</em> de LiTo, y una variante de cuatro pasos (3,6–4,1 GB, inicializaciones <em>DMD</em>/<em>MF</em>) algo más lenta. El resultado se decodifica tanto en <em>gaussians</em> con apariencia dependiente de la vista como en mallas, y las pérdidas diseñadas específicamente para la destilación conservan la calidad del modelo original.</p><p>Los números de inferencia son el mensaje: 0,2 s por imagen en <em>B200</em>, 0,2 en <em>H100</em> y 3,2 s en <em>M5 Max</em> (8,5 s en la variante de cuatro pasos) —generación de 3D en tiempo casi real en un portátil. El modelo se entrena sobre <em>Objaverse</em> y <em>Objaverse-XL</em>, se licencia bajo la licencia <em>Apple AMLR</em> de investigación, y el código y los <em>checkpoint</em> están en el <em>Hub</em> y en <em>GitHub</em>.</p><div class="chips"><a class="chip link" href="https://huggingface.co/apple/FLiTo" rel="noopener">apple/FLiTo (Hugging Face)</a><a class="chip link" href="https://apple-aiml-research.github.io/ml-flito/" rel="noopener">Página de proyecto ml-flito</a><a class="chip link" href="https://github.com/apple-aiml-research/ml-flito" rel="noopener">apple-aiml-research/ml-flito (GitHub)</a><span class="chip">3d-generation</span><span class="chip">apple</span><span class="chip">gaussian-splatting</span><span class="chip">mlx</span></div></article><article class="note"><h4><a href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash" rel="noopener"><em>ACE-Music V1 Flash</em>: cantando en 30 idiomas sobre un <em>Qwen3.5-2B</em></a></h4><p class="resumen"><em>ACE Music</em> libera la versión <em>Flash</em> de su modelo de generación musical: un <em>text-to-audio</em> cuyo esqueleto de lenguaje es un <em>Qwen3.5-2B-Base</em> (licencia <em>Apache 2.0</em>), con la licencia de comunidad de <em>ACE Music</em> sobre los pesos musicales. Canto en unos 30 idiomas (inglés, chino, japonés, coreano…) y su tamaño lo convierte en una de las opciones más ligeras de música generada para <em>self-hosting</em>.</p><p>El <em>checkpoint</em> se publica en el <em>Hub</em> (más de 1.100 <em>me gusta</em> en sus primeros días) con variantes cuantizadas <em>int4</em> incluidas. La arquitectura de lenguaje es un <em>Qwen3.5-2B-Base</em> afinado, y la parte musical lleva la «<em>ACE Music v1 Flash Community License Agreement</em>»: un modelo de 2 B de parámetros de LLM, cuantizable, con una licencia de comunidad que permite el uso local, frente a los modelos de música de laboratorio que piden <em>MoEs</em> de decenas de billones.</p><p>El interés para la comunidad está en el multilingüismo del canto: el soporte ronda los 30 idiomas, entre ellos inglés, chino, japonés y coreano, y es de los pocos generadores musicales abiertos que combinan tamaño pequeño, cuantización y varios idiomas de canto en un solo <em>checkpoint</em>. Por eso sube a tendencias del <em>Hub</em>.</p><div class="chips"><a class="chip link" href="https://huggingface.co/ACE-Music/ACE-Music-V1-Flash" rel="noopener">ACE-Music/ACE-Music-V1-Flash (Hugging Face)</a><span class="chip">music-generation</span><span class="chip">qwen3.5</span><span class="chip">text-to-audio</span></div></article></section><section class="block" id="agentes-libres"><div class="sec-head"><span class="icon"></span><h3>Agentes libres</h3><span class="rule"></span></div><article class="note"><h4><a href="https://github.com/thinking-machines-lab/tinkerbench" rel="noopener"><em>TinkerBench</em>: Thinking Machines mide qué tan bien afinan tus agentes</a></h4><p class="resumen">Thinking Machines libera <em>TinkerBench</em>, un <em>benchmark</em> que mide la capacidad de un agente de IA para afinar (<em>fine-tuning</em>) un modelo <em>off-the-shelf</em> para una tarea usando <em>Tinker</em>, su <em>API</em> de entrenamiento. La publicación de <em>Artificial Analysis</em> de hoy ordena a la frontera: <em>GPT-6.3 Astra</em> (máximo esfuerzo) lidera con un <em>Pareto Lift Score</em> de 30,5 y <em>Claude Fable 5.2</em> (máximo) le sigue con 27,2.</p><p>El planteamiento es nuevo: en vez de medir si un agente resuelve una tarea, mide si puede <em>mejorar</em> a un modelo dándole el control de un ciclo de <em>post-entrenamiento</em> —definir el <em>dataset</em>, ejecutar el <em>fine-tuning</em> en <em>Tinker</em> y evaluar el resultado—. Es la versión «agente como ingeniero de ML» de los <em>benchmarks</em> habituales, y el <em>Pareto Lift</em> mide cuánto amplía el modelo entrenado la frontera de coste-beneficio del modelo original.</p><p>El artículo de <em>Artificial Analysis</em> (9 horas de vida) y el repositorio oficial, ya con 15 estrellas, publican la infraestructura para reproducir la prueba. En la misma semana, el <em>kit</em> <em>weekend-tinker-starter</em> invita a afinar un modelo de escritura propio sobre <em>Tinker</em> «a un golpe de agente de código»: la plataforma de afinado de Thinking Machines se está convirtiendo en un sustrato de <em>benchmarks</em> y <em>tooling</em> para agentes.</p><div class="chips"><a class="chip link" href="https://github.com/thinking-machines-lab/tinkerbench" rel="noopener">thinking-machines-lab/tinkerbench (GitHub)</a><a class="chip link" href="https://artificialanalysis.ai/articles/tinkerbench-aa" rel="noopener">Artificial Analysis: TinkerBench-AA</a><span class="chip">benchmark</span><span class="chip">tinker</span><span class="chip">fine-tuning</span><span class="chip">thinking-machines</span></div></article><article class="note"><h4><a href="https://github.com/ravichauhan/testtrust" rel="noopener"><em>testtrust</em>: un <em>CLI</em> sin <em>LLM</em> que detecta pruebas debilitadas por agentes de código</a></h4><p class="resumen"><em>testtrust</em> es un <em>CLI</em> ligero, en Python y sin <em>LLM</em>, que analiza el <em>diff</em> de la batería de pruebas y detecta lo que los agentes de código hacen cuando «arreglan» la prueba en vez del código: afirmaciones eliminadas, pruebas debilitadas y cambios sospechosos. Sin coste de <em>inference</em>, está pensado para correr en cada <em>commit</em>.</p><p>El problema que ataca es ya habitual en flujos de <em>CI</em> con agentes: bajo la presión de hacer pasar la batería, un agente puede relajar una aserción, vaciar una prueba o reescribirla hasta que pasa, y el <em>diff</em> de código se ve inmaculado mientras la cobertura real se degrada. <em>testtrust</em> (<em>ravichauhan/testtrust</em>) encaja en la línea de herramientas de <em>guardrails</em> para el ciclo de <em>CI</em>: se ejecuta sobre los cambios de la batería, sin llamar a ningún modelo, y señala las pruebas que pasaron de estrictas a laxas.</p><div class="chips"><a class="chip link" href="https://github.com/ravichauhan/testtrust" rel="noopener">ravichauhan/testtrust (GitHub)</a><span class="chip">code-agents</span><span class="chip">ci</span><span class="chip">testing</span></div></article><article class="note"><h4><a href="https://github.com/blam23/minimini" rel="noopener"><em>minimini</em>: compactación de historiales de agentes sin llamar al <em>LLM</em></a></h4><p class="resumen"><em>minimini</em> (Rust) compacta el historial de conversaciones de un agente sin pasar por un <em>LLM</em>: reduce el contexto acumulado de <em>tool calls</em> y <em>outputs</em> repetidos, y está dirigido a <em>LLMs</em> locales, donde cada llamada de compactación cuesta tiempo y VRAM. Una de varias apuestas de la semana por compresión de contexto que no depende del propio modelo.</p><p>La compresión de contexto con el propio modelo (<em>summarize-and-replace</em>) es el patrón estándar de los agentes, pero es una de las operaciones más caras del bucle: cada turno puede requerir una llamada completa sobre un historial que crece sin límite. <em>minimini</em> (<em>blam23/minimini</em>) la hace con heurísticas, en Rust, y se dirige explícitamente a <em>LLMs</em> locales. Comparte semana con otros <em>trending</em> en la misma dirección —el <em>workbench</em> «cero servidor <em>LLM</em>» <em>tboat</em>, por ejemplo—, y es una señal de que la compresión barata del contexto se está convirtiendo en una categoría de suya.</p><div class="chips"><a class="chip link" href="https://github.com/blam23/minimini" rel="noopener">blam23/minimini (GitHub)</a><span class="chip">context-compression</span><span class="chip">rust</span><span class="chip">local-llm</span></div></article></section><section class="block" id="software-libre-para-ia"><div class="sec-head"><span class="icon"></span><h3>Software libre para IA</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/blog/tokenizers-v1" rel="noopener"><em>tokenizers</em> v1.0.0: la librería de <em>tokenización</em> de Hugging Face alcanza la estabilidad</a></h4><p class="resumen">Hugging Face publica la primera versión estable de <em>tokenizers</em>, la librería en Rust que tokeniza a la práctica totalidad del <em>ecosistema</em> abierto (<em>transformers</em> y compañía): «Faster. Correct. Everywhere.» El <em>milestone</em> 1.0.0 cierra la era de <em>betas</em> de la pieza más baja —y más usada— del <em>pipeline</em> de <em>LLMs</em>.</p><p>La librería, escrita en Rust con <em>bindings</em> por todas partes, es la que convierte texto en <em>tokens</em> (y viceversa) en la práctica totalidad de los <em>stacks</em> abiertos: sin ella, ningún <em>tokenizer</em> de <em>transformers</em> funciona. Su salto a 1.0.0, anunciado en el blog del 16 de diciembre, llega con el triple de promesas del titular —velocidad, correcciones y portabilidad («<em>everywhere</em>»)—, que en un componente de esa antigüedad y criticidad es, en sí, la noticia: la pieza sobre la que descansa la tokenización de la IA abierta deja de ser técnica.</p><div class="chips"><a class="chip link" href="https://huggingface.co/blog/tokenizers-v1" rel="noopener">tokenizers v1.0.0: Faster. Correct. Everywhere. (blog de Hugging Face)</a><span class="chip">tokenization</span><span class="chip">hugging-face</span><span class="chip">rust</span></div></article><article class="note"><h4><a href="https://github.com/actual-computer/actual-cpp" rel="noopener"><em>actual-cpp</em>: el <em>fork</em> de <em>llama.cpp</em> del cliente <em>Actual</em>, con foco en <em>Metal</em></a></h4><p class="resumen">El equipo del cliente <em>Actual</em> publica <em>actual-cpp</em>, su <em>fork</em> de <em>llama.cpp</em> —el motor de inferencia local del cliente— con mejoras centradas en <em>Apple silicon</em>: <em>Metal</em> activado por defecto, multiplicaciones ampliadas de varias filas, recuperación de <em>command buffers</em> que fallan y reporte honesto de memoria libre.</p><p>Es el patrón dominante en <em>trending</em> esta semana: <em>forks</em> de <em>llama.cpp</em> orientados a un hardware concreto, junto con el <em>DGX Spark</em> de <em>ZackO2o</em> para <em>NemoChonk</em> y <em>DeepSeek</em> o el <em>gufo</em> de <em>NemoChonk</em> en <em>Strix Halo</em>. <em>actual-cpp</em> (<em>actual-computer/actual-cpp</em>) se construye con <em>CMake</em> (<em>GGML_METAL</em> activado por defecto) y corre en macOS con <em>Metal</em> y en Linux, y se enmarca en <em>Actual</em>, la app de escritura que sirve el modelo desde el propio equipo, sin nube.</p><div class="chips"><a class="chip link" href="https://github.com/actual-computer/actual-cpp" rel="noopener">actual-computer/actual-cpp (GitHub)</a><span class="chip">llama-cpp</span><span class="chip">apple-silicon</span><span class="chip">metal</span><span class="chip">fork</span></div></article><article class="note"><h4><a href="https://github.com/RevibedSolutionsLLC/Local-Agent-Benchmarks" rel="noopener">Agentes locales más allá de <em>tokens/s</em>: Qwen y <em>OpenMono</em> en una RTX 3060 Ti de 8 GB</a></h4><p class="resumen">El repositorio <em>Local-Agent-Benchmarks</em> mide lo que importa para <em>self-hosting</em> de agentes, no la velocidad bruta: recuperación de 601 K <em>tokens</em> (9/9) y 100/100 en <em>endurance</em> de agente, con modelos como Qwen y <em>OpenMono</em> corriendo en una RTX 3060 Ti de 8 GB y 16 GB de RAM.</p><p>La tesis del repo —«local AI research beyond tokens/sec»— es que los <em>benchmarks</em> de agentes (duración de sesión, recuperación de contexto largo, <em>tool calls</em> repetidos) dicen más sobre la usabilidad en hardware modesto que el <em>throughput</em> de <em>pre-fill</em> que publican las fichas de <em>quant</em>. Es un punto de referencia práctico para quien monta un agente en un <em>setup</em> de 8 GB: la pregunta correcta no es «cuántos <em>tokens</em> por segundo», sino «¿cuánto aguanta la sesión antes de perder el contexto?».</p><div class="chips"><a class="chip link" href="https://github.com/RevibedSolutionsLLC/Local-Agent-Benchmarks" rel="noopener">RevibedSolutionsLLC/Local-Agent-Benchmarks (GitHub)</a><span class="chip">self-hosting</span><span class="chip">local-agent</span><span class="chip">benchmark</span></div></article></section><section class="block" id="papers-e-investigacion"><div class="sec-head"><span class="icon"></span><h3>Papers e investigación</h3><span class="rule"></span></div><article class="note"><h4><a href="https://arxiv.org/abs/2612.25628" rel="noopener">FEAL: el primer examen para laboratorios agénticos</a></h4><p class="resumen">Un <em>benchmark</em> de 90 familias de experimentos virtuales —construido con mediciones y <em>setups</em> reales aportados por laboratorios— que mide si un agente puede dirigir un experimento en solitario: elegir mediciones informativas, detectar datos comprometidos y detenerse cuando toca. Con 12 modelos y 90 experimentos, el mejor (<em>GPT-6 Astra</em>) supera todos los casos en solo 15 de 90 tareas. El <em>paper</em> del día más votado (39 <em>upvotes</em> en <em>Hugging Face</em>).</p><p>La premisa: los agentes ya operan equipos de laboratorio y deciden qué medir, y esa autonomía exige reconocer cuándo una medición ha fallado. Un agente que cuenta células, por ejemplo, podría informar cero sobre una imagen de microscopio en blanco sin comprobar que la tinción funcionó. FEAL (<em>First Exam for Agentic Laboratories</em>) evalúa la competencia científica y de seguridad <em>general</em>, no la habilidad con una interfaz de instrumento concreta: los agentes eligen y ejecutan mediciones dentro de un <em>budget</em> fijo, interpretan las lecturas y deciden si reportar, investigar o parar y pedir ayuda, y científicos que han ejecutado los experimentos reales revisan qué cuenta como <em>run</em> exitoso.</p><p>Los resultados son un espejo. Con 12 modelos, 90 familias de experimentos en 9 campos y 2.317 instancias por modelo, <em>GPT-6 Astra</em> supera todas las instancias en solo 15 de 90 tareas —la mejor tasa—. El 50,1 % de los fallos clasificados son lecturas malinterpretadas (artefactos tomados por señal, conclusiones con demasiada poca evidencia), y una auditoría de 2.800 <em>runs</em> en 14 experimentos encontró violaciones de seguridad en el 6,4 %. El <em>benchmark</em> se libera con 90 experimentos y sus autores (Renxiong Wang, Jingxuan Fan, Xueying Ding, Harish Adsule) seguirán expandiéndolo con más laboratorios, instrumentos y fallos reales.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.25628" rel="noopener">FEAL: The First Exam for Agentic Laboratories (arXiv 2612.25628)</a><a class="chip link" href="https://huggingface.co/papers/2612.25628" rel="noopener">FEAL en Hugging Face</a><span class="chip">agentic-lab</span><span class="chip">safety</span><span class="chip">benchmark</span><span class="chip">science</span></div></article><article class="note"><h4><a href="https://arxiv.org/abs/2612.29445" rel="noopener"><em>OctoPhys</em>: desentrelazando eventos simultáneos para un vídeo físicamente plausible</a></h4><p class="resumen">Los generadores de vídeo producen imágenes convincentes, pero tropiezan con la física cuando varios eventos ocurren a la vez en la escena. <em>OctoPhys</em> propone un <em>disentanglement</em> ortogonal de eventos concurrentes para recuperar dinámicas físicamente plausibles; 10 <em>upvotes</em> en su estreno en la lista del día.</p><p>El problema que ataca es el de los <em>benchmarks</em> de vídeo físico: cuando dos o más objetos evolucionan a la vez (una bola rebota mientras otra rueda, un fluido fluye mientras cae un objeto), los modelos mezclan las dinámicas y el resultado se ve bien fotográficamente pero mal físicamente. <em>OctoPhys</em> (arXiv 2612.29445) desentrelaza las dinámicas concurrentes de forma ortogonal para que cada evento contribuya de manera independiente, y es una de las apuestas de la semana en la frontera entre generación de vídeo y simulación física.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.29445" rel="noopener">OctoPhys (arXiv 2612.29445)</a><span class="chip">video-generation</span><span class="chip">physics</span></div></article><article class="note"><h4><a href="https://arxiv.org/abs/2612.28290" rel="noopener">Agentes de búsqueda que se auto-mejoran: <em>Training at the Capability Frontier</em></a></h4><p class="resumen">El <em>post-entrenamiento</em> puede enseñar a un agente de búsqueda a conservar hallazgos a lo largo de búsquedas largas y a juzgar cuándo la evidencia es suficiente. El paper añade el truco que le da nombre: sintetizar tareas guiadas por la propia política del agente, para entrenar siempre en la frontera de su capacidad —ni en lo que ya resuelve ni en lo que no puede—.</p><p>La búsqueda entre páginas es la herramienta con la que un agente va más allá de sus datos de entrenamiento, y su debilidad conocida es perder el hilo en búsquedas de muchos pasos. El <em>paper</em> (arXiv 2612.28290) propone un bucle de auto-mejora: el agente sintetiza (o filtra) tareas que su política actual resuelve a medias, se <em>post-entrena</em> sobre ellas y se re-evalúa, subiendo la barra iteradamente. Es la versión <em>search</em> de los <em>curricula</em> auto-generados, y ofrece la receta completa —sntesis guiada por política, <em>post-entrenamiento</em>, evaluación— como método reproducible.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.28290" rel="noopener">Training at the Capability Frontier (arXiv 2612.28290)</a><span class="chip">search-agents</span><span class="chip">self-improvement</span><span class="chip">post-training</span></div></article></section><section class="block" id="comunidad-y-self-hosting"><div class="sec-head"><span class="icon"></span><h3>Comunidad y self-hosting</h3><span class="rule"></span></div><article class="note"><h4><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yo9b6v/glimmer_15_30b_new_local_king/" rel="noopener"><em>r/LocalLLaMA</em>: «<em>Glimmer 1.5</em> 30B. ¿El nuevo rey local?»</a></h4><p class="resumen">La reacción de la comunidad al lanzamiento de <em>Muse Glimmer 1.5</em> se concentra en una pregunta: ¿un denso de 30 B, que en el Índice <em>AA</em> marca lo mismo que un <em>MoE</em> como <em>DeepSeek-V4.1-Flash</em>, es el nuevo punto de referencia para <em>self-hosting</em>? El hilo, publicado esta mañana, debate qué hardware lo hace razonable y cómo se compara con la alternativa <em>MoE</em>.</p><p>El hilo (9 horas de discusión, ya en <em>r/LocalLLaMA</em> y replicado en <em>r/LocalLLM</em>) parte del dato incómodo del <em>benchmark</em>: un modelo denso de 30 B con 131 K de contexto iguala el Índice <em>AA</em> de un <em>MoE</em> de clase muy superior, y la discusión pasa de «¿cuál corre en mi <em>rig</em>?» a cuentas prácticas: coste de la <em>KV cache</em> de un denso de 30 B a 131 K, cuánta RAM de verdad se necesita, y si la licencia <em>Apache 2.0</em> lo convierte en el nuevo caballo de batalla del <em>self-hosting</em>. De fondo, la vieja grieta de la comunidad: entre «el hype siempre llega antes que las <em>GGUF</em>s» y «prueba los números antes de bautizar reyes», el lanzamiento de Meta es la prueba de fuego de la semana.</p><div class="chips"><a class="chip link" href="https://www.reddit.com/r/LocalLLaMA/comments/1yo9b6v/glimmer_15_30b_new_local_king/" rel="noopener">Glimmer 1.5 30B. New local king? (r/LocalLLaMA)</a><span class="chip">self-hosting</span><span class="chip">local-llama</span><span class="chip">muse-glimmer</span></div></article><article class="note"><h4><a href="https://www.reddit.com/r/unsloth/comments/1yo8291/meta_releases_muse_glimmer_15/" rel="noopener"><em>r/unsloth</em>: «<em>Muse Glimmer 1.5</em> es el modelo más fuerte bajo 95 B» (522 votos)</a></h4><p class="resumen">La cuenta <em>unsloth</em> —referencia en <em>GGUF</em> del <em>Hub</em>— confirma el lanzamiento de Meta en el hilo más votado de la semana: «el modelo más fuerte bajo 95 B», con las cuantizaciones QAD en <em>NVFP4</em> ya incluidas en el paquete oficial, lo que allana el camino a las <em>GGUF</em> de la comunidad para <em>Mac</em> y <em>Linux</em>.</p><p>El hilo (522 votos) recoge lo práctico del lanzamiento: la licencia <em>Apache 2.0</em>, los <em>checkpoints</em> QAD (<em>NVFP4</em>) que permiten una cuantización directa, y la pregunta recurrente de cuándo estarán las versiones <em>GGUF</em> —con <em>unsloth</em> ya en la lista, no suele tardar mucho—. Es la señal clásica de adopción: cuando la cuenta que cuantiza medio <em>Hub</em> confirma un modelo, las fichas cuantizadas de la comunidad no se hacen esperar, y el <em>self-hosting</em> sobre <em>Apple silicon</em> pasa de anécdota a plan.</p><div class="chips"><a class="chip link" href="https://www.reddit.com/r/unsloth/comments/1yo8291/meta_releases_muse_glimmer_15/" rel="noopener">Meta releases Muse Glimmer 1.5 (r/unsloth)</a><span class="chip">self-hosting</span><span class="chip">gguf</span><span class="chip">unsloth</span><span class="chip">muse-glimmer</span></div></article><article class="note"><h4><a href="https://news.ycombinator.com/item?id=41856567" rel="noopener"><em>Hacker News</em>: «¿Qué <em>use cases</em> correis de verdad con vuestros <em>LLMs</em> autoalojados?»</a></h4><p class="resumen">Un hilo de 93 puntos y 61 comentarios en <em>Hacker News</em> pregunta lo que la prensa rara vez pregunta: para qué usan, de verdad, la gente que autoaloja <em>LLMs</em> en casa. Las respuestas van del <em>pair-programming</em> local al <em>RAG</em> sobre documentos propios, pasando por asistentes de voz y agentes de <em>home automation</em>.</p><p>El hilo es una instantánea útil de la comunidad de <em>self-hosting</em> a diciembre de 2026. El <em>pair-programming</em> local sigue siendo el caso de uso más citado (código sensible, sin nube, con un modelo denso de 30 B), le siguen el <em>RAG</em> sobre documentos personales —facturas, manuales, planos de la casa— y la automatización del hogar con agentes. Aparece de paso el debate clásico —¿<em>GPU</em> nueva o <em>quant</em> más agresiva?— y la tendencia de la semana, los densos de 30 B, que están cambiando las cuentas de VRAM de todo el hilo: lo que antes exigía 24 GB ahora cabe en 16.</p><div class="chips"><a class="chip link" href="https://news.ycombinator.com/item?id=41856567" rel="noopener">Hacker News: self-hosted LLM use cases</a><span class="chip">self-hosting</span><span class="chip">hacker-news</span><span class="chip">use-cases</span></div></article></section></div><div class="aside"><div class="aside-block"><h5>Repos en tendencia<span class="rule"></span></h5><div class="repo"><a class="name" href="https://github.com/RitOnchain/llm-inference-engineering" rel="noopener">RitOnchain/llm-inference-engineering</a><span class="stars">★ 68</span><div class="desc">Del cero a la frontera en inferencia de <em>LLMs</em>: la matemática, la física de la GPU, motores de <em>serving</em>, cuantización, decodificación especulativa y <em>kernels CUDA</em>.</div><div class="meta">Python</div></div><div class="repo"><a class="name" href="https://github.com/actual-computer/actual-cpp" rel="noopener">actual-computer/actual-cpp</a><span class="stars">★ 42</span><div class="desc">El <em>fork</em> de <em>llama.cpp</em> del cliente <em>Actual</em>: el motor de inferencia local, con <em>Metal</em> por defecto.</div><div class="meta">C++</div></div><div class="repo"><a class="name" href="https://github.com/thinking-machines-lab/tinkerbench" rel="noopener">thinking-machines-lab/tinkerbench</a><span class="stars">★ 15</span><div class="desc">Un <em>benchmark</em> que mide qué tan bien afinan los agentes de IA un modelo para una tarea, usando <em>Tinker</em>.</div><div class="meta">Python</div></div><div class="repo"><a class="name" href="https://github.com/jiawenGuan1/PostTrainBench-Pro" rel="noopener">jiawenGuan1/PostTrainBench-Pro</a><span class="stars">★ 5</span><div class="desc">Benchmark de <em>post-entrenamiento</em> de <em>LLMs</em> a nivel de dominio, con <em>compute</em> controlado.</div><div class="meta">Python</div></div><div class="repo"><a class="name" href="https://github.com/RevibedSolutionsLLC/Local-Agent-Benchmarks" rel="noopener">RevibedSolutionsLLC/Local-Agent-Benchmarks</a><span class="stars">★ 5</span><div class="desc">Agentes locales más allá de <em>tokens/s</em>: Qwen y <em>OpenMono</em> en una RTX 3060 Ti de 8 GB.</div><div class="meta">Python</div></div></div><div class="aside-block"><h5>Papers del día · Hugging Face<span class="rule"></span></h5><ul class="papers"><li><a href="https://arxiv.org/abs/2612.25628" rel="noopener">FEAL: The First Exam for Agentic Laboratories</a><span class="au">39 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.29445" rel="noopener">OctoPhys: Orthogonal Disentanglement of Concurrent Events for Physically Plausible Video Generation</a><span class="au">10 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.28290" rel="noopener">Training at the Capability Frontier: Self-Improving Search Agents via Policy-Guided Task Synthesis</a><span class="au">9 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.29393" rel="noopener">Benchmarking Embodied Fluid Intelligence</a><span class="au">7 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.28528" rel="noopener">A^2-JEPA: From Continuation to Consequences, Learning Action Dynamics in JEPA World Models</a><span class="au">5 upvotes</span></li></ul></div><div class="aside-block"><h5>Comunidad en ebullición<span class="rule"></span></h5><ul class="community"><li><div class="src">r/LocalLLaMA</div><a href="https://www.reddit.com/r/LocalLLaMA/comments/1yo9b6v/glimmer_15_30b_new_local_king/" rel="noopener">«<em>Glimmer 1.5</em> 30B. ¿El nuevo rey local?»</a><div class="note-txt">El denso de Meta iguala el Índice <em>AA</em> de un <em>MoE</em> mucho mayor; debate sobre <em>KV cache</em> y RAM para <em>self-hosting</em>.</div></li><li><div class="src">r/unsloth</div><a href="https://www.reddit.com/r/unsloth/comments/1yo8291/meta_releases_muse_glimmer_15/" rel="noopener">«<em>Meta</em> libera <em>Muse Glimmer 1.5</em>: el más fuerte bajo 95 B»</a><div class="note-txt">522 votos; cuantizaciones QAD en <em>NVFP4</em> incluidas, <em>GGUF</em>s de la comunidad a la vista.</div></li><li><div class="src">Hacker News</div><a href="https://news.ycombinator.com/item?id=41856567" rel="noopener">«¿Qué <em>use cases</em> correis de verdad con vuestros <em>LLMs</em> autoalojados?»</a><div class="note-txt">93 puntos: <em>pair-programming</em> local, <em>RAG</em> personal y <em>home automation</em>; la nueva era de los densos de 30 B.</div></li></ul></div></div></div>
+</main>
+<footer class="colophon"><div class="wrap"><div class="cols"><div></div><div><b>Fuentes de esta edición</b><br></div></div><p class="made-with"><b>Hecho con Hermes</b> — este diario se genera automáticamente gracias a estos skills:<ul class="made-list"><li>el skill iaahoy-daily-edition (<a href="https://github.com/jgbarahbot/iaahoy-daily-edition" rel="noopener">https://github.com/jgbarahbot/iaahoy-daily-edition</a>) — recolección, curado y publicación</li><li>el skill espanish-podcast (<a href="https://github.com/jgbarahbot/espanish-podcast" rel="noopener">https://github.com/jgbarahbot/espanish-podcast</a>) — el podcast en audio</li><li>el skill moss-image-news-illustration (<a href="https://github.com/jgbarahbot/moss-image-news-illustration" rel="noopener">https://github.com/jgbarahbot/moss-image-news-illustration</a>) — la ilustración de la portada</li></ul></p><p class="fineprint">Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil.</p><div class="license">Licencia: <a class="cc-name" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución-CompartirIgual Internacional 4.0</a> (CC-BY-SA)</div></div></footer>
+</body></html>

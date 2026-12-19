@@ -1,0 +1,369 @@
+{
+  "date": "10 de diciembre de 2026",
+  "weekday_long": "jueves",
+  "edition": "Edición nº 65",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+
+  "lead": {
+    "title": "*WeMM-Embedding-Omni*: *Tencent* libera en *Apache 2.0* su familia de embeddings omnimodales, de 0.9B a 35B-A3B",
+    "summary": "El equipo de visión de *WeChat* (*Tencent*) ha publicado *WeMM-Embedding-Omni*, la pieza más ambiciosa de su serie *WeMM-Embedding*: una familia de cinco modelos, de 0.9B a 35B-A3B, que mapea texto, imagen, documentos visuales, audio y vídeo con su banda sonora en un único espacio vectorial. Cada tamaño llega con pesos *BF16*, *FP8* y *GGUF* y licencia *Apache 2.0*, de modo que cabe desde un portátil hasta un servidor. El tope de gama se coloca a la cabeza del *MMEB-v3* con 65,4 puntos, y la familia abre un margen de hasta diez puntos sobre las líneas base anteriores en audio y en vídeo audiovisual. El entrenamiento incorpora por primera vez una fase de tareas de decisión cerrada junto al alineamiento de pares. En la práctica, es un motor de búsqueda y de *RAG* que entiende cualquier combinación de modalidades y se puede correr local, sin nube.",
+    "illustration": {
+      "file": "lead-illo-2026-12-10.jpg",
+      "alt": "Un chip de silicio pulido en el centro de una mesa de trabajo oscura, fotografiado desde un ángulo bajo: cuatro cintas de luz finas —un apilado de fotogramas en movimiento, una forma de onda densa, un rollo de texto y una hoja translúcida— convergen sobre él desde las cuatro esquinas superiores y se fusionan en un único haz de luz blanca que baja hacia la cámara.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: las cuatro modalidades —texto, imagen, audio y vídeo— convergen en un único chip y se funden en un solo haz de luz, el espacio vectorial común de WeMM-Embedding-Omni."
+    },
+    "tags": ["tencent", "wechat", "embeddings", "omnimodal", "mrl", "apache-2.0", "search", "rag"],
+    "links": [
+      {"label": "Hugging Face — paper (2612.15097)", "url": "https://huggingface.co/papers/2612.15097"},
+      {"label": "GitHub — Tencent/WeMM-Embedding", "url": "https://github.com/Tencent/WeMM-Embedding"},
+      {"label": "Hugging Face — tencent/WeMM-Embedding-Omni-3B", "url": "https://huggingface.co/tencent/WeMM-Embedding-Omni-3B"},
+      {"label": "arXiv — serie anterior WeMM-Embedding (2608.24053)", "url": "https://arxiv.org/abs/2608.24053"}
+    ],
+    "body": [
+      "La serie *WeMM-Embedding*, que *Tencent* venía publicando desde agosto, da hoy su salto más ambicioso. El *WeChat Vision Team* —Junjie Zhou y otros once autores— presenta *WeMM-Embedding-Omni*, una familia de cinco modelos de embedding «omnimodal»: capaces de leer cualquier combinación de texto, imagen, documentos visuales, audio y vídeo, y de ponerlos todos en un mismo espacio vectorial donde una consulta de cualquier modalidad encuentra resultados de cualquier otra. La familia se construye sobre el *WeMM-Video* de la propia serie, y la pieza central del diseño es que cada modelo codifica el vídeo con su banda sonora de forma nativa: no transcribe el audio y ya, lo representa directamente. Y gracias a la técnica *MRL* (de «Matryoshka Representation Learning») cada modelo produce vectores de la longitud que se le pida, de 128 a 3072 dimensiones, de modo que un solo modelo sirve tanto para un índice ligero como para uno denso. Los cinco tamaños —0.9B, 3B, 5B, 9B y un MoE de 35B-A3B, con 3B de parámetros activos y arquitectura de la familia *Qwen3.5*— ya están en *Hugging Face* en tres formatos de pesos (*BF16*, *FP8* y *GGUF*) y con licencia *Apache 2.0*. El código de inferencia vive en el repositorio *Tencent/WeMM-Embedding*, que ya pasa de 1.800 estrellas.",
+      "El entrenamiento se organiza en tres fases. La primera es un alineamiento omnimodal a gran escala: se emparejan muestras de todas las modalidades para forzar la existencia de un espacio vectorial común. La segunda es una destilación multiastructora con datos cuidadosamente curados, que traslada a la familia el conocimiento de modelos mayores y de expertos por modalidad. La tercera es la novedad de la serie: un entrenamiento conjunto que añade al objetivo de similitud unas tareas de decisión cerrada, de modo que el bi-codificador aprende no solo a acercar pares de contenido, sino a resolver directamente tareas de clasificación y selección dentro del espacio de vectores. Los autores atribuyen a esta fase el salto en los benchmarks de audio y de vídeo.",
+      "Los números confirman la tesis. En *MMEB-v3*, el 35B-A3B alcanza 65,4, el mejor resultado hasta la fecha, y el resto de la familia se mantiene por encima de la mayoría de las líneas base de mayor tamaño —el 0.9B, en particular, compite con modelos muchas veces más grandes—. En audio (*MAEB*) y en vídeo audiovisual (*MVEB*), la familia deja atrás a la mejor línea base anterior por hasta unos diez puntos, y también lidera *MIEB-lite* y las tareas de recuperación de *MTEB*. El equipo explica el margen en audio por el codificador de audio continuo, entrenado desde cero, y por la representación del vídeo con su banda sonora: *WeMM-Embedding-Omni* puede buscar un momento dentro de un vídeo por lo que se oye, algo que las líneas base textuales no hacen.",
+      "Para la audiencia de esta publicación, el dato central es la apertura: *Apache 2.0*, cinco tamaños, tres cuantizaciones, con *GGUF* incluido, que es el formato que leen los motores locales. El 0.9B y el 3B caben sin discusión en una máquina de sobremesa, y el 35B-A3B en un servidor con un par de *GPU*. Se abre así un abanico de casos que hasta ahora exigían la nube: búsqueda semántica sobre archivos de audio o vídeo, *RAG* donde la evidencia puede estar en cualquier modalidad, deduplicación de contenido, recomendación multimodal o el buscador de clips de un corpus propio. *Tencent* destina la familia a sus propios productos de *WeChat*, pero los pesos no distinguen al usuario: quien quiera un motor de búsqueda omnimodal propio acaba de recibir la pieza que le faltaba."
+    ]
+  },
+
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*SPECTER3*: *AllenAI* renueva sus embeddings científicos con 32K de contexto y consultas reales",
+          "summary": "*AllenAI* ha publicado *SPECTER3*, la tercera generación de su serie de embeddings científicos: cuatro tamaños (270M, 0.6B, 4B y una variante de interacción tardía), 32.000 tokens de contexto —un salto desde los 512 de la generación anterior— y un entrenamiento basado en las consultas reales del buscador *Asta* y en el comportamiento de los usuarios sobre patentes. Sirve para búsqueda, ranking y navegación sobre el corpus científico abierto, cuyo motor precedente, *SPECTER2*, acumula más de 12 millones de descargas. La organización libera además *SPECTER-Bench*, un dataset de tareas de búsqueda y navegación para evaluar a la familia.",
+          "tags": ["allenai", "specter", "embeddings", "scientific-search", "patents", "context-32k"],
+          "links": [
+            {"label": "Hugging Face — blog SPECTER3", "url": "https://huggingface.co/blog/allenai/specter3"},
+            {"label": "Hugging Face — allenai/specter3-base", "url": "https://huggingface.co/allenai/specter3-base"}
+          ],
+          "body": [
+            "*SPECTER2* se convirtió en el motor de búsqueda del corpus científico abierto —más de 12 millones de descargas—, y *SPECTER3* lo lleva al siguiente nivel. La familia nueva tiene cuatro miembros: un pequeño de 270M, un base de 0.6B, un grande de 4B y una variante de interacción tardía construida sobre *pplx-embed*. El cambio más importante es el contexto: 32.000 tokens frente a los 512 de la generación anterior, de modo que el modelo puede leer un artículo entero y su contexto bibliográfico de una sola vez.",
+            "La otra novedad es el entrenamiento. En lugar de pares sintéticos, *AllenAI* usó el registro real de consultas del buscador *Asta* —con el consentimiento de sus usuarios— y el comportamiento real sobre patentes: las citas, los clics, los pasajes citados. Sobre esa base construyó *SPECTER-Bench*, un conjunto de tareas de búsqueda y navegación con el que evalúa a la familia. Los pesos ya están en *Hugging Face* (*allenai/specter3-small*, *-base*, *-large* y *-late*), y la intención declarada de la serie es que la infraestructura de búsqueda científica abierta siga creciendo con la comunidad que la construye."
+          ]
+        },
+        {
+          "title": "*Nanbeige4.3-3B*: el pequeño de la familia agéntica bilingüe de *BOSS Zhipin*",
+          "summary": "La bolsa de empleo china *BOSS Zhipin* —que entrena y libera su propia familia de modelos— ha añadido a *Nanbeige4.3* un miembro de 3B parámetros afinado sobre el *Nanbeige4.2-3B*. Es bilingüe (inglés y chino) y orientado a agentes: llamadas a herramientas vía *XML* y conversación, con la latencia como objetivo declarado. El tope de la familia, el 4.3-33B, se lanzó en octubre; el 3B baja la escalera hasta el portátil, y el repositorio acumula ya cientos de «me gusta» en sus primeros días.",
+          "tags": ["nanbeige", "boss-zhipin", "small-models", "agentic", "bilingual", "edge"],
+          "links": [
+            {"label": "Hugging Face — Nanbeige/Nanbeige4.3-3B", "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"}
+          ],
+          "body": [
+            "*Nanbeige* es la serie de modelos que *BOSS Zhipin*, la mayor bolsa de empleo de China, entrena internamente y publica. El *Nanbeige4.3-33B* llegó en octubre y se colocó entre los modelos agénticos de referencia de su clase; ahora el 4.3-3B trae la misma receta a un cuerpo de 3B parámetros, afinado sobre el 4.2-3B de la familia anterior. La tarjeta del modelo lo declara bilingüe en inglés y chino, con conversación y llamadas a herramientas por *XML* como capacidades principales.",
+            "Para la audiencia local, el interés está en el nicho: un modelo pequeño, bilingüe y agéntico, que cabe en cualquier máquina moderna. No compite con los topos de gama en las clasificaciones, pero es la pieza que hace factible un asistente de herramientas bilingüe sin nube, y la familia entera es abierta para quien quiera afinar el suyo sobre la misma base."
+          ]
+        },
+        {
+          "title": "*NVIDIA* libera *SimReady Central*: 3.285 assets 3D para simulación, en *CC-BY 4.0*",
+          "summary": "*NVIDIA* ha publicado *simready-assets*, un conjunto de 3.285 assets 3D «*SimReady*» —listos para simular sin limpieza—, con 506 GB en formato *USD* y liberados bajo *CC-BY 4.0*. Es el dataset de referencia de los pipelines de *Isaac Lab* y de la librería *Newton*, y registra ya 2,4 millones de descargas al mes. El caso documentado de la serie es una micro-máquina de *pick-and-place* de *Microduck* entrenada *sim2real* sobre estos assets: la pieza de datos que la robótica abierta lleva tiempo pidiendo.",
+          "tags": ["nvidia", "usd", "3d-assets", "sim-to-real", "isaac-lab", "robotics"],
+          "links": [
+            {"label": "Hugging Face — nvidia/simready-assets", "url": "https://huggingface.co/nvidia/simready-assets"}
+          ],
+          "body": [
+            "En el vocabulario de la IA física, un asset «*SimReady*» es un modelo 3D que entra directo en la simulación: geometría limpia, materiales y colisiones definidos, sin el trabajo de limpieza que normalmente exige un export de *CAD* o un *scan*. *NVIDIA* ha reunido 3.285 de esos assets —506 GB en formato *USD* (de «Universal Scene Description»)—, con una selección curada por los fabricantes de robots y de equipos, y los libera bajo *CC-BY 4.0*: la llamada «*SimReady Central*».",
+            "La colección es el dataset que los pipelines de *Isaac Lab* y la librería *Newton* ya usan para entrenar *sim2real*: el caso documentado en la serie es la micro-máquina de *pick-and-place* de *Microduck*. Con 2,4 millones de descargas mensuales, el set se ha convertido en una infraestructura silenciosa de la robótica abierta: quien quiera entrenar un manipulador sobre datos de mundo real, sin fabricar el suyo, acaba de recibir un corpus con licencia abierta."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*CUGA* ahora despierta: eventos, canales y un «watcher» de *GitHub* en el agente libre de *IBM*",
+          "summary": "*IBM* ha ampliado *CUGA*, su harness agéntico libre (*Apache 2.0*, más de 1.200 estrellas, *pip install cuga*), con dos piezas nuevas: un sistema de eventos —programación *CRON*, *push* con 42 triggers integrados y *poll*— y canales de *Discord*, *Slack*, *Telegram*, *WhatsApp* y web. El patrón que *IBM* llama «agentes que despiertan» significa que el agente no espera a que le escriban: un cambio en un repositorio o una publicación nueva en un *feed* lo despierta, trabaja y reporta. El equipo, que figura en lo más alto de *AppWorld* y *WebArena*, documenta además un «*GitHub Watcher*» que vigila un repositorio y resume en *Discord* lo que ocurre.",
+          "tags": ["cuga", "ibm", "events", "channels", "agentic", "github-watcher", "apache-2.0"],
+          "links": [
+            {"label": "Hugging Face — blog: agents that wake up", "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"},
+            {"label": "GitHub — cuga-project/cuga-agent", "url": "https://github.com/cuga-project/cuga-agent"}
+          ],
+          "body": [
+            "*CUGA* nació en septiembre de 2025 como un harness: un armazón que orquesta a un LLM con herramientas, memoria y subagentes, y que desde entonces acumula más de 1.200 estrellas y su paquete *cuga* en *PyPI*. Su idea central es económica: el agente no gasta tokens cuando no hay nada que hacer. Un evento llega, el supervisor lo lee, decide si merece la pena, y solo entonces despierta a un subagente que trabaja y devuelve un resultado. Sin evento, el sistema no llama al modelo: el coste en reposo es cero.",
+            "La ampliación de esta semana añade las dos capas que faltaban. En eventos, tres modos: programación *CRON*, *push* con 42 triggers integrados y *poll*, con una capa de eventos que vive fuera del núcleo del agente, de modo que funciona con cualquier agente, no solo con *CUGA*. En canales, el resultado del agente sale por *Discord*, *Slack*, *Telegram*, *WhatsApp* o una página web. El ejemplo que *IBM* documenta es el «*GitHub Watcher*»: el agente vigila un repositorio, se despierta cuando ocurre algo y publica en *Discord* el resumen. El patrón se extrae a cualquier señal: *releases*, *pull requests*, *feeds*, sensores.",
+            "La pieza tiene el perfil habitual de *IBM Research*: liberada en *Apache 2.0*, con dos servicios separados —el runtime de eventos, sin modelo, y el núcleo agéntico, con el modelo—, y con los secretos fuera del alcance del agente. Su posición en lo más alto de *AppWorld* y *WebArena*, los dos benchmarks de agentes más usados, y su ritmo de publicación la convierten, por ahora, en la referencia de «agente libre que vive solo» del ecosistema."
+          ]
+        },
+        {
+          "title": "*recall-eval*: el benchmark que pregunta si la memoria de tu agente encuentra lo que ya sabe",
+          "summary": "El blog de *Hugging Face* publica *recall-eval*, un benchmark de memoria de agentes construido sobre 676 preguntas en tres idiomas, con un truco metodológico fino: las preguntas se derivan de transcripciones reales de agentes de código —sesiones de *funes-memory*, de *pi* de Thomas Mustier y de *SWE-chat*, más un grupo de control de *ShareGPT*— y se formulan con reglas de paráfrasis para que no se puedan resolver buscando la frase literal. El *scorer*, sin dependencias, mide *found@k*, *hit@1* y *MRR*. La línea base, el propio *funes* en su versión actual, encuentra el documento en el 87% de las consultas, pero acierta la posición exacta solo en el 38%.",
+          "tags": ["memory", "benchmark", "agents", "retrieval", "rag", "funes"],
+          "links": [
+            {"label": "Hugging Face — blog recall-eval", "url": "https://huggingface.co/blog/recall-eval"}
+          ],
+          "body": [
+            "La memoria de un agente que trabaja días o semanas es su cuello de botella: no el modelo, sino su capacidad de recuperar, entre todo lo que ha visto, la pieza de contexto que necesita. *recall-eval* ataca ese cuello con 676 preguntas en seis conjuntos y tres idiomas, y su valor está en la fuente: transcripciones reales de sesiones de agentes de código —139 sesiones (38.703 mensajes) de *funes-memory*, 715 (161.068 mensajes) de *pi*, 1.532 de *SWE-chat*— más 2.000 sesiones de *ShareGPT* como grupo de control bilingüe. Los tipos de pregunta —decisión, investigación, veredicto— llevan reglas de formulación para impedir que se resuelvan con una búsqueda literal de la frase.",
+            "El *scorer* es deliberadamente simple: *Python* estándar, sin dependencias, de modo que cualquier implementación de memoria se puede medir con el mismo código. Los números de la línea base —el propio *funes* en su versión 1.14.0— dibujan el estado del arte: el documento relevante aparece en la ventana de las ocho primeras recuperaciones en el 87% de las consultas, la posición exacta se acierta en el 38%, y el *MRR* (recíproco medio del rango) se queda en 0,543. Es, hasta hoy, la referencia numérica contra la que medir la memoria de cualquier agente libre."
+          ]
+        },
+        {
+          "title": "*Spec2Repo*: 150 tareas y 16.597 tests para medir a los agentes de código desde una especificación",
+          "summary": "Un benchmark que quita el mapa: el agente recibe una especificación conductual en lenguaje natural y un directorio vacío, y debe construir el repositorio entero. Son 150 tareas en cinco lenguajes, 16.597 casos de test agrupados en 1.962 capacidades, y una métrica nueva: la tasa de completitud funcional (*FCR*). La evaluación a seis modelos frontera, bajo dos armazones, deja al mejor en el 73,2% de capacidades resueltas, pero solo el 8,7% de los problemas completos: falla en uno o dos comportamientos en los pases entre componentes, y se detiene cuando sus propios tests pasan, no cuando el código es correcto.",
+          "tags": ["coding-agents", "benchmark", "specification", "unit-tests", "fcr"],
+          "links": [
+            {"label": "arXiv — 2612.13254", "url": "https://arxiv.org/abs/2612.13254"},
+            {"label": "Hugging Face — papers/2612.13254", "url": "https://huggingface.co/papers/2612.13254"}
+          ],
+          "body": [
+            "Los benchmarks de código generativo solían dar el mapa: el layout del módulo, las firmas de las funciones, los tipos. *Spec2Repo* quita el mapa. El agente recibe una especificación conductual en lenguaje natural y un directorio vacío, y toma él todas las decisiones de diseño. La corrección se mide solo a través de la interfaz pública declarada, con 16.597 casos de test que comprueban cada requisito por separado y entre componentes, agrupados en 1.962 capacidades. Sobre esa agrupación define su métrica, la *FCR* (tasa de completitud funcional): la fracción de capacidades que pasan todos sus tests.",
+            "La evaluación —seis modelos frontera, cada uno bajo dos armazones de agente— pone al mejor en un 73,2% de capacidades resueltas, pero solo el 8,7% de los problemas completos. El patrón de fallo es instructivo: el modelo casi nunca se equivoca en la lógica interna de un componente; falla en uno o dos comportamientos en los pases entre componentes, donde el código de la función existe en la entrega pero está mal. Y el estudio encuentra el segundo fallo, más estructural: el agente escribe sus tests desde su propia lectura de la especificación, y se detiene cuando esos tests pasan, no cuando el código es correcto. Es el retrato más honesto hasta hoy de por qué un agente que «cree» haber terminado, no ha terminado."
+          ]
+        },
+        {
+          "title": "*Robot Daily Exam*: diez jornadas seguidas, seis lugares, y una regla de auto-mejora para agentes de robótica",
+          "summary": "El nuevo benchmark de agentes de robótica sustituye la tarea aislada por la jornada: diez días de trabajo en seis lugares —casa, oficina, hospital, biblioteca, restaurante, supermercado—, un usuario simulado con estado que da *feedback* cada día, y la obligación de destilar ese *feedback* en notas y código reutilizables. *GPT-6.2 Astra* resuelve el 31,7% frente al 0,3–6,6% del resto, y el experimento central es la memoria: los agentes con memoria entre días ganan un +13,2%, y el contexto que se esconde al principio solo empieza a pagarse a partir del día 6.",
+          "tags": ["robotics", "embodied-agents", "benchmark", "self-improvement", "memory"],
+          "links": [
+            {"label": "arXiv — 2612.15352", "url": "https://arxiv.org/abs/2612.15352"},
+            {"label": "Hugging Face — papers/2612.15352", "url": "https://huggingface.co/papers/2612.15352"}
+          ],
+          "body": [
+            "La crítica a los benchmarks de agentes de robótica es que miden tareas sueltas, y un robot que trabaja en un lugar real tiene que durar semanas. *Robot Daily Exam* responde: cada agente trabaja diez jornadas, en seis entornos, con un usuario simulado con estado —no una lista de instrucciones, sino un interlocutor que recuerda y da *feedback*— y una regla de auto-mejora: después de cada jornada, el agente tiene que destilar lo que aprendió en notas reutilizables y en código. Lo que mejora el robot el día 4 es lo que debe servir el día 8.",
+            "Los números marcan el terreno. En el modo *motor* —el agente controla directamente al robot—, *GPT-6.2 Astra* resuelve el 31,7% y *GPT-6.2 Sol* el 31,5%, frente al 0,3–6,6% del resto de los modelos. El efecto de la memoria entre días es de +13,2%: con el *feedback* de las jornadas anteriores, los agentes resuelven significativamente más tareas. Y el hallazgo más fino es el contexto escondido: el benchmark esconde parte del contexto al principio y lo revela después. Los agentes que lo reciben desde el día 1 van por delante, pero el grupo que lo recibe después los alcanza y los supera entre el día 6 y el 10: el agente que sabe buscar la información cuando la necesita, termina mejor.",
+            "El benchmark también mide a su propio verificador: el usuario simulado, evaluando el trabajo, sigue el ranking de los agentes, pero sobreestima la completitud de las sub-tareas. Es el recordatorio de que quien evalúa a un agente de trabajo con otro LLM introduce su propio error. Para la comunidad de agentes encarnados, es la primera referencia seria de evaluación en jornadas, no en tareas."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*megakernel-zoo*: motores de inferencia de un solo kernel, escritos por agentes de código, en *Apache 2.0*",
+          "summary": "Un *megakernel* fusiona toda la red en un único kernel persistente, eliminando la programación de cada capa y cada paso. El repositorio *dangxingyu/megakernel-zoo* recolecta versiones específicas de modelo para la decodificación de LLMs, cada una «escrita por agentes de código», y añade un servidor compatible con la API de *OpenAI*, una suite de evaluación y un kit para construir el propio. *Apache 2.0*, *CUDA*, y está en fase temprana: el tipo de pieza que conviene vigilar.",
+          "tags": ["megakernels", "inference", "cuda", "coding-agents", "apache-2.0"],
+          "links": [
+            {"label": "GitHub — dangxingyu/megakernel-zoo", "url": "https://github.com/dangxingyu/megakernel-zoo"},
+            {"label": "Homepage — megakernel", "url": "https://dangxingyu.github.io/megakernel/"}
+          ],
+          "body": [
+            "Programar kernels es, normalmente, el trabajo más lento de la inferencia: cada capa de la red se programa y se desprograma con cada token. Un *megakernel* evita ese coste fundiendo el cálculo de toda la red en un único kernel que se queda residente en memoria, y la investigación de los últimos meses lo ha convertido en una de las vías más prometedoras para la decodificación de LLMs. *megakernel-zoo* recolecta ese trabajo: un repositorio de motores *megakernel* específicos de modelo, para decodificación, con un servidor compatible con la API de *OpenAI*, una suite de evaluación, y un kit documentado para construir el propio para tu modelo.",
+            "La curiosidad del proyecto es el método: los motores están escritos por agentes de código, y el repo es en parte una vitrina de lo que esos agentes ya pueden producir en infraestructura de kernels. *Apache 2.0*, *CUDA*; está en una fase temprana —decenas de estrellas, pero código activo y documentación—, del tipo que conviene vigilar."
+          ]
+        },
+        {
+          "title": "*tensorfold*: el motor *Metal 4* que corre *Amazon Ergo* 1.1T en un solo *Apple Silicon*",
+          "summary": "El repositorio *botdevhq/tensorfold-fitq-m5* es un motor de inferencia escrito en *Zig* para el formato abierto *FITQ* 1.0, con kernels *Metal 4* *INT8* «NAX» para *Apple Silicon*. Su carta de presentación: correr *Amazon Ergo*, el MoE de 1,1 billón de parámetros que esta semana llegó a *Hugging Face*, en una sola máquina *M5 Ultra* de 512 GB. *Apache 2.0*, publicado el 9 de diciembre.",
+          "tags": ["apple-silicon", "metal", "int8", "fitq", "zig", "moe"],
+          "links": [
+            {"label": "GitHub — botdevhq/tensorfold-fitq-m5", "url": "https://github.com/botdevhq/tensorfold-fitq-m5"}
+          ],
+          "body": [
+            "*FITQ* es el formato abierto de cuantización y pesos que *Amazon* liberó con su familia *Ergo*, y *tensorfold* es el primer motor de inferencia para *Apple Silicon* que lo soporta a nivel de kernels: *Metal 4*, *INT8*, con los kernels «NAX» del hardware. La combinación es la que lo hace notable: *Ergo* es un MoE de 1,1 billón de parámetros, y el repo lo hace correr en una sola *M5 Ultra* de 512 GB, sin cluster y sin *GPU*.",
+            "Está escrito en *Zig*, con licencia *Apache 2.0*, y apenas tiene un día de vida (publicado el 9 de diciembre, casi sin estrellas). Es el tipo de pieza temprana que, si madura, cambia la ecuación de correr los MoE gigantes en *Apple Silicon* —que hasta ahora era territorio de *GPU*—, y el formato abierto de pesos es lo que lo hace replicable para cualquier modelo que salga en *FITQ*."
+          ]
+        },
+        {
+          "title": "*DirectLLM*: inferencia local en *Windows* sin *Python*, en *C#* sobre *DirectML*",
+          "summary": "*aisk/DirectLLM* es un proyecto de inferencia local de LLMs para *Windows* escrito en *C#*: carga modelos *GGUF* y corre sobre *Direct3D 12* o *DirectML*, con escalonado automático de capas entre *VRAM*, *RAM* y *SSD*. *Apache 2.0*, publicado el 9 de diciembre, y la nueva opción abierta para quien quiere un motor nativo en *Windows*, sin *Python* en el camino.",
+          "tags": ["windows", "directml", "gguf", "local-inference", "csharp", "apache-2.0"],
+          "links": [
+            {"label": "GitHub — aisk/DirectLLM", "url": "https://github.com/aisk/DirectLLM"}
+          ],
+          "body": [
+            "En *Windows*, la historia de la inferencia local siempre ha dependido de *llama.cpp* empaquetado en un *wrapper*. *DirectLLM* toma la otra vía: *C#*, *Direct3D 12* y *DirectML*, con un sistema de escalonado que reparte las capas del modelo entre *VRAM*, *RAM* y *SSD* según lo que quepa. Es el equivalente, sobre la pila de *Microsoft*, del escalonado que los motores *CUDA* ya hacen.",
+            "*Apache 2.0*, publicado el 9 de diciembre, casi sin historia todavía. Su valor está en el nicho: quien tiene una máquina *Windows* con una *GPU* *NVIDIA* o *AMD* y quiere un motor de inferencia nativo, sin *Python* en el camino, acaba de recibir una nueva opción abierta."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "¿Cuánto del enrutamiento de un MoE ya está decidido? Un estudio de *AMD* que interesa a quien autoaloja",
+          "summary": "Un estudio de *AMD*, Rutgers y la Universidad de Maryland, sobre 16 modelos MoE, mide cuánto del enrutamiento futuro se puede predecir desde el pasado: alrededor del 90% de la activación de expertos del siguiente token es predecible, y cae al 18% a 64 pasos. Un predictor entrenado recupera la mitad de esa predecibilidad, y el beneficio se nota en *edge*: cacheando expertos para un usuario sobre un enlace lento, se ahorra del 12% al 14% del tiempo de decodificación modelado.",
+          "tags": ["moe", "routing", "predictability", "edge-inference", "amd"],
+          "links": [
+            {"label": "arXiv — 2612.13265", "url": "https://arxiv.org/abs/2612.13265"}
+          ],
+          "body": [
+            "Cada parte de un sistema MoE (de «mixture of experts», expertos mixtos) tiene interés en saber, antes de que el router decida, qué expertos va a usar un token: para cargar con antelación los expertos que viven en memoria lenta, para equilibrar carga, o para especular tokens. El trabajo —Daize Dong y equipo, de *AMD*, Rutgers y la Universidad de Maryland— formaliza la pregunta en un marco unificado que extiende la predicción del enrutamiento del token actual a pasos de decodificación futuros, y mide, en 16 modelos MoE, cuánto aporta cada señal, dentro y entre capas, a esa predicción.",
+            "Los resultados son útiles para la gente que corre MoE local. Primero, la predecibilidad: ~90% para el siguiente token, ~18% a 64 pasos, con un predictor entrenado que recupera la mitad de la parte predecible del siguiente, y el resto dependiente de tokens que aún no se han muestreado. Segundo, el beneficio: cuando se cachean expertos para un usuario sobre un enlace lento —la configuración de un cliente *edge* o de un autoalojamiento en dos niveles, *RAM*/*SSD*—, la predecibilidad se traduce en un ahorro del 12% al 14% del tiempo de decodificación modelado. El código del proyecto está enlazado desde el *paper*."
+          ]
+        },
+        {
+          "title": "*CROSSBOW*: un adaptador sobre pesos congelados que afina la reconstrucción 4D de *D4RT*",
+          "summary": "El grupo de Sajjadi y otros presenta *CROSSBOW*, un adaptador ligero que inyecta características de un modelo 2D fundacional congelado en las capas intermedias del encoder de un modelo de reconstrucción, también congelado, desacoplando el detalle espacial de alta resolución del razonamiento entre frames. Aplicado a *D4RT*, el decoder congelado recupera geometría notablemente más nítida —estructuras finas, separación de superficies visualmente similares y bordes de objeto limpios contra el cielo— sin ninguna supervisión adicional de alta resolución, el tipo de dato escaso y caro en 3D/4D.",
+          "tags": ["4d-reconstruction", "adapter", "d4rt", "frozen-weights", "computer-vision"],
+          "links": [
+            {"label": "arXiv — 2612.15486", "url": "https://arxiv.org/abs/2612.15486"}
+          ],
+          "body": [
+            "La calidad de una reconstrucción 3D/4D está limitada por la calidad de la representación: ningún decoder recupera detalles que el encoder nunca capturó. *CROSSBOW* ataca esa limitación sin reentrenar el modelo: un adaptador ligero inyecta características de un modelo 2D fundacional congelado en las capas intermedias del encoder de un modelo de reconstrucción, que también se queda congelado. El detalle espacial de alta resolución se desacopla del razonamiento entre frames, que es la parte que el modelo de vídeo ya hace bien.",
+            "El caso de estudio es *D4RT*, el modelo de reconstrucción de *Meta*: aplicando *CROSSBOW* sin ninguna supervisión adicional de alta resolución, la precisión de profundidad y de mapas de puntos mejora, y la geometría recupera estructuras finas, separa superficies visualmente similares y delimita bordes de objeto limpios contra el cielo. Es la vía barata de llevar un modelo de reconstrucción a alta resolución —un adaptador en vez de reentrenar—, y el patrón es extrapolable a cualquier encoder congelado cuyo decoder necesite más detalle."
+          ]
+        },
+        {
+          "title": "*LEAN*: comprimir el contexto de *RAG* extrayendo solo la evidencia, con entrenamiento alineado al objetivo",
+          "summary": "Los autores proponen *LEAN*, un método de compresión de contexto para *RAG* (de «retrieval-augmented generation», generación aumentada por recuperación) que busca el equilibrio entre tres objetivos en pugna: preservar la evidencia para generar la respuesta correcta, reducir sustancialmente el contexto, y minimizar el coste computacional. La clave es un entrenamiento alineado al objetivo que enseña al extractor de evidencia qué parte de cada documento importa para la respuesta, en vez de aplicar una heurística de resumen.",
+          "tags": ["rag", "context-compression", "evidence-extraction", "efficiency"],
+          "links": [
+            {"label": "arXiv — 2612.03679", "url": "https://arxiv.org/abs/2612.03679"}
+          ],
+          "body": [
+            "Comprimir el contexto en *RAG* es un problema de tres objetivos que se contradicen: si conservas toda la evidencia, el contexto no se reduce; si reduces mucho, pierdes la pieza que la respuesta necesitaba; y cualquier compresión tiene un coste computacional. *LEAN* —«Lightweight Evidence Extraction for Advanced Context Compression»— ataca el problema desde el entrenamiento: un objetivo que alinea al extractor de evidencia a la respuesta, de modo que aprende qué parte de cada documento importa, en vez de aplicar una heurística de resumen.",
+            "Publicado el 1 de diciembre por un equipo de cuatro autores, *LEAN* encaja en la corriente de trabajo de hacer los *RAG* más baratos en contexto sin perder precisión. La extracción de evidencia es, hasta hoy, una de las vías con más sentido para quien corre *RAG* sobre modelos de contexto limitado, donde cada token pagado cuenta."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*Hugging Face* rota sus claves *SSH* y activa el intercambio post-cuántico: actualiza tu *known_hosts*",
+          "summary": "Esta mañana a las 09:00 UTC, *Hugging Face* ha rotado las claves *SSH* *host* de *hf.co*, *ssh.hf.space* y *ssh.hf.jobs*, incorporando el intercambio híbrido post-cuántico *ML-KEM*/*X25519* (activo desde el 3 de diciembre) y la opción de añadir claves *ssh-mldsa44-ed25519*. *DSA* ya no se acepta, y *SHA-1* en las firmas *RSA* se rechaza. Quien clona repositorios o sube modelos al *Hub* por *SSH* debe actualizar su *known_hosts*, y la nota añade un aviso importante: los clientes *OpenSSH* anteriores a 10.6 no deben añadir la línea *mldsa*, que les rompería el fichero entero.",
+          "tags": ["ssh", "post-quantum", "huggingface", "known-hosts", "mlkem", "security"],
+          "links": [
+            {"label": "Hugging Face — blog ssh-post-quantum", "url": "https://huggingface.co/blog/ssh-post-quantum"}
+          ],
+          "body": [
+            "Si clonas repositorios o subes modelos al *Hub* por *SSH*, la mañana del 10 de diciembre te va a pedir actualizar. *Hugging Face* rotó las claves *SSH* *host* de *hf.co*, *ssh.hf.space* y *ssh.hf.jobs* a las 09:00 UTC, y la rotación viene con la pieza que llevaba meses anunciándose: el intercambio híbrido post-cuántico *ML-KEM*/*X25519* (*mlkem768x25519-sha256*), activo en el *Hub* desde el 3 de diciembre, y la posibilidad de añadir claves *ssh-mldsa44-ed25519*, disponibles desde el 7 de diciembre. El objetivo declarado es ser «resilientes frente a un ataque de cosechar-ahora, descifrar-después».",
+            "Los efectos prácticos, según la nota oficial: *DSA* ya no se acepta, y *SHA-1* en las firmas *RSA* se rechaza (las *RSA* con *SHA-2* siguen funcionando). Si tu cliente es anterior a 2026, usa *ssh-keygen -R* para borrar las líneas viejas y añade las nuevas; en *CI* (integración continua), añade las nuevas junto a las antiguas durante la transición, nunca con *ssh-keyscan*, que no autentica.",
+            "El aviso añadido el 9 de diciembre es el que más gente va a necesitar: los clientes *OpenSSH* anteriores a 10.6 no soportan la línea *mldsa* en *known_hosts*, y la presencia de esa línea hace que rechacen el fichero entero, no solo la línea. Es, en la práctica, la migración post-cuántica de la infraestructura *SSH* más visible hasta hoy en el ecosistema de IA: el *Hub* es el punto de paso de una buena parte de los flujos de *Git* de la comunidad, y su rotación es el primer gran ejercicio de la transición. Quien tenga *jobs* de *CI* que hablen con *HF* por *SSH* debería revisar su *known_hosts* esta semana."
+          ]
+        },
+        {
+          "title": "Una *hackathon* en un *ThinkStation PGX*: siete procesos de IA, tres modelos pequeños y *aprendizaje continuo* en una *GB10*",
+          "summary": "Cinco ingenieros de *Dharma-AI* pasaron 24 horas en la fábrica de *Lenovo* construyendo sobre el *ThinkStation PGX*, la plataforma *NVIDIA GB10* de 128 GB de memoria unificada. El resultado: un pipeline de «soberanía de datos» para empresas reguladas —un *OCR* especializado, un anonimizador de 2B parámetros y un modelo de decisión probabilístico—, más un «juez-mentor» y «aprendices en la sombra» que hacen de *aprendizaje continuo*, con cuatro modelos sirviendo a la vez y dos bucles de re-entrenamiento que actualizaban los modelos cuatro veces por noche. Todo en una sola máquina, y con fallo cerrado: si el anonimizador cae, nada sale.",
+          "tags": ["thinkstation-pgx", "gb10", "privacy", "small-models", "continuous-learning", "self-hosting"],
+          "links": [
+            {"label": "Hugging Face — blog Lenovo/NVIDIA hackathon", "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx"}
+          ],
+          "body": [
+            "El problema que la *hackathon* ataca es el que *Gartner* acaba de cuantificar: el 69% de los empleados sospecha que sus empresas usan herramientas de IA prohibidas, porque las empresas no dan una alternativa propia, y el resultado es que la gente lleva *PII* (información identificativa personal) y secretos a asistentes públicos. El pipeline de *Dharma-AI* es la respuesta: una clasificación de soberanía en tres niveles, aplicada a cada página —no por tipo de documento, que es demasiado grueso—, y tres modelos pequeños hechos para el caso.",
+            "Los tres modelos son la pieza interesante. El *OCR*, *DharmaOCR* V2, se especializa en vocabulario portugués: la lección de la primera *hackathon* es que el *OCR* genérico pierde puntos en los lenguajes que no ha visto. El anonimizador, 2B parámetros, clasifica 19 etiquetas de *PII*, y el *paper* documenta sus límites con honestidad: una dirección *IP* no tiene *CPF*, un secreto no es *PII*, y algunas tareas necesitan datos reales, por eso la soberanía se decide por página. El modelo de decisión no emite texto, sino probabilidades, y sus números son el mejor retrato del *sim2real*: 98,5% de aciertos en el laboratorio, 68,0% en la sala real, y 87,6% al día siguiente, cuando la gente ya no mira la pantalla.",
+            "La infraestructura cabe toda en un *GB10* de 128 GB: cuatro modelos sirviendo a la vez, un «juez-mentor» que trabaja cuando el sistema está inactivo, y «aprendices en la sombra» que dan un paso de entrenamiento por cada llamada, y si superan al campeón, lo sustituyen. Dos bucles de *aprendizaje continuo* actualizaban los modelos cuatro veces por noche, y lo ampara un fallo cerrado: si el anonimizador cae, la página no sale. Es, para la audiencia de esta publicación, la demostración de que el pipeline completo de IA soberana —entrenamiento, inferencia, *aprendizaje continuo*— cabe en una sola máquina de sobremesa."
+          ]
+        },
+        {
+          "title": "*Qwen4-35B-A3B* con 8 GB de *VRAM* y 32 GB de *RAM*: 189 t/s, contexto de un millón y cero lecturas de disco",
+          "summary": "La comunidad de *r/LocalLLaMA* sigue puliendo la receta para correr *Qwen4-35B-A3B* en hardware de sobremesa: el hilo del día documenta una configuración con la cuantización *GSQ-RCO IQ3_XXS* de *ISTA-DASLab*, la tabla *n-gram* en *BF16*, el encoder visual en *Q8_0* y *MTP* activo, empaquetada en el repo *913688905/Qwen4-8G-32G-Six-Modes* en seis modos de despliegue. El resultado: 189,3 t/s en el pico a 128K, y contexto nativo de un millón de tokens sin tocar disco, porque el *KV cache* entero cabe en la *RAM* de sistema. En el otro extremo, un «lab» de *sayomiyori* en una *RTX 3090* mide 565 tok/s en solitario y 829,5 con ocho agentes en paralelo a 512K.",
+          "tags": ["qwen4", "8gb-vram", "gsq-rc0", "mtp", "local-inference", "kv-cache"],
+          "links": [
+            {"label": "r/LocalLLaMA — hilo del setup 8GB/32G", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygf86y/"},
+            {"label": "GitHub — 913688905/Qwen4-8G-32G-Six-Modes", "url": "https://github.com/913688905/Qwen4-8G-32G-Six-Modes"}
+          ],
+          "body": [
+            "Tres ediciones después de la salida de *Qwen4-35B-A3B*, la conversación de *r/LocalLLaMA* se ha movido del «¿funciona?» al «¿cómo lo exprimo?». El hilo del día es la pieza más completa: una configuración para 8 GB de *VRAM* y 32 GB de *RAM* de sistema —el *setup* de un portátil *gamer* o de una *mini-PC*— que combina la cuantización *GSQ-RCO IQ3_XXS* de *ISTA-DASLab*, la tabla *n-gram* en *BF16*, el encoder visual en *Q8_0* y *MTP* (predicción multi-token) activo. El resultado: 189,3 t/s en el pico a 128K de contexto, y contexto nativo de un millón de tokens sin lecturas de disco, porque el *KV cache* entero cabe en la *RAM* de sistema.",
+            "El repo *913688905/Qwen4-8G-32G-Six-Modes* empaqueta la receta en seis modos de despliegue, con doble motor *Strata* y *Basalt*, y es el tipo de recurso que conviene marcar: configuraciones concretas, con números, para hardware concreto. En el otro extremo del espectro de hardware, el «lab» de *sayomiyori* —una *RTX 3090* de 12 GB— mide 565 tok/s en solitario y 829,5 tok/s agregados con ocho agentes en paralelo a 512K de contexto, comparando *Seppia*, *Strata*, *llama.cpp* y *MTP*/*DFlash2*. Juntos, los dos hilos dibujan el mapa actual de lo que cabe en una máquina de sobremesa con el MoE de 35B."
+          ]
+        },
+        {
+          "title": "La comunidad avisa: las cuantizaciones *Radiance* de *Qwen4-35B-A3B* son «muy poco fiables» en *LM Studio*",
+          "summary": "Un hilo de *r/LocalLLaMA* de esta mañana documenta fallos repetidos con la cuantización *Radiance iQ5R v4* (df2) de *Qwen4-35B-A3B* en *LM Studio*, con la colocación *expert_tiered*. Es el segundo aviso de esta semana sobre formatos de cuantización concretos, y la comunidad va construyendo, hilo a hilo, el mapa operativo de qué cuantización de qué familia funciona dónde: el conocimiento de campo que de verdad importa al que autoaloja.",
+          "tags": ["radiance", "lm-studio", "quantization", "qwen4", "reliability"],
+          "links": [
+            {"label": "r/LocalLLaMA — hilo de fiabilidad Radiance", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yeh3gg6/"}
+          ],
+          "body": [
+            "El hilo, de esta mañana, parte de una configuración de *LM Studio* con el modelo *Radiance iQ5R v4* (df2) de *Qwen4-35B-A3B* y colocación *expert_tiered* —los expertos repartidos por niveles de memoria—, y documenta una falta de fiabilidad repetida. No es el primer aviso de esta semana: ya hubo un hilo sobre la *Radiance* en general, y la conversación de esta tarde compara seis formatos —*Basalt NVFP4*, *ISTA GSQ-RCO* de 3 bits, *Strata* 0.2.28, *Unsloth GGUF*, *FP8* y *BF16*— con el mismo hardware.",
+            "Leído en conjunto, es el mapa operativo que el autoalojador necesita: qué formato por motor (*GGUF* con *llama.cpp*, *NVFP4* con *Strata*, *Radiance* con *LM Studio*), dónde falla cada uno, y cuánto cuesta en *VRAM*. La comunidad de *r/LocalLLaMA* es, de hecho, el laboratorio de regresión de la inferencia local: miles de configuraciones reales, con números, que ningún *paper* ni blog de fabricante va a dar."
+          ]
+        }
+      ]
+    }
+  ],
+
+  "aside": {
+    "trending": [
+      {
+        "name": "913688905/Qwen4-8G-32G-Six-Modes",
+        "stars": "★ 16",
+        "desc": "*Qwen4-35B-A3B* en 8 GB de *VRAM* + 32 GB de *RAM*: 189 t/s, 1M nativo sin disco, doble motor *Strata*+*Basalt*",
+        "meta": "Python · —",
+        "url": "https://github.com/913688905/Qwen4-8G-32G-Six-Modes"
+      },
+      {
+        "name": "thogard785/monad-execution-skills",
+        "stars": "★ 35",
+        "desc": "Skills de ejecución para *Monad* y guía para agentes LLM de *trading* HFT y cuant",
+        "meta": "—",
+        "url": "https://github.com/thogard785/monad-execution-skills"
+      },
+      {
+        "name": "liuhongran626/F2AX",
+        "stars": "★ 16",
+        "desc": "Habilidad de agente que convierte diseños de *Figma* en XML *Android* listo para producción",
+        "meta": "Python · Apache 2.0",
+        "url": "https://github.com/liuhongran626/F2AX"
+      },
+      {
+        "name": "tchaton/REN",
+        "stars": "★ 7",
+        "desc": "«*Repository Evidence Notation*»: formato abierto, nativo de código y resistente a la inyección de instrucciones, para agentes de *coding* y *review*",
+        "meta": "Go · Apache 2.0",
+        "url": "https://github.com/tchaton/REN"
+      },
+      {
+        "name": "lens365/AX7020-Qwen3.5",
+        "stars": "★ 3",
+        "desc": "*Qwen3.5-0.8B* sobre *FPGA* *Zynq*: 7.51 TOPS *INT8*, 0.42 W, 21,7 tok/s a 55 °C",
+        "meta": "Python · Apache 2.0",
+        "url": "https://github.com/lens365/AX7020-Qwen3.5"
+      }
+    ],
+    "papers": [
+      {
+        "title": "WeMM-Embedding-Omni",
+        "authors": "38 upvotes",
+        "url": "https://arxiv.org/abs/2612.15097"
+      },
+      {
+        "title": "CROSSBOW: Efficient Cross-gated 4D Representation",
+        "authors": "21 upvotes",
+        "url": "https://arxiv.org/abs/2612.15486"
+      },
+      {
+        "title": "Spec2Repo: Benchmarking Coding Agents",
+        "authors": "21 upvotes",
+        "url": "https://arxiv.org/abs/2612.13254"
+      },
+      {
+        "title": "Robot Daily Exam: Self-Improving Robot-Use Agents",
+        "authors": "11 upvotes",
+        "url": "https://arxiv.org/abs/2612.15352"
+      },
+      {
+        "title": "DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction",
+        "authors": "10 upvotes",
+        "url": "https://arxiv.org/abs/2612.15485"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "¿Qué *Qwen4-35B-A3B* deberías usar en v2? Seis formatos a prueba",
+        "note": "A/B de *Basalt NVFP4*, *ISTA GSQ-RCO* de 3 bits, *Strata*, *Unsloth GGUF*, *FP8* y *BF16* con el mismo hardware",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yh08r0/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "El agente *Qwen4-35B-A3B* que compró clips para papel en *Amazon*",
+        "note": "Un agente de *Qwen4-35B-A3B* que busca, filtra por descuento y valoración, y compra solo",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygscb3/"
+      },
+      {
+        "src": "r/rss",
+        "title": "*NewsGator*: agregador de noticias autoalojado que resume con IA",
+        "note": "Agrega *feeds*, resume con IA local y se puede autoalojar: el proyecto clásico de agregación que vuelve",
+        "url": "https://www.reddit.com/r/rss/comments/1w0tnzs/"
+      }
+    ]
+  },
+
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}
