@@ -1,0 +1,292 @@
+{
+  "date": "23 de diciembre de 2026",
+  "weekday_long": "miércoles",
+  "edition": "Edición nº 77",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Mistral 5 «NemoChonk»: la familia MoE de pesos abiertos que Mistral entrenó junto a NVIDIA",
+    "summary": "Seis días después del anuncio, la familia Mistral 5 ocupa la lista de *trending* de Hugging Face, con dos modelos —*NemoChonk Nano 95B-A7B* y *NemoChonk Flash 422B-A24B*, ambos aún en vista previa. Se entrenaron en colaboración con NVIDIA sobre la plataforma *DSX AI Factory*, dentro de la *Nemotron Coalition*. Apuestan por una arquitectura nueva que combina atención lineal *Gated DeltaProduct* (GDP) con atención multi-query dispersa, lo que deja al *Nano* con un millón de tokens de contexto y corriendo en una sola GPU. Son multimodales nativos (texto e imagen) y los pesos viajan bajo una licencia tipo MIT revisada.",
+    "illustration": {
+      "file": "lead-illo-2026-12-23.jpg",
+      "alt": "Un módulo de GPU moderno con el disipador brillante en ámbar, montado en vertical en el centro de un pasillo oscuro de sala de datos, con una torre de libros translúcidos y sin letras a sus espaldas",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: una GPU como faro en medio de una biblioteca oscura, evocando el millón de tokens de contexto que NemoChonk Nano cabe en un solo dispositivo"
+    },
+    "body": [
+      "El anuncio llegó el 17 de diciembre y ya es la historia de la semana en pesos abiertos. Mistral presenta *Mistral 5*, una familia de modelos de mezcla de expertos (MoE) cuyo apodo interno es *NemoChonk*: el *Nano* tiene 95.200 millones de parámetros en total pero solo 6.700 millones activos por token, repartidos en 512 expertos cuantizados a *MXFP4* de los que se enrutan 10 por token; el *Flash* escala hasta 422.000 millones de parámetros con 24.000 millones activos. No es un proyecto a solas: Mistral lo construyó junto al equipo *Nemotron* de NVIDIA sobre la *DSX AI Factory*, la infraestructura donde NVIDIA entrena sus propios modelos, en lo que la nota de prensa llama «el primer gran MoE nacido de esa colaboración».",
+      "La novedad técnica es la mezcla de dos mecanismos de atención. En lugar de la atención de softmax clásica, *NemoChonk* intercala atención lineal *Gated DeltaProduct* (GDP) con atención multi-query dispersa (MQA). El resultado es que el *Nano* mantiene un millón de tokens de contexto (1.048.576) y cabe en una sola GPU de la clase *H200*, *B200* o *RTX PRO 6000*, o en un par de *H100* con paralelismo de tensor (TP2); el propio Mistral lo describe como «el primer MoE multimodal razonador que cabe en una sola Hopper». Además incluye predicción de varios tokens (MTP) de serie, con una configuración especulativa de 3 tokens que acelera la generación sin tocar el código de *vLLM*.",
+      "En el lado de los resultados, el *Flash* entra en el top-5 de pesos abiertos en el índice de inteligencia de *Artificial Analysis* con 40,4 puntos, equiparando a modelos más grandes de *DeepSeek*, *GLM* y *Qwen*. En coding destaca un 77 % en el benchmark interno de revisión de PRs sobre un monorepo, frente al 60 % del *Mistral Large 4*, y en evaluaciones a ciegas de *Surge AI* gana el 68 % de los duelos contra *Kimi K3.1* y el 64 % contra *DeepSeek-V4.1-Flash*. También es el modelo abierto con mejor índice de ciberseguridad de *Artificial Analysis*, con una tasa de rechazo muy alta (82,3 % en *CyberSecEval 4*, 98,4 % en *StrongREJECT* y 100 % en *JailbreakBench*); el uso ofensivo queda reservado a un programa con verificación de identidad.",
+      "Los pesos se publican bajo la *Mistral 5 Ecosystem Open-Weight License*, que Mistral describe como una variante del MIT: es gratuita, pero exige un acuerdo aparte si vas a servir el modelo como un servicio (model-as-a-service) o si tu organización factura más de 1.000 millones de dólares. Las vistas previas también llegan por la API, a un precio bajo: 0,21 $ por millón de tokens de entrada y 0,60 $ de salida para el *Flash*, y 0,105 $ / 0,30 $ para el *Nano*. El soporte en *vLLM* se fusionó el 18 de diciembre (pull request #75326) y *SGLang* ya tiene una receta con la atención lineal GDP; la comunidad, de momento, se ha centrado en las cuantizaciones *GGUF* de *unsloth* y *AtomicChat*, que encabezan el *trending*.",
+      "La nota de prensa cierra con una promesa que suena a pipeline: «los *NemoChonk* son solo el primero de la familia». Con un *Nano* que corre en una sola GPU y un *Flash* que compite con los frontier en el índice de inteligencia, Mistral ha puesto sobre la mesa, junto a NVIDIA, una de las apuestas más ambiciosas de la temporada en modelos abiertos."
+    ],
+    "tags": ["mistral-5", "nemochonk", "moe", "open-weights", "nvidia", "linear-attention", "multimodal"],
+    "links": [
+      {"label": "Anuncio de Mistral 5", "url": "https://mistral.ai/news/mistral-5/"},
+      {"label": "NemoChonk Nano en Hugging Face", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"},
+      {"label": "NemoChonk Flash en Hugging Face", "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"},
+      {"label": "Receta en vLLM", "url": "https://recipes.vllm.ai/mistralai/NemoChonk-Nano-95B-A7B-Preview"},
+      {"label": "Cuantización GGUF (unsloth)", "url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-GGUF"}
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "DeepSeek-V4.1-Flash-1214: la edición MIT que sube la apuesta en terminal",
+          "summary": "DeepSeek publica el 14 de diciembre un refresco de su línea *V4.1-Flash*, bajo licencia MIT. Con 4.762 *me gusta* y ya más de 150.000 descargas, mejora notablemente la edición del 17 de octubre en los benchmarks de *agentic coding* y terminal, acercándose a modelos de código abierto varias veces más grandes, aunque aún por detrás de los propietarios líderes.",
+          "body": [
+            "La tarjeta de *DeepSeek-V4.1-Flash-1214* la describe como «un lanzamiento mejorado que construye sobre *DeepSeek-V4.1-Flash* y *DeepSeek-V4.1-Flash-1017*, abordando sistemáticamente las limitaciones clave de las versiones anteriores». El salto más claro está en el terminal: en *Terminal-Bench 4.1* pasa de 39,2 a 61,1 puntos, quedando a la altura de *GPT-6.2 Sol* (61,5) y cerca de *Kimi K3.1 Pro* (68,2); en *Terminal-Bench Science 0.1* salta de 11,3 a 46,5. El modelo es *image-text-to-text*, con pesos en *FP8*/8 bits y licencia MIT.",
+            "En el cuadro comparativo de la propia tarjeta, el *1214* se sitúa por delante de *Minimax M4* y *Kimi K3.1 Pro* en varias pruebas, aunque todavía por detrás de los propietarios de referencia como *Claude Opus 5.5* o *GPT-6.2 Sol* en los benchmarks más exigentes. Para quien se autoaloja, es una opción potente de *agentic coding* con una licencia sin restricciones, y su tamaño la hace razonable para equipos con buen *VRAM*."
+          ],
+          "tags": ["deepseek", "agentic-coding", "mit", "fp8", "terminal"],
+          "links": [
+            {"label": "Ficha en Hugging Face", "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"}
+          ]
+        },
+        {
+          "title": "FLiTo: Apple convierte una imagen en 3D en un solo paso, hasta en un MacBook",
+          "summary": "El laboratorio de investigación de Apple publica *FLiTo*, un modelo de imagen-a-3D de un solo paso que genera *Gaussian splatting* y mallas en 0,2 s en una *B200* y 3,2 s en un *MacBook* con *M5 Max*. Aceptado en *ICLR 2027*, destila el tokenizador *LiTo* (Surface Light Field Tokenization) y corre sobre *MLX*.",
+          "body": [
+            "La novedad de *FLiTo* es la velocidad: en lugar de iterar una difusión durante cientos de pasos, genera de una sola vez los tokens latentes del tokenizador *LiTo* —la Surface Light Field Tokenization presentada en *ICLR 2026*— y los decodifica en *Gaussian splatting* con apariencia dependiente de la vista, además de mallas. El equipo diseña pérdidas específicas para conservar la alta calidad de *LiTo* durante la destilación, y entrena sobre *Objaverse* y *Objaverse-XL*.",
+            "Es un modelo «rápido y de alta fidelidad» que corre sobre *MLX* (el stack de Apple Silicon), con una licencia *apple-amlr* y código público en *GitHub*. En la práctica, 3,2 segundos en un *MacBook* para pasar de una foto a un objeto 3D es un salto grande respecto al pipeline iterativo habitual, y acerca la generación 3D de investigación al hardware de escritorio."
+          ],
+          "tags": ["apple", "image-to-3d", "gaussian-splatting", "mlx", "iclr-2027"],
+          "links": [
+            {"label": "Ficha en Hugging Face", "url": "https://huggingface.co/apple/FLiTo"},
+            {"label": "Paper (arXiv)", "url": "https://arxiv.org/abs/2612.29504"},
+            {"label": "Código en GitHub", "url": "https://github.com/apple-aiml-research/ml-flito"}
+          ]
+        },
+        {
+          "title": "Nemotron-Labs Cascade-3: un MoE de 30B (3B activos) para coding agéntico",
+          "summary": "El equipo *Nemotron-Labs* de NVIDIA publica *Cascade-3*, un MoE abierto de 30B parámetros con 3B activos y orientado al *agentic coding*. Lo entrenaron escalando a casi un millón de entornos y tareas que cubren ingeniería de software, uso del terminal, front-end, ciberseguridad y creación 3D, y lo distribuyen bajo la licencia *openmdw-1.1*.",
+          "body": [
+            "*Nemotron-Labs Cascade-3-30B-A3B* construye sobre la base *Nemotron-3-Nano-30B-A3B* y añade capacidades de razonamiento, *agentic coding* y uso de herramientas. La nota de prensa subraya que «escolamos masivamente los entornos y los datos para el *agentic coding*, construyendo casi 1M de entornos y tareas» en cinco áreas: ingeniería de software, terminal, código front-end, ciberseguridad y creación 3D. Es un MoE (30B totales, 3B activos) pensado para correr de forma eficiente y dar instrucciones a agentes de programación.",
+            "El modelo usa la arquitectura *nemotron_h* con *transformers*, y su licencia es *openmdw-1.1* (publicada en *openmdw.ai*), no un MIT o Apache estándar. Para quien busca un modelo agéntico de tamaño medio y eficiente, es una de las opciones nuevas de la semana, en la línea de lo que NVIDIA ha estado publicando con la familia *Nemotron*."
+          ],
+          "tags": ["nvidia", "nemotron", "moe", "agentic-coding", "openmdw"],
+          "links": [
+            {"label": "Ficha en Hugging Face", "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"},
+            {"label": "Licencia openmdw-1.1", "url": "https://openmdw.ai/license/1-1/"}
+          ]
+        },
+        {
+          "title": "ACE Music V1 Flash: música generada por texto, afinada para inferencia local",
+          "summary": "*ACE Music v1 Flash* es la edición para inferencia local del modelo que encabeza el líder de música (vocales) de *Artificial Analysis*. Es un *looped transformer* construido sobre *Qwen3.5-2B-Base* que, entre los modelos de pesos abiertos comparados, logra las mejores puntuaciones de calidad de canción y de seguimiento del prompt en *WildSongBench*, en 30 idiomas.",
+          "body": [
+            "El lema del proyecto es «*Loop Is All You Need for SOTA Music Generation*»: en lugar de apilar capas, el *looped transformer* reutiliza las mismas, y *ACE Music v1* se sitúa primero en el líder de música de *Artificial Analysis* (categoría vocales). La variante *Flash* está pensada específicamente para correr en local, combinando inferencia rápida con la mayor calidad de canción y de adhesión al prompt entre los abiertos que midieron en *WildSongBench* y *ASB*.",
+            "Se apoya en *Qwen3.5-2B-Base* como modelo base, genera música y canciones a partir de texto, y soporta 30 idiomas. Distribuido bajo una licencia de comunidad específica, es una de las pocas opciones abiertas serias de generación musical, y un candidato interesante para quien quiere sintetizar audio sin depender de una API."
+          ],
+          "tags": ["music", "text-to-audio", "looped-transformer", "local-inference"],
+          "links": [
+            {"label": "Ficha en Hugging Face", "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"},
+            {"label": "Líder de música de Artificial Analysis", "url": "https://artificialanalysis.ai/music/leaderboard/vocals"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "WorkX: un agente de escritorio híbrido que alterna modelos locales y de nube",
+          "summary": "El paper más votado del día (53) presenta *WorkX*, un agente de escritorio que integra inferencia en el dispositivo y en la nube. En cada turno elige el modelo según la complejidad del razonamiento y las herramientas que prevé usar, y mantiene contextos de trabajo específicos por modelo sobre una historia de ejecución compartida, para proteger la privacidad y el coste.",
+          "body": [
+            "El punto de partida es un problema real: a medida que los agentes de escritorio se integran en el día a día, su dependencia de la inferencia en la nube levanta preocupaciones de privacidad y de coste. Los modelos en el dispositivo ya resuelven muchas tareas, pero las tareas largas y complejas a menudo necesitan la capacidad complementaria de modelos locales y de nube. *WorkX* es un agente de escritorio híbrido que, en cada turno, elige el modelo según la complejidad del razonamiento y el uso de herramientas que anticipa.",
+            "La idea central es mantener contextos de trabajo específicos de cada modelo sobre una historia de ejecución compartida, de modo que al cambiar de modelo se puedan hacer actualizaciones incrementales del contexto bajo distintos presupuestos de tokens. Sobre esa historia común, el cliente de escritorio ofrece una vista unificada de las llamadas a herramientas y de los artefactos generados, para que el usuario pueda dirigir la tarea en curso en tiempo real.",
+            "Para sostener la inferencia eficiente dentro de los límites computacionales y térmicos de un equipo de consumo, *WorkX* combina cuantización de precisión mixta, decodificación especulativa, caché de estado jerárquica y control térmico adaptativo. Los autores comparan la inferencia híbrida frente a la solo-nube en nueve conversaciones multiturno simuladas, y la híbrida sale más eficiente."
+          ],
+          "tags": ["on-device", "hybrid-inference", "desktop-agent", "privacy", "cost"],
+          "links": [
+            {"label": "Paper (arXiv)", "url": "https://arxiv.org/abs/2612.36899"},
+            {"label": "Resumen en Hugging Face", "url": "https://huggingface.co/papers/2612.36899"}
+          ]
+        },
+        {
+          "title": "SmolSwarm: modelos pequeños que aprenden a colaborar por auto-destilación",
+          "summary": "Hugging Face (Loubna Ben Allal, Lewis Tunstall y equipo) presenta *SmolSwarm*, una vía para que los modelos pequeños aprendan a colaborar: parte de *prompting* que los anima a formar un «grupo de estudio» y a verificar de forma independiente, y luego los entrena sobre las trayectorias de las colaboraciones exitosas (auto-destilación), mejorando el razonamiento colectivo, la eficiencia de tokens y la latencia.",
+          "body": [
+            "El post parte de una intuición: del «razonamiento individual al colectivo». Primero se prueban distintos *promptings* para que los modelos pequeños colaboren, como un grupo de estudio que se anima a la verificación independiente, y se evalúa la colaboración midiendo la eficiencia de tokens, la latencia y la dinámica del grupo, además de en benchmarks.",
+            "El salto es «del *prompting* al entrenamiento»: se generan trayectorias de enjambre (*swarm*), se aprende de las colaboraciones exitosas y se aplica auto-destilación para que el modelo absorba lo que convierte a un buen compañero. El resultado es un enfoque práctico para extraer más capacidad de varios modelos pequeños cooperando, una alternativa barita a un único modelo enorme."
+          ],
+          "tags": ["smol-models", "swarm", "self-distillation", "collaboration"],
+          "links": [
+            {"label": "Post en el blog de Hugging Face", "url": "https://huggingface.co/blog/smolswarm"}
+          ]
+        },
+        {
+          "title": "Un solo adapter LoRA para el coding agéntico de Qwen4 a todos los niveles de razonamiento",
+          "summary": "Younes B, Nathan Habib, Lewis Tunstall y equipo publican un único adapter *LoRA* —un «harness adapter»— que convierte a *Qwen4* en un coder agéntico eficiente en todos los niveles de razonamiento, del más bajo al *xhigh*. Un pequeño conjunto de prácticas de entrenamiento (mantener una penalización pequeña en *xhigh*, limitar la fracción de tareas que el modelo siempre resuelve) hace que el adapter sea generalizable.",
+          "body": [
+            "El problema que resuelve es la portabilidad: en lugar de entrenar un adapter por cada nivel de razonamiento de *Qwen4*, se entrena uno solo que funcione en todos, del razonamiento ligero al *xhigh*. Eso simplifica el despliegue: un único adapter *LoRA* sirve de «arnés» para el *agentic coding* en distintos regímenes.",
+            "El post detalla las decisiones del entrenamiento: mantener una penalización pequeña en el nivel *xhigh* y limitar la fracción de tareas que el modelo resuelve siempre, entre otras, para que el adapter no se sobreajuste y generalize. Es un ejemplo de cómo un *LoRA* bien afinado puede exprimir un modelo base en tareas agénticas sin tocar sus pesos."
+          ],
+          "tags": ["lora", "qwen4", "agentic-coding", "harness"],
+          "links": [
+            {"label": "Post en el blog de Hugging Face", "url": "https://huggingface.co/blog/qwen4-harness-adapters"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "tokenizers v1.0.0: más rápido, correcto y en todas partes",
+          "summary": "La librería *tokenizers* de Hugging Face, en Rust, alcanza la versión 1.0.0: un nuevo flujo de bits por *SIMD* (*bitcannon*) que descarta la dependencia de Unicode, búsquedas de vocabulario compactas por *hashing perfecto* (*PtrHash*) y un emparejamiento rápido de tokens añadidos. Es la primera versión estable del estándar de facto de tokenización del ecosistema Python/Rust.",
+          "body": [
+            "La versión 1.0.0 viene con el lema «más rápido, correcto, en todas partes». Tres mejoras destacan: un flujo de bits implementado con *SIMD* (*bitcannon*) que elimina la dependencia de la librería de Unicode, lo que acelera y robustece la tokenización; búsquedas de vocabulario compactas mediante *hashing perfecto* (*PtrHash*), que reducen la memoria; y un emparejamiento rápido de los tokens añadidos (*added tokens*) con un autómata *SIMD*.",
+            "*tokenizers* es la base sobre la que se construye gran parte del stack de *transformers*: cada vez que un modelo convierte texto en ids, casi siempre pasa por esta librería. Llegar a 1.0.0 estable, con un núcleo en Rust y bindings para Python, marca un hito de madurez y de rendimiento para todo el ecosistema."
+          ],
+          "tags": ["tokenizers", "rust", "simd", "hugging-face"],
+          "links": [
+            {"label": "Post del lanzamiento", "url": "https://huggingface.co/blog/tokenizers-v1-release"},
+            {"label": "Repositorio en GitHub", "url": "https://github.com/huggingface/tokenizers"}
+          ]
+        },
+        {
+          "title": "Molmo 3 en vLLM: segmentación y pointing sin texto para el VLM de Allen AI",
+          "summary": "Allen AI integra *Molmo 3* —la actualización de *Molmo 2* centrada en 3D y *grounding*— en *vLLM*, añadiendo soporte para segmentación y *pointing* sin texto. El post detalla el *plugin* de *vLLM* (etapas *pre_process*, *embed_multimodal*, *forward*, *compute_logits*, *post_process*) y cierra con un «post-mortem» sobre el *lock-in* de infraestructura.",
+          "body": [
+            "*Molmo 3* es la evolución del modelo de visión-lenguaje *Molmo 2* de Allen AI, que añade nuevas tareas de 3D y *grounding* y un enfoque arquitectónico distinto para el *grounding*. El equipo lo integra en *vLLM* para que su funcionalidad de segmentación y de *pointing* sin texto (apuntar a objetos sin describirlos) pueda servirse con el motor de inferencia más usado, en lugar de quedarse atrapado en un stack propio.",
+            "El post documenta cómo se engancha el *plugin* en las etapas del pipeline de *vLLM* (*pre_process*, *embed_multimodal*, *forward*, *compute_logits*, *post_process*) y, de manera valiosa para la comunidad, cierra con una sección de «post-mortem» y *lock-in* de infraestructura: una lección sobre el coste de acoplarse a un solo framework de inferencia."
+          ],
+          "tags": ["molmo", "vllm", "segmentation", "pointing", "allen-ai"],
+          "links": [
+            {"label": "Post en el blog de Hugging Face", "url": "https://huggingface.co/blog/allenai/molmo3-vllm"}
+          ]
+        },
+        {
+          "title": "Basalt-Ampere-Next: Qwen4 MoE local en GPUs RTX 30 (sm_86) con DFlash2",
+          "summary": "Un proyecto en C++ que lleva la inferencia local de los MoE *Qwen4* (*Qwen4-35B-A3B* y *Qwen4-30B-A6B*) a las GPUs de consumo NVIDIA serie *RTX 30* (sm_86), hardware que *Qwen4* no soporta oficialmente, con *offloading* híbrido CPU/GPU, *DFlash2*, contexto largo y una API compatible con OpenAI para agentes de código. Probado en una *RTX 3080* de 10GB.",
+          "body": [
+            "Los modelos *Qwen4* exigen oficialmente arquitecturas Hopper o posteriores (sm_90 y arriba), lo que los deja fuera de la gran mayoría de las GPUs de consumo. *Basalt-Ampere-Next* es un motor de inferencia en C++ que baja ese requisito a sm_86, es decir, a la serie *RTX 30*, y soporta tanto *Qwen4-35B-A3B* como *Qwen4-30B-A6B*, con *offloading* híbrido CPU/GPU para que quepan en menos memoria.",
+            "Incluye *DFlash2* (decodificación especulativa), soporte de contexto largo y una API compatible con OpenAI, orientada a agentes de código; los autores lo prueban en una *RTX 3080* de 10GB. Es un ejemplo claro del esfuerzo de la comunidad por exprimir modelos grandes en hardware de consumo, justo en la semana en que *Qwen4* y los *NemoChonk* dominan la conversación."
+          ],
+          "tags": ["local-inference", "rtx-30", "moe", "dflash2", "c++"],
+          "links": [
+            {"label": "Repositorio en GitHub", "url": "https://github.com/Nevern1y/Basalt-Ampere-Next"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "Nested-MoE: una familia de submodelos anidados de un solo MoE, para distintos presupuestos de memoria",
+          "summary": "El paper (14 *upvotes*) ataca el hecho de que un único *checkpoint* MoE no sirve a presupuestos de memoria diversos: entrenar *checkpoints* por nivel multiplica el almacenamiento, y los *supernets* por anchos distorsionan las proyecciones preentrenadas. *Nested-MoE* es un framework de dos etapas (ordenación inversa recalibrada de expertos + destilación conjunta protegida por un verificador) que adapta un MoE preentrenado a una familia de submodelos anidados con expertos intactos, probado en 7 *backbones* multimodales (*Qwen*, *GLM*, *DeepSeek*) y 9 benchmarks.",
+          "body": [
+            "Los modelos MoE activan pocos expertos por token pero mantienen en memoria todos los expertos enrutados, así que un *checkpoint* fijo no sirve a presupuestos de memoria diversos. Las alternativas tienen problemas: entrenar un *checkpoint* por nivel multiplica el almacenamiento; los *supernets* cortados por ancho distorsionan las proyecciones preentrenadas; los podadores de un solo paso rompen el «cierre del razonamiento»; y la destilación conjunta convencional puede perturbar las predicciones correctas en los presupuestos más pequeños.",
+            "*Nested-MoE* propone dos etapas. Primero, una ordenación inversa de expertos recalibrada que elimina expertos intactos cruzando los límites de memoria, usando interacciones firmadas entre expertos, entradas de capa refrescadas y retención de la posición final para preservar el cierre del razonamiento. Segundo, una destilación conjunta protegida por un verificador que entrena pares de submodelos sobre las respuestas del mismo maestro *offline*; cuando el submodelo más pequeño pasa la verificación, se bloquea el gradiente directo del submodelo más grande sobre sus expertos enrutados solapados para ese prompt.",
+            "Evalúan en siete *backbones* MoE multimodales (*Qwen*, *GLM*, *DeepSeek*) y nueve benchmarks, y *Nested-MoE* logra una precisión media superior a las líneas base, acercando un modelo grande a distintos presupuestos de memoria sin multiplicar el almacenamiento."
+          ],
+          "tags": ["moe", "distillation", "memory-budget", "pruning"],
+          "links": [
+            {"label": "Paper (arXiv)", "url": "https://arxiv.org/abs/2612.37744"},
+            {"label": "Resumen en Hugging Face", "url": "https://huggingface.co/papers/2612.37744"}
+          ]
+        },
+        {
+          "title": "BeyondDRC: estresar el layout analógico generado por LLM más allá del DRC",
+          "summary": "El paper (10 *upvotes*) señala que pasar la verificación básica (DRC, LVS, extracción parasitaria y simulación SPICE post-layout) es el criterio de éxito habitual para *layouts* analógicos generados por LLM, pero los *layouts* «verificados» aún pueden fallar bajo efectos dependientes del *layout* y de fiabilidad. *BeyondDRC* es un benchmark abierto de 30 circuitos *SkyWater SKY130A* anclado en 248 horas de referencias de expertos humanos, puntuado con un *Stress-Win%* sobre 5 pruebas físicas de estrés; el 94,5 % de los *layouts* de agentes que aprueban quedan por debajo del experto en al menos una prueba.",
+          "body": [
+            "Los benchmarks existentes tienen un hueco: carecen de referencias humanas abiertas con el mismo verificador, y puntúan especificaciones visibles, área o heurísticas geométricas en lugar del degradado del circuito bajo estrés. *BeyondDRC* introduce un benchmark abierto de 30 circuitos analógicos *SkyWater SKY130A*, anclado en 248 horas de *layouts* full-custom de expertos humanos, y puntúa los *layouts* verificados con *Stress-Win%*, una tasa estricta de victorias *Pareto* construida sobre cinco pruebas de estrés físico deterministas de primer orden: redundancia de *vía*, electromigración, acoplamiento por sustrato resistivo, gradiente de proceso y efecto de proximidad de pozo.",
+            "En 270 ejecuciones de nueve agentes LLM, los modelos frontier superan la verificación básica en el 86,7 %–100 % de los circuitos, mientras que los seis modelos no-frontier fallan todos los circuitos grandes (más de 60 dispositivos). Pero, evaluados bajo estrés retenido, el 94,5 % de los *layouts* de agentes que aprueban quedan por debajo de los expertos humanos en al menos una prueba de estrés: pasar el DRC no garantiza un circuito fiable."
+          ],
+          "tags": ["analog-ic", "drc", "benchmark", "llm-agents", "sky130"],
+          "links": [
+            {"label": "Paper (arXiv)", "url": "https://arxiv.org/abs/2612.35410"},
+            {"label": "Código en GitHub", "url": "https://github.com/LiixTT/BeyondDRC"}
+          ]
+        },
+        {
+          "title": "Mira-Action: mapas visuales canónicos de acción para modelos de mundo robóticos",
+          "summary": "El paper (12 *upvotes*) introduce *Mira-Action*, una representación visual de la acción que expresa el movimiento del robot como secuencias de mapas canónicos de coordenadas alineados por píxel (CCM). Cada píxel de robot válido almacena las coordenadas normalizadas de su punto de superficie en una pose de referencia fija, dando una codificación de superficie consistente a lo largo del tiempo y las vistas, independiente de la textura y la iluminación.",
+          "body": [
+            "Los modelos de difusión de vídeo preentrenados aportan *priors* ricos sobre movimiento e interacción, pero los comandos de robot de baja dimensión y específicos de cada *embodiment* carecen de alineación directa con sus representaciones visuales. *Mira-Action* resuelve eso: cada píxel de robot válido almacena las coordenadas normalizadas del punto de superficie correspondiente en una pose de referencia fija, de modo que la codificación de superficie es consistente a lo largo del tiempo y entre vistas, independientemente de la textura y la iluminación.",
+            "Esa representación sirve a la vez como señal de condicionamiento para el modelado de mundo condicionado por acción y como objetivo de predicción para la predicción de acciones del robot. Permite recuperar la acción desde vídeos RGB y predecir conjuntamente el vídeo futuro y los mapas de acción visual. Los mapas predichos se convierten en acciones ejecutables mediante un decodificador neuronal aprendido o un solvers basado en optimización (que explota las correspondencias de superficie canónicas sin entrenamiento adicional), y ofrece un formato visual común para el entrenamiento entre *embodiments*, con decodificación de acción específica de cada robot. Los experimentos en *RoboTwin2.0* muestran la eficacia del enfoque."
+          ],
+          "tags": ["robotics", "world-models", "video-diffusion", "action"],
+          "links": [
+            {"label": "Paper (arXiv)", "url": "https://arxiv.org/abs/2612.36781"},
+            {"label": "Resumen en Hugging Face", "url": "https://huggingface.co/papers/2612.36781"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "Loyal 6GB: un Qwen3.8-27B ternario en un GGUF de 6,16 GB para tu propio PC",
+          "summary": "Loyal AI publica *Loyal 6GB*, un modelo ternario de 27B construido para IA local: casi todos los pesos son -1, 0 o +1, así que el modelo entero, con tokenizador y plantilla de chat, cabe en un único *GGUF* de 6,16 GB —8,7 veces menor que el mismo modelo a 16 bits (53,8 GB). Tiene 262K de contexto, *thinking* y llamadas a herramientas, licencia Apache-2.0 y se basa en *Qwen3.8-27B*.",
+          "body": [
+            "La idea de *Loyal 6GB* es la IA local como asistente personal que corre en tu propio equipo: al almacenar casi todos los pesos como ternarios (-1, 0, +1) en lugar de valores de coma flotante, el modelo completo, tokenizador y plantilla de chat incluidos, baja a un único *GGUF* de 6,16 GB, frente a los 53,8 GB de la versión a 16 bits. Son 26.900 millones de parámetros con 262K de contexto, y conserva *thinking* y *tool calls*.",
+            "Es el «primer *checkpoint*» de la línea, con benchmarks y *quick start* en la ficha. Para quien se autoaloja, un 27B ternario que cabe en pocos GB de RAM/VRAM es una de las formas más baratas de llevar un asistente razonablemente capaz a un equipo modesto, en la tradición de la cuantización agresiva al servicio del *self-hosting*."
+          ],
+          "tags": ["ternary", "gguf", "local-ai", "qwen3.8", "low-ram"],
+          "links": [
+            {"label": "Ficha en Hugging Face", "url": "https://huggingface.co/LoyalAI/loyal-6gb"},
+            {"label": "Vista previa en Loyal AI", "url": "https://loyal.ai/6gb"}
+          ]
+        },
+        {
+          "title": "baremetal.llm: un kernel en Rust que arranca el móvil directamente en Qwen3.5, sin Linux",
+          "summary": "Un enfoque «sin sistema operativo» para la inferencia LLM en el dispositivo: un kernel *bare-metal* en Rust que arranca un *POCO F3* directamente en *Qwen3.5*, conduciendo él mismo la pantalla, el almacenamiento, el *NPU* de GPU (QNN) y el puerto de comandos AT del módem; la «app» es solo un cuadro de texto. También corre en *QEMU*, Android y escritorio.",
+          "body": [
+            "*baremetal.llm* es un proyecto *pure Rust* con una premisa extremista: «sin Linux, sin Android, solo un kernel Rust que arranca un *POCO F3* directamente en *Qwen3.5*». En lugar de una pila de sistema operativo completa, el kernel conduce directamente la pantalla, el almacenamiento, el *NPU* (vía QNN) y el puerto AT del módem, y la interfaz de usuario es literalmente un cuadro de texto.",
+            "Es un ejercicio de control total del stack para la inferencia en el dispositivo, del silicio al token, y lo interesante es que no está acotado a ese teléfono: también se puede correr en *QEMU*, en Android y en escritorio. Para la comunidad de *self-hosting*, es un recordatorio de hasta dónde se puede bajar la abstracción cuando se quiere entender (y dominar) todo el camino del modelo al hardware."
+          ],
+          "tags": ["bare-metal", "rust", "on-device", "qwen3.5", "npu"],
+          "links": [
+            {"label": "Repositorio en GitHub", "url": "https://github.com/quanliew28/baremetal.llm"}
+          ]
+        },
+        {
+          "title": "Elegir motor de inferencia en diciembre de 2026: una decisión de memoria, no de velocidad",
+          "summary": "Un ensayo (*Medium*, roanmonteiro) que replantea cómo elegir motor de inferencia LLM en diciembre de 2026: el cuello de botella real no es la velocidad bruta sino la huella de memoria (el *KV cache*), y es esa la que determina qué modelos puedes ejecutar de verdad y servir. Una brújula útil para quien se autoaloja.",
+          "body": [
+            "El argumento del ensayo es que, en el punto en que está el ecosistema, comparar motores de inferencia por tokens por segundo es un error: la variable que de verdad te limita es la memoria, y sobre todo el *KV cache*, que crece con el contexto y decide qué modelos y qué largos de contexto puedes mantener en pie. Por eso elegir motor «es una decisión de memoria, no un concurso de velocidad».",
+            "Para quien se autoaloja, la lección es práctica: antes de perseguir el motor más rápido, hay que dimensionar la memoria disponible (VRAM/RAM, y el *KV cache* que quieres soportar) y dejar que eso filtre los motores y los modelos. Es un buen contrapeso al habitual foco en el throughput, y muy aplicable a las máquinas de consumo que son el terreno del *self-hosting*."
+          ],
+          "tags": ["inference-engine", "self-hosting", "kv-cache", "memory"],
+          "links": [
+            {"label": "Ensayo en Medium", "url": "https://medium.com/@roanmonteiro/picking-an-llm-inference-engine-in-december-2026-is-a-memory-decision-not-a-speed-contest-1b9876016772"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {"name": "OnlyTerp/TerpPilot", "stars": "★ 98", "desc": "Asistente de voz open-source para Windows.", "meta": "Python", "url": "https://github.com/OnlyTerp/TerpPilot"},
+      {"name": "aktor-lab/weight-xray", "stars": "★ 86", "desc": "Encuentra y elimina ~30 % de las «neuronas muertas» de Qwen3-30B-A3B para reducir la memoria.", "meta": "Python · MIT", "url": "https://github.com/aktor-lab/weight-xray"},
+      {"name": "ZackO2o/WenFeng", "stars": "★ 72", "desc": "Motor de inferencia CUDA escrito íntegramente en Rust, pensado para el NVIDIA DGX Spark.", "meta": "Rust", "url": "https://github.com/ZackO2o/WenFeng"},
+      {"name": "nasa-impact/impact", "stars": "★ 52", "desc": "NASA open-source LLM: el «impact» (y el chiste) de llevar un modelo al espacio.", "meta": "Python", "url": "https://github.com/nasa-impact/impact"},
+      {"name": "9elements/clipper", "stars": "★ 44", "desc": "Alternativa open-source a 1Password: gestor de contraseñas que corre local, en tu hardware.", "meta": "Rust", "url": "https://github.com/9elements/clipper"}
+    ],
+    "papers": [
+      {"title": "WorkX: A Privacy-first and Cost-efficient AI Assistant", "authors": "53 upvotes", "url": "https://arxiv.org/abs/2612.36899"},
+      {"title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE", "authors": "14 upvotes", "url": "https://arxiv.org/abs/2612.37744"},
+      {"title": "Exploiting Complementary Item Information for Generative Recommendation with Semantic IDs", "authors": "13 upvotes", "url": "https://arxiv.org/abs/2612.35385"},
+      {"title": "Mira-Action: Canonical Visual Action Maps for Robotic World Models", "authors": "12 upvotes", "url": "https://arxiv.org/abs/2612.36781"},
+      {"title": "BeyondDRC: Stress-Testing LLM Agents Against Human Experts in Analog IC Layout", "authors": "10 upvotes", "url": "https://arxiv.org/abs/2612.35410"}
+    ],
+    "community": [
+      {"src": "r/LocalLLaMA", "title": "1 million LocalLLaMAs", "note": "El subreddit cruza el millón de miembros.", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1rqcsrj/"},
+      {"src": "r/LocalLLaMA", "title": "La revisión de modelos locales más rigurosa jamás emprendida", "note": "Una evaluación exhaustiva de modelos locales, vista desde la comunidad.", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ypy01b/most-rigorous-review-of-local-models-ever/"},
+      {"src": "XDA", "title": "Construí un boletín de noticias con LLM local y mi problema real no eran las fuentes", "note": "Lecciones al montar un resumen local de noticias: el síntesis, no el origen, era el cuello de botella.", "url": "https://www.xda-developers.com/built-a-local-llm-news-brief-real-problem-wasnt-sources/"}
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

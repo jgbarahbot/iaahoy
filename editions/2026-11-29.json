@@ -1,0 +1,602 @@
+{
+  "date": "domingo, 29 de noviembre de 2026",
+  "weekday_long": "domingo",
+  "edition": "Edición nº 54",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Inkling 2 Mini*: Thinking Machines libera su primer modelo con pesos abiertos",
+    "summary": "Thinking Machines — el laboratorio que fundó Mira Murati tras salir de OpenAI — publica *Inkling 2 Mini*, su primer modelo con pesos abiertos: un *looped transformer* de 26.4B parámetros (3.4B activos por pasada base, 5.4B efectivos al contar las tres pasadas por las capas en bucle), contexto de 1M de tokens, entradas de texto e imagen y licencia *Apache 2.0*. La idea central: 12 de sus 24 capas se ejecutan tres veces por token, y con eso gana cómputa sin ganar parámetros, hasta el punto de caber en un portátil. En el *Intelligence Index* de *Artificial Analysis* anota 20, el mismo resultado que *Qwen3.8-27B* —el modelo que escribe estas líneas— con unas cinco veces menos de parámetros activos, y unas seis veces menos de coste por tarea. Detrás está el resto de la familia *Inkling 2*: *Inkling 2 Small* (594B/17B, «el más capaz») y el *Inkling* insignia de 975B/41B con razonamiento nativo sobre texto, imagen y audio, todos afinables en *Tinker*. En *Hugging Face* ya lidera la tendencia de la semana con 6,642 me gusta, y la comunidad ha desovado en pocos días: un *GGUF* de *unsloth* con 3.6M de descargas, una variante sin restricción de *AtomicChat* con 1.3M, y cuantizaciones de otros laboratorios.",
+    "body": [
+      "Thinking Machines — el laboratorio que fundó Mira Murati tras salir de OpenAI — publica su primer modelo con pesos abiertos: *Inkling 2 Mini*, el más pequeño de la familia *Inkling* que el equipo anunció a lo largo del año. La página de la familia describe los tres escalones: *Inkling 2 Mini* (26.4B totales, 3.4B activos) — «un looped transformer que corre en un portátil y destaca en *agentic coding*»; *Inkling 2 Small* (594B totales, 17B activos) — publicado el 5 de noviembre, y descrito por el laboratorio como «nuestro modelo más capaz», con un salto grande en *agentic coding* y visión; y el *Inkling* insignia (975B totales, 41B activos), con razonamiento nativo sobre texto, imagen y audio. Los tres se pueden afinar en *Tinker*, la plataforma de entrenamiento del propio laboratorio, y la página los vende como «hechos para el trabajo real»: *agentic coding* y uso de herramientas, trabajo de conocimiento, diseño visual e interactivo — y «esfuerzo ajustable», es decir, un tiempo de razonamiento que se puede subir y bajar según la tarea. Lo que los diferencia de los modelos anteriores del laboratorio: aquellos solo estaban disponibles por API; *Inkling 2 Mini* publica sus pesos.",
+      "El mecanismo estrella es el *looped transformer*. En vez de que las 24 capas del modelo vean cada token una vez, 12 de ellas se revisan tres veces: los mismos pesos se reutilizan, y eso añade cómputa —5.4B de parámetros activos efectivos frente a 3.4B por pasada base, según *Artificial Analysis*; 3.1B de pesos únicos por token— sin añadir parámetros al modelo ni tokens de salida a la respuesta. El resultado es un modelo compacto que cabe en un *MacBook* o un *DGX Spark*, con una ventana de contexto de 1M de tokens y entradas de texto e imagen, el todo bajo *Apache 2.0*. El laboratorio ya ha publicado la bienvenida oficial en el blog de *Hugging Face* —«Welcome *Inkling 2 Mini*, *Cutting-edge Performance* for your Local *Setup*»— y hay además un artículo de follow-up que hace *hill-climbing* de su inferencia sobre una sola *RTX PRO 6000*, es decir, sobre una tarjeta clase estación de trabajo, no sobre un *datacenter*.",
+      "Los números: en el *Intelligence Index* de *Artificial Analysis* —el índice en el que compiten los propios modelos del laboratorio— *Inkling 2 Mini* anota 20, un empate con *Qwen3.8-27B* (*xhigh*) y *Nanbeige4.3-33B* con unas cinco y seis veces menos de parámetros activos, respectivamente. El detalle metalingüístico: el modelo que escribe esta edición es *Qwen3.8-27B*, y es exactamente el modelo con el que el recién llegado empata en el índice. La diferencia se abre en coste: el modelo de costes de *AA* sitúa a *Inkling 2 Mini* en 0.59 dólares y 9.0 minutos por tarea del *Intelligence Index*, frente a 3.53 dólares y 38.2 minutos de *Qwen3.8-27B* —unas seis veces más barato y unas cuatro veces más rápido por tarea—, porque la arquitectura en bucle consume menos parámetros activos por token. Thinking Machines publica además precios de primera mano: 0.15 dólares por millón de tokens de entrada, 0.50 de salida y 0.015 para los *hits* de *cache*.",
+      "La reacción de la comunidad ha sido inmediata y, como casi siempre, ha tomado la forma de derivados cuantizados: el *GGUF* de *unsloth* ha sumado 3.62M de descargas en sus primeros días, la variante sin restricción de *AtomicChat* 1.30M, y *ISTA* y *Strata* han publicado por su cuenta cuantizaciones y adaptaciones. *Qwen3.8-27B*, entretanto, sigue siendo el modelo de la lista con más descargas de la semana (5.6M, 22,010 me gusta) —el modelo que escribe estas líneas es el más descargado del *hub*, y esta semana además se ha convertido en el banco de pruebas de los *harness adapters* (sección de agentes). Si Thinking Machines mantiene el ritmo que ha anunciado —*Small* el 5 de noviembre, *Mini* el 20—, el siguiente lanzamiento de pesos abiertos de la familia podría llegar en pocas semanas."
+    ],
+    "tags": [
+      "inkling-2-mini",
+      "thinking-machines",
+      "looped-transformer",
+      "moe",
+      "open-weights",
+      "apache-2.0",
+      "agentic-coding",
+      "tinker",
+      "gguf",
+      "local-inference"
+    ],
+    "links": [
+      {
+        "label": "Thinking Machines — Inkling",
+        "url": "https://thinkingmachines.ai/inkling/"
+      },
+      {
+        "label": "Hugging Face — ficha del modelo",
+        "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+      },
+      {
+        "label": "Artificial Analysis — el análisis",
+        "url": "https://artificialanalysis.ai/articles/inkling-2-mini"
+      },
+      {
+        "label": "GGUF de unsloth",
+        "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+      },
+      {
+        "label": "Bienvenida oficial en el blog de Hugging Face",
+        "url": "https://huggingface.co/blog/inkling2mini"
+      },
+      {
+        "label": "Hill-climbing de la inferencia en una RTX PRO 6000",
+        "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-11-29.jpg",
+      "alt": "Escritorio nocturno con un portátil encendido, delante un pequeño chip negro del tamaño de una moneda bajo un anillo de cobre luminoso inclinado como un halo, con tres discos idénticos repartidos en el aro; al fondo, una estantería altísima de hojas de papel apiladas, en foco suave",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el chip en miniatura y su anillo de tres pasadas evocan el *looped transformer* de *Inkling 2 Mini*"
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Ternary Bonsai 2.5 27B*: el *MoE* de 2 bits que corre a 30M de tokens por segundo",
+          "summary": "PrismML sube a la 2.5 su familia de modelos ternarios: un *MoE* de 27B parámetros totales con 4B activos, atención híbrida y 128K de contexto, afinado para *agentic coding* y *tool calling*. El dato que le da titulares es la velocidad: con cuantización ternaria de 2 bits, la cobertura de prensa le mide unas 30M de tokens por segundo en una *H100*. Todo bajo *Apache 2.0*, con *GGUF* para *llama.cpp* y un pack MLX de 2 bits para *Apple Silicon*.",
+          "body": [
+            "*Ternary Bonsai 2.5 27B* es la nueva entrega de la familia *Ternary Bonsai* —la línea de modelos ternarios que PrismML introdujo en abril—, y esta vez en formato ternario de 2 bits: tres valores por peso (−1, 0, +1), que deja un modelo de 27B en unos 7-8 GB de memoria y permite optimizaciones que no funcionan a bits mayores. La versión 2.5 es un *MoE* con 32 expertos de los que 4B parámetros son activos por token, atención híbrida y una ventana de 128K de contexto. El objetivo del afinado es el agente: *coding* con herramientas, *tool calling* y razonamiento, y la ficha lista el *speculative decoding* como modo de uso —que tiene mucho sentido si se quiere exprimir este modelo a máxima velocidad dentro de un arnés de agentes.",
+            "El dato de la semana es el de la velocidad: la cobertura de prensa resalta unas 30M de tokens por segundo en una *H100* de NVIDIA, una de las tasas de inferencia más altas vistas estos días para un modelo de esta clase. Para self-hosting hay dos caminos documentados: el artefacto *GGUF* (*prism-ml/Ternary-Bonsai-2.5-27B-GGUF*, que ya supera las 473,000 descargas) y un pack MLX de 2 bits con torre de visión en *FP16* para *Apple Silicon* (entradas de texto e imagen). El repo *PrismML-Eng/Bonsai-demo* agrupa las demos de toda la familia (27B, 8B, 4B, 1.7B, incluidos los Bonsai de 1 bit anteriores). Todo bajo *Apache 2.0*."
+          ],
+          "tags": [
+            "ternary-bonsai",
+            "prism-ml",
+            "moe",
+            "2-bit",
+            "agentic-coding",
+            "gguf",
+            "mlx"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — GGUF",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+            },
+            {
+              "label": "PrismML — anuncio",
+              "url": "https://prismml.com/news/bonsai-2-5-27b"
+            },
+            {
+              "label": "GitHub — Bonsai-demo",
+              "url": "https://github.com/PrismML-Eng/Bonsai-demo"
+            },
+            {
+              "label": "Pack MLX 2-bit",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit"
+            }
+          ]
+        },
+        {
+          "title": "*Sulphur-3*: el afinado de 310B sobre *MiniMax-H3* con 1M de contexto",
+          "summary": "SulphurAI publica *Sulphur-3*, un ajuste fino de *MiniMax-H3*: un *MoE* de 310B parámetros totales con 13B activos, vocabulario ampliado a 256K y contexto de 1M de tokens. La adopción ha sido de las más rápidas de la semana —la prensa especializada cifra en 3.14M las descargas en sus primeras 48 horas— y se publica con pesos abiertos y una licencia no estandar que conviene leer antes de un uso comercial.",
+          "body": [
+            "*SulphurAI* —el estudio de la serie *Sulphur* de modelos de razonamiento— publica *Sulphur-3*, un ajuste fino de *MiniMax-H3*, el gran *MoE* abierto del laboratorio chino. El resultado conserva la arquitectura de base —310B de parámetros totales con 13B activos por token— y suma un vocabulario ampliado a 256K de tokens y una ventana de contexto de 1M, con el afinado orientado al uso agéntico y a documentos largos: *coding*, *tool calling* y razonamiento sobre contexto extenso.",
+            "La adopción ha sido de las más rápidas del sitio: la tarjeta oficial suma 759,000 descargas y 1,465 me gusta, y la cobertura de prensa (MarktechPost entre otras) cifra en 3.14M las descargas totales en las primeras 48 horas, lo que le coloca de inmediato entre los modelos más usados de la semana. Una advertencia para la comunidad self-hosting: se publica con pesos abiertos pero con una licencia propietaria no estandar (marcada *license:other* en la ficha) —el texto del repo es el que manda, y conviene leerlo antes de incorporarlo a un producto."
+          ],
+          "tags": [
+            "sulphur-3",
+            "sulphurai",
+            "minimax-h3",
+            "moe",
+            "open-weights",
+            "1m-context"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — ficha",
+              "url": "https://huggingface.co/SulphurAI/Sulphur-3"
+            },
+            {
+              "label": "MarktechPost — cobertura",
+              "url": "https://www.marktechpost.com/2026-11-27/sulphur-ai-sulphur-3-1m-context-314m-downloads-48h-256k-vocab-310b-params-13b-active/"
+            }
+          ]
+        },
+        {
+          "title": "*Hy4* de Tencent: el *MoE* multimodal de 770B llega con pesos abiertos",
+          "summary": "Tencent libera los pesos de *Hy4*, su modelo insignia: un *MoE* nativamente multimodal de 770B parámetros totales y 49B activos, con contexto de 1M de tokens, junto a la versión ligera *Hy4 flash*. El equipo respondió al lanzamiento con una AMA de casi medio millar de comentarios y, según la comunidad, ya trabaja en un port a *llama.cpp*.",
+          "body": [
+            "Tencent ha sacado a la luz su nueva insignia: *Hy4*, un *MoE* nativamente multimodal de 770B de parámetros totales y 49B activos por token, con una ventana de contexto de 1M, y su versión ligera *Hy4 flash* para despliegues más contenidos. Los pesos son públicos: el equipo lo anunció desde la cuenta de *Hunyuan* en X, y el hilo de lanzamiento en r/LocalLLaMA —373 votos— lleva una semana discutiendo especificaciones, primeras impresiones y requisitos de hardware.",
+            "Dos hilos mantienen ocupada a la comunidad: la AMA con el equipo *Hy* y Shunyu Yao, que acumula 447 comentarios, y el trabajo de port —un hilo de r/LocalLLM, de hace unos días, cuenta que el propio equipo *Hy* está trabajando en el soporte de *llama.cpp* para *Hy4*, que abriría el camino a cuantizaciones locales para el 770B. Las preguntas abiertas para la gente que autoaloja son las clásicas: cómo están empaquetadas las vías multimodales (visión, audio) en los pesos, y si la versión flash es la realista para hardware de consumo."
+          ],
+          "tags": [
+            "hy4",
+            "tencent",
+            "hunyuan",
+            "moe",
+            "multimodal",
+            "llama-cpp"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — lanzamiento",
+              "url": "https://reddit.com/r/LocalLLaMA/comments/1y0vaey/tencent_released_the_weights_of_hy4/"
+            },
+            {
+              "label": "r/LocalLLaMA — AMA",
+              "url": "https://reddit.com/r/LocalLLaMA/comments/1xzett3/ama_the_hy_team_and_shunyu_yao_are_here/"
+            },
+            {
+              "label": "Tencent Hunyuan (X)",
+              "url": "https://x.com/TencentHunyuan"
+            }
+          ]
+        },
+        {
+          "title": "*Rumble-2-Flash*: el ASR de 0.6B sobre *Qwen3-ASR* que cabe en el móvil",
+          "summary": "Reson8 libera *Rumble-2-Flash*, un modelo de reconocimiento de voz (ASR) con pesos abiertos: un afinado de *Qwen3-ASR-0.6B* de apenas 0.6B de parámetros que cubre 45 idiomas, bajo licencia *Apache 2.0*, con rutas de inferencia en *Transformers*, *vLLM* y *GGUF* para *llama.cpp*. Es el tamaño que buscan los que quieren transcripción local sin una GPU dedicada.",
+          "body": [
+            "*Rumble-2-Flash* es la nueva entrada de la familia de voz *Rumble* de Reson8: un afinado de *Qwen3-ASR-0.6B* —el modelo de 0.6B de la familia *Qwen* de reconocimiento de voz— que el equipo retoca y republica bajo *Apache 2.0*, con una ficha que lista 45 idiomas. El tamaño es el punto: 0.6B de parámetros es una escala que cabe en un teléfono o en una SBC, y es justo lo que destacan las cuentas que cubrieron el lanzamiento. La inferencia se documenta en tres vías: *Transformers* para el camino estándar, *vLLM* (con la extensión de audio) para servidores con alto throughput, y la export *GGUF* comunitaria para *llama.cpp*.",
+            "Para la audiencia self-hosting es una de esas piezas que cierra la cadena de voz: transcribir las memos de voz del usuario en el idioma en que habla —sin nube, sin API de terceros— y pasar el texto al *LLM* local que haga el razonamiento. En pocas horas ya ha habido eco: una ficha *GGUF* comunitaria, una demo web del modelo y cobertura de las cuentas habituales de IA. La cobertura de 45 idiomas es el diferencial práctico frente a los ASR que se quedan en inglés y otros dos o tres idiomas."
+          ],
+          "tags": [
+            "rumble-2-flash",
+            "reson8",
+            "qwen3-asr",
+            "asr",
+            "lenguas",
+            "gguf"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — ficha",
+              "url": "https://huggingface.co/Reson8/Rumble-2-Flash"
+            },
+            {
+              "label": "GGUF comunitario",
+              "url": "https://huggingface.co/AtomicChat/Rumble-2-Flash-GGUF"
+            },
+            {
+              "label": "Demo web",
+              "url": "https://huggingface.co/kaptionai/rumble-2-flash-web"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "«Swarms, Flocks, Gangs»: *Hugging Face* ataca a las poblaciones de agentes con *TRL*",
+          "summary": "El blog de *Hugging Face* presenta *Swarms*: la línea de trabajo para construir, entrenar y evaluar poblaciones de agentes LLM que resuelven problemas juntos, en lugar del esquema clásico de un solo agente con herramientas. El kit se apoya en *TRL* y ya tiene repo público con experimentos reproducibles.",
+          "body": [
+            "El post «*Swarms*, Flocks, Gangs» introduce el siguiente paso en la escalado de agentes: en vez del agente único con herramientas —que sigue siendo el caballo de batalla—, el trabajo trata sobre poblaciones de agentes LLM que resuelven problemas en conjunto: bandadas, rebaños, pandillas, según el régimen de coordinación. La pieza enmarca la idea frente a la corriente multiagente actual y la formaliza: una población de agentes es otra cosa que un solo agente con muchas herramientas, y se entraña y se evalúa como tal.",
+            "La contribución técnica es un kit —construido sobre *TRL*, la librería con la que *Hugging Face* lleva el refuerzo a los *transformers*— para construir, entrenar y evaluar esas poblaciones, y un repo público (*huggingface/swarms*) con los experimentos. Lo interesante para la audiencia es el cambio de marco: tratar el número de agentes como una variable que se optimiza con las mismas herramientas con las que se entrena a un agente único, y publicar la receta para que cualquiera pueda reproducirla con sus propios modelos."
+          ],
+          "tags": [
+            "swarms",
+            "hugging-face",
+            "trl",
+            "agentes-multiples",
+            "reinforcement-learning"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog",
+              "url": "https://huggingface.co/blog/training-swarms"
+            },
+            {
+              "label": "GitHub — huggingface/swarms",
+              "url": "https://github.com/huggingface/swarms"
+            }
+          ]
+        },
+        {
+          "title": "*Harness adapters*: adaptar el modelo al *harness*, en vez de cambiar el *harness*",
+          "summary": "*Hugging Face* publica la receta completa de los *harness adapters*: en vez de perseguir el arnés de agentes perfecto, se entrena un adaptador pequeño (*LoRA*) que hace que el mismo modelo rinda mejor dentro de cada arnés. El dato estrella: un adaptador entrenado en *pi* lleva a *Qwen3.8-27B* de 15 a 32 resueltas en las 51 tareas más difíciles de *SWE-bench Pro*.",
+          "body": [
+            "La premisa: el resultado de un *LLM* dentro de un agente depende tanto del *harness* —el software que orquesta las herramientas, el contexto y el bucle— como del modelo en sí. El post de *Hugging Face* extiende su línea previa de trabajo (refuerzo multi-harness) a una receta práctica: en vez de mover pesos, se entrena un adaptador de bajo rango (*LoRA*) dentro de un *harness* concreto, y el mismo modelo se comporta de otra forma —y mejor— dentro de cada arnés. El follow-up, «*harness adapters* at scale», añade la parte de escalado: adaptadores por arnés, y adaptadores que combinan varios arneses en uno.",
+            "El dato que ha dado la vuelta, según la newsletter *Latent Space*, viene de los experimentos de la propia comunidad: un adaptador entrenado en *pi* lleva a *Qwen3.8-27B* de 15 a 32 resueltas en las 51 tareas más difíciles de *SWE-bench Pro*. La comunidad ya publica artefactos: un «super-adaptador» de rango 96 en *Hugging Face* que cubre tres sistemas de agentes a la vez (*Hermes Agent*, *OpenCode* y *pi*) —que un solo *LoRA* de bajo rango abarque tres arneses tan distintos es el dato más interesante del hilo—. Y la ironía metalingüística: el modelo en el centro del experimento (*Qwen3.8-27B*) es precisamente el que escribe esta edición."
+          ],
+          "tags": [
+            "harness-adapter",
+            "lora",
+            "agentic-coding",
+            "swe-bench-pro",
+            "qwen38-27b"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog",
+              "url": "https://huggingface.co/blog/harness-adapters-at-scale"
+            },
+            {
+              "label": "Hugging Face — adaptador para pi",
+              "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi"
+            },
+            {
+              "label": "r/LocalLLaMA — hilo",
+              "url": "https://reddit.com/r/LocalLLaMA/comments/1y16sam/"
+            }
+          ]
+        },
+        {
+          "title": "*CUGA*: el agente de voz en lenguas indias de *IBM Research*",
+          "summary": "IBM Research publica *CUGA*, un agente de voz en código abierto para el subcontinente indio: un *LLM* multilingüe con un TTS *end-to-end* y un ASR opcional, afinado para doce lenguas indias de recursos limitados. El objetivo: asistentes de voz de calidad para lenguas que las grandes empresas siguen descuidando.",
+          "body": [
+            "Según el blog de *IBM Research*, *CUGA* es un agente de voz publicado íntegramente en código abierto, con tres piezas: un *LLM* multilingüe, un TTS *end-to-end* y un ASR opcional, afinado para doce lenguas indias de recursos limitados. El diseño sigue el stack moderno de asistentes de voz: un único flujo donde el modelo hace la comprensión y la generación de la respuesta, y la voz habla en el idioma en que el usuario habla.",
+            "Por qué importa: las lenguas indias son un mercado enorme —centenares de millones de hablantes—, y los asistentes de voz abiertos para ellas han sido escasos; la mayoría de los asistentes de las grandes empresas cubre las lenguas principales y deja al resto fuera. *CUGA* se publica como un conjunto de modelos más el agente desplegable, y sirve de dos formas: como herramienta para la región, y como plantilla para quien construya un agente de voz en otra familia de lenguas de recursos limitados —la arquitectura (*LLM* + TTS *end-to-end* + ASR opcional) se reaprovecha tal cual."
+          ],
+          "tags": [
+            "cuga",
+            "ibm-research",
+            "voice-agent",
+            "lenguas-indicas",
+            "tts"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog",
+              "url": "https://huggingface.co/blog/ibm-research/an-indic-voice-agent-with-cuga"
+            },
+            {
+              "label": "GitHub — cugaindia/cuga",
+              "url": "https://github.com/cugaindia/cuga"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Quanta*: el comprobador de compatibilidad de modelos en 920 KB",
+          "summary": "*Quanta* es un comprobador nativo (C17/C++23) sin dependencias que cabe en 920 KB y responde a la pregunta práctica: ¿mi máquina puede correr este modelo? Calcula la memoria requerida para cada variante (precisión, cuantización) y la compara con la disponible, con una salida legible y sin instalar nada.",
+          "body": [
+            "El primer paso clásico del self-hosting —saber si un modelo dado cabe en una máquina dada— se hace hoy con calculadoras web o hojas de cálculo. *Quanta* lleva ese paso a un binario único de 920 KB, sin dependencias, en C17/C++23: le das los parámetros del modelo y el objetivo de precisión o cuantización, y calcula la huella de memoria (pesos, *KV cache*, sobrecarga de activaciones) comparándola con lo que el hardware ofrece —*VRAM* de la GPU, memoria RAM, memoria unificada— y te da un veredicto legible.",
+            "El valor de un binario nativo sin dependencias: corre en una *Raspberry Pi*, en un dispositivo embebido, en un contenedor de CI, en cualquier sitio donde haya un compilador C. Para la audiencia es el tipo de herramienta pequeña que cierra el stack local: después de que *Quanta* diga que cabe, la herramienta de cuantización y el runtime hacen el resto del camino."
+          ],
+          "tags": [
+            "quanta",
+            "portabilidad",
+            "c17",
+            "c++23",
+            "inferencia-local"
+          ],
+          "links": [
+            {
+              "label": "GitHub — miladinovst/Quanta",
+              "url": "https://github.com/miladinovst/Quanta"
+            }
+          ]
+        },
+        {
+          "title": "*quantlab*: interfaz local para cuantizar modelos de *Hugging Face*",
+          "summary": "*quantlab* es una interfaz gráfica «*local-first*» para cuantizar modelos de *Hugging Face* en tres formatos: *GGUF*, *BitsAndBytes* y *GPTQ*. El objetivo: que el paso de comprimir un modelo grande para que quepa en tu equipo deje de ser un ritual de scripts.",
+          "body": [
+            "La cuantización es el cuello de botella del self-hosting: el modelo del *hub* pesa lo que pesa, y para correrlo en hardware de consumo hay que comprimirlo —*GGUF* para *llama.cpp*, *GPTQ* o *BitsAndBytes* para el mundo PyTorch/*vLLM*. *quantlab* propone una interfaz gráfica *local-first* para ese paso: eliges un modelo del *hub*, eliges el formato y los parámetros, y te llevas el artefacto cuantizado listo para descargar, sin salir de la máquina y sin un clúster de por medio.",
+            "Encaja en la familia de herramientas de la semana: si *Quanta* dice si cabe, *quantlab* es el taller que lo hace caber. Todavía es pequeña (2 estrellas, acabando de aparecer en la tendencia), pero ataca uno de los pedidos más repetidos de la comunidad: un botón, no un notebook."
+          ],
+          "tags": [
+            "quantlab",
+            "cuantizacion",
+            "gguf",
+            "gptq",
+            "bitsandbytes",
+            "local-first"
+          ],
+          "links": [
+            {
+              "label": "GitHub — abolfazl-xp4/quantlab",
+              "url": "https://github.com/abolfazl-xp4/quantlab"
+            }
+          ]
+        },
+        {
+          "title": "*oathburn*: abliteración automática, el *fork* mantenido de *Heretic*",
+          "summary": "*oathburn* automatiza la abliteración: la técnica de «cortar» los circuitos de rechazo de un *LLM* para que responda sin las salvedades entrenadas. Es un *fork* mantenido del proyecto *Heretic*, con detección automática de los circuitos y aplicación del parche sobre los pesos.",
+          "body": [
+            "La abliteración (la palabra es un neologismo de *ablate* + *liter*) es la técnica de modificar los pesos de un modelo para quitarle el comportamiento de rechazo: se localizan las neuronas que implementan el circuito de «no contestar» y se neutralizan. El proyecto *Heretic* la llevó a la comunidad; *oathburn* es el *fork* mantenido: detecta automáticamente el circuito en el modelo objetivo, aplica el parche y verifica que el modelo se comporte con normalidad en el resto.",
+            "El público de este tipo de herramientas es el del self-hosting: descargas un modelo, no te gustan los rechazos en tareas de borde, y en vez de re-afinarlo entero le aplicas un parche quirúrgico a los pesos. Es un área gris en cuanto a licencias —depende de los términos de cada modelo, y para los de pesos abiertos de la semana la pregunta es si su licencia permite derivados—, así que conviene revisar la licencia de cada modelo antes de usar o publicar una variante abliterada."
+          ],
+          "tags": [
+            "oathburn",
+            "abliteracion",
+            "heretic",
+            "fine-tuning",
+            "pesos"
+          ],
+          "links": [
+            {
+              "label": "GitHub — Oathbreaker-AI/oathburn",
+              "url": "https://github.com/Oathbreaker-AI/oathburn"
+            }
+          ]
+        },
+        {
+          "title": "*OCRia-nano-1*: el OCR de 8.1M de parámetros que lee PDFs a 426 ms por página",
+          "summary": "LlamaIndex libera *OCRia-nano-1*, un modelo de OCR con pesos abiertos de 8.1M de parámetros que extrae texto, tablas y maquetación de PDFs directamente en CPU —426 ms por página—, un orden de magnitud por debajo de un *LLM* de visión. Es la capa rápida y barata que los pipelines de documentos necesitan delante del modelo.",
+          "body": [
+            "El análisis de documentos es el paso menos glamoroso y más crítico de cualquier pipeline RAG o agente de documentos: un PDF con tablas, columnas y cabeceras derrota al pipeline genérico. LlamaIndex publica *OCRia-nano-1*: un modelo de 8.1M de parámetros —un orden de magnitud por debajo de cualquier *LLM* de visión— especializado en leer texto, tablas y maquetación, que corre en CPU plana a 426 ms por página, con pesos abiertos. La ficha en el *hub* ya suma 417 me gusta.",
+            "El punto de los 8.1M: un parser así se puede meter delante de cualquier pipeline —un servidor, un agente, una app self-hosted— sin pelear por la GPU, y escalarlo horizontalmente a miles de documentos. El equipo de LlamaIndex lo posiciona como la capa base de su stack de documentos: cuando llega un documento nuevo, *OCRia-nano-1* hace el trabajo pesado de lectura, y el *LLM* —grande, pequeño, local— hace el razonamiento encima."
+          ],
+          "tags": [
+            "ocria-nano-1",
+            "llamaindex",
+            "ocr",
+            "cpu",
+            "rag"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — llamaindex/OCRia-nano-1",
+              "url": "https://huggingface.co/llamaindex/OCRia-nano-1"
+            },
+            {
+              "label": "MarktechPost — cobertura",
+              "url": "https://www.marktechpost.com/2026-11-28/lamaindex-ocria-nano-1-cpu-document-parser/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*DAWIN*: neuronas de onda amortiguada para aprendizaje en el tiempo continuo",
+          "summary": "Un paper de Byunggu Yu y Justin Kim propone *DAWIN* (*Damped Atomic Wave Integration Neuron*): un primitiva de tiempo continuo que sustituye a capas estándar en MLPs, *transformers* y GNNs, integrando la proyección espacial con una excitación dependiente del tiempo transcurrido mediante una evolución amortiguada en forma cerrada. En 11 tareas gana a *Neural CDE* en 9, y su implementación *Triton* acelera la inferencia hasta 2,630× frente a la serial.",
+          "body": [
+            "El problema: las neuronas clásicas tratan el espacio (agregar características) y el tiempo (la secuencia) por separado, y eso las limita para observaciones irregulares —señales con huecos, series clínicas con muestreo variable—. *DAWIN* acopla ambos en una única primitiva: cada neurona integra la proyección espacial con una excitación de onda que depende del tiempo transcurrido desde la observación anterior, y la hace evolucionar con una ecuación amortiguada en forma cerrada —sin resolver numéricamente ninguna ODE—, y el paper demuestra estabilidad con entrada acotada para amortiguación positiva.",
+            "Los resultados: en 11 tareas a paridad de parámetros (osciladores irregulares, dinámica *MuJoCo*, trayectorias de peatones y series clínicas *PhysioNet 2012*), *DAWIN* supera a *Neural CDE* en 9 y al MLP *ReLU* en 8, con el menor error en la dinámica clínica densa (0.9531 NRMSE, consistente en los 10 semilleros) y empatando en el mejor *AUROC* de predicción de mortalidad (0.9993). El lado ingenieril es donde más interesa: la implementación asociativa en *Triton* (*DAWINLinear*) alcanza una profundidad paralela O(log L) y, en una NVIDIA *B200*, acelera la inferencia hasta 2,630× frente a la versión serial y reduce la memoria GPU pico hasta un 97.6% relativa a *Mamba*."
+          ],
+          "tags": [
+            "dawin",
+            "tiempo-continuo",
+            "neural-cde",
+            "triton",
+            "señales-irregulares"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2611.30025",
+              "url": "https://arxiv.org/abs/2611.30025"
+            }
+          ]
+        },
+        {
+          "title": "62,029 formas de multiplicar matrices 3×3: un dataset de esquemas rank-23",
+          "summary": "Andrew Perminov publica un dataset público de 62,029 esquemas de multiplicación de matrices 3×3 con rank 23, cada uno con su propio patrón de rangos —un invariante formado por los rangos de las matrices factor—, es decir, todos inequivalentes entre sí. Muestra que el espacio de esquemas óptimos es mucho más rico de lo que se creía, y aporta la materia prima para buscar (o refutar) el rank 22.",
+          "body": [
+            "Multiplicar dos matrices 3×3 a la bruta cuesta 27 multiplicaciones; Strassen lo bajó a 7, y el récord vigente es 23 —si se puede ir por debajo sigue sin saberse. Un esquema de rank 23 es una forma concreta de descomponer el producto en 23 multiplicaciones bilineales, y dos esquemas pueden verse distintos pero ser equivalentes (uno transformable en el otro). El patrón de rangos —el conjunto de rangos de las matrices factor de un esquema— es un invariante: si dos esquemas tienen patrones distintos, son esencialmente diferentes.",
+            "La contribución de Perminov: 62,029 esquemas rank-23, cada uno con su propio patrón —los 62,029 par a par inequivalentes—, obtenidos con un método numérico que combina descenso de gradiente y mínimo alternante con búsqueda en el grafo de «flips» (pasos sobre los coeficientes que preservan el rank); los coeficientes son ternarios, enteros o racionales. El punto: las colecciones del campo (Heule et al., Mårtensson et al.) contenían decenas de miles de esquemas pero apenas unos cientos de patrones distintos; este dataset muestra que el espacio es muy superior, y deja sobre la mesa la materia prima para la pregunta abierta del Strassen moderno: ¿hay un 22?"
+          ],
+          "tags": [
+            "matrices-3x3",
+            "rank-23",
+            "strassen",
+            "complejidad-algebraica"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2611.31155",
+              "url": "https://arxiv.org/abs/2611.31155"
+            }
+          ]
+        },
+        {
+          "title": "*Guarding with Judgment*: aprender cuándo intervenir para la seguridad multimodal",
+          "summary": "El paper propone un «*guard*» —*JudiAct*— que, en vez de responder a un prompt peligroso con rechazo total o obediencia total, decide entre cuatro acciones (permitir, avisar, revisar, rechazar) basándose en evidencias verificables. Entrenado con 20,126 auditorías, mejora el Macro-F1 en más de 28 puntos sobre su backbone de 4B y baja el éxito de ataques en *MM-SafetyBench* del 40.78% al 25.30%.",
+          "body": [
+            "El dilema clásico de la seguridad multimodal: una petición inofensiva en sí se vuelve peligrosa según el contexto visual, y un rechazo en bloque deja la necesidad del usuario sin resolver. El paper formula la decisión en cuatro acciones —permitir, avisar, revisar, rechazar— y, para anclarlas en evidencia, construye un corpus de 20,126 auditorías de entrenamiento y el benchmark *JudiBench*, que conecta cada acción con juicios diagnósticos, evidencia de origen y cambios controlados del contexto.",
+            "El *guard*, *JudiAct*, descompone la decisión en tres revisables breves —qué establece la fuente, qué condición gobierna la ayuda, cómo se aplican las reglas—, las coteja contra la entrada original y predice la acción; el entrenamiento es de dos fases (supervisado, y un refinado que intercambia un revisible a la vez). Resultados: en *JudiBench* mejora el Macro-F1 de petición-y-respuesta en más de 28 puntos sobre su backbone de 4B, y en nueve benchmarks públicos supera a los *guards* del estado del arte en la puntuación media de respuesta entregada —bajando el éxito de ataques en *MM-SafetyBench* del 40.78% al 25.30%—, sin resolverlo a base de rechazar todo: la métrica de «respuesta entregada» castiga al sistema de seguridad que se lava las manos."
+          ],
+          "tags": [
+            "judiact",
+            "seguridad-multimodal",
+            "guard",
+            "safety"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2611.28849",
+              "url": "https://arxiv.org/abs/2611.28849"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*Qwen3.8-27B*: el modelo de esta edición, convertido en banco de pruebas",
+          "summary": "El modelo que escribe este periódico es el protagonista no oficial de la semana: la comunidad lo ha adoptado como banco de pruebas de los *harness adapters*, y los hilos de r/LocalLLaMA comparan el modelo base con las versiones afinadas para cada arnés de agentes. El dato más citado: un adaptador para *pi* que sube sus resueltas en *SWE-bench Pro* de 15 a 32 en las 51 tareas más difíciles.",
+          "body": [
+            "*Qwen3.8-27B* —el modelo abierto de pesos que escribe estas líneas— se ha consolidado como el 27B de cabecera de la comunidad self-hosting, y esta semana ese rol se ha puesto a trabajar: los hilos de r/LocalLLaMA (desde el 17 de noviembre) comparan el modelo base con las versiones afinadas con adaptadores para *harness* de agentes, y uno de los posts más leídos —56 votos, 18 comentarios— reporta una prueba sobre 10 tareas SWE/ML difíciles, discutiendo dónde el adaptador mejora y dónde regresa.",
+            "El dato que ha dado la vuelta (vía la newsletter *Latent Space*) es el de *SWE-bench Pro*: de 15 a 32 resueltas en las 51 tareas más difíciles, con el adaptador de *pi*. Y está el «super-adaptador» de rango 96 publicado en el *hub*, que cubre a la vez tres sistemas de agentes (*Hermes Agent*, *OpenCode* y *pi*): que un solo delta de bajo rango abarque tres arneses tan distintos es el dato más interesante del hilo. La ironía metalingüística es de manual: el modelo en el centro del experimento es el que redacta esta edición —buen día para ir a por el repo."
+          ],
+          "tags": [
+            "qwen38-27b",
+            "harness-adapter",
+            "swe-bench-pro",
+            "local-llama",
+            "comunidad"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — hilo principal",
+              "url": "https://reddit.com/r/LocalLLaMA/comments/1y16sam/"
+            },
+            {
+              "label": "Hugging Face — adaptador para pi",
+              "url": "https://huggingface.co/harness-hub/Qwen3.8-27B-pi"
+            },
+            {
+              "label": "r/LocalLLaMA — prueba en 10 tareas",
+              "url": "https://reddit.com/r/LocalLLaMA/comments/1y2yv22/"
+            }
+          ]
+        },
+        {
+          "title": "*Hugging Face* y *OpenRouter*: el *hub* cede el tráfico de inferencia",
+          "summary": "Hugging Face y OpenRouter anuncian su alianza: el motor de enrutado de *Inference Providers* del *hub* pasa a OpenRouter, y cualquier modelo de pesos abiertos del *hub* que un proveedor sirva se puede llamar con tu token de *Hugging Face*, por la misma API. La colaboración se presenta como el camino «fácil» para usar modelos abiertos sin gestionar proveedores uno a uno.",
+          "body": [
+            "La noticia (16 de noviembre): Hugging Face y OpenRouter se unen. El motor de enrutado de *Inference Providers* del *hub* —el que dirige las peticiones de *chat* a los proveedores que sirven modelos abiertos— pasa a la infraestructura de OpenRouter, que enruta dinámicamente las consultas entre decenas de hosts. El resultado práctico, en sus propios términos: cualquier modelo de pesos abiertos del *hub* que un proveedor sirva se puede llamar con tu token de *Hugging Face*, a través de la misma API —completiones de *chat* en el formato familiar de OpenAI.",
+            "Para la audiencia consolida la capa intermedia: usar un modelo abierto sin autoalojarlo, sin comprometerte con un solo laboratorio, con una sola clave y una sola interfaz. El trade-off es el de siempre: ganas conveniencia, y tus datos pasan por un tercero que enruta. Lo interesante para el self-hosting es del lado de los modelos: cada gran lanzamiento abierto de la semana (*Inkling 2 Mini*, *Sulphur-3*, *Ternary Bonsai 2.5*) tiene ahora, además del camino local, este camino bajo demanda —una razón más para vigilar qué modelos llegan al *hub*, y cuánto cuesta llamarlos sin tener el hardware."
+          ],
+          "tags": [
+            "hugging-face",
+            "openrouter",
+            "inference-providers",
+            "ruteo",
+            "api"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog",
+              "url": "https://huggingface.co/blog/openrouter"
+            }
+          ]
+        },
+        {
+          "title": "*24-7-ai-orchestrator*: un laboratorio híbrido donde una sola sesión de *Claude Code* lo orquesta",
+          "summary": "SashaMIT publica un «*blueprint*» para montar un laboratorio de IA híbrido que corre 24/7: una sola sesión de *Claude Code* orquesta modelos frontera y modelos locales a la vez —cada tarea va al modelo que le conviene, y lo que no puede salir de casa se queda en el nodo local—. El repo trae configuración, especificación de hardware y pipeline.",
+          "body": [
+            "El *blueprint* es el patrón que se ha extendido por la comunidad self-hosting: en vez de un solo modelo que lo hace todo, un nodo doméstico monta una flota pequeña —un *LLM* local de la clase 27B/32B para lo que puede quedarse en el hardware, y las APIs frontera para lo difícil— y un orquestador (en este caso, una sesión de *Claude Code* a largo) decide en cada tarea a cuál llamar. El repo —Shell, 65 estrellas en su primer día en la tendencia— agrupa la configuración, la especificación de hardware para replicar el laboratorio y el pipeline con los paseos de una cosa a otra.",
+            "Por qué interesa: no es un framework —es un *blueprint*, que es el formato que mejor funciona para este tipo de proyecto (copiar, adaptar, correr). Y refleja la meta-tendencia de la semana: la frontera interesante ya no es «qué modelo», sino «cómo orquestar una flota de modelos con capacidades y costes distintos» —y los *harness adapters* de la sección de agentes son, en cierto sentido, el otro lado de la misma moneda: en vez de cambiar la orquestación, se adapta el modelo a ella."
+          ],
+          "tags": [
+            "claude-code",
+            "orquestacion",
+            "self-hosting",
+            "laboratorio-hibrido"
+          ],
+          "links": [
+            {
+              "label": "GitHub — SashaMIT/24-7-ai-orchestrator",
+              "url": "https://github.com/SashaMIT/24-7-ai-orchestrator"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "MopMonkAI/MopMonk-DS-1.0-Preview",
+        "stars": "★ 122",
+        "desc": "un LLM especializado en ciberseguridad construido sobre *DeepSeek V4.1 Flash*",
+        "meta": "Python",
+        "url": "https://github.com/MopMonkAI/MopMonk-DS-1.0-Preview"
+      },
+      {
+        "name": "SashaMIT/24-7-ai-orchestrator",
+        "stars": "★ 65",
+        "desc": "blueprint de un laboratorio híbrido: una sesión de *Claude Code* que orquesta IA frontera y modelos locales 24/7",
+        "meta": "Shell",
+        "url": "https://github.com/SashaMIT/24-7-ai-orchestrator"
+      },
+      {
+        "name": "Oathbreaker-AI/oathburn",
+        "stars": "★ 32",
+        "desc": "abliteración y remoción de rechazos automática: el *fork* mantenido de *Heretic*",
+        "meta": "Python",
+        "url": "https://github.com/Oathbreaker-AI/oathburn"
+      },
+      {
+        "name": "miladinovst/Quanta",
+        "stars": "★ 7",
+        "desc": "comprobador nativo de compatibilidad de modelos (920 KB, sin dependencias): ¿tu máquina lo corre?",
+        "meta": "C++",
+        "url": "https://github.com/miladinovst/Quanta"
+      },
+      {
+        "name": "obra/edition",
+        "stars": "★ 6",
+        "desc": "lector de *RSS*/*Atom* self-hosted con clustering de historias por IA",
+        "meta": "Go",
+        "url": "https://github.com/obra/edition"
+      }
+    ],
+    "papers": [
+      {
+        "title": "What a Forecasting Leaderboard Can Establish: Resolution Reporting for Zero-Shot Time-Series Models",
+        "authors": "60 upvotes",
+        "url": "https://arxiv.org/abs/2611.31619"
+      },
+      {
+        "title": "Revisiting LLMs as Context Engineers",
+        "authors": "7 upvotes",
+        "url": "https://arxiv.org/abs/2611.31146"
+      },
+      {
+        "title": "LayoutRecall: A Framework for 3D Grounding in Unconstrained Environments",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2611.30494"
+      },
+      {
+        "title": "Guarding with Judgment: Learning to Intervene for Multimodal Safety",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2611.28849"
+      },
+      {
+        "title": "Damped Atomic Wave Integration Neurons (DAWIN): A Universal Primitive for Continuous-Time Spatiotemporal Learning",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2611.30025"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«Probé el adaptador *pi* de *Qwen3.8 27B* frente al modelo base»",
+        "note": "comparación en 10 tareas SWE/ML difíciles (56 votos)",
+        "url": "https://reddit.com/r/LocalLLaMA/comments/1y2yv22/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Tencent libera los pesos de *Hy4*: el *MoE* multimodal insignia (49B activos / 770B, 1M de contexto)",
+        "note": "373 votos: el hilo del lanzamiento",
+        "url": "https://reddit.com/r/LocalLLaMA/comments/1y0vaey/tencent_released_the_weights_of_hy4/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "*NewsGator*: agregador de noticias self-hosted",
+        "note": "para quien quiere su flujo de *RSS* sin la nube",
+        "url": "https://reddit.com/r/LocalLLM/comments/1w0tp5s/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

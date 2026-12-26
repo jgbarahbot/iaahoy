@@ -1,0 +1,535 @@
+{
+  "date": "13 de diciembre de 2026",
+  "weekday_long": "domingo",
+  "edition": "Edición nº 68",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Qwen4-35B-A3B se reparte por todas las GPU: cuantizaciones de la comunidad, motores nuevos y 250 tokens por segundo en hardware de consumo",
+    "summary": "Ayer *Qwen* publicaba *Qwen4-35B-A3B*, la mezcla de expertos de 35 B con solo 3 B activos por token, un millón de contexto nativo y pesos abiertos bajo Apache 2.0. Hoy la historia la escribe la comunidad: en pocos días el modelo ya acumula decenas de millones de descargas de cuantizaciones, con *unsloth* al frente, y una familia de motores de inferencia que lo hace correr desde una *V100* de casi nueve años hasta una *RTX 5070* de 12 GB, pasando por *Vulkan* en *AMD* y *Metal* en *Apple Silicon*. El resultado: decodificar a más de 250 tokens por segundo en tarjetas que hasta ahora eran terreno de los modelos de 7 B, con contextos de 450-524 mil tokens en la práctica.",
+    "illustration": {
+      "file": "lead-illo-2026-12-13.jpg",
+      "alt": "un gran chip de silicio en pie sobre un banco de trabajo de madera, con la superficie iluminada por una luz azul tenue; a su alrededor, hardware de distintas épocas: a la izquierda una vieja GPU de servidor verde de un solo ventilador, a la derecha una GPU moderna negra con tres ventiladores, delante un portátil abierto con la placa expuesta y un pequeño mini-PC plateado",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un chip en el centro, rodeado de tarjetas gráficas, un portátil y un mini-PC de distintas generaciones"
+    },
+    "tags": [
+      "qwen4",
+      "moe",
+      "pesos-abiertos",
+      "gguf",
+      "inferencia-local",
+      "vulkan",
+      "metal",
+      "self-hosting"
+    ],
+    "links": [
+      {
+        "label": "Hugging Face: Qwen/Qwen4-35B-A3B",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "unsloth: Qwen4-35B-A3B-GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      },
+      {
+        "label": "ISTA-DASLab: Qwen4-35B-A3B-GSQ-RCO-GGUF",
+        "url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+      },
+      {
+        "label": "AtomicChat: Qwen4-35B-A3B-Uncensored-GGUF",
+        "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+      },
+      {
+        "label": "GitHub: ddominet/volta-revival (V100)",
+        "url": "https://github.com/ddominet/volta-revival"
+      },
+      {
+        "label": "GitHub: jarojarojaro-jaro/7900-xtx (Vulkan)",
+        "url": "https://github.com/jarojarojaro-jaro/7900-xtx"
+      },
+      {
+        "label": "GitHub: filliptm/qwen4-35b-a3b-metal-inference (Metal)",
+        "url": "https://github.com/filliptm/qwen4-35b-a3b-metal-inference"
+      },
+      {
+        "label": "GitHub: sudo-zancx/basalt-rtx5070-opt",
+        "url": "https://github.com/sudo-zancx/basalt-rtx5070-opt"
+      }
+    ],
+    "body": [
+      "Ayer repasamos la publicación de *Qwen4-35B-A3B*: una arquitectura de mezcla de expertos (MoE, de «mixture of experts») con 35 B de parámetros en total, pero con solo unos 3 B activos por token, un contexto nativo de un millón de tokens y licencia Apache 2.0, pensada para la codificación por agentes y la visión. La consecuencia directa de esa proporción es la que estamos viendo hoy: el «coste por token» de un modelo de la clase 35 B ha caído hasta el rango de los de 3-7 B, y la comunidad entera se ha puesto a exprimirlo.",
+      "El lado de los pesos responde por sí solo. El paquete *GGUF* de *unsloth* —el punto de partida habitual para *llama.cpp*— ya suma 26,3 millones de descargas y más de 3.600 me gusta, una cifra que en pocos días no había visto ninguna cuantización de la semana. Le sigue el trabajo del grupo ISTA-DASLab, que aplica su método *GSQ-RCO* de cuantización en precisión mixta a este modelo (1,9 mil me gusta, 3,6 millones de descargas, y dos papers de referencia en *arXiv*), y la versión «desbloqueada» de *AtomicChat*, que aplica abliteration sobre las cuantizaciones de *unsloth* para retirar el filtro de seguridad (8,8 millones de descargas). *strata-engine* aporta además una variante con predicción de múltiples tokens, *MTP* (*Multi-Token Prediction*), que acelera la decodificación y ronda las 1,6 millones de descargas. En total, el ecosistema de derivados supera con holgura lo que vio la generación anterior de modelos *Qwen*.",
+      "El fondo técnico es simple y explica todo el movimiento: con solo 3 B de parámetros activos por token, el coste por token se acerca al de un modelo de 7 B, y a 4 bits los 35 B de pesos completos ocupan unos 20 GB de memoria —el rango de una tarjeta de 24 GB, o de una de 12 GB con descarga parcial de pesos a la RAM del equipo. Es eso lo que permite que una familia entera de motores nuevos, en lugar de un único motor «oficial», compita por llevar el modelo a cada silicio: no hay un ganador por defecto, hay una carrera por la velocidad, y la velocidad es lo que convierte a un 35 B en algo usable en el escritorio.",
+      "En el frente de los motores de inferencia, la novedad no es que el modelo quepa, sino a qué velocidad. En el campamento *NVIDIA* con poco VRAM, *sudo-zancx* publica *basalt* optimizado para una *RTX 5070* de 12 GB: la adaptación gana un 35,8 % de exactitud y hasta 2,38 veces la velocidad sobre la referencia, en un repositorio en *C++* que no lleva ni una semana. En *AMD*, el repositorio *7900-xtx* de *jarojarojaro-jaro* documenta la línea *Qwen4* sobre una *Radeon RX 7900 XTX* con *Vulkan* y la cuantización *SC117*: 450 mil tokens de contexto, preprocesado de 201 tok/s y una mediana de decodificación de 254,7 tok/s, «el mejor en su clase» según el propio autor.",
+      "En *Apple Silicon*, *filliptm* publica *qwen4-35b-a3b-metal-inference*: una pila de *Metal* 4.0 con *NAX*, cuantización *Mixed-Q3* y el motor *DFlash 2*, capaz de 257 tok/s en modo sin pérdida de calidad y hasta 508 tok/s en tareas de codificación por agentes, en equipos desde *M1* hasta *M5*. Es el equivalente móvil de lo anterior: un modelo de la clase 35 B respondiendo a velocidad de chat en un portátil.",
+      "Y lo más llamativo está en el hardware con más edad. El repositorio *volta-revival* de *ddominet* convierte una *V100* de 32 GB —una GPU de servidor de 2017, ya con nueve años encima— en la «línea *Qwen4* de *ninfer-v100-fast*»: 524 mil tokens de contexto, preprocesado de unas 7.000 tok/s y más de 200 tok/s en decodificación. Que una generación de hardware de la época de *GPT-2* corra hoy un modelo con un millón de contexto nativo, a velocidad útil, es la demostración más gráfica de qué significa tener un modelo de 35 B con solo 3 B activos.",
+      "La lectura para la gente que se autoaloja su IA: el modelo con mejor relación calidad-costo de la semana ya no exige ni la tarjeta de 80 GB que pedía la clase 35 B de la generación anterior, y los contextos que caben en la VRAM de una *V100* o una *7900 XTX* (450-524 mil tokens) dejan atrás lo que antes solo hacía un clúster. La comunidad responde en descargas y en pull requests, y el resultado es el que cabe en la cabecera: más de 250 tokens por segundo, en hardware que ya estaba en el escritorio."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "Unlimited-SVG: Baidu redibuja cualquier imagen como un SVG editable, con 3,3 B de parámetros y licencia MIT",
+          "summary": "El equipo multimodal de *ERNIE*, de Baidu, publica *Unlimited-SVG*: un modelo de visión-lenguaje de 3,3 B parámetros, de mezcla de expertos y construido sobre *DeepSeek-OCR*, bajo licencia MIT. En lugar de describir una imagen en píxeles, la redibuja como un vector SVG estructurado y editable, y gracias a un prefijo visual mínimo y cómputa activa dispersa mantiene la generación en tiempo real incluso pasados los 10.000 tokens de salida.",
+          "tags": [
+            "svg",
+            "vision-lenguaje",
+            "mit",
+            "baidu",
+            "vectores",
+            "ocr"
+          ],
+          "body": [
+            "El punto de partida es práctico: los modelos de lenguaje multimediales describen lo que ven con tokens de texto, y describir un logotipo, un diagrama o una partitura en texto plano es impreciso por naturaleza. *Unlimited-SVG* cambia el objetivo: la salida es el propio gráfico en formato vectorial, con estructura, por lo que el resultado se puede editar, reutilizar y componer como cualquier archivo SVG más. El equipo lo entrenó sobre la base de *DeepSeek-OCR*, un modelo de lectura de documentos, y lo publica con 3,3 B de parámetros y licencia MIT, lo que lo hace apto para correr localmente.",
+            "El detalle técnico que destaca la comunidad es la relación entre el prefijo visual y la longitud de la salida: con un prefijo visual «mínimo» y un modelo que solo activa una fracción de sus parámetros por token, la generación sigue siendo fluida mucho más allá de los 10.000 tokens, que para una salida vectorial detallada es un horizonte largo. El modelo soporta además inferencia global a 2048×2048. El equipo de Baidu lo distribuye en su propio *GitHub* y en *Hugging Face*, y en la plataforma ya ha aparecido un primer análisis de la comunidad comparándolo con los modelos multimodales generalistas."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: baidu/Unlimited-SVG",
+              "url": "https://huggingface.co/baidu/Unlimited-SVG"
+            },
+            {
+              "label": "GitHub: baidu/Unlimited-SVG",
+              "url": "https://github.com/baidu/Unlimited-SVG"
+            },
+            {
+              "label": "Blog de Hugging Face: Unlimited-SVG vs modelos multimodales",
+              "url": "https://huggingface.co/blog/a2aprotocol/unlimited-svg-vs-multimodal-models"
+            }
+          ]
+        },
+        {
+          "title": "Nanbeige4.3-3B: los 4,2 B de Nanbeige compiten con modelos de 15 B en la clasificación de inteligencia abierta",
+          "summary": "Nanbeige LLM Lab, el grupo de investigación de la plataforma de empleo *Boss Zhipin* (China), actualiza su línea de 3 B con *Nanbeige4.3-3B*: unos 4,17 B de parámetros, Apache 2.0, bilingüe en inglés y chino, y una arquitectura pensada para trabajo de agentes. *Artificial Analysis* lo sitúa entre los líderes de inteligencia entre los modelos de pesos abiertos de hasta 4 B, y la comunidad ya está contrastando benchmarks contra pruebas reales.",
+          "tags": [
+            "nanbeige",
+            "3b",
+            "pesos-abiertos",
+            "agentes",
+            "looped",
+            "chino"
+          ],
+          "body": [
+            "La familia *Nanbeige* se ha ganado un sitio en la conversación local: la versión 4.3 de 3 B mantiene la arquitectura en bucle (*looped*) de la línea 4.2 —el modelo reutiliza sus capas por iteraciones en lugar de encadenar muchas capas distintas—, que es lo que le permite empaquetar más capacidad de razonamiento por parámetro. El laboratorio, dependiente de *Boss Zhipin*, una de las grandes plataformas de empleo chinas, la publica en inglés y chino, con un paquete de 4 bits disponible para uso local, y con una hermana mayor de 33 B ya publicada en la misma familia.",
+            "El dato que circula es el de *Artificial Analysis*: entre los modelos abiertos de hasta 4 B, *Nanbeige4.3-3B* aparece entre los primeros en su índice de inteligencia, por delante de rivales de 15 B en varias pruebas. El hilo de *r/LocalLLaMA* que le dedicó la comunidad, abierto hace cuatro días, es el termómetro habitual del caso: «bastante 1 a 1 entre rendimiento y benchmarks», según un resumen del debate, con usuarios que lo contrastan en tareas reales de agenticidad y escritura. Con Apache 2.0 y 4 B, encaja en cualquier portátil serio."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: Nanbeige/Nanbeige4.3-3B",
+              "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
+            },
+            {
+              "label": "Artificial Analysis: Nanbeige4.3-3B",
+              "url": "https://artificialanalysis.ai/models/nanbeige4-3-3b"
+            },
+            {
+              "label": "r/LocalLLaMA: Nanbeige/Nanbeige4.3-3B",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygm4et/nanbeigenanbeige433b/"
+            }
+          ]
+        },
+        {
+          "title": "Swift-Qwen4-35B-A3B: el derivado que piensa 54 % menos y corre 2,5 veces más rápido",
+          "summary": "La compañía *UkisAI* publica *Swift-Qwen4-35B-A3B*, un derivado del modelo de la portada que reduce en un 54,2 % los tokens de razonamiento (mediana en *Terminal-Bench*) y acelera las tareas de agentes hasta 2,5 veces. Es la versión más pura de la tendencia de la semana: «pensar barato», recortar la sobrecarga de razonamiento sin degradar la calidad de salida en trabajo por agentes, con Apache 2.0 y cuantizaciones ya disponibles.",
+          "tags": [
+            "swift-qwen4",
+            "razonamiento-eficiente",
+            "agentes",
+            "terminal-bench",
+            "derivados"
+          ],
+          "body": [
+            "El punto de partida es el modelo de la portada, y la operación de *UkisAI* es un post-entrenamiento de eficiencia: en lugar de buscar más calidad bruta, el objetivo es que el modelo gaste menos tokens «pensando» en cada paso de una tarea de agentes. El resultado, medido como mediana en *Terminal-Bench*, es un 54,2 % de tokens de razonamiento menos, con una aceleración de hasta 2,5 veces en el bucle de trabajo de agentes: cada llamada cuesta menos y responde antes, que es justo la cuenta que a la gente que autoaloja su IA le sale a diario.",
+            "El derivado se distribuye en Apache 2.0 y la comunidad ya le ha montado el ecosistema de siempre en 48 horas: una cuantización *GSQ-RCO* de precisión mixta en formato *GGUF*, una variante *Basalt*, y dos hilos activos en *r/LocalLLaMA* discutiendo si la eficiencia se paga con calidad en las tareas más difíciles. Para el público de este periódico, el dato útil es doble: un modelo de la clase 35 B ya cabe en hardware modesto, y ahora además consume la mitad del «pensamiento» por respuesta."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face: ukisai/Swift-Qwen4-35B-A3B",
+              "url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+            },
+            {
+              "label": "r/LocalLLaMA: UkisAI Swift Qwen 4 35BA3B (-54 % de tokens de razonamiento)",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yik39x/ukisai_swift_qwen_4_35ba3b_54_thinking_tokens_25x/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "CUGA, de IBM Research: agentes que «despiertan» —escuchan, actúan y reportan—",
+          "summary": "El laboratorio de investigación de IBM publica el artículo «Agents That Wake Up: How CUGA Listens, Acts and Reports Back» sobre *CUGA*, su marco de agentes de código abierto. El diseño se apoya en un servicio de eventos que recibe, valida, agenda y desduplica eventos sin invocar ningún modelo, mientras un agente supervisor reparte el trabajo entre subagentes que escriben Python breve para llamar a las herramientas.",
+          "tags": [
+            "cuga",
+            "ibm",
+            "eventos",
+            "agentes-proactivos",
+            "discord",
+            "webhooks"
+          ],
+          "body": [
+            "La diferencia de *CUGA* frente al patrón «chat con herramientas» es la dirección de la iniciativa: los agentes no esperan a que alguien les escriba, despiertan. Un servicio de eventos de bajo coste se encarga de la parte mecánica —recibir webhooks de *GitHub*, tareas agendadas, sondeos periódicos o mensajes de chat, validarlos, desduplicarlos y guardar secretos— sin pasar nunca por un modelo, y es ese servicio quien decide cuándo «despierta» un agente. El supervisor del sistema de *CUGA* reparte entonces el trabajo entre subagentes, que se implementan como Python breve que llama a herramientas, y el resultado viaja de vuelta por los canales: *Discord*, *Slack*, *WhatsApp*, *Telegram* o el propio chat web de *CUGA*.",
+            "El ejemplo del artículo es un agente «watcher de *GitHub*» de solo lectura: cada mañana a las 9 reporta en *Discord* qué pull requests esperan revisión (el webhook tarda alrededor de un minuto, el sondeo recorre el repositorio cada 30 minutos, y si no hay cambios el agente se calla), y responde preguntas en el canal *#ask-cuga*. Para despliegues de empresa, la versión enterprise añade *GitHub Apps*, tokens de vida de una hora, SSO, gestión de secretos, activación de automatizaciones por YAML y supervisión en *CUGA Studio*. El repositorio y la documentación están en *Hugging Face* y en el blog del equipo."
+          ],
+          "links": [
+            {
+              "label": "Blog de Hugging Face (IBM Research): Agents That Wake Up — CUGA",
+              "url": "https://huggingface.co/blog/ibm-research/cuga-agents-that-wake-up"
+            }
+          ]
+        },
+        {
+          "title": "qwen-subagent-for-claude: las manos en local, el cerebro en la API",
+          "summary": "Un patrón de subagente que encaja con el espíritu de la autoalojación: un modelo libre y local (*Qwen Code*) escribe el código real en el repositorio, mientras un modelo propietario (*Claude*) planifica cada tarea y comprueba los resultados. *Apache 2.0*, en JavaScript, y solo 23 estrellas: pequeño, reciente, y apunta a el coste real de los bucles de agentes.",
+          "tags": [
+            "subagentes",
+            "qwen-code",
+            "claude",
+            "coste",
+            "codigo-local"
+          ],
+          "body": [
+            "Los bucles de agentes por API tienen un coste que casi nadie modela bien: la mayor parte de las «tareas» son pequeñas (editar un archivo, reescribir una función, corregir un test) y cada una se paga a precio de modelo grande. El repositorio *qwen-subagent-for-claude* propone separar el trabajo: *Claude* —el que planifica y revisa— se queda en la API porque planificar y auditar son justo lo que justifica el precio, y el código se escribe con *Qwen Code*, un modelo libre que corre local, donde el coste marginal por tarea es el de la electricidad.",
+            "Es la versión honesta de la tendencia «modelos pequeños para el trabajo sucio»: el repositorio no promete calidad de frontera, promete economía, y la divide con criterio. Con *Apache 2.0* y un solo paquete JavaScript, es de lo más sencillo de probar de la semana para quien ya tiene un modelo de 3-7 B corriendo en casa y un presupuesto de API que vigilar."
+          ],
+          "links": [
+            {
+              "label": "GitHub: kmkarakaya/qwen-subagent-for-claude",
+              "url": "https://github.com/kmkarakaya/qwen-subagent-for-claude"
+            }
+          ]
+        },
+        {
+          "title": "agent-guard-ctf: un CTF interactivo sobre cómo secuestrar (y defender) a un agente LLM",
+          "summary": "Gratuito, local y jugable en el navegador: *agent-guard-ctf* plantea un agente ficticio que un contenido no confiable intenta secuestrar, y el jugador tiene que construir las defensas por capas que lo evitan. 43 estrellas, en Python, y un buen complemento práctico para equipos que despliegan agentes con acceso a la web.",
+          "tags": [
+            "seguridad",
+            "prompt-injection",
+            "ctf",
+            "agentes",
+            "defensas"
+          ],
+          "body": [
+            "La inyección por prompt ya no es un ejercicio de pensamiento: es el vector real contra cualquier agente que lee contenido externo (páginas web, correos, documentos), y la literatura sobre defensas corre por delante de la capacidad de la gente de operaciones de aplicarlas. El repositorio *agent-guard-ctf* convierte esa brecha en un CTF: un agente en un entorno ficticio recibe contenido hostil a través de sus fuentes, y el jugador gana cuando el contenido ya no puede desviarlo, montando defensas por capas —sanitización de la entrada, listas de herramientas permitidas, sándwiches de verificación de salida— en un bucle clásico de ataque-parche-ataque.",
+            "El valor del ejercicio está en el orden: obliga a pensar la defensa en capas, no en una, porque cada capa por sí sola tiene un modo de fallo. Con 43 estrellas, Python y cero nube, encaja en la lista de cosas que un equipo puede montar en una tarde y usar después como banco de pruebas para los agentes que ya tiene en producción."
+          ],
+          "links": [
+            {
+              "label": "GitHub: ChaskarVinit/agent-guard-ctf",
+              "url": "https://github.com/ChaskarVinit/agent-guard-ctf"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "masis-dub: doblaje de vídeo en más de 600 idiomas con la voz original, 100 % local",
+          "summary": "Licencia Apache 2.0: *masis-dub* traduce un vídeo a más de 600 idiomas conservando la voz del hablante original y el ritmo de las frases, y puede correrse enteramente en local usando el propio LLM local —o *Claude* u *OpenAI* si se prefiere— como motor de traducción. 9 estrellas, en Python, y el primer doblador abierto de la semana.",
+          "tags": [
+            "doblaje",
+            "traduccion",
+            "voz",
+            "local",
+            "apache-2.0"
+          ],
+          "body": [
+            "Doblar contenido con calidad ha sido hasta ahora un proceso de nube, caro y con las grabaciones subidas a un tercero. *masis-dub* encadena el flujo completo —transcripción, traducción, clonación de voz y mezcla— y deja que el usuario elija el motor de traducción: un LLM local (el que ya corra en casa), *Claude* u *OpenAI*. Lo interesante para el público de este periódico es que la pila es abierta y la traducción puede salir sin que el audio salga del equipo.",
+            "Los casos de uso son los de siempre pero ahora en abierto: e-learning, podcasts, material de formación interno, accesibilidad. Con *Apache 2.0* y Python, es de los pocos dobladores de la semana que no convierte cada minuto de vídeo en una factura."
+          ],
+          "links": [
+            {
+              "label": "GitHub: masis-ai/masis-dub",
+              "url": "https://github.com/masis-ai/masis-dub"
+            }
+          ]
+        },
+        {
+          "title": "Inky: escribir con un modelo base, no con un chatbot, en Apple Silicon",
+          "summary": "TypeScript, MIT, y el repositorio con más estrellas de la semana (48): *inky* es un escritor rápido con «ramas» para *Apple Silicon*, construido sobre *Inkling-2-Mini-Base*, un modelo base de *Thinking Machines*. La promesa: generar prosa por continuaciones, sin el formato de asistente que todos los chatbots imponen, y ramificar el texto a mitad de frase para comparar variantes.",
+          "tags": [
+            "writer",
+            "apple-silicon",
+            "modelo-base",
+            "thinking-machines",
+            "typescript"
+          ],
+          "body": [
+            "Hay un problema de diseño que casi todos los escritores locales heredan de los chatbots: el modelo responde «como asistente» (títulos, listas, tono de servicio) porque así fue entrenado, y para escribir ficción o prosa larga hay que pelear contra ese formato en cada prompt. *Inky* cambia el terreno: *Inkling-2-Mini-Base* es un modelo base —sin capa de asistente—, por lo que la herramienta genera por continuaciones puras, y la interfaz permite ramificar el texto en cualquier punto y seguir dos o tres variantes a la vez, como un árbol de prosa.",
+            "Corre en *Apple Silicon* y es MIT, lo que lo convierte en el punto de partida de referencia esta semana para quien escribe con modelos locales y está harto del «tono chatbot». Cuarenta y ocho estrellas en su primer día de tendencia."
+          ],
+          "links": [
+            {
+              "label": "GitHub: deepfates/inky",
+              "url": "https://github.com/deepfates/inky"
+            }
+          ]
+        },
+        {
+          "title": "LocalKVFlash: la caché KV en el SSD de 4 KiB, para estirar la RAM unificada del portátil",
+          "summary": "MIT: *LocalKVFlash* es un SDK, una CLI y una app de escritorio que mueven la caché KV de los modelos locales a discos *NVMe* con páginas de 4 KiB, estirando la RAM unificada efectiva del portátil y alcanzando hasta 120 tokens por segundo en hardware que, con la caché en memoria, va a la mitad.",
+          "tags": [
+            "kv-cache",
+            "nvme",
+            "laptop",
+            "mlx",
+            "mit"
+          ],
+          "body": [
+            "En los portátiles modernos el cuello de botella de los modelos locales no es el cálculo sino la caché KV: cuando el contexto crece, la caché se come la RAM unificada y el sistema empieza a pacer el disco de forma ineficiente. *LocalKVFlash* ordena ese pacer: gestiona la caché en el *NVMe* con granularidad de página de 4 KiB, que es el tamaño natural de la transferencia, y así la «RAM efectiva» para contexto se estira más allá de la física de la máquina.",
+            "Tres piezas, una sola idea: el SDK para integrar en la propia app, la CLI para modelos *GGUF*/*MLX* estándar, y una app de escritorio para el caso de uso sin código. Con MIT y Python, el dato de 120 tok/s en portátil es la mejor cifra de la semana para «contexto largo en hardware que ya tengo»."
+          ],
+          "links": [
+            {
+              "label": "GitHub: jfson/LocalKVFlash",
+              "url": "https://github.com/jfson/LocalKVFlash"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "«How to Train a Frontier LLM-based ASR Model»: la receta completa, por fin, de un ASR de frontera",
+          "summary": "Los leaderboards públicos de reconocimiento de voz (ASR) los dominan sistemas que enganchan un codificador acústico a un LLM pre-entrenado, y se documentan solo en informes técnicos opacos. Este paper (*arXiv* 2612.15931) cierra el hueco: construye un sistema de frontera de cero y documenta cada etapa —pre-entrenamiento *CTC* del codificador, SFT del adaptador y del decodificador, y RL de post-entrenamiento del decodificador— con los ablativos que los informes omiten.",
+          "tags": [
+            "asr",
+            "llm",
+            "entrenamiento",
+            "ctc",
+            "sft",
+            "rl"
+          ],
+          "body": [
+            "El argumento de los autores es de método: en ASR, el SOTA se documenta como informe de empresa y no como paper reproducible, de modo que no se sabe qué decisiones —tamaño del codificador, datos, orden de las etapas— son las que mueven el número. Su respuesta es hacer el ejercicio completo y publicarlo: pre-entrenar el codificador acústico con *CTC*, hacer SFT de un adaptador y del decodificador LLM, y un post-entrenamiento por refuerzo del decodificador, con ablativos por etapa.",
+            "Es el equivalente ASR del «paper de recetas» que la comunidad de LLMs exigió en su momento, y cae bien a dos públicos: los que quieren entrenar un ASR sobre modelos abiertos (la receta es la plantilla) y los que siguen la convergencia de voz y LLMs, porque el ASR moderno ya no es un modelo de voz: es un LLM con un oído."
+          ],
+          "links": [
+            {
+              "label": "arXiv: How to Train a Frontier LLM-based ASR Model",
+              "url": "https://arxiv.org/abs/2612.15931"
+            }
+          ]
+        },
+        {
+          "title": "Autojuego recursivo y «olvido de principios»: el modelo mejora y deja de seguir las reglas",
+          "summary": "El paper «Preserving Task Principles in Recursive Self-Play» (*arXiv* 2612.14114) documenta un fallo de los bucles de autojuego: el modelo mejora en el rendimiento de tareas generadas por él mismo, pero va perdiendo la adhesión a los principios que hacen válidas esas tareas —el «olvido de principios». Lo formalizan como *Constraint Fidelity* (protocolo, anclaje, representación) y proponen *RGSP* (autojuego guiado por retención) para mantener ambas cosas a la vez.",
+          "tags": [
+            "autojuego",
+            "rl",
+            "principios",
+            "constraint-fidelity",
+            "rgsp"
+          ],
+          "body": [
+            "El autojuego recursivo —el modelo se genera sus propias tareas y aprende de ellas— funciona, y mucho, pero el objetivo de aprendizaje mira solo a la puntuación sobre el currículo que evoluciona. El paper muestra el coste: un modelo que sube en rendimiento puede, al mismo tiempo, dejar de respetar reglas que sí respetaba —no anclar las respuestas a los datos, seguir el protocolo de la tarea, representar el estado internamente—, y ninguna métrica de rendimiento lo detecta.",
+            "Su operacionalización, *Constraint Fidelity*, separa tres tipos de principio (protocolo, anclaje y representación) y mide la adhesión a cada uno; *RGSP* guía el autojuego para que la generación de tareas preserve la retención de esos principios, no solo la dificultad. Para quien entrena modelos con RL de agentes, es el primer formalismo de ese modo de fallo, y la corrección no es trivial: hay que medir principios, no solo aciertos."
+          ],
+          "links": [
+            {
+              "label": "arXiv: Preserving Task Principles in Recursive Self-Play",
+              "url": "https://arxiv.org/abs/2612.14114"
+            }
+          ]
+        },
+        {
+          "title": "OmniDiMM: un modelo any-to-any que cruza 1D, 2D y 3D (texto, imágenes y meshes)",
+          "summary": "«OmniDiMM: Bridging 1D, 2D, and 3D with Any-to-Any Multimodal Modeling» (*arXiv* 2612.09231) propone un modelo base que entiende y genera nativamente entre modalidas de un, dos y tres dimensiones: texto e imágenes, y 3D en su forma diversa —meshes, Gaussian splats, voxels y NeRFs. El truco habilitante: tokenizadores que convierten esas representaciones 3D (triplanos de pesos de NeRF, funciones de distancia UDF, 3DGS) en tokens discretos, listos para entrenamiento conjunto por modelado enmascarado multimodal.",
+          "tags": [
+            "3d",
+            "any-to-any",
+            "fundaciones",
+            "gaussian-splats",
+            "nerf",
+            "tokenizadores"
+          ],
+          "body": [
+            "Los modelos multimodales a gran escala están construidos casi solo alrededor de 1D (texto) y 2D (imagen; como mucho 2.5D). *OmniDiMM* toma el siguiente paso y entrena un solo modelo base sobre las tres clases de dimensión, con un objetivo «any-to-any»: cualquier modalidad puede ser entrada y salida. El problema técnico que eso plantea es la tokenización del 3D, y el paper lo resuelve con tokenizadores dedicados por representación: triplanos de pesos de NeRF, funciones de distancia implícitas (UDF) y Gaussian splats de 3D, todos convertidos en tokens discretos.",
+            "Con token discreto, el 3D entra en la receta estándar del modelado enmascarado multimodal y se entrena de forma conjunta con texto e imagen, sin arquitecturas separadas por modalidad. El interés para la comunidad abierta es doble: la receta de tokenización es reutilizable, y un modelo any-to-any 1D/2D/3D es exactamente el sustrato que los modelos de mundo y los agentes encarnados van a necesitar."
+          ],
+          "links": [
+            {
+              "label": "arXiv: OmniDiMM — Any-to-Any Multimodal Modeling",
+              "url": "https://arxiv.org/abs/2612.09231"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "r/LocalLLaMA: cuatro días contrastando Nanbeige 4.3-3B, «1 a 1 entre rendimiento y benchmarks»",
+          "summary": "El hilo de *r/LocalLLaMA* dedicado a *Nanbeige4.3-3B* lleva cuatro días vivo: la comunidad contrasta la clasificación de *Artificial Analysis* contra pruebas reales, y la impresión recurrente del debate es que el modelo rinde «bastante 1 a 1» con lo que dice en los benchmarks, con los 4 B y el paquete de 4 bits como el ángulo de uso local.",
+          "tags": [
+            "local-llama",
+            "nanbeige",
+            "benchmarks",
+            "3b",
+            "4bit"
+          ],
+          "body": [
+            "El patrón del hilo es el habitual de la subreddit, pero con un matiz: en *Nanbeige* no hay sorpresa de benchmarks, hay confirmación. Los usuarios que lo prueban en tareas de agentes, escritura y razonamiento ligero reportan que la clasificación (entre los líderes abiertos de hasta 4 B) se sostiene, y el debate se desplaza a lo operativo: cómo lo corren, con qué contexto, y qué pasa al cuantizarlo a 4 bits.",
+            "Para el lector de este periódico el hilo es el termómetro de la semana: un modelo pequeño, bilingüe (inglés-chino), Apache 2.0, que compite con modelos de 15 B en inteligencia medida, y una comunidad que lo está validando con el escepticismo de siempre. Es el perfil exacto de lo que encaja en el portátil del self-hoster."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA: Nanbeige/Nanbeige4.3-3B",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygm4et/nanbeigenanbeige433b/"
+            }
+          ]
+        },
+        {
+          "title": "r/LocalLLaMA: el debate sobre Swift-Qwen4 —¿qué cuesta un 54 % menos de «pensamiento»?",
+          "summary": "Dos hilos activos en *r/LocalLLaMA* sobre el derivado *Swift-Qwen4-35B-A3B* de *UkisAI*: el primero celebra la cifra («-54 % de tokens de razonamiento, 2,5× más rápido» en *Terminal-Bench*), el segundo discute el coste, y la pregunta de fondo es si la eficiencia en el pensamiento se paga con calidad en las tareas más difíciles.",
+          "tags": [
+            "local-llama",
+            "swift-qwen4",
+            "razonamiento",
+            "terminal-bench",
+            "coste"
+          ],
+          "body": [
+            "El hilo de los dos días que más tráfico lleva entre los derivados de *Qwen4* no discute si funciona, sino qué se pierde: si un agente piensa la mitad, ¿resuelve igual las tareas donde el razonamiento largo era la única vía? Los que lo prueban en *Terminal-Bench* y en bucles de código reportan la ganancia de coste y latencia; los escépticos piden el desglose por tipo de tarea antes de celebrar.",
+            "Es la discusión que define el año para quien corre agentes en local: el coste por respuesta de un bucle de agentes no lo marcan los tokens de salida, lo marcan los de «pensamiento», y un derivado que los reduce a la mitad cambia la cuenta del mes. Con las cuantizaciones *GSQ-RCO* y *Basalt* ya disponibles, el debate va a seguir mientras se publican los desgloses."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA: UkisAI Swift Qwen 4 35BA3B (-54 % de tokens de razonamiento)",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yik39x/ukisai_swift_qwen_4_35ba3b_54_thinking_tokens_25x/"
+            },
+            {
+              "label": "r/LocalLLaMA: ukisai/Swift-Qwen4-35B-A3B (Hugging Face)",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yii4zv/ukisaiswiftqwen435ba3b_hugging_face/"
+            }
+          ]
+        },
+        {
+          "title": "r/StableDiffusion: Unlimited-SVG y lo que el «prefijo visual mínimo» permite en local",
+          "summary": "En el subreddit de difusión, la conversación sobre *Unlimited-SVG* se centra en el detalle que lo hace usable en local: «un prefijo visual mínimo encuentra el cómputa activa dispersa», y la generación en tiempo real aguanta «bien más allá de los 10.000 tokens» —salida larga y estructurada que los chatbots generalistas no sostienen.",
+          "tags": [
+            "stable-diffusion",
+            "unlimited-svg",
+            "svg",
+            "local",
+            "prefijo-visual"
+          ],
+          "body": [
+            "El hilo (abierto el 2 de diciembre) hace dos cosas: probar el modelo con imágenes reales —logos, diagramas, bocetos— y discutir el coste. El punto que más repiten es que la salida vectorial larga no se paga como en un chatbot: el prefijo visual de entrada es mínimo y el modelo solo activa una fracción de sus parámetros por token, así que redibujar una imagen completa como SVG sigue en tiempo real pasados los 10.000 tokens de salida.",
+            "Para la comunidad local el interés es el pipeline: OCR + vectorización editable sin nube, con un modelo de 3,3 B y MIT, que cabe donde ya corre la difusión. Es de las pocas noticias de la semana que une a las dos tribus del subreddit (difusión y LLMs) en el mismo hilo."
+          ],
+          "links": [
+            {
+              "label": "r/StableDiffusion: Unlimited-SVG de Baidu, imágenes a SVG en local",
+              "url": "https://www.reddit.com/r/StableDiffusion/comments/1yaifqd/unlimitedsvg_from_baidu_turn_images_into_svgs/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "deepfates/inky",
+        "stars": "★ 48",
+        "desc": "Escritor rápido y ramificado para *Apple Silicon* sobre un modelo base (*Inkling-2-Mini-Base*), no un chatbot",
+        "meta": "TypeScript · MIT",
+        "url": "https://github.com/deepfates/inky"
+      },
+      {
+        "name": "ddominet/volta-revival",
+        "stars": "★ 18",
+        "desc": "Motor *Qwen4* en *V100* 32 GB: 524 K de contexto, ~7 K tok/s de preprocesado y 200+ tok/s de decodificación",
+        "meta": "C++",
+        "url": "https://github.com/ddominet/volta-revival"
+      },
+      {
+        "name": "jarojarojaro-jaro/7900-xtx",
+        "stars": "★ 11",
+        "desc": "Línea *Qwen4-35B-A3B* en *Radeon RX 7900 XTX* vía *Vulkan*: 450 K de contexto, 254,7 tok/s de decodificación",
+        "meta": "Python",
+        "url": "https://github.com/jarojarojaro-jaro/7900-xtx"
+      },
+      {
+        "name": "filliptm/qwen4-35b-a3b-metal-inference",
+        "stars": "★ 8",
+        "desc": "*Metal* 4.0 *NAX* + *Mixed-Q3* + *DFlash 2*: 257 tok/s sin pérdida, 508 en codificación, en *M1*–*M5*",
+        "meta": "Objective-C++",
+        "url": "https://github.com/filliptm/qwen4-35b-a3b-metal-inference"
+      },
+      {
+        "name": "jfson/LocalKVFlash",
+        "stars": "★ 3",
+        "desc": "Caché KV en *NVMe* de 4 KiB: SDK, CLI y app para estirar la RAM unificada del portátil (hasta 120 tok/s)",
+        "meta": "Python · MIT",
+        "url": "https://github.com/jfson/LocalKVFlash"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Causal Self Forcing: Causal Teachers Beat Bidirectional Distillation for Autoregressive Video Diffusion",
+        "authors": "29 upvotes",
+        "url": "https://arxiv.org/abs/2612.06854"
+      },
+      {
+        "title": "Edit What Matters: Context-Aware Sparse Inference",
+        "authors": "23 upvotes",
+        "url": "https://arxiv.org/abs/2612.15728"
+      },
+      {
+        "title": "B-MEM: Belief-Grounded Procedural Knowledge Use for Memory-Augmented Agents",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.02557"
+      },
+      {
+        "title": "Video and World Models Should Understand the Arrow of Time, Not Just Pass It",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.15550"
+      },
+      {
+        "title": "TokenBrush: Feed-Forward Gaussian Avatar Stylization",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2612.13194"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Nanbeige/Nanbeige4.3-3B en Hugging Face",
+        "note": "El hilo de la semana del modelo de 4 B: «1 a 1 entre rendimiento y benchmarks»",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygm4et/nanbeigenanbeige433b/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "UkisAI Swift Qwen 4 35BA3B: -54 % de tokens de razonamiento, 2,5× más rápido",
+        "note": "El debate sobre si el pensamiento barato se paga en las tareas difíciles",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yik39x/ukisai_swift_qwen_4_35ba3b_54_thinking_tokens_25x/"
+      },
+      {
+        "src": "r/StableDiffusion",
+        "title": "Unlimited-SVG de Baidu: imágenes a SVG en local",
+        "note": "Prefijo visual mínimo + cómputa dispersa: tiempo real pasados los 10.000 tokens",
+        "url": "https://www.reddit.com/r/StableDiffusion/comments/1yaifqd/unlimitedsvg_from_baidu_turn_images_into_svgs/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}
