@@ -1,0 +1,344 @@
+{
+  "date": "26 de diciembre de 2026",
+  "weekday_long": "sábado",
+  "edition": "Edición nº 80",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*LTX-2.5*: vídeo, audio y simulación de mundo, con pesos abiertos",
+    "summary": "Lightricks ha publicado en *Hugging Face* la siguiente generación de su familia *LTX*: un «mundo abierto» con pesos abiertos, construido para ejecutarse en local y afinarse, que genera vídeo y audio sincronizados de alta fidelidad a partir de texto, imagen o vídeo. Es, ahora mismo, el modelo con más me gusta y descargas de la plataforma, y la comunidad ya lo ha cuantizado y envuelto: variantes para *ComfyUI*, en *int8* y *nvfp4*, más una versión destilada. Las novedades frente a *LTX-2* incluyen generación multishot nativa, un nuevo decodificador de vídeo, un encoder de 12B y un potenciador de prompts. La licencia comunitaria —libre hasta 10 M$ de ingresos anuales— deja la puerta abierta al self-hosting, que es justo la apuesta.",
+    "illustration": {
+      "file": "lead-illo-2026-12-26.jpg",
+      "alt": "Un estudio casero de noche: sobre una mesa de madera, un servidor compacto con un LED azul junto a un gran monitor que muestra un plano cinematográfico nítido de una persona sobre una cresta de montaña al amanecer; una claqueta de madera y un micrófono de condensador de estudio apuntan al monitor, bajo la luz cálida de una lámpara.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un estudio casero de noche en el que un servidor local produce vídeo y audio cinematográficos — la apuesta de *LTX-2.5* por el self-hosting."
+    },
+    "tags": ["ltx-2.5", "video", "audio", "world-model", "self-hosting"],
+    "links": [
+      {"label": "Hugging Face: Lightricks/LTX-2.5", "url": "https://huggingface.co/Lightricks/LTX-2.5"},
+      {"label": "GitHub: Lightricks/LTX-2", "url": "https://github.com/Lightricks/LTX-2"},
+      {"label": "Licencia LTX-2.x community", "url": "https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x"},
+      {"label": "Paper (arXiv 2601.03233)", "url": "https://huggingface.co/papers/2601.03233"},
+      {"label": "Docs: ltx.io", "url": "https://docs.ltx.io/open-source-model/getting-started/overview"}
+    ],
+    "body": [
+      "Lightricks, el estudio de la familia *LTX*, ha publicado en *Hugging Face* la siguiente generación: *LTX-2.5*, a la que la propia tarjeta llama «un mundo abierto con pesos abiertos, construido para ejecutarse en local y afinarse». En la práctica, su uso consolidado es generar vídeo y audio sincronizados de alta fidelidad a partir de texto, imagen o vídeo: el modelo cubre todos los modales, y la tarjeta lista pipelines que van de *text-to-video* a *text-to-audio-video* y, en la otra dirección, de vídeo a audio y de audio a audio. La recepción en la plataforma no ha dejado dudas: 17.308 me gusta y 3,75 millones de descargas, por encima de *Qwen4* y de la familia *Mistral 5*, que compiten por el mismo espacio.",
+      "Frente a *LTX-2*, la generación 2.5 introduce siete cambios de fondo. El primero es la generación multishot nativa: varias tomas conectadas en un solo pasada, conservando la identidad de los personajes, el entorno, la luz, la voz y el estilo visual entre cortes. El segundo es el renderizado de «fidelidad de difusión»: el modelo asigna dinámicamente el cómputo en función de la complejidad de la escena, en lugar de fijar todos los fotogramas a la misma tasa de compresión, lo que permite mantener el detalle en escenas difíciles con el mismo presupuesto. El tercero sustituye la etapa de reconstrucción del autoencoder variacional (VAE) por un decodificador de vídeo nuevo, con caras, texturas y textos en pantalla más nítidos y menos artefactos. A ello se suman un encoder de texto propio de 12B, basado en *Gemma 4*, que sostiene prompts complejos —varios personajes, movimientos de cámara, luz, acciones simultáneas— sin perder detalle; un potenciador de prompts que expande indicaciones cortas a instrucciones cinematográficas con coste mínimo de cómputo; un predictor opcional de duración que fija el número de fotogramas desde el prompt; y un modelo destilado muy mejorado, más pequeño y rápido, que conserva la mayor parte de la calidad visual del checkpoint completo.",
+      "La publicación no es un monolito: es un paquete fraccionado y alineado con *ComfyUI*, con un archivo *safetensors* por componente. El núcleo es un transformer de difusión (DiT) de 22B en *bf16*, con versiones cuantizadas *int8-convrot* y *nvfp4* pensadas para *ComfyUI* y tarjetas *NVIDIA*; junto a él van el encoder de texto de 12B con su proyección, dos decodificadores de vídeo (un *DiffVAE* de mayor calidad y un Conv *VAE* más ligero y rápido), un *VAE* de audio con vocoder, un *LoRA* destilado, un «duration head» y un amplificador de latentes 2× en el plano espacial y en el temporal. El paquete está gateado en la plataforma —hay que aceptar los términos, y Lightricks recibe los datos de contacto, que pueden rechazarse—, y el código vive en el repositorio *LTX-2* de GitHub, donde el paquete *ltx-pipelines* carga cada componente por bandera de línea de comandos.",
+      "La licencia es la LTX-2.x Community License, no una licencia abierta estándar: el uso comercial y en producción es libre si la entidad no supera los 10 millones de dólares de ingresos anuales, y las organizaciones más grandes han de firmar un acuerdo comercial de pago que incluye el acceso completo a los pesos, soporte técnico y *LoRAs*; incluso por debajo del umbral, transferir afinaciones puede requerir una licencia de pago. Es un patrón habitual en la generación de vídeo, y la tarjeta es notablemente transparente al respecto: el umbral se calcula sobre los ingresos de toda la entidad, no por proyecto, y los términos de privacidad del acceso están escritos en la propia tarjeta.",
+      "Alrededor de los pesos, el ecosistema ya se ha movido: la integración con *ComfyUI*, las versiones cuantizadas, y la API comercial de *LTX* Studio, donde la variante *fast* sube hasta 4K (con *HDR*) y *pro* ofrece 720p–1080p, con un *playground* para probarlo sin instalar nada. La familia tiene además su línea de investigación publicada (arXiv *2601.03233*) y la documentación apunta directo al self-hosting: «control y personalización completos —ejecútalo en tu propia infraestructura», sin facturación por generación ni por asiento. Si hay una tendencia clara este año, es la de los modelos de vídeo pasar de ser solo de API a ser autoalojables, y *LTX-2.5* —el modelo más descargado de la plataforma en este momento— es la señal más nítida de ello: vídeo y audio sincronizados en un solo pasada, con multishot, y sobre el propio hardware."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*NemoChonk* 95B-A7B: *Mistral 5 Nano*, el más pequeño de la familia",
+          "summary": "La entrada más compacta de la familia *Mistral 5* ya está disponible: un MoE (mezcla de expertos) de 95,2B parámetros totales y 6,7B activos, con un millón de tokens de contexto, entrada de texto e imagen y razonamiento ajustable, que corre en una sola H100 o H200. Es el primer modelo que *Mistral* ha pre-entrenado conjuntamente con *NVIDIA* a través de la *Nemotron Coalition*.",
+          "tags": ["mistral-5", "nemochonk", "moe", "contexto-1m", "multimodal"],
+          "links": [
+            {"label": "Hugging Face: NemoChonk-Nano-95B-A7B-Preview", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"},
+            {"label": "Licencia (Mistral 5 open-weight)", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md"}
+          ],
+          "body": [
+            "La tarjeta lo presenta como «el más pequeño de *Mistral 5*»: 95,2B parámetros totales, de los que solo 6,7B se activan por token, en precisión *MXFP4* y con capacidad para correr en una sola H100 o H200. La afirmación comercial es directa —rinde a la altura de otros modelos frontera de pesos abiertos, con un coste por token muy inferior por la masa activa—, y el tokenizador *n4-v6*, con unas 262.000 entradas, cubre más de 50 idiomas.",
+            "Destacan dos capacidades. El contexto de un millón de tokens, pensado para documentos largos y sesiones de agentes largas; y el esfuerzo de razonamiento ajustable por solicitud —bajo, alto (por defecto) o máximo—, que permite pagar solo la latencia que se necesita. La entrada admite texto e imagen y la salida es texto. Es el primer modelo que *Mistral* ha pre-entrenado conjuntamente con *NVIDIA* en el marco de la *Nemotron Coalition*, y llega con la licencia de pesos abiertos de la familia *Mistral 5* (no *Apache*, una licencia propia). En la plataforma, el tag *vLLM* lo hace directamente utilizable desde el motor estándar, y en pocos días ya suma más de 2.700 me gusta."
+          ]
+        },
+        {
+          "title": "*Hy4.1-flash*: el multimodal más económico de *Tencent*",
+          "summary": "La nueva entrada de la familia Hunyuan: 220B parámetros totales, con solo 12B activos por token, entrada de texto e imagen, y soporte directo en *vLLM* y *SGLang*. Frente a *Hy4* cambia en tres cosas: atención híbrida con índice y ventana deslizante, expertos que trabajan en el espacio latente, y n-gramas aprendidos por hash.",
+          "tags": ["hunyuan", "moe", "multimodal", "tencent", "vllm"],
+          "links": [
+            {"label": "Hugging Face: tencent/Hy4.1-flash", "url": "https://huggingface.co/tencent/Hy4.1-flash"},
+            {"label": "GitHub: Tencent-Hunyuan/Hy4.1-flash", "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"},
+            {"label": "Página oficial", "url": "https://hy.tencent.ai/research/hy4-flash"}
+          ],
+          "body": [
+            "El nuevo miembro de la familia Hunyuan es un MoE de 220B parámetros totales, pero con 12B activos por token; de ese total, 64B corresponden al componente Engram, dedicado a n-gramas. El tronco es un transformer de 42 capas —una capa de red feed-forward (FFN) densa y 41 de MoE— con hiperconexiones de identidad y un encoder de visión derivado de *SigLIP2-So400m*; un solo modelo acepta texto e imagen. *Tencent* lo presenta como la opción más económica de la familia en coste por token.",
+            "Tres cambios frente a *Hy4*: la atención híbrida, que alterna atención esparsa por índice (IndexPool) con una ventana deslizante de relación 1:3; el LatentMoE, donde 16 de los 512 expertos enrutados —más uno compartido— operan en un espacio latente de dimensión reducida; y la Engram de n-gramas, que aprende representaciones de bigramas y trigramas por consultas de hash multi-cabezal. Para el despliegue ya está preparado en *vLLM* y *SGLang*, con soporte de decodificación especulativa *Dfly2.1*, y la comunidad publica ya cuantizaciones *GGUF*. Los pesos salen bajo la *Tencent Hy License*, no una licencia abierta estándar: conviene leerla antes de un uso comercial."
+          ]
+        },
+        {
+          "title": "*Neutrino-2*: razonamiento en bucle para el borde",
+          "summary": "*Fermion Research* publica *Neutrino-2*: un modelo de razonamiento con arquitectura en bucle y compresión propia de claves, pensado para *Apple Silicon* y hardware de borde, y orientado a agentes locales. Salió el 23 de diciembre y la comunidad ya lo está trayendo a tarjetas *NVIDIA* antiguas.",
+          "tags": ["neutrino-2", "edge", "apple-silicon", "razonamiento"],
+          "links": [
+            {"label": "Hugging Face: FermionResearch/Neutrino-2", "url": "https://huggingface.co/FermionResearch/Neutrino-2"},
+            {"label": "Port a Pascal (llama.cpp)", "url": "https://github.com/sameer-manek/neutrino2-pascal-cuda"}
+          ],
+          "body": [
+            "Neutrino-2 es un modelo de generación de texto de la familia *Fermion*, especializado en razonamiento local: usa una arquitectura en bucle con un mecanismo propio de compresión de claves y valores (*Fermion KV*), y está orientado a *Apple Silicon* y a hardware de borde, con agentes locales como escenario principal. Salió el 23 de diciembre y ya acumula 451 me gusta y unos 5.600 descargas en la plataforma.",
+            "Lo más interesante no es el modelo en sí, sino lo que le ha pasado en días: el repositorio *neutrino2-pascal-cuda* añade núcleos *CUDA* a *llama.cpp* para que el modelo corra sobre tarjetas *NVIDIA* de la generación *Pascal*, como la *GTX 1080 Ti*. Es la pauta del año: cada modelo nuevo llega acompañado, a las pocas horas, de cuantizaciones y ports al hardware del consumidor."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*RSIBench*: ¿puede un agente mejorar su propio *harness*?",
+          "summary": "El paper del día con más upvotes en *Hugging Face* (105) pregunta la cuestión incómoda: con los pesos congelados, ¿un agente puede mejorar el *harness* que lo aloja? El benchmark da al agente sus propias trayectorias para que reescriba el *harness* abierto *Pi*, conserva los cambios solo si mejoran, y mide si lo aprendido se transfiere a tareas que no vio. Se presenta en *ICLR 2027*.",
+          "tags": ["rsibench", "agentes", "self-improvement", "iclr-2027"],
+          "links": [
+            {"label": "arXiv 2612.41450", "url": "https://arxiv.org/abs/2612.41450"},
+            {"label": "OpenReview", "url": "https://openreview.net/forum?id=Q9AHmuAk4Y"},
+            {"label": "Hugging Face papers", "url": "https://huggingface.co/papers/2612.41450"}
+          ],
+          "body": [
+            "RSIBench (arXiv *2612.41450*) estudia la automejora del agente sin tocar sus pesos. Cada ronda, el agente recibe las trayectorias que ha generado sobre un conjunto de tareas de entrenamiento y las usa para reescribir el *harness* —el código que organiza su contexto, sus herramientas y su retroalimentación—, que en este caso es el *harness* abierto *Pi*. Si la nueva versión mejora el resultado, se convierte en el *harness* operativo; lo que cambia, pues, es la maquinaria del alrededor, nunca el modelo. El benchmark incluye cien tareas con verificadores objetivos, que evitan la trampa de evaluar la reescritura con el mismo modelo que la ha producido.",
+            "Siete modelos de pesos fijos se someten al proceso, y la segunda pregunta del paper es la que más interesa al practicante: qué mejoras del *harness* se transfieren a tareas que no vieron, y cuáles son solo sobreajuste. El trabajo se presenta en *ICLR 2027*, y su foro en *OpenReview* está abierto: para cualquiera que esté montando agentes que se reescriben a sí mismos, es la referencia del momento sobre dónde está el valor real."
+          ]
+        },
+        {
+          "title": "*Ash* sobre un brazo real: 8 GB de *Jetson*, habilidades aprendidas en simulación",
+          "summary": "El equipo *MultiverseComputingCAI* muestra *Ash-Droid* corriendo en un brazo físico: afinado sobre el brazo económico *SO-101*, se ejecuta en un *Jetson Orin Nano Super* de 8 GB y ejecuta tareas aprendidas íntegramente en simulación. Es el patrón sim-to-real aplicado a hardware de borde.",
+          "tags": ["ash", "physical-ai", "sim-to-real", "jetson", "so-101"],
+          "links": [
+            {"label": "Blog: Ash on a real robot arm", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"},
+            {"label": "Hugging Face: Ash-LIBERO", "url": "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO"}
+          ],
+          "body": [
+            "Ash es el modelo compacto de *physical AI* del equipo, y la entrada del 15 de diciembre en *Hugging Face* muestra la demo sobre hardware real: han afinado Ash-Droid para el *SO-101*, un brazo robótico económico y abierto, y todo corre sobre un *Jetson Orin Nano Super* de 8 GB —una placa de borde de consumo, no una GPU de centro de datos. Las habilidades se aprendieron en simulación, y el modelo las transfiere al robot físico sin un reentrenamiento completo sobre el hardware.",
+            "Es el patrón sim-to-real llevado a la placa más barata posible: entrenar donde los datos son gratis, y correr donde cabe en un bolsillo. Para quien quiere meterse en robótica con un brazo económico y un modelo local, la entrada es la referencia actual, y el equipo publica el afinamiento en la plataforma (*Ash-LIBERO*), con el modelo y la demo disponibles."
+          ]
+        },
+        {
+          "title": "*Rafi*: agente de voz con *computer use* en *macOS*",
+          "summary": "Un repositorio nuevo de la tendencia de hoy: *Rafi* es un agente de voz para *macOS* cuyo modelo multimodal opera la pantalla (*computer use*), con supervisión humana en el bucle: el modelo propone y el usuario autoriza.",
+          "tags": ["rafi", "voice-agent", "computer-use", "macos"],
+          "links": [
+            {"label": "GitHub: KazKozDev/rafi", "url": "https://github.com/KazKozDev/rafi"}
+          ],
+          "body": [
+            "Rafi es un proyecto en Python publicado ayer, con una idea simple: la interfaz del agente es la voz, y el agente opera la pantalla de *macOS* con un modelo multimodal (*computer use*). Lo que lo distingue es la supervisión humana: el modelo propone las acciones sobre la pantalla y el usuario las autoriza, que es el patrón habitual para *computer use* en una máquina personal, donde un error autónomo cuesta más que en un sandbox.",
+            "Tiene días de vida (dos me gusta al momento de la recogida), pero encaja en la ola de agentes de voz locales para *macOS* que lleva tiempo multiplicándose: un LLM local, reconocimiento de voz y control de la pantalla en una sola pieza. La licencia detectada no es estándar, así que vale más como referencia de arquitectura que como dependencia de producción."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*AnywhereMCP*: un *MCP gateway* autoalojado",
+          "summary": "Cien estrellas en su primer día: un *MCP gateway* en *Rust*, con licencia *MIT*, que conecta un agente (web o escritorio) con las máquinas donde viven tus herramientas —nómina, servidor casero, VPS— mediante túneles seguros, con permisos configurables, aprobación humana y memoria compartida entre sesiones.",
+          "tags": ["mcp", "gateway", "self-hosting", "rust"],
+          "links": [
+            {"label": "GitHub: farrashaykar/AnywhereMCP", "url": "https://github.com/farrashaykar/AnywhereMCP"}
+          ],
+          "body": [
+            "AnywhereMCP es un servidor *Rust* pequeño que juega el papel de puente *MCP* seguro: de un lado, el agente —una app web, de escritorio o móvil; del otro, las máquinas reales —nómina, servidor casero, VPS— con las herramientas que se quiere exponer. La comunicación va por túneles, los permisos se configuran por herramienta, y el gateway puede pedir aprobación humana antes de ejecutar acciones sensibles; además mantiene una memoria compartida entre sesiones y un punto para enchufar automatizaciones.",
+            "Para quien ha empezado a exponer herramientas locales por *MCP* pero no se fía de dejar el servicio apuntando directo a la red, es la capa intermedia que faltaba: autoalojada, ligera, y con los controles —permisos, aprobación, memoria— que pide un servidor casero. Cien estrellas el primer día, y el repositorio está activo."
+          ]
+        },
+        {
+          "title": "*llama.blood*: dieciséis agentes locales sobre *Apple Metal*",
+          "summary": "El repositorio más original de la tendencia de hoy: un motor de inferencia LLM nativo escrito en *Blood* y *Apple Metal*, de 491 KB, sin *C++* ni acceso a red, pensado para que hasta dieciséis agentes locales compartan el mismo prompt.",
+          "tags": ["inference", "apple-metal", "blood", "agentes-locales"],
+          "links": [
+            {"label": "GitHub: Heman10x-NGU/llama.blood", "url": "https://github.com/Heman10x-NGU/llama.blood"}
+          ],
+          "body": [
+            "llama.blood es un motor de inferencia construido sobre *Blood* —el lenguaje de sistemas de Apple— y *Apple Metal*, el stack de GPU de la casa: 491 KB, sin *C++* y sin acceso a red. Su apuesta de diseño es la concurrencia local: hasta dieciséis agentes pueden compartir el mismo prompt, es decir, el mismo contexto, y correr a la vez en la misma máquina, en lugar de apilar procesos que compiten por memoria.",
+            "Un proyecto de cien estrellas publicado ayer, que sigue la ola de runtimes locales ultraligeros: en lugar de un *llama.cpp* de varios gigabytes con su propio ecosistema, un motor pequeño escrito en el lenguaje nativo de la plataforma. Si aguanta, la promesa es interesante: una granja de agentes locales en un Mac, sin depender de stacks externos ni de la red."
+          ]
+        },
+        {
+          "title": "*LaJiLao*: inferencia *C++* pura para un par de *RTX 2080 Ti*",
+          "summary": "Motor de inferencia en *C++17/CUDA* puro, sin runtime de Python, afinado para un par de *RTX 2080 Ti* (22 GB, *sm_75*): paralelismo de tensor entre las dos GPUs, *DFlash2* para decodificación especulativa, *INT8* sobre tensor cores y caché KV *FP16/INT8* —todo afinado para correr *Muse-Glimmer 1.5 30B*.",
+          "tags": ["inference", "cuda", "c++", "gpu-antigua", "muse-glimmer"],
+          "links": [
+            {"label": "GitHub: HeisenbergUwU/LaJiLao", "url": "https://github.com/HeisenbergUwU/LaJiLao"}
+          ],
+          "body": [
+            "LaJiLao es de los proyectos que no hacen ruido pero hacen trabajo: un motor de inferencia en *C++17/CUDA* puro, sin runtime de Python, construido para un par de *RTX 2080 Ti* de 22 GB —las tarjetas de la generación *sm_75*, que los frameworks de vanguardia ya han dejado atrás. Implementa paralelismo de tensor entre las dos GPUs, *DFlash2* para decodificación especulativa, *INT8* sobre tensor cores y una caché KV híbrida *FP16/INT8*, todo afinado para correr *Muse-Glimmer 1.5 30B*.",
+            "Si tienes una máquina con dos 2080 Ti —44 GB en total, con lo que el 30B cabe con margen—, es la referencia de cómo exprimir hardware envejecido sin pasar por Python. Licencia *MIT*, y el repositorio documenta las optimizaciones concretas por tarjeta."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*PhysBarrier-WM*: barreras de control sin divisiones, para manipulación con contacto",
+          "summary": "Un controlador en paralelo sobre *GPU* para manipulación con contacto: barreras de control sin divisiones, dithering sin estado con muestreo antitético, y modelos de mundo en línea que preservan la estructura del problema. Documenta también las recompensas alucinadas que introduce la cuantización a 4 bits.",
+          "tags": ["physbarrier-wm", "manipulacion", "world-models", "cuantizacion"],
+          "links": [
+            {"label": "arXiv 2612.41052", "url": "https://arxiv.org/abs/2612.41052"},
+            {"label": "Hugging Face papers", "url": "https://huggingface.co/papers/2612.41052"}
+          ],
+          "body": [
+            "PhysBarrier-WM (arXiv *2612.41052*) ataca el problema clásico de la manipulación robótica con contacto: las barreras de control garantizan que el robot se mantenga en la región segura, pero su evaluación incluye divisiones que no se paralelizan bien en *GPU*. El paper propone una versión sin divisiones, añade un dithering sin estado con muestreo antitético para explorar el borde de la barrera, y cierra el bucle con un modelo de mundo en línea que conserva la estructura del problema físico.",
+            "El análisis que más interesa al autoalojador va por otro lado: la cuantización a 4 bits del modelo de recompensas produce recompensas alucinadas, que rompen el control cerrado de los modelos visión-lenguaje-acción (VLA). Es el recordatorio de que la precisión del crítico forma parte del stack, y no un accesorio."
+          ]
+        },
+        {
+          "title": "¿Los *LLM* reviewers prefieren los papers reescritos por *LLM*?",
+          "summary": "Un estudio sobre la equidad de los revisores automáticos: el mismo paper, con una reescritura neutra y con otra diseñada para maximizar la aceptación, obtiene respuestas distintas de los *LLM* reviewers —evidencia de cuánto empaquetaje estilístico influye en la revisión automatizada.",
+          "tags": ["llm-reviewers", "equidad", "revision", "publicaciones"],
+          "links": [
+            {"label": "arXiv 2612.41229", "url": "https://arxiv.org/abs/2612.41229"},
+            {"label": "Hugging Face papers", "url": "https://huggingface.co/papers/2612.41229"}
+          ],
+          "body": [
+            "El estudio (arXiv *2612.41229*) toma papers reales y les aplica dos reescrituras: una neutra (mismo contenido, estilo normal) y otra diseñada para maximizar la aceptación en revisión automatizada. Después las pasa por *LLM* reviewers y mide la diferencia. El resultado, y así lo enmarca el propio paper, es que los *LLM* reviewers muestran una preferencia por la versión reescrita: el estilo funciona sobre el revisor máquina.",
+            "En un momento en que *arXiv* y varias revistas experimentan con pre-revisión por *LLM*, el estudio es una advertencia: un revisor máquina que lee «bien escrito» y no «bien argumentado» abre la puerta a una literatura con más empaquetaje y menos sustancia. Es un aviso directo para quien esté montando pipelines de revisión automatizada."
+          ]
+        },
+        {
+          "title": "*Adaptive Gradient Descent* rompe la tasa «silver»",
+          "summary": "Un resultado de teoría: la programación «silver» del paso alcanza la tasa de convergencia en el peor caso óptima para una familia amplia de métodos de gradiente, pero las variantes adaptivas la rompen —un límite nuevo para la familia de optimizadores que todos usan.",
+          "tags": ["optimizadores", "gradient-descent", "teoria", "convergencia"],
+          "links": [
+            {"label": "arXiv 2612.38130", "url": "https://arxiv.org/abs/2612.38130"},
+            {"label": "Hugging Face papers", "url": "https://huggingface.co/papers/2612.38130"}
+          ],
+          "body": [
+            "El paper (arXiv *2612.38130*) estudia la programación «silver» del paso: una regla que, aplicada a una familia amplia de métodos de descenso de gradiente, alcanza la tasa de convergencia en el peor caso que es óptima para esa familia. El giro: cuando se sustituye la programación por las variantes adaptivas de esos mismos métodos —las que ajustan el paso por coordenada—, la garantía se rompe.",
+            "En términos prácticos, delimita parte del territorio donde los optimizadores adaptivos —el estándar en el entrenamiento profundo— no tienen las garantías en el peor caso que sí tienen sus versiones no adaptivas. Es el tipo de resultado que tarda en llegar a la práctica, pero que ayuda a entender por qué un *fine-tune* se comporta de forma caprichosa con la familia *Adam*."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*Neutrino-2* en *Pascal*: el modelo nuevo, en tu *GTX 1080 Ti*",
+          "summary": "Días después de que *Fermion* publicara *Neutrino-2*, la comunidad lo ha llevado a tarjetas *NVIDIA* antiguas: *neutrino2-pascal-cuda* añade núcleos *CUDA* a *llama.cpp* para correr el modelo de razonamiento en bucle sobre *Pascal*, como la *GTX 1080 Ti*.",
+          "tags": ["neutrino-2", "pascal", "llama.cpp", "self-hosting"],
+          "links": [
+            {"label": "GitHub: sameer-manek/neutrino2-pascal-cuda", "url": "https://github.com/sameer-manek/neutrino2-pascal-cuda"},
+            {"label": "Hugging Face: Neutrino-2", "url": "https://huggingface.co/FermionResearch/Neutrino-2"}
+          ],
+          "body": [
+            "El port, con licencia *MIT*, es de los que definen al ecosistema de pesos abiertos: *Fermion* publica un modelo pensado para *Apple Silicon* y el borde, y en días alguien adapta los núcleos *CUDA* de *llama.cpp* para que corra sobre hardware de 2016. *Pascal* está desfavorecida de oficio en los frameworks —sin *INT8* en tensor cores, soporte de *FP16* limitado en *llama.cpp*—, y ese es justo el territorio que este proyecto cubre.",
+            "Es un proyecto no oficial, como avisa la propia etiqueta del repositorio, y va dirigido a quien quiere probar el modelo sobre la tarjeta que ya tiene, sin comprar nada. La salvedad de siempre: el rendimiento no va a igualar el de una *NVIDIA* moderna o un *Apple Silicon*, pero para una tarjeta de 11 GB es la diferencia entre no poder correr el modelo y poder correrlo."
+          ]
+        },
+        {
+          "title": "La vitrina de *r/LocalLLaMA*: lo que la comunidad se construye en casa",
+          "summary": "El megathread quincenal de *Project Showcase* ha vuelto (24 de diciembre): el lugar donde la comunidad comparte lo que ha construido con modelos abiertos y hardware propio —esta semana, 55 comentarios de proyectos, de la inferencia local a la automatización del hogar.",
+          "tags": ["localllama", "showcase", "self-hosting", "comunidad"],
+          "links": [
+            {"label": "r/LocalLLaMA: Project Showcase (24 dic)", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yrvejv/biweekly_megathread_project_showcase/"}
+          ],
+          "body": [
+            "Cada dos semanas, *r/LocalLLaMA* abre el megathread de *Project Showcase*, y sigue siendo la ventana más clara a lo que la comunidad construye de verdad en casa: no las demos oficiales, sino proyectos personales con el hardware que ya tenían. La edición del 24 de diciembre acumula ya 55 comentarios al momento de la recogida.",
+            "Es un buen sitio para encontrar la idea del próximo proyecto de autoalojamiento, y una medida de la demanda: si un modelo o una cuantización aparece de nuevo en esos hilos, es una señal de lo que el hardware de la calle puede correr de verdad, no de lo que dice un *benchmark* de marketing."
+          ]
+        },
+        {
+          "title": "Un ranking *open source* de los modelos que tu máquina puede correr",
+          "summary": "Uno de los hilos más compartidos del subreddit: un ranking *open source* de modelos que no parte del modelo, sino de la máquina —indicado el hardware, te dice qué modelos puedes correr de verdad en local. 203 upvotes y 100 comentarios de debate comunitario.",
+          "tags": ["localllama", "leaderboard", "self-hosting", "hardware"],
+          "links": [
+            {"label": "r/LocalLLaMA: el hilo", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_opensource_ai_leaderboard_that_shows/"}
+          ],
+          "body": [
+            "El ranking toma la pregunta al revés: no «cuál es el mejor modelo», sino «cuál es el mejor modelo que cabe en mi máquina». El proyecto es *open source*, y el hilo del subreddit —203 upvotes, 100 comentarios— es el lugar donde la comunidad debate qué incluir y qué hardware considerar.",
+            "Es la versión doméstica de los *leaderboards* comerciales: en vez del mejor del mundo, el mejor que cabe en tu RAM. Para el autoalojador responde la pregunta que los *benchmarks* nunca responden —no qué modelo es el más listo, sino cuál puedo tener funcionando hoy, con la tarjeta y la memoria que ya tengo."
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "farrashaykar/AnywhereMCP",
+        "stars": "★ 100",
+        "desc": "Un *MCP gateway* en *Rust* autoalojado: túneles seguros, permisos configurables, aprobación humana",
+        "meta": "Rust · MIT",
+        "url": "https://github.com/farrashaykar/AnywhereMCP"
+      },
+      {
+        "name": "Heman10x-NGU/llama.blood",
+        "stars": "★ 101",
+        "desc": "Motor LLM nativo en *Blood* + *Apple Metal*, 491 KB, dieciséis agentes que comparten prompt",
+        "meta": "Python · MIT",
+        "url": "https://github.com/Heman10x-NGU/llama.blood"
+      },
+      {
+        "name": "viettranx/emree-app",
+        "stars": "★ 19",
+        "desc": "IA local para todos: chat, traducción, actas de reuniones y flujos de trabajo en tu máquina",
+        "meta": "Go · Apache-2.0",
+        "url": "https://github.com/viettranx/emree-app"
+      },
+      {
+        "name": "sherawatkamal/Newcomer",
+        "stars": "★ 12",
+        "desc": "Depuración de IA local mediante experimentos controlados y verificación independiente de la reparación",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/sherawatkamal/Newcomer"
+      },
+      {
+        "name": "zaynstackdev/codebilli-action",
+        "stars": "★ 9",
+        "desc": "Revisión de código *open source* para *pull requests* de GitHub, con tu propia *API key*",
+        "meta": "TypeScript · AGPL-3.0",
+        "url": "https://github.com/zaynstackdev/codebilli-action"
+      }
+    ],
+    "papers": [
+      {
+        "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+        "authors": "105 upvotes",
+        "url": "https://arxiv.org/abs/2612.41450"
+      },
+      {
+        "title": "Adaptive Gradient Descent Breaks the Silver Rate",
+        "authors": "9 upvotes",
+        "url": "https://arxiv.org/abs/2612.38130"
+      },
+      {
+        "title": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2612.41229"
+      },
+      {
+        "title": "Language Models as Observers of Their Own Bias",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2612.34280"
+      },
+      {
+        "title": "World2Code: Rethinking the Role of Video Diffusion in Code World Models",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.41084"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "[Bi-Weekly Megathread] *Project Showcase*",
+        "note": "La vitrina quincenal del subreddit: esta semana, 55 comentarios de proyectos caseros",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yrvejv/biweekly_megathread_project_showcase/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Un ranking *open source* de los modelos que tu máquina puede correr",
+        "note": "La versión doméstica de los *leaderboards*: primero tu hardware, después el modelo",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_opensource_ai_leaderboard_that_shows/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "*NewsGator*: agregador de noticias self-hosted",
+        "note": "Circula esta semana: resume, traduce y agrupa tus *feeds* con un LLM local",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1w0tp5s/newsgator_a_selfhosted_news_aggregator_that/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

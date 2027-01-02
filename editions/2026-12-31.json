@@ -1,0 +1,371 @@
+{
+  "date": "31 de diciembre de 2026",
+  "weekday_long": "jueves",
+  "edition": "Edición nº 85",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*WoRV-0*: un modelo abierto de 9B que iguala a la frontera cerrada en control de robots",
+    "summary": "Se ha publicado *WoRV-0*, un modelo de visión-lingüístico (VLM, de «vision-language model») compacto de 9.000 millones de parámetros, entrenado en simulación, que controla un robot a través de la interfaz de texto nativa del propio modelo. Lo notable no es solo que funcione: con 401 GPU-horas de *H200* y 26.000 demostraciones simuladas, un único *checkpoint* alcanza el 93,1% de éxito en *RoboMME*, por encima del 92,1% en *zero-shot* de *GPT-6 Astra*, el modelo cerrado de frontera, mientras los tres VLMs abiertos evaluados se quedaban entre el 2,6% y el 18,5%. El modelo recuerda evidencia que ya no es visible, infiere reglas a partir del resultado de sus propias acciones y decide cuándo pedir retroalimentación. Pesos, código y datos quedan públicos: la brecha entre IA abierta y cerrada en robótica, la más ancha de todas, empieza a cerrarse con hardware al alcance de un equipo pequeño.",
+    "illustration": {
+      "file": "lead-illo-2026-12-31.jpg",
+      "alt": "Brazo robótico compacto de seis ejes sobre una bancada de laboratorio, presionando un pequeño interruptor, con un hilo translúcido de trazos cianados delante y una pared de losas semitransparentes que se desvanecen al fondo",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un robot compacto gobernado por texto, con su memoria a la vista"
+    },
+    "tags": ["robot-control", "vlm", "pesos-abiertos", "memoria", "razonamiento"],
+    "links": [
+      {"label": "arXiv: WoRV-0 (2612.47164)", "url": "https://arxiv.org/abs/2612.47164"},
+      {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.47164"}
+    ],
+    "body": [
+      "El control de robots con modelos de lenguaje tiene un problema de diseño que *WoRV-0* evita por completo. En vez de un andamiaje externo que traduzca la salida del modelo en comandos de control, el robot se gobierna por la interfaz de texto nativa del modelo: el modelo emite texto y el robot actúa. El equipo del informe técnico, publicado el 29 de diciembre en *arXiv* (Choi, Jung, Jeon, Cheong y colaboradores), demuestra primero que los VLMs de frontera ya pueden controlar robots de ese modo, incluso en tareas que exigen memoria y razonamiento, y después introduce *WoRV-0*: un VLM compacto de 9B, entrenado en simulación, para que un modelo pequeño pueda hacer lo mismo.",
+      "El nombre condensa el diseño, y cada parte tiene su mecanismo. Primera capacidad: recordar evidencia que ya no es visible — el modelo conserva en memoria lo que observó antes, no solo el fotograma actual. Segunda: razonar sobre consecuencias — infiere reglas a partir del resultado de sus propias acciones, de lo que funcionó y de lo que no. Tercera: actuar a través de *Adaptive Keypose*, una representación de la acción en texto que especifica cómo moverse y, sobre todo, cuándo pedir retroalimentación. Ese último punto es el que cambia la operación: el robot no se lanza a ciegas, pide al modelo confirmar o corregir en el momento que lo necesita, y la interfaz de texto nativa hace que todo eso sea solo… texto, sin una capa de traducción entre el modelo y el brazo.",
+      "La supervisión no se inventó a posteriori: el motor de datos del proyecto graba, en cada demostración de un experto simulado, qué observó, qué recuerda y qué decide. Así, un solo conjunto de 26.000 demostraciones simuladas aporta señal para las tres capacidades a la vez, y el coste del entrenamiento es el argumento más potente del informe: 401 GPU-horas de *H200* de entrenamiento supervisado de robot para un único *checkpoint*. Para comparar, *PEAR*, la referencia anterior en la que se apoya el estudio, reporta unas 82 veces más GPU-horas de entrenamiento de robot y 84 veces más tiempo de modelo por episodio en *LIBERO-PRO*.",
+      "Los números salen al mercado con una nota de contraste. En *RoboMME*, en modo *zero-shot*, *GPT-6 Astra* — el modelo cerrado de frontera — alcanza un 92,1% de éxito, y los tres VLMs abiertos de control de robot evaluados por el equipo se quedan entre el 2,6% y el 18,5%. *WoRV-0*, con su único *checkpoint*, llega al 93,1% en *RoboMME*, marca 33,8 en la división de validación *World Clean* de *Mind2Act* y un 71,5% de éxito en *LIBERO-PRO*. No es el primer modelo abierto que compite con la frontera cerrada, pero sí el primer caso en el que, en el dominio donde la brecha era más ancha, la diferencia se mide en décimos de punto.",
+      "Lo que cambia con esto es el umbral de acceso. Un modelo de 9B de pesos abiertos que iguala al modelo de frontera en control de robots, entrenado con cientos de GPU-horas (un par de semanas en un clúster modesto), convierte el control de robots con IA abierta en una cuestión de ingeniería, no de presupuesto. Pesos, código y datos se publican junto con el informe, y el proyecto lleva página propia. Para una comunidad que en 2026 ha normalizado correr modelos de un millón de tokens en casa, la robótica deja de ser el capítulo que solo las grandes empresas pueden escribir: los próximos modelos abiertos van a llegar con brazos, no solo con teclado."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*MAGI-2*: Sand AI genera video y audio en un solo disparo, con 482B de parámetros",
+          "summary": "Sand AI publica *MAGI-2*, su modelo de generación de video de 482.000 millones de parámetros (27B activos por token) que genera video y audio en una sola pasada, sin etapas separadas. Soporta texto-a-video, imagen-a-video y referencia-a-video, en 540p o 720p a 25 o 12,5 fotogramas por segundo, con audio estéreo a 44,1 kHz y solo 16 pasos de difusión. El transformador ocupa 965GB y pide 8 GPUs de ~240GB (o 80GB+ con cuantización y *offload* por capas en *vLLM Omni*); los pesos salen bajo la licencia comunitaria MAGI: libre en uso no comercial, el comercial exige licencia escrita.",
+          "tags": ["magi-2", "sand-ai", "video", "audio", "moe", "licencia-comunitaria"],
+          "body": [
+            "El salto respecto a la primera generación es la unificación: video y audio nacen en la misma generación, no se pegan después. *MAGI-2* es un MoE de 482B parámetros totales con 27B activos por token, 40 capas de dimensión oculta 6144 y un MoE por cabeza de 256 expertos, de los que se activan 8 por token en las capas 2 a 37. Los modos de entrada son texto-a-video, imagen-a-video y referencia-a-video (*R2V*); las salidas, 540p o 720p a 25 o 12,5 fotogramas por segundo con audio estéreo de 44,1 kHz. La difusión corre en 16 pasos, sin *CFG* (de «classifier-free guidance»), con pesos en *bf16*.",
+            "El precio del hardware no es pequeño: el transformador completo ocupa 965GB, de modo que la ejecución de referencia pide 8 GPUs de ~240GB de memoria, cada una sosteniendo unos 146GB del modelo con picos de ~195GB. Las tarjetas de 80 o 141GB no pueden retener los pesos; la vía para ellas es *vLLM Omni*, con servicio *online* multi-GPU e inferencia *offline* mediante cuantización *FP8* o *NVFP4* y *offload* por capas, y *SGLang Diffusion* para inferencia multi-GPU. El codificador de texto es *Qwen3.5-27B*, y las VAEs de video y audio son *Wan2.2* y *EAR-VAE*, que no se distribuyen con el repositorio y quedan bajo las licencias de sus propios autores.",
+            "La licencia es la «MAGI Model Community License Agreement v1.0»: el uso no comercial (aprendizaje, trabajo creativo, docencia sin fines de lucro, investigación, software libre sin ánimo de lucro) es libre, y dentro de él se puede descargar, ejecutar, modificar y compartir; el uso comercial — cualquier escala, incluida la evaluación interna en una empresa o el servicio *hosteado* — exige una licencia escrita aparte. Y hay una cláusula estricta: los pesos y las salidas de *MAGI-2* no pueden usarse para entrenar, ajustar o destilar otros modelos. Los *finetune*, *LoRA* y cuantizaciones de *MAGI-2* en sí mismo sí están permitidos en uso no comercial. Los pesos ya están en *Hugging Face*, el código en GitHub, y el modelo se ofrece además en varias plataformas de servicio."
+          ],
+          "links": [
+            {"label": "Hugging Face: sand-ai/MAGI-2", "url": "https://huggingface.co/sand-ai/MAGI-2"},
+            {"label": "GitHub: SandAI-org/MAGI-2", "url": "https://github.com/SandAI-org/MAGI-2"},
+            {"label": "fal.ai/magi-2", "url": "https://fal.ai/magi-2"}
+          ]
+        },
+        {
+          "title": "*Qwen4-35B-A3B*: la familia Qwen4 se pule con un nuevo módulo *MTP*",
+          "summary": "Qwen actualiza *Qwen4-35B-A3B*, el primer gran modelo abierto de la serie Qwen4: el módulo de predicción multi-token (*MTP*, de «multi-token prediction») se ha renovado para acelerar la generación, con el resto de pesos intactos. El modelo, con 35B parámetros de los que se activan 3B por token, combina atención lineal y atención dispersa para un contexto nativo de un millón de tokens, y ya suma más de 12.500 *me gusta* en *Hugging Face*.",
+          "tags": ["qwen4", "moe", "mtp", "atencion-lineal", "contexto-1m", "apache-2.0"],
+          "body": [
+            "La nota que Qwen añade a la ficha del modelo es breve y concreta: el módulo *MTP* se ha actualizado para mejorar la velocidad de generación, y los pesos principales del modelo no cambian. El *MTP* predice varios tokens a la vez, de modo que cada paso del modelo rinde más de lo que la salida visible sugiere; en una arquitectura como la de Qwen4, esa es la forma más barata de acelerar la inferencia sin tocar el resto. El modelo en cuestión no es un juguete: 35B parámetros con 3B activos por token, más una tabla de embeddings *n-gram* de 20B y el propio *MTP* de 2B; 40 capas con un patrón repetido de tres bloques de atención lineal (*Gated DeltaNet*) y un bloque de atención dispersa, cada uno seguido de un MoE de 256 expertos, 8 activos más uno compartido.",
+            "La mezcla de atención lineal y dispersa es la que permite el contexto nativo de 1.048.576 tokens con una huella de *cache* reducida, y los embeddings *n-gram* (bigramas y trigramas calculados en la capa 2) aportan calidad sin coste extra de memoria. Qwen subraya el perfil agéntico: más rondas de interacción en tareas largas de trabajo de conocimiento, razonamiento más conciso, y código para entregas visuales — front-end, modelado 3D, desarrollo de juegos. Este es el primer gran 35B de la familia abierta Qwen4, la serie que lleva semanas subiendo por las tendencias, y su ficha lo presenta como la vanguardia, con licencia *Apache 2.0*."
+          ],
+          "links": [
+            {"label": "Hugging Face: Qwen/Qwen4-35B-A3B", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*SkyCUA*: agentes de uso de ordenador que actúan al ritmo de la interfaz",
+          "summary": "*SkyCUA* es un marco de «doble velocidad» para agentes de uso de ordenador: una política rápida predice el clic en una sola pasada del modelo, sin rastro de razonamiento previo, y un maestro lento más pesado solo interviene en los pasos difíciles. El estado oculto del maestro lento se destila hacia la política rápida, y el resultado es menor latencia en tareas reactivas y en juegos en tiempo real, con mejor rendimiento en benchmarks multietapa de escritorio, web y móvil. Modelo y código, abiertos.",
+          "tags": ["skycua", "computer-use", "agentes", "baja-latencia"],
+          "body": [
+            "El patrón clásico del agente de uso de ordenador (*computer-use*) tiene un impuesto: el modelo genera primero un rastro de razonamiento y solo después el clic, y eso retrasa la ejecución justo cuando importa — en un juego o en una interfaz que reacciona. *SkyCUA* (publicado el 30 de diciembre) ataca el problema con dos velocidades sobre un mismo esqueleto de modelo, congelado: un «slot de pensamiento» aprendido y una cabeza estructurada permiten a la política rápida predecir la acción en una sola pasada; un segundo mecanismo destila el estado oculto del maestro lento, capturado antes de que emita su razonamiento, dentro del slot de acción rápida, de modo que la política rápida actúa como si hubiera razonado, sin haberlo hecho.",
+            "La colaboración rápido-lento completa el cuadro: los pasos difíciles se enrutan al maestro, que actúa y deja un plan corto para que las pasadas rápidas siguientes lo sigan. En la evaluación — tareas de escritorio, web y web-móvil, incluyendo juegos en tiempo real — el marco reduce el tiempo de inferencia y supera al razonamiento nativo en la mayoría de los benchmarks multietapa. El proyecto publica página, código y modelos en *Hugging Face*: la dirección apunta al agente que responde al ritmo de la interfaz, no al ritmo del LLM."
+          ],
+          "links": [
+            {"label": "arXiv: SkyCUA (2612.48821)", "url": "https://arxiv.org/abs/2612.48821"},
+            {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.48821"}
+          ]
+        },
+        {
+          "title": "*Chat3DPrint*: el cortador de impresión 3D que habla con un agente LLM",
+          "summary": "*Chat3DPrint* es un cortador (slicer) y app de impresión libre para impresoras *FlashForge Finder*, con un agente con LLM integrado que traduce instrucciones en lenguaje natural en código *G-code* imprimible. Corre en Windows y Mac, es de código abierto, y sus autores planean soporte para más impresoras.",
+          "tags": ["chat3dprint", "3d-printing", "agentes", "g-code"],
+          "body": [
+            "La interfaz de un cortador 3D ha sido durante años un muro de ajustes: calidad de capas, soportes, perfiles de impresión. *Chat3DPrint* (nuevo en las tendencias de GitHub) encadena un agente LLM dentro del cortador: se le describe en lenguaje natural lo que se quiere imprimir, y el agente produce el *G-code* correspondiente, que la impresora *FlashForge Finder* ejecuta directamente. Es un uso concreto y verificable del patrón «agente que acciona hardware»: el resultado no es un texto, es plástico.",
+            "El proyecto es libre y multiplataforma (Windows y Mac), y su propio *README* anuncia la extensión a más impresoras. Es el tipo de nota que recuerda para qué sirven los agentes: no para redactar mejor, sino para cerrar el último tramo del pipeline — de la intención al objeto — en una herramienta del hogar o del taller."
+          ],
+          "links": [
+            {"label": "GitHub: avaquero1/Chat3DPrint", "url": "https://github.com/avaquero1/Chat3DPrint"}
+          ]
+        },
+        {
+          "title": "*molt*: un marco de agentes que investiga, escribe, prueba y publica software por su cuenta",
+          "summary": "*molt* (nuevo en las tendencias) se presenta como un marco de agentes LLM «autoevolutivo» basado en RSI: los agentes investigan, planifican, codifican, prueban, verifican y publican software, con puertas de verificación, *rollback* y una «incubadora» de proyectos (*Nova*). Python, *FastAPI* y *Next.js*.",
+          "tags": ["molt", "rsi", "agentes", "autoevolucion"],
+          "body": [
+            "El acrónimo RSI (*Recursive Self-Improvement*, auto-mejora recursiva) vuelve a aparecer en un proyecto nuevo de GitHub: *molt* encadena agentes LLM que toman un proyecto, investigan su estado, planifican, escriben el código, ejecutan las pruebas, verifican el resultado y lo publican — con dos seguros, puertas de verificación antes de avanzar y *rollback* cuando algo falla. La «Nova» es la pieza de incubación: un espacio donde nacen los proyectos que el sistema decide seguir adelante.",
+            "Con cinco estrellas es temprano para separar lo que funciona de lo que es ruido; la RSI en agentes es un campo donde la distancia entre la demostración y el sistema estable sigue siendo larga. Aun así, la arquitectura (todo en Python con *FastAPI* y *Next.js*) y la separación verificación/*rollback* son el diseño que la comunidad está convergiendo, y que aparezca en las tendencias en vísperas de Año Nuevo dice algo del estado del tema."
+          ],
+          "links": [
+            {"label": "GitHub: gerryqi/molt", "url": "https://github.com/gerryqi/molt"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "Un motor de inferencia en *Rust* nativo para *DeepSeek-V4.1-Flash* en *Blackwell*",
+          "summary": "*ombori/deepseek-v4.1-flash-1214-rust-blackwell* (52 estrellas, nuevo) es un motor de inferencia en *Rust* nativo, sin dependencias de *Python*, para el modelo *DeepSeek-V4.1-Flash-1214*: contexto de un millón de tokens, 2 a 16 GPUs *PCIe*, con un sistema de intercambio de ranuras del *KV-cache* (*CacheSlide*) y lectura directa del disco (*O_DIRECT*, «KvPark»).",
+          "tags": ["rust", "blackwell", "deepseek", "kv-cache", "inferencia"],
+          "body": [
+            "La ola de motores de inferencia «cero *Python*» añade esta semana uno más, dirigido a la arquitectura *Blackwell* (sm_120a) de NVIDIA: *Rust* nativo, sin *PyTorch*, para correr *DeepSeek-V4.1-Flash-1214* — la revisión de diciembre de la familia *Flash*, de contexto de un millón de tokens — en 2 a 16 GPUs *PCIe*. El proyecto empujó hoy y ya suma 52 estrellas.",
+            "Dos detalles de ingeniería se distinguen en la descripción: *CacheSlide*, un sistema de planificación que intercambia ranuras del *KV-cache* para mantener útil un contexto largo, y «KvPark» con *O_DIRECT*, que lee el *KV-cache* desde disco sin pasar por la *cache* de memoria del sistema — la forma de mover contexto a un millón de tokens sin devorar la RAM. Es el mismo patrón que varios proyectos de la semana: cuando el modelo ya no es el cuello de botella, lo es el movimiento de datos de la *cache*."
+          ],
+          "links": [
+            {"label": "GitHub: ombori/deepseek-v4.1-flash-1214-rust-blackwell", "url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell"}
+          ]
+        },
+        {
+          "title": "*ora-vllm*: *GGUF* y *EXL3* «exact-wire» como plugin de *vLLM*",
+          "summary": "Ora Computing publica *ora-vllm*, un plugin de terceros para *vLLM* que añade soporte «exact-wire» para *GGUF* y kernels *CUDA* de *EXL3*. Es la forma de correr cuantizaciones compactas en el servidor de inferencia más usado por la comunidad, sin salir del ecosistema *vLLM*.",
+          "tags": ["vllm", "gguf", "exl3", "cuantizacion"],
+          "body": [
+            "*vLLM* se ha convertido en el estándar de facto para servir modelos abiertos, pero su soporte de cuantización tiene una lista cerrada. *ora-vllm* (13 estrellas, nuevo) es un plugin de terceros que le añade dos formatos: *GGUF* «exact-wire» — la codificación de *llama.cpp* tal cual, sin reempaque — y kernels *CUDA* para *EXL3*, la cuantización de 3 bits de *ExLlama*. «Exact-wire» importa porque el archivo resultante es el mismo que ya circula por *Hugging Face* sin conversión: lo que la comunidad ha cuantizado y compartido, se sirve.",
+            "La obra llega de Ora Computing, que trabaja en compresión de modelos, y se integra como plugin del propio *vLLM*, sin bifurcar el servidor. Para quien sirve un modelo de un millón de tokens en hardware modesto, un 3 bits que cabe donde el *FP8* no, es la diferencia entre poder o no."
+          ],
+          "links": [
+            {"label": "GitHub: OraLLMCompress/ora-vllm", "url": "https://github.com/OraLLMCompress/ora-vllm"}
+          ]
+        },
+        {
+          "title": "*vir-llama*: *Llama-2* en CPU sin *LLVM*, sin *Python*, sin *PyTorch*",
+          "summary": "*vir-llama* (nuevo en las tendencias) es un motor de inferencia solo para CPU del clásico *Llama-2* escrito en «Vir v4.0»: un lenguaje y *runtime* propios, sin *LLVM*, sin *Python* y sin *PyTorch*, con kernels *Q8_0* en *ARM64 NEON* (*SDOT*). El punto no es la velocidad: es demostrar que la pila de inferencia entera cabe en un solo artefacto.",
+          "tags": ["llama-2", "cpu", "minimalismo", "arm64"],
+          "body": [
+            "El proyecto que llama la atención esta semana en el extremo minimalista: *vir-llama* es un motor de inferencia de *Llama-2* que corre en CPU y no depende de nada de lo que la pila habitual supone. No hay *LLVM* (el compilador del sistema), no hay intérprete *Python*, no hay *PyTorch*: todo está escrito en «Vir v4.0», un lenguaje con su propio binario canónico y una biblioteca estándar que usa *os.mmap* para cargar los pesos, con kernels *Q8_0* vectorizados para *ARM64* con *NEON SDOT*.",
+            "Con dos estrellas, su valor no es competir con *llama.cpp* — no va a hacerlo —, sino demostrar la pila: que la inferencia completa de un LLM clásico puede escribirse sin una sola dependencia del ecosistema habitual. Es el tipo de proyecto que sirve de referencia cuando alguien pregunta si un motor «real» tiene por qué ser gigante."
+          ],
+          "links": [
+            {"label": "GitHub: virgori/vir-llama", "url": "https://github.com/virgori/vir-llama"}
+          ]
+        },
+        {
+          "title": "*bloodling*: inferencia «cero *Python*» en *Blackwell* con decodificación especulativa *DFlash2*",
+          "summary": "*bloodling* (nuevo) es un motor de inferencia para *Blackwell* en *CUDA* 13.4, sin *Python*, para un modelo compacto («Inkling 2 Mini»), con decodificación especulativa *DFlash2*: reporta 9.614 tokens por segundo en *prefill* (100K de contexto) y 275-476 tokens por segundo en decodificación (8K) en una *RTX 5090*.",
+          "tags": ["blackwell", "zero-python", "dflash2", "inferencia"],
+          "body": [
+            "Otro punto de la tendencia «motor nativo», esta vez con números concretos: *bloodling* compila un motor de inferencia «cero *Python*» para la arquitectura *Blackwell* (*CUDA* 13.4) y lo dedica a un modelo compacto, «Inkling 2 Mini», con decodificación especulativa *DFlash2* — el esquema de *drafter* que se ha popularizado esta semana en los modelos de la serie *LFM*.",
+            "Los números publicados son de una *RTX 5090* de 32GB: 9.614 tokens por segundo en *prefill* con 100K de contexto, y entre 275 y 476 en decodificación con 8K. No es el motor para un modelo de frontera, pero sí el ejemplo de semana de lo que la decodificación especulativa hace en hardware de consumo: el *drafter* barato adivina un bloque de tokens y el modelo principal lo verifica de golpe, y el *throughput* salta."
+          ],
+          "links": [
+            {"label": "GitHub: TrickRiggin/bloodling", "url": "https://github.com/TrickRiggin/bloodling"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Omni Agents' Last Exam*: el examen de 88 trabajos profesionales donde el mejor solo saca 62",
+          "summary": "El nuevo benchmark *OmniALE* pone a los agentes y conjuntos de modelos *multimodales* ante 88 tareas largas de producción audiovisual profesional, donde sonido y visión son imprescindibles. El mejor resultado de las 17 configuraciones de frontera evaluadas — Claude Opus 5.6 — promedia 62,34 sobre 100, y el 70,5% de las puntuaciones a cero no viene de fallos de percepción, sino de entregables que no existen o no superan la verificación.",
+          "tags": ["omniale", "benchmark", "multimodal", "agentes", "audiovisual"],
+          "body": [
+            "Los benchmarks de *multimodalidad* suelen ser preguntas con respuesta: ¿qué suena en el audio? ¿qué hay en el vídeo? *OmniALE* (publicado el 30 de diciembre, 44 *upvotes* en *Hugging Face*) cambia de categoría: 88 tareas de producción audiovisual profesional a largo plazo en 8 dominios, donde el entregable debe ser usable — y para hacerlo, el agente necesita ambos sentidos a la vez. El entorno es unificado: *GPU*, software multimedia profesional y 24 modelos especialistas locales; y el tribunal es duro: validadores del *host* que comprueban la integridad del entregable, re-renderizan el proyecto, miden métricas deterministas y juzgan *multimodalmente*.",
+            "Tres rondas con 17 configuraciones de modelos de frontera frente a *harness* distintos. El mejor, Claude Opus 5.6, promedia 62,34 sobre 100. Y el análisis de fallos es el dato de la casa: el 70,5% de las puntuaciones a cero no son «el modelo no lo entendió», sino «el entregable no llegó o no superó la puerta de verificación». La percepción y la comprensión siguen siendo la fuente principal de error, pero el mensaje del examen es otro: en trabajos profesionales largos, el cuello de botella es la fiabilidad del pipeline, no la inteligencia del modelo."
+          ],
+          "links": [
+            {"label": "arXiv (2612.48994)", "url": "https://arxiv.org/abs/2612.48994"},
+            {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.48994"}
+          ]
+        },
+        {
+          "title": "*SketchInbetween*: *inbetweening* de línea para animación dibujada",
+          "summary": "Generar los fotogramas intermedios entre *keyframes* alivia la animación dibujada, pero exige conservar líneas limpias. *SketchInbetween* (nuevo, 16 *upvotes*) entrena un predictor de trayectorias de puntos dispersos con un objetivo de síntesis de video, y añade una atención dispersa de movimiento que reduce el cómputo de atención un 50% sin perder calidad.",
+          "tags": ["sketchinbetween", "animacion", "inbetweening", "video"],
+          "body": [
+            "El *inbetweening* — calcular los fotogramas entre dos *keyframes* dibujados — es uno de los últimos pasos manuales de la animación tradicional, y el problema técnico es sucio: la línea dibujada es una estructura dispersa, emparejar sus extremos entre *keyframes* ya es difícil, y aun emparezados, las trayectorias del movimiento quedan sin definir. *SketchInbetween* (publicado el 30 de diciembre) entrena un predictor de trayectorias de puntos con un objetivo de síntesis de video, de modo que la predicción herede la dinámica de un video; un predictor con extremos condicionados separa el emparejamiento de los puntos de la forma de la trayectoria, con una variable latente compartida que permite varios movimientos plausibles.",
+            "La pieza de eficiencia es la «atención dispersa de movimiento»: las mismas trayectorias priorizan los pares de bloques ligados por el movimiento dentro de un presupuesto fijo de atención, y el cómputo de atención baja un 50% sin perder calidad en el benchmark *ML240*. En su benchmark sintético, el método reduce la distancia de Chamfer un 61% respecto al siguiente mejor y logra la mayor consistencia de cámara: la línea fina y el contorno continúan justo donde la animación los necesita."
+          ],
+          "links": [
+            {"label": "arXiv (2612.47616)", "url": "https://arxiv.org/abs/2612.47616"},
+            {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.47616"}
+          ]
+        },
+        {
+          "title": "*VisionCoder*: entender la física reconstruyendo el mundo como código ejecutable",
+          "summary": "*VisionCoder* (nuevo, 10 *upvotes*) entrena un modelo *multimodal* para reconstruir objetos 3D interactivos a partir de vídeo como programas de simulación ejecutables: el motor de física verifica qué es posible, cómo se ve y cómo se mueve. Entrenado desde *Qwen4-35B-A3B*, transfiere *zero-shot* a dominios no vistos, con mejoras en comprensión espacial y manipulación de robots.",
+          "tags": ["visioncoder", "fisica", "codigo", "mllm", "qwen4"],
+          "body": [
+            "Hay dos caminos para reforzar la comprensión física de un modelo *multimodal*: preguntas de física con respuesta (escalable, pero sin interacción) o agentes de robots (con interacción, pero anclados a un cuerpo, una escena, una tarea). El informe «Code as Generator» (30 de diciembre) propone el tercero: el modelo reconstruye el objeto 3D interactivo que ve en el vídeo como un programa de simulación, y al ejecutarlo en un motor de física se verifica la viabilidad, la apariencia y la dinámica. El dataset *VisionCoder-Sim* aporta 6.311 objetos interactivos en 1.309 categorías, y el entrenamiento arranca desde *Qwen4-35B-A3B*, con *SFT* auto-arrancado y *RL* agéntico, congelando codificador y proyector de visión.",
+            "El resultado es la transferencia: entrenado solo en reconstrucción de un objeto, *VisionCoder* mejora *zero-shot* en tres dominios no vistos — reducción del 37% en la distancia de Chamfer en *3DHarnessBench*; +3,4 y +2,5 puntos en preguntas de espacio (*VSI-Bench* y *MMSI-Bench*); y hasta +5,2 puntos en manipulación de robots (*RoboTwin 2.0*, *RoboDojo*, *RoboCasa365*) con hasta un 43% menos de tokens de razonamiento. El mensaje: la interacción con la física, verificada por ejecución, es lo que escala la comprensión del mundo físico."
+          ],
+          "links": [
+            {"label": "arXiv (2612.48731)", "url": "https://arxiv.org/abs/2612.48731"},
+            {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.48731"}
+          ]
+        },
+        {
+          "title": "*CineLong*: narrativa audiovisual larga con memoria de personajes y voces",
+          "summary": "*CineLong* (nuevo, 7 *upvotes*) ataca la coherencia de narrativas audiovisuales de largo aliento: un dataset de 708.794 vídeos (~20.000 horas, secuencias de hasta 148 segundos) con anotaciones que ligan identidades persistentes a eventos locales, y un marco con memoria a largo y corto plazo que supera a las baselines en consistencia de personajes, voces y continuidad de audio.",
+          "tags": ["cinelong", "video", "memoria", "generacion-audiovisual"],
+          "body": [
+            "Generar una película coherente exige retener quién es quién, cómo suena cada voz y qué estaba pasando, a través de muchas tomas. *CineLong* (30 de diciembre) aporta dos piezas: *CineLong-709K*, un dataset de 708.794 vídeos que suman unas 20.000 horas (secuencias de hasta 148 segundos) con anotaciones «de lo global a lo local» que ligan las identidades persistentes — personajes, voces, escenas — con eventos, diálogo y dependencias entre *chunks*; y el marco homónimo, que combina una memoria a largo plazo (recuperar personajes, voces y escenas) con una a corto plazo (continuar la acción y la frase en curso).",
+            "En la inferencia, un «agente de memoria dirigido por el objetivo» (*GDMA*) usa el objetivo del *prompt* para elegir qué *chunks* del pasado recuperar y el *keyframe* más útil de cada toma, manteniendo el audio asociado como contexto. Para robustez, la técnica *AVER* inyecta errores visuales y acústicos derivados del propio modelo en la memoria durante el entrenamiento. En *CineLong-Bench*, el marco supera a las baselines en recuerdo de sujeto y fondo, continuidad de audio entre *chunks* y fidelidad al guion, manteniendo una calidad visual competitiva."
+          ],
+          "links": [
+            {"label": "arXiv (2612.48799)", "url": "https://arxiv.org/abs/2612.48799"},
+            {"label": "Hugging Face Papers", "url": "https://huggingface.co/papers/2612.48799"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "El año de la IA local: *r/LocalLLaMA* despide el 2026",
+          "summary": "El hilo «2026 was the year of local AI, 2027 will be even better» suma ~930 *upvotes* y 156 comentarios en *r/LocalLLaMA*, junto al repaso anual «LocalLLaMA 2026» (~1.000 *upvotes*, 136 comentarios). La comunidad cierra el año recordando la curva: contexto de un millón de tokens, *MoE* ligeros y servidores domésticos que ya no son anécdota.",
+          "tags": ["r/localllama", "self-hosting", "ia-local", "fin-de-anio"],
+          "body": [
+            "A un día de fin de año, la subreddit más poblada de la escena local está de fiesta. El hilo principal — «2026 fue el año de la IA local, 2027 será aún mejor. Feliz Navidad» — lleva ~930 *upvotes* y 156 comentarios, y va acompañado del repaso anual «LocalLLaMA 2026», con ~1.000 *upvotes* y 136 comentarios. El tono es de cierre de etapa: el año en que la IA local pasó de anécdota de entusiastas a infraestructura doméstica, con *MoE* que caben en una *GPU*, contexto de un millón de tokens y modelos abiertos — *DeepSeek*, *Qwen4*, *GLM* — que la comunidad ya sirve en su propio hardware.",
+            "Los hilos resumen la curva del año: la familia *Flash* de *DeepSeek* (contexto de un millón de tokens) como caballo de batalla; la serie *Qwen4* con su mezcla de atención lineal y dispersa; y una ola de motores de inferencia — *Rust*, *CUDA* nativo, «cero *Python*» — que aparece cada semana en las tendencias de GitHub. El comentario repetido en ambos hilos: 2027 no va a ser peor."
+          ],
+          "links": [
+            {"label": "r/LocalLLaMA: 2026 was the year of local AI", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ytgikf/2026_was_the_year_of_local_ai_2027_will_be_even/"},
+            {"label": "r/LocalLLaMA: LocalLLaMA 2026", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1s6r5gn/localllama_2026/"}
+          ]
+        },
+        {
+          "title": "El abogado con demasiadas *GPU*: *DeepSeek-V4.1-Flash* a ~9.700 tokens/s en 12 *V100*",
+          "summary": "El hilo navideño más divertido de *r/LocalLLaMA* del año: un abogado que tiene 12 *V100 SXM2* en casa compila *DeepSeek-V4.1-Flash-1214* en *NVFP4* y, tras la ayuda de Claude Opus 5.6, alcanza ~9.700 tokens por segundo de *prefill* con 128K de contexto. Un modelo de un millón de tokens servido en hardware de hace una década.",
+          "tags": ["deepseek", "nvfp4", "v100", "self-hosting", "1m-context"],
+          "body": [
+            "El *r/LocalLLaMA* navideño está protagonizado por «el abogado con demasiadas *GPU*»: su setup es un rack de 12 *V100 SXM2* de 32GB cada una — las *GPU* de 2017 que fueron el caballo de batalla de las *GAN* y de *GPT-2* — y su modelo, *DeepSeek-V4.1-Flash-1214*, el *DeepSeek* de contexto de un millón. Con cuantización *NVFP4*, el *prefill* llega a ~9.700 tokens por segundo con 128K de contexto, con una decodificación en el rango de los 250 tokens por segundo según el hilo espejo en *r/LocalAIServers*.",
+            "El título del hilo lo dice todo: Claude Opus 5.6 «se lució» — el modelo cerrado fue el que, ayudando con la compilación, sacó el rendimiento del hardware antiguo. La lección de la comunidad: no hace falta *Blackwell* ni 8 *H200* para servir un modelo de un millón de tokens; hace falta un modelo con licencia abierta, un motor de cuantización decente y, a veces, un buen asistente LLM de por medio. Feliz Año Nuevo, servidor casero."
+          ],
+          "links": [
+            {"label": "r/LocalLLaMA: lawyer with too many GPUs (ed. navideña)", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ysquiy/lawyer_with_too_many_gpus_christmas_edition_opus/"},
+            {"label": "r/LocalAIServers: 12× V100 SXM2, DeepSeek-V4.1-Flash", "url": "https://www.reddit.com/r/LocalAIServers/comments/1ysr100/12x_v100_sxm2_christmas_update_deepseekv41flash/"}
+          ]
+        },
+        {
+          "title": "Del *Echo Dot* viejo al asistente de *Home Assistant*: un DIY con *Gemini* y *Claude*",
+          "summary": "*webneco/echo-dot-2-ai-assistant* (5 estrellas, nuevo) convierte un *Echo Dot 2* retirado (modelo RS03QR) en un asistente de voz para *Home Assistant*, usando *Gemini* y *Claude* como motores. Guía de instalación paso a paso para Windows 11, en beta.",
+          "tags": ["home-assistant", "echo-dot", "diy", "voice"],
+          "body": [
+            "El *Echo Dot* de 2015 (RS03QR) fue el altavoz que puso el *IoT* en la mesita de noche de medio mundo; cuando el servicio en la nube empezó a presionar por suscripción, muchos terminaron en un cajón. Este proyecto (nuevo en las tendencias de GitHub) lo saca del cajón: se convierte en un asistente de voz de *Home Assistant*, con *Gemini* y *Claude* como cerebros, y una guía de instalación guiada para Windows 11, en beta.",
+            "Es el ejemplo de semana del «agente en el hogar» por la vía del *DIY*: hardware de consumo, un servidor propio (*Home Assistant*) y modelos *hosteados* cuando el local no alcanza. No es *self-hosting* puro — el LLM va a la nube —, pero el punto de control, los dispositivos y el audio vuelven a casa. Con 5 estrellas, su valor es el mapa: qué se puede exprimir de un dispositivo que la mayoría ya dio por muerto."
+          ],
+          "links": [
+            {"label": "GitHub: webneco/echo-dot-2-ai-assistant", "url": "https://github.com/webneco/echo-dot-2-ai-assistant"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Píldoras para aprender",
+      "notes": [
+        {
+          "title": "Píldora 2 — Peso (parámetro)",
+          "summary": "Un «peso» es un número aprendido dentro de las matrices del modelo, y los «35B» de un nombre como *Qwen4-35B-A3B* son 35.000 millones de esos números. Hoy la portada y la sección de Modelos muestran el matiz que separa el parámetro total del parámetro activo — y por qué más no es siempre mejor.",
+          "tags": ["pildora", "pesos", "parametros", "moe"],
+          "body": [
+            "Todo lo que un modelo «sabe» está escrito en números. Un peso (o parámetro) es una de las cifras, aprendidas durante el entrenamiento, que multiplican y suman las señales dentro de las matrices de la red; el «35B» de *Qwen4-35B-A3B* o el «9B» de *WoRV-0* cuentan esos números: 35.000 millones, 9.000 millones. Una analogía útil: piensa en un igualador de sonido con millones de perillas; cada perilla es un peso, y la salida final (la predicción del modelo) es lo que suena cuando todas están giradas a la vez. Durante el entrenamiento, el modelo ajusta cada perilla un poco, de modo que la salida se parece cada vez más a lo que debería ser.",
+            "El matiz que aparece hoy en la portada y en la sección de Modelos: no todos los pesos se usan en cada predicción. *MAGI-2* tiene 482B de parámetros, pero solo ~27B activos por token; *Qwen4-35B-A3B* lleva 35B en total y activa 3B — de 256 expertos, solo 8 se «encienden» por vez, más uno compartido. Esa técnica se llama *MoE* (de «mixture of experts»): el modelo guarda todo el conocimiento, pero por cada token solo mueve una fracción. De ahí la segunda parte de la píldora — por qué más no es siempre mejor: cada peso activo cuesta memoria, ancho de banda y tiempo; y la semana lo demuestra, porque un *WoRV-0* de 9B iguala en su benchmark a un modelo de frontera que lleva órdenes de magnitud más.",
+            "Para seguir: la serie de *3Blue1Brown* sobre redes neuronales — la introducción visual más clara de qué hacen los pesos — y la ficha de *Qwen4-35B-A3B* en *Hugging Face*, para ver un ejemplo real de 35B/3B con 256 expertos."
+          ],
+          "links": [
+            {"label": "3Blue1Brown: Neural Networks", "url": "https://www.3blue1brown.com/topics/neural-networks"},
+            {"label": "Hugging Face: Qwen/Qwen4-35B-A3B", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "ombori/deepseek-v4.1-flash-1214-rust-blackwell",
+        "stars": "★ 52",
+        "meta": "Rust",
+        "desc": "motor de inferencia en Rust nativo para *DeepSeek-V4.1-Flash-1214* en *Blackwell*: un millón de tokens de contexto, 2 a 16 *GPU PCIe* y planificación *CacheSlide* del *KV-cache*.",
+        "url": "https://github.com/ombori/deepseek-v4.1-flash-1214-rust-blackwell"
+      },
+      {
+        "name": "ZedPL/language-debugging-checklist",
+        "stars": "★ 22",
+        "meta": "",
+        "desc": "una *checklist* para que un LLM verifique que una implementación de un lenguaje de programación es completa, correcta y performante.",
+        "url": "https://github.com/ZedPL/language-debugging-checklist"
+      },
+      {
+        "name": "SII-zwSun/HammingMark",
+        "stars": "★ 18",
+        "meta": "Python",
+        "desc": "implementación oficial de *HammingMark* (ICLR 2027): marcas de agua robustas y eficientes para LLMs basadas en vecindarios de Hamming.",
+        "url": "https://github.com/SII-zwSun/HammingMark"
+      },
+      {
+        "name": "OraLLMCompress/ora-vllm",
+        "stars": "★ 13",
+        "meta": "Python",
+        "desc": "plugin de terceros para *vLLM* de Ora Computing: *GGUF* «exact-wire» y kernels *CUDA* de *EXL3*.",
+        "url": "https://github.com/OraLLMCompress/ora-vllm"
+      },
+      {
+        "name": "vivkersatin/ai-team-os",
+        "stars": "★ 8",
+        "meta": "",
+        "desc": "AI Team OS: principios de decisión, objetivos, investigación empírica y 14 habilidades probadas para dirigir un equipo multi-IA.",
+        "url": "https://github.com/vivkersatin/ai-team-os"
+      }
+    ],
+    "papers": [
+      {
+        "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
+        "authors": "57 upvotes",
+        "url": "https://arxiv.org/abs/2612.47164"
+      },
+      {
+        "title": "Omni Agents' Last Exam",
+        "authors": "44 upvotes",
+        "url": "https://arxiv.org/abs/2612.48994"
+      },
+      {
+        "title": "Learning Motion Correspondence for Generative Line-Art Inbetweening",
+        "authors": "16 upvotes",
+        "url": "https://arxiv.org/abs/2612.47616"
+      },
+      {
+        "title": "VisionCoder: Reinforcing Physical Understanding by Reconstructing the World as Executable Code",
+        "authors": "10 upvotes",
+        "url": "https://arxiv.org/abs/2612.48731"
+      },
+      {
+        "title": "StreamingR2V: Towards Long and Interactive Reference-to-Video Generation",
+        "authors": "8 upvotes",
+        "url": "https://arxiv.org/abs/2612.46912"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«2026 fue el año de la IA local, 2027 será aún mejor»",
+        "note": "el hilo de cierre de año (~930 *upvotes*): la IA local pasó de anécdota a infraestructura doméstica.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ytgikf/2026_was_the_year_of_local_ai_2027_will_be_even/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "El abogado con demasiadas *GPU* (ed. navideña)",
+        "note": "12× *V100 SXM2* con *DeepSeek-V4.1-Flash-1214* en *NVFP4*: ~9.700 tokens/s de *prefill* con 128K de contexto, pulido por Claude Opus 5.6.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ysquiy/lawyer_with_too_many_gpus_christmas_edition_opus/"
+      },
+      {
+        "src": "Hugging Face Blog",
+        "title": "Mapping the AI Evaluation Ecosystem",
+        "note": "mapa del ecosistema de evaluación de IA, dos semanas después de publicarse, con 32 *upvotes*.",
+        "url": "https://huggingface.co/blog/mapping-evaluation-ecosystem"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

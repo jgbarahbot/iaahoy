@@ -1,0 +1,521 @@
+{
+  "date": "29 de diciembre de 2026",
+  "weekday_long": "martes",
+  "edition": "Edición nº 83",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Z.ai abre los pesos de *GLM-5.4*, su primer gran modelo en la arquitectura *Loop Transformer*",
+    "summary": "Z.ai (el equipo de la familia GLM) ha liberado los pesos de *GLM-5.4*, el primer modelo insignia construido sobre su nueva arquitectura *Loop Transformer*, que reaplica en bucle un conjunto compacto de bloques para dar a cada token más pasos de computación. Con 754 mil millones de parámetros — la mayor parte en formato *mxfp8* de ocho bits —, el modelo promete una inteligencia comparable a la de modelos de dos a tres billones de parámetros y marca lo que la empresa llama el salto «del *vibe coding* a la ingeniería agéntica». Seis días después de ofrecerse solo como plan de suscripción, cualquiera puede descargarlo (780 gigabytes) y servirlo en local o en la nube con *vLLM*, *SGLang*, *TokenSpeed* o *Transformers*, aunque la licencia es propia y no de código abierto.",
+    "body": [
+      "El 23 de diciembre, Z.ai publicó en *Hugging Face* los pesos completos de *GLM-5.4*, el primer modelo insignia de su familia construido sobre la arquitectura *Loop Transformer*. Este diseño no encadena miles de capas idénticas, sino que reaplica en bucle un conjunto más pequeño de bloques que comparten las mismas ponderaciones, de modo que cada token recibe más pasos de computación sin multiplicar el tamaño. El propio equipo lo enmarca con honestidad histórica: la idea de profundidad compartida no es nueva — el *Universal Transformer* de 2018 ya la proponía —, y se apoya en el trabajo reciente sobre profundidad recurrente y modelos en bucle, pero *GLM-5.4* es la primera vez que un fabricante de la primera línea la convierte en su modelo insignia. La tarjeta del modelo se etiqueta con el marcador *glm_loop* y con el cuantizado *mxfp8*, y el total de parámetros suma 754 mil millones, casi todos en ocho bits.",
+      "La publicación no es solo técnica: Z.ai la enmarca como el inicio de lo que llama «*Generalized Coding*», la tesis de que el código se vuelve el cimiento para resolver una gama mucho más amplia de tareas, y no solo para escribir programas. En sus propias palabras, es el salto «del *vibe coding* a la ingeniería agéntica»: un modelo que planifica, usa herramientas y ejecuta flujos de trabajo, y no solo genera texto. El informe técnico de la familia, «*GLM-5: from Vibe Coding to Agentic Engineering*», está disponible en *arXiv* (2602.15763) y documenta el entrenamiento y los resultados. En cuanto a disponibilidad, hay un matiz que la comunidad discute desde el primer día: se trata de pesos abiertos bajo una licencia propia (*license: other*), no de una licencia de código abierto permisiva como *Apache 2.0* o *MIT*, y varios reseñadores señalan que la licencia se endureció el mismo día de la publicación. Aun así, el modelo es servible: hay recetas verificadas en *vLLM*, guías en *SGLang*, soporte en *TokenSpeed* y una página de documentación dedicada en *Transformers* para la arquitectura *glm_loop*.",
+      "El contexto de la semana explica por qué esta publicación importa. *GLM-5.4* no apareció de golpe: desde el 23 de noviembre venía ofreciéndose como modelo de un plan de codificación, sin pesos públicos, y la comunidad llevaba días presionando para que Z.ai liberara las ponderaciones. El 23 de diciembre se cumplieron las condiciones y el modelo pasó de ser un servicio cerrado a un artefacto descargable de 780 gigabytes, con decenas de miles de descargas y miles de «me gusta» en pocas horas. Para el público de *IA Abierta Hoy*, lo relevante es doble. Por un lado, *Loop Transformer* es la primera apuesta de la primera línea por la profundidad repetida como eje de su insignia, una dirección de arquitectura que otros laboratorios ya exploran en modelos más pequeños. Por otro, el hecho de que sea servible en motores de código abierto lo convierte en un candidato serio para quien quiere un modelo de frontera en su propio hardware, aunque la licencia propia pide que se lea con atención antes de un uso comercial."
+    ],
+    "tags": [
+      "glm-5-4",
+      "z-ai",
+      "loop-transformer",
+      "open-weights",
+      "generalized-coding"
+    ],
+    "links": [
+      {
+        "label": "Tarjeta en Hugging Face",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "label": "Blog de Z.ai",
+        "url": "https://z.ai/blog/glm-5.4"
+      },
+      {
+        "label": "Informe técnico en arXiv",
+        "url": "https://arxiv.org/abs/2602.15763"
+      },
+      {
+        "label": "Documentación glm_loop en Transformers",
+        "url": "https://github.com/huggingface/transformers/blob/main/docs/source/en/model_doc/glm_loop.md"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-29.jpg",
+      "alt": "Primer plano de un circuito de silicio oscuro con un anillo de bloques idénticos alrededor del que viaja una delgada línea de luz en bucle cerrado",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el bucle de bloques compartidos del Loop Transformer de GLM-5.4, donde cada ficha recibe más pasos de cómputo"
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*DeepSeek-V4.1-Flash-1214*: la revisión de diciembre que llama a varias herramientas a la vez",
+          "summary": "La revisión del 14 de diciembre de la familia *Flash* de *DeepSeek* se ha colocado en el primer puesto del ranking de modelos de pesos abiertos del mes, con una puntuación de 79,2 en la tabla de *BenchLM*. Combina un tronco de 552 mil millones de parámetros con una memoria *Engram* de 196 mil millones, pero solo activa unos 8 mil millones en cada paso, y su cambio más notable es que puede invocar varias herramientas en paralelo, reduciendo el tiempo total de las tareas agénticas.",
+          "body": [
+            "El 14 de diciembre, *DeepSeek* publicó *DeepSeek-V4.1-Flash-1214*, la revisión de diciembre de su línea *Flash*, y en pocas horas ocupó el primer puesto del ranking de modelos de pesos abiertos, con una puntuación de 79,2 en la tabla de *BenchLM* de diciembre. La arquitectura conserva el esquema de la familia: un tronco de 552 mil millones de parámetros al que se le añade un bloque de memoria llamado *Engram*, de 196 mil millones de parámetros, que actúa como un almacén de conocimiento consultable; en cada paso de inferencia solo se activan unos 8 mil millones, lo que mantiene el coste por token bajo y la latencia predecible.",
+            "El cambio de esta revisión no es de tamaño, sino de comportamiento: el modelo ahora puede llamar a varias herramientas en paralelo dentro del mismo turno, en lugar de encadenarlas de una en una. En tareas agénticas con muchas llamadas — buscar, leer, ejecutar, volver a leer — eso reduce de forma notable el tiempo de principio a fin, porque varias acciones avanzan a la vez. La tarjeta en *Hugging Face* lo publica bajo licencia *MIT*, con versiones cuantizadas a ocho bits y en *FP8*, y ya lo lista *Azure* como opción desplegable, lo que le da la combinación rara de ser simultáneamente un modelo libre para autoalojar y un modelo empaquetado para la nube."
+          ],
+          "tags": [
+            "deepseek",
+            "flash",
+            "mit",
+            "parallel-tool-calling"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            },
+            {
+              "label": "Ranking BenchLM",
+              "url": "https://benchlm.ai/best/open-source"
+            }
+          ]
+        },
+        {
+          "title": "Meta libera *Muse Glimmer 1.5*, un modelo denso de 30B multimodal con un millón de contexto",
+          "summary": "La revisión 1.5 del modelo *Muse Glimmer* de *Meta* añade la entrada de vídeo a un modelo ya multimodal, denso de unos 30 mil millones de parámetros (29,6 contando el codificador de visión) y con un millón de tokens de contexto, publicado bajo licencia *Apache 2.0* y pensado para correr en local. *Meta* lo sitúa como su propuesta para la codificación agéntica y el razonamiento de mejor calidad en su rango de tamaño.",
+          "body": [
+            "El 18 de diciembre, *Meta* publicó *Muse Glimmer 1.5*, la segunda revisión de su modelo denso para tareas de código y razonamiento. El modelo suma unos 30 mil millones de parámetros — 29,6 mil millones contando el codificador de imágenes —, lo que lo sitúa en el rango que cabe en una única GPU grande o en varios aceleradores modestos, y mantiene la licencia *Apache 2.0*, la más permisiva de la casa. La novedad de esta revisión es la entrada de vídeo: además de imágenes, el modelo puede tomar secuencias de fotogramas como contexto, algo que antes requería un modelo de visión por separado.",
+            "El otro rasgo a destacar es el contexto de un millón de tokens, nativo, no aproximado por ventana deslizante. *Meta* lo empaqueta como una herramienta para flujos de trabajo agénticos que acumulan mucho material — repositorios, registros, conversaciones largas — y que antes se veían obligados a resumir o truncar. La tarjeta en *Hugging Face* incluye los resultados de evaluación y una página de documentación en la web de investigación de *Meta*, y las descargas ya superan las noventa mil, una cifra que señala que la comunidad lo está adoptando rápido como el modelo denso de referencia para el rango de 30B."
+          ],
+          "tags": [
+            "meta",
+            "muse-glimmer",
+            "apache-2-0",
+            "multimodal",
+            "1m-context"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            },
+            {
+              "label": "Papers de Muse Glimmer en arXiv",
+              "url": "https://arxiv.org/abs/2609.19969"
+            }
+          ]
+        },
+        {
+          "title": "*Fermion* prescinde del tamaño con *Neutrino-2*: razonamiento de frontera en 4,8 gigabytes",
+          "summary": "*Fermion Research* ha publicado *Neutrino-2*, un modelo de pesos abiertos construido sobre un transformador repetido en bucle y comprimido 11 veces hasta 4,8 gigabytes, conservando el 98,8 por ciento de la precisión del modelo original. Usa una caché propia de claves y valores (*Fermion-KV*) y corre en menos de un minuto de arranque tanto en el silicio de *Apple* como en tarjetas *NVIDIA* bajo Linux.",
+          "body": [
+            "El 23 de diciembre apareció en *Hugging Face* *Neutrino-2*, el segundo modelo de la familia de *Fermion Research*, y su propuesta va en contra de la corriente del tamaño. En lugar de crecer en parámetros, aprieta la arquitectura: *Neutrino-2* está basado en *Inkling-2-Mini*, un transformador repetido en bucle de 26,4 mil millones de parámetros, y *Fermion* lo comprime 11 veces hasta 4,8 gigabytes, conservando el 98,8 por ciento de la precisión del modelo oficial. Lo acompaña de una caché de claves y valores diseñada por *Fermion* (*Fermion-KV*), que reduce la huella en memoria hasta unos 850 megabytes incluso con el contexto completo de 131 mil tokens.",
+            "La otra mitad de la promesa es la portabilidad: *Fermion* dice que *Neutrino-2* arranca en menos de un minuto tanto en el silicio de *Apple* como en tarjetas *NVIDIA* bajo Linux, y la comunidad lo ha probado en portátiles delgados y en un VS Code conectado a un *Copilot* de código, con decenas de tokens por segundo. El modelo ya acumula cientos de «me gusta» y más de catorce mil descargas, y en la comunidad de autoalojamiento lo ha recibido como la opción más ligera del mes para llevar un razonador serio a una mini-PC o a un portátil."
+          ],
+          "tags": [
+            "fermion",
+            "neutrino-2",
+            "looped-transformer",
+            "lightweight",
+            "open-weights"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+            },
+            {
+              "label": "The New Stack",
+              "url": "https://thenewstack.io/fermion-neutrino-2-local/"
+            },
+            {
+              "label": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=51033885"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Qwen4*: un solo adaptador *LoRA* para la codificación agéntica en todos los niveles de razonamiento",
+          "summary": "*Hugging Face* publica cómo *Qwen4* usa un único adaptador *LoRA*, entrenado con refuerzo dentro de un arnés de agentes, para hacer la codificación agéntica eficiente en todos los niveles de razonamiento. El resultado es un modelo, *Qwen4-35B-A3B-pi-adapted*, que no requiere un modelo distinto para cada grado de «reflexión», y que cabe en el rango de 30B.",
+          "body": [
+            "El 18 de diciembre, *Hugging Face* publicó un artículo sobre los «arneses» de *Qwen4*: la idea es que, en lugar de entrenar un modelo grande específico para agentes, se entrena un único adaptador *LoRA* con refuerzo dentro del propio arnés de trabajo agéntico. Ese adaptador se ajusta a un modelo base de la familia *Qwen4-35B-A3B* (35 mil millones de parámetros en total, unos 3 mil millones activos por paso, en la modalidad *MoE*), y el resultado publicado es *Qwen4-35B-A3B-pi-adapted*.",
+            "La relevancia está en la eficiencia: un solo adaptador funciona a todos los niveles de razonamiento, desde respuestas rápidas hasta reflexión profunda, sin mantener un modelo distinto para cada caso. Para quien autoaloja, eso significa la capacidad de un agente de codificación más competente sin multiplicar el peso de los modelos, y el artículo muestra cómo entrenar y aplicar el adaptador con las herramientas abiertas del ecosistema *Qwen4*."
+          ],
+          "tags": [
+            "qwen4",
+            "lora",
+            "rl",
+            "agentic-coding",
+            "moe"
+          ],
+          "links": [
+            {
+              "label": "Blog de Hugging Face",
+              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+            },
+            {
+              "label": "Modelo base en Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            }
+          ]
+        },
+        {
+          "title": "*Chronicle*: agentes de voz en tiempo real con dos «cerebros», uno a la vez y otro al fondo",
+          "summary": "El artículo *Chronicle* propone un marco unificado de datos, pos-entrenamiento y evaluación para agentes de voz que coordinan un «cerebro frontal» de doble canal en tiempo real con un «cerebro trasero» generalista asíncrono. Incluye *WavAgentBench*, un banco de pruebas de audio, y apunta a la latencia y al estado persistente que limitan a los agentes de voz actuales.",
+          "body": [
+            "Publicado el 24 de diciembre, *Chronicle* aborda el problema central de los agentes de voz: mantener una conversación fluida en tiempo real, sin cortarse, mientras se accede a conocimiento y herramientas que toman más tiempo. La solución es separar dos funciones en dos «cerebros»: uno frontal, de doble canal y en tiempo real, que sostiene la conversación y decide qué decir al instante, y otro trasero, generalista y asíncrono, que resuelve las tareas más pesadas y devuelve el resultado cuando está listo.",
+            "El trabajo no se queda en la idea: presenta *WavAgentBench*, un banco de pruebas de audio para evaluar ese tipo de agentes, y un marco que unifica la síntesis de datos, el pos-entrenamiento y la evaluación. Es de los pocos artículos del mes que trata la voz como un problema de arquitectura y no solo de reconocimiento, y apunta directamente a la latencia y al estado persistente que hoy limitan a los asistentes hablados."
+          ],
+          "tags": [
+            "voice-agents",
+            "dual-brain",
+            "real-time",
+            "wavagentbench"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.41890"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.41890"
+            }
+          ]
+        },
+        {
+          "title": "Agentes de uso de ordenador en tiempo real, entrenados con auto-juego asimétrico",
+          "summary": "Un artículo de diciembre ataca la latencia de los agentes que usan el ordenador: los modelos pequeños actúan rápido pero planifican mal, y los grandes planean bien pero se quedan atrás cuando la pantalla cambia mientras razonan. La propuesta entrena un par asimétrico con auto-juego, de modo que la planeación y la acción en tiempo real se refuerzan entre sí.",
+          "body": [
+            "Publicado el 24 de diciembre, el artículo parte de una limitación práctica de los agentes de uso de ordenador: en un entorno interactivo, la pantalla cambia mientras el modelo está razonando, y la latencia de la inferencia los deja obsoletos antes de actuar. Los modelos pequeños son rápidos pero planifican mal; los grandes planean bien, pero demasiado lento para entornos en movimiento.",
+            "La propuesta entrena un par asimétrico mediante auto-juego: un modelo de planeación y un modelo de acción en tiempo real que se desafían mutuamente, de modo que la planeación se hace más robusta a las cambios y la acción se hace más precisa. Es una línea de trabajo distinta de la de los agentes clásicos, centrada en la velocidad de reacción, y abre la puerta a agentes de ordenador que puedan interactuar de forma fluida en lugar de actuar por turnos."
+          ],
+          "tags": [
+            "computer-use",
+            "self-play",
+            "real-time",
+            "agents"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.41976"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.41976"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*tokenizers v1.0.0*: hasta 50 veces más rápido, y ahora también en el navegador",
+          "summary": "*Hugging Face* publica la versión 1.0.0 de *tokenizers*, la biblioteca que corta el texto en fichas. Es hasta 50 veces más rápida que la versión 0.23, produce las mismas fichas en el 99,99 por ciento de los casos y, por primera vez, corre también en *WebAssembly*, lo que permite tokenizar en el navegador y en entornos sin acceso a la CPU.",
+          "body": [
+            "El 16 de diciembre, *Hugging Face* publicó *tokenizers v1.0.0*, la versión mayor de la biblioteca que convierte texto en fichas, un paso que todos los modelos de lenguaje repiten millones de veces. La mejora principal es de velocidad: frente a la versión 0.23, es hasta 50 veces más rápida, con una aceleración de entre 3 y 30 veces en las operaciones habituales, y al mismo tiempo garantiza que en el 99,99 por ciento de los casos produce exactamente las mismas fichas, de modo que el comportamiento de los modelos no cambia.",
+            "La otra novedad es el alcance: la biblioteca ahora compila a *WebAssembly*, por lo que puede tokenizar en el navegador y en entornos donde antes no podía instalarse un binario nativo. Para el ecosistema abierto, eso significa que el paso más repetido del procesamiento de lenguaje puede hacerse más rápido y más portable, y la publicación incluye las notas de cambio y las comparaciones de rendimiento para verificar la compatibilidad."
+          ],
+          "tags": [
+            "tokenizers",
+            "hugging-face",
+            "webassembly",
+            "performance"
+          ],
+          "links": [
+            {
+              "label": "Blog de Hugging Face",
+              "url": "https://huggingface.co/blog/tokenizers-v1-release"
+            },
+            {
+              "label": "Discusión en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ymd9nz/hugging_face_tokenizers_v1_330x_faster/"
+            }
+          ]
+        },
+        {
+          "title": "Liquid AI acelera *LFM3* hasta 4,5 veces en portátiles y móviles con borradores *DFlash2*",
+          "summary": "*Liquid AI* publica *DFlash2*, un conjunto de modelos borradores para la decodificación especulativa, afinados por hardware: hasta 3,3 veces más rápido en un portátil *M5 Max* y hasta 4,5 veces en un móvil *Galaxy S26*. Cubre *LFM3-1.7B* y *LFM3-VL-2B*, y añade un borrador más ligero, *DSpark*, para dispositivos con poca potencia.",
+          "body": [
+            "El 21 de diciembre, *Liquid AI* publicó *DFlash2*, la segunda generación de sus modelos «borradores» para la decodificación especulativa, la técnica en la que un modelo pequeño predice por adelantado un bloque de fichas que un modelo grande luego confirma. Lo nuevo de esta versión es que los borradores se afinan por hardware: hay una variante afinada para el chip *M5 Max* de *Apple* (hasta 3,3 veces más rápido) y otra para el *Galaxy S26* (hasta 4,5 veces), en lugar de un único borrador genérico.",
+            "Los borradores cubren *LFM3-1.7B* y *LFM3-VL-2B*, los modelos de la familia *LFM3*, y se añade *DSpark*, un borrador más ligero pensado para dispositivos con muy poca potencia de cómputo. Para quien corre modelos pequeños en portátiles y móviles, la decodificación especulativa afinada por hardware es una de las formas más directas de ganar velocidad sin tocar el modelo principal, y *Liquid AI* publica las recetas y los números medidos."
+          ],
+          "tags": [
+            "liquid-ai",
+            "lfm3",
+            "speculative-decoding",
+            "edge",
+            "dflash2"
+          ],
+          "links": [
+            {
+              "label": "Blog de Liquid AI",
+              "url": "https://www.liquid.ai/blog/lfm3-dflash2"
+            },
+            {
+              "label": "Blog de Hugging Face",
+              "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+            }
+          ]
+        },
+        {
+          "title": "*vLLM* gana segmentación y apuntado sin texto para *Molmo 3*",
+          "summary": "*Allen Institute* publica cómo añadir a *vLLM*, el motor de inferencia, dos capacidades de *Molmo 3*: la segmentación de imágenes y el apuntado a objetos sin texto. Con ello, *Molmo 3* puede servir no solo para hablar, sino también para tareas de visión que requieren delimitar y señalar objetos en una escena, directamente desde el motor de inferencia.",
+          "body": [
+            "El 17 de diciembre, *Allen Institute* publicó una guía para añadir a *vLLM*, el motor de inferencia de código abierto, dos capacidades del modelo *Molmo 3*: la segmentación de imágenes (delimitar regiones) y el «apuntado» a objetos sin texto (señalar dónde está un objeto sin describirlo con palabras). Antes, *Molmo 3* se servía en *vLLM* solo para generación de texto y visión básica; con estas dos capacidades, el motor puede devolver máscaras de segmentación y coordenadas de objetos.",
+            "El interés está en que *Molmo 3* es un modelo de código abierto de *Allen Institute* y *vLLM* es uno de los motores de inferencia más usados, así que esta integración acerca las capacidades de visión más delicadas de *Molmo 3* a cualquiera que sirva el modelo en producción. La publicación incluye el código y los pasos para activar ambas capacidades, y es un ejemplo de cómo las funciones de los modelos de frontera llegan gradualmente a los motores de inferencia abiertos."
+          ],
+          "tags": [
+            "vllm",
+            "molmo-3",
+            "allen-institute",
+            "segmentation",
+            "vision"
+          ],
+          "links": [
+            {
+              "label": "Blog de Hugging Face (AllenAI)",
+              "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*TerraWeld*: mundos 3D persistentes reconstruidos a partir de vistas generadas imperfectas",
+          "summary": "El artículo con más votos del mes, *TerraWeld*, reconstruye escenas 3D persistentes (con gaussianos) a partir de vistas generadas que no son perfectas, preservando la estructura y el detalle de textura en puntos de vista nuevos. Es una pieza clave para la generación de mundos 3D coherentes, un área donde la inconsistencia entre vistas era el principal obstáculo.",
+          "body": [
+            "Publicado el 24 de diciembre, *TerraWeld* ataca un problema central de la generación de mundos 3D: los generadores de imágenes producen vistas que, vistas una a una, son buenas, pero que no encajan entre sí cuando se intenta reconstruir una escena 3D coherente. *TerraWeld* reconstruye escenas persistentes basadas en gaussianos a partir de esas vistas generadas, imperfectas, y lo hace preservando la estructura de la escena y el detalle de textura también en los puntos de vista nuevos que el generador no produjo directamente.",
+            "El trabajo es de los más votados del día en el digest de *Hugging Face*, y su relevancia va más allá de la gráfica: una reconstrucción 3D persistente y coherente es la base de los «mundos» generados que se están explorando para videojuegos, simulación y agentes que navegan entornos. El artículo detalla el método de fusión geométrica que resuelve las inconsistencias entre vistas."
+          ],
+          "tags": [
+            "world-generation",
+            "3d-reconstruction",
+            "gaussian-splatting",
+            "terra-weld"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.42213"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.42213"
+            }
+          ]
+        },
+        {
+          "title": "Mejorar las políticas generalistas de robots con «flujo contrastivo» en el momento de la prueba",
+          "summary": "Un artículo de diciembre parte de una observación útil: una política generalista de robot tiende a seguir la distribución de acciones aprendida en las escenas de entrenamiento, aunque la observación actual sea distinta. La propuesta usa un «flujo contrastivo» en el momento de la prueba para localizar y corregir ese sesgo, mejorando las acciones sin reentrenar.",
+          "body": [
+            "Publicado el 21 de diciembre, el artículo estudia las «políticas generalistas», esos modelos que controlan robots en muchas tareas distintas. La observación de partida es que, aunque la política ha aprendido una distribución de acciones, en la práctica tiende a repetirla incluso cuando la observación actual difiere de las escenas de entrenamiento, lo que degrada la calidad de las acciones.",
+            "La propuesta es aplicar un «flujo contrastivo» en el momento de la prueba: en lugar de reentrenar el modelo, se usa la observación actual para contrastar y localizar la parte de la distribución que no encaja, y se corrigen las acciones en consecuencia. Es una forma de mejorar el comportamiento del robot sin coste de reentrenamiento, y el artículo muestra que la política ya localiza internamente el sesgo, algo que el método explota explícitamente."
+          ],
+          "tags": [
+            "robot-learning",
+            "generalist-policies",
+            "test-time",
+            "contrastive-flow"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.27445"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.27445"
+            }
+          ]
+        },
+        {
+          "title": "Agentes de equipo para la colaboración multiusuario: mecanismos de coordinación y gobernanza",
+          "summary": "Un artículo de diciembre analiza por qué los agentes de *LLM* fallan en flujos de trabajo de grupo: los diseños de un solo usuario ignoran el conocimiento distribuido, los objetivos divergentes y la autoridad de decisión asimétrica. Propone «agentes de equipo» y estudia sus mecanismos de coordinación y gobernanza.",
+          "body": [
+            "Publicado el 25 de diciembre, el artículo parte de una limitación de los agentes de *LLM* actuales: están diseñados para un único usuario, y cuando se les aplica a un grupo de trabajo con varias personas, fallen. El conocimiento está distribuido entre los miembros, los objetivos no siempre coinciden y la autoridad para decidir no es simétrica, y un agente de un solo usuario no captura nada de eso.",
+            "La propuesta son los «agentes de equipo»: uno o varios agentes de software que ayudan a los usuarios a coordinarse, y el artículo estudia en detalle los mecanismos de coordinación y de gobernanza que necesitan. Es un paso hacia agentes que no solo resuelven tareas, sino que gestionan la colaboración entre personas, un escenario donde la gobernanza — quién decide, cómo se resuelven los conflictos — es tan importante como la capacidad de razonamiento."
+          ],
+          "tags": [
+            "team-agents",
+            "multi-user",
+            "governance",
+            "coordination"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.42483"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.42483"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*YaJarvis-Hermes*: un «Jarvis» para *Yandex Station* con el cerebro de *Hermes Agent*",
+          "summary": "Un repositorio publicado el 28 de diciembre convierte un altavoz *Yandex Station* en un asistente «Jarvis» cuyo cerebro es *Hermes Agent*: usa *Whisper* para transcribir la voz, el *LLM* de *Hermes* para razonar y *Silero*, *Piper* o la voz de *Alisa* para responder. Es un puente de voz de código abierto para el firmware *YaJarvis*.",
+          "body": [
+            "El 28 de diciembre apareció *YaJarvis-Hermes*, un puente de voz de código abierto que conecta un altavoz *Yandex Station* con *Hermes Agent*. El flujo es directo: *Whisper* transcribe lo que se dice al altavoz, *Hermes Agent* aporta el modelo de lenguaje que razona y responde, y la réplica se sintetiza con *Silero*, *Piper* o la propia voz de *Alisa*. Todo corre sobre el firmware *YaJarvis*, una modificación de código abierto del altavoz.",
+            "El interés para la comunidad está en que es un ejemplo práctico de autoalojar el «cerebro» de un asistente doméstico y sustituir la nube del fabricante por un agente local. No es solo un asistente de voz, sino un puente que permite enchufar a *Hermes Agent* (y, con él, herramientas y agentes) a un hardware de voz ya existente, un patrón que otros proyectos de la comunidad están replicando."
+          ],
+          "tags": [
+            "hermes-agent",
+            "yandex-station",
+            "voice-bridge",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/wildfox24/YaJarvis-Hermes"
+            }
+          ]
+        },
+        {
+          "title": "*huci*: un gato parlante cuyo cerebro es un *LLM* de 135 millones de fichas en los shaders de la GPU",
+          "summary": "*huci* es un proyecto curioso de código abierto: un «gato parlante» para *VRChat* y el navegador cuyo cerebro es un modelo de lenguaje de 135 millones de parámetros que corre en los shaders de fragmento de la GPU, en lugar de en la CPU. Es una demostración de lo pequeño que puede ser un modelo si se acepta correrlo en el pipeline gráfico.",
+          "body": [
+            "Publicado el 28 de diciembre, *huci* es el tipo de proyecto que recuerda por qué la comunidad del autoalojamiento le gusta lo improbable: un «gato parlante» para *VRChat* y para el navegador, cuyo cerebro es un modelo de lenguaje de 135 millones de parámetros. El truco es que el modelo no corre en la CPU ni en un motor de inferencia, sino directamente en los shaders de fragmento de la GPU, el pipeline que normalmente solo dibuja píxeles.",
+            "No es un modelo de frontera, pero demuestra que, si se acepta la limitación, un modelo de lenguaje muy pequeño puede ejecutarse en casi cualquier tarjeta gráfica, sin dependencias externas. Para la comunidad, es un recordatorio de que el autoalojamiento no solo va de los modelos más grandes, sino también de exprimir el hardware que ya se tiene para lo que quepa en él."
+          ],
+          "tags": [
+            "gpu-shaders",
+            "tiny-llm",
+            "vrchat",
+            "huci"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/y0f/huci"
+            }
+          ]
+        },
+        {
+          "title": "¿Para qué autoalojan los *LLM* en casa? La comunidad repasa casos de uso reales",
+          "summary": "Un hilo de *Hacker News* reúne a quienes corren modelos de lenguaje en su propia casa y comparte sus casos de uso reales: desde un chat flotante siempre disponible hasta flujos de trabajo personales. Es una radiografía útil de para qué, en la práctica, la gente justifica un servidor en casa.",
+          "body": [
+            "El hilo, en *Hacker News*, parte de una pregunta directa: la gente que autoaloja un modelo de lenguaje en casa, ¿para qué lo usa realmente? Las respuestas dibujan un mapa práctico: hay quien lo usa como un chat personal siempre disponible, integrándolo como un cuadro flotante en su propia web para tener acceso rápido; otros lo emplean para automatizar tareas domésticas, resumir o para experimentar sin depender de una nube ni de una cuota de fichas.",
+            "Aunque el hilo no llega a una respuesta única, sí sirve como radiografía de la motivación del autoalojamiento: privacidad, control, ausencia de cuotas y la simple curiosidad de tener el modelo en casa. Para quien está valorando montar un servidor doméstico, es de las discusiones más honestas del mes sobre qué se gana y qué se pierde al correr el modelo en el propio hardware."
+          ],
+          "tags": [
+            "self-hosting",
+            "home-llm",
+            "use-cases",
+            "community"
+          ],
+          "links": [
+            {
+              "label": "Hacker News",
+              "url": "https://news.ycombinator.com/item?id=41856567"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "ouroborosofficial/Nest-LLM",
+        "stars": "★ 7",
+        "desc": "Motor de inferencia local para Blackwell (fork de Basalt) con recetas para GPU de 16 GB.",
+        "meta": "C++",
+        "url": "https://github.com/ouroborosofficial/Nest-LLM"
+      },
+      {
+        "name": "vantbhp/nki-magic-box",
+        "stars": "★ 3",
+        "desc": "Motor de inferencia y pila de núcleos NKI para AWS Trainium, Apache-2.0.",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/vantbhp/nki-magic-box"
+      },
+      {
+        "name": "gra-kafi/EcoRoute",
+        "stars": "★ 3",
+        "desc": "Enrutador de carga de IA consciente de la energía: elige entre modelo local y nube según la complejidad.",
+        "meta": "",
+        "url": "https://github.com/gra-kafi/EcoRoute"
+      },
+      {
+        "name": "Aligned-Institute/owasp-llm-procurement-checklist",
+        "stars": "★ 35",
+        "desc": "Kit de compra de proveedores de IA: OWASP LLM Top 10 v2.0, NIST AI 600-1 y un puntuador por CLI.",
+        "meta": "Python",
+        "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist"
+      },
+      {
+        "name": "aakrit1155/LLM_Inference_Gateway",
+        "stars": "★ 1",
+        "desc": "Pasarela única de inferencia para varios proveedores de LLM: colas, rate limiting, failover y observabilidad.",
+        "meta": "Python",
+        "url": "https://github.com/aakrit1155/LLM_Inference_Gateway"
+      }
+    ],
+    "papers": [
+      {
+        "title": "TerraWeld: Persistent 3D Worlds from Imperfect Generated Views",
+        "authors": "13 upvotes",
+        "url": "https://arxiv.org/abs/2612.42213"
+      },
+      {
+        "title": "Improving Generalist Policies via Contrastive Flow at Test-Time",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.27445"
+      },
+      {
+        "title": "Chronicle: A Unified Data, Post-Training, and Evaluation Framework for Real-Time Dual-Brain Voice Agents",
+        "authors": "5 upvotes",
+        "url": "https://arxiv.org/abs/2612.41890"
+      },
+      {
+        "title": "Team Agents for Multi-User Collaboration: Coordination Mechanisms and Governance",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2612.42483"
+      },
+      {
+        "title": "Code2World2Action: Code-Guided World Action Models",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.42338"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "¿Cuántas fichas usas a la semana?",
+        "note": "Un hilo sobre cuántas fichas consume cada uno en local y en la nube, con monitoreo en el laboratorio de casa.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1y1l0nz/how_much_tokens_do_you_use_a_week/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Hecho una tabla de clasificación de IA de código abierto para uso local",
+        "note": "Una tabla abierta que ordena los mejores modelos para correrlos en casa, con sus benchmarks.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_opensource_ai_leaderboard_that_shows/"
+      },
+      {
+        "src": "r/rss",
+        "title": "NewsGator: un agregador de noticias self-hosted que resume y traduce",
+        "note": "Agregador de noticias autoalojado (FastAPI + SvelteKit + SQLite) que resume, traduce y agrupa artículos por evento.",
+        "url": "https://www.reddit.com/r/rss/comments/1w0tnzs/newsgator_a_selfhosted_news_aggregator_that/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

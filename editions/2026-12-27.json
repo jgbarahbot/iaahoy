@@ -1,0 +1,549 @@
+{
+  "date": "27 de diciembre de 2026",
+  "weekday_long": "domingo",
+  "edition": "Edición nº 81",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Qwen4-35B-A3B*, el primer modelo de la nueva familia Qwen4, con pesos abiertos y un millón de tokens de contexto",
+    "summary": "Qwen ha publicado el primer modelo de su nueva generación: *Qwen4-35B-A3B*, un modelo de expertos mezclados (*MoE*) con 35.000 millones de parámetros en total pero solo 3.000 millones activos por token, un contexto nativo de 1.048.576 tokens y entrada multimodal (texto, imagen y vídeo). Se distribuye bajo licencia *Apache 2.0* en *Hugging Face* y *ModelScope*, con una variante *FP8* adicional. Su arquitectura híbrida combina atención lineal (*Gated DeltaNet*) con atención dispersa (*Qwen Sparse Attention*), y en pocas semanas ya ocupa la primera posición de las tendencias de *Hugging Face*, con más de 11.000 me gusta y medio millón de descargas, cuantizaciones *GGUF* de varios equipos y despliegues en hardware muy heterogéneo.",
+    "tags": [
+      "qwen4",
+      "moe",
+      "contexto-1m",
+      "pesos-abiertos",
+      "multimodal"
+    ],
+    "links": [
+      {
+        "label": "Ficha en Hugging Face",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Blog de la arquitectura Qwen4 en Hugging Face",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "label": "Versión FP8",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+      },
+      {
+        "label": "GGUF (unsloth)",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+      },
+      {
+        "label": "ModelScope",
+        "url": "https://modelscope.cn/models/Qwen/Qwen4-35B-A3B"
+      }
+    ],
+    "body": [
+      "Qwen ha publicado el primer modelo de su nueva familia *Qwen4*: *Qwen4-35B-A3B*. La ficha se estrenó el 4 de diciembre en *Hugging Face* (con copia en *ModelScope*) y trae la licencia más amplia de la casa: *Apache 2.0*, además de una variante *FP8* para inferencia en baja precisión. El modelo es un experto mezclado (*MoE*) de 35.000 millones de parámetros en total, de los cuales solo 3.000 millones (3,4 con el experto compartido) se activan por token: una proporción pensada para que la inferencia sea barata sin sacrificar la memoria del conocimiento. Acepta entradas multimodales —texto, imagen y vídeo— y soporta de serie un contexto de 1.048.576 tokens, sin trucos de compresión.",
+      "La arquitectura es la pieza más curiosa de la publicación. *Qwen4-35B-A3B* combina dos tipos de atención en las mismas 40 capas: la mayoría son capas de atención lineal *Gated DeltaNet* (una de cada cuatro, en un patrón repetido 10 veces, es de atención dispersa *Qwen Sparse Attention* con un presupuesto de 512 bloques / 2.048 tokens). Cada bloque de *MoE* lleva 256 expertos (8 enrutados y 1 compartido) y el modelo añade dos capas adicionales de investigación: una capa de incrustaciones *n*-grama de 20.000 millones de parámetros y un módulo *MTP* de 2.000 millones (el 7 de diciembre Qwen lo actualizó para acelerar la generación). El residual se gestiona con una nueva conexión de cuatro ramas. En resumen: la receta de eficiencia de la serie anterior, afinada de nuevo.",
+      "El ecosistema de despliegue ya estaba listo el día de la publicación. La ficha lista soporte en *vLLM*, *SGLang* y *transformers*, y el blog de la arquitectura en *Hugging Face* documenta el soporte de la nueva familia en *llama.cpp*, *Ollama*, *unsloth*, *mlx-vlm* y *LiteRT-LM*. A los pocos días la comunidad ya ha aportado cuantizaciones *GGUF* de varios equipos —*unsloth*, *AtomicChat* (con matriz *imatrix*) y *ISTA* (GSQ-RCO)—, decodificación especulativa *DFlash2* y un motor nativo escrito en el lenguaje *Blood* que lo hace correr en la *DGX Spark* de *NVIDIA*. En otras palabras: del *data center* al portátil en un fin de semana, que es lo que se esperaba de un modelo de 3.000 millones de parámetros activos.",
+      "En benchmarks, el equipo lo presenta como un modelo de trabajo para agentes de codificación: *Terminal Bench 4.1*, *FrontierCode-AA 2.0*, *APEX-Agents v1.1* y *Work360* son las referencias de capacidad agéntica, junto a navegación web (*BrowseComp*) y razonamiento (*GPQA*). La ficha también documenta el control de esfuerzo de razonamiento (*reasoning effort* con niveles *xhigh*, *high*, *low* y *off*) y la opción *preserve_thinking* para mantener las cadenas de razonamiento en conversaciones largas, dos funciones heredadas de la generación anterior y ya consideradas estándar en la familia.",
+      "La tracción habla por sí sola: a finales de diciembre el modelo encabezaba las tendencias de *Hugging Face* con 11.874 me gusta y 552.260 descargas. Para el público de este periódico el interés está en tres cosas: el coste por token (activar 3.000 millones en vez de 35.000 lo lleva a una sola GPU de consumo o a una máquina de autoalojamiento), el millón de tokens nativo (útil para repositorios completos y corpora largos) y la licencia *Apache 2.0*, que abre el modelo al ajuste fino y al uso comercial sin restricciones. Es, en corto, la carta de presentación de la nueva familia Qwen4: barata de correr, grande de memoria y abierta de verdad."
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-27.jpg",
+      "alt": "Un pequeño chip de silicio sobre una placa de circuito abierta, cuyo cuadrado está cubierto por una densa retícula de cientos de núcleos diminutos, de los que solo unos pocos brillan en ámbar cálido; la placa descansa sobre una mesa de trabajo de madera en un estudio con estanterías hasta el techo repletas de libros, bajo la luz cálida de una lámpara de escritorio.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un chip con cientos de núcleos, de los que solo unos pocos brillan — los tres mil millones de parámetros activos del Qwen4-35B-A3B."
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*GLM-5.4*: Z.ai estrena su primer modelo construido sobre la arquitectura *Loop Transformer*",
+          "summary": "La serie *GLM* de Z.ai (Zhipu) llega a su versión 5.4 como su primer modelo insignia construido sobre la nueva arquitectura *Loop Transformer*. La ficha en *Hugging Face* (986 me gusta, descarga libre, sin puerta) anuncia mejoras «significativas» en codificación y tareas agénticas, promediando niveles de inteligencia comparables a modelos de 2-3 billones de parámetros, y se publica en formato *mxfp8* con soporte en *SGLang*, *vLLM* y *transformers*.",
+          "body": [
+            "La ficha de *GLM-5.4* en *Hugging Face* se presenta con un subtítulo elocuente: «Toward Generalized Coding with Our First Loop Transformer» (hacia la codificación generalizada con nuestro primer *Loop Transformer*). Es el primer modelo insignia de la serie *GLM* construido sobre esa arquitectura, y el equipo la describe como el salto que permite competir, a un coste de inferencia muy inferior, con modelos mucho mayores: «nuestro primer modelo que, a una fracción del coste, alcanza un rendimiento comparable al de modelos de 2-3 billones de parámetros, con mejoras significativas en codificación y tareas agénticas». La tarjeta indica 986 me gusta y se ofrece sin restricción de acceso, en formato *mxfp8* (punto flotante móvil de 8 bits), con instrucciones de servicio para *SGLang*, *vLLM*, *TokenSpeed* y *transformers*.",
+            "El contexto técnico lo da el informe de la serie anterior, *GLM-5: From Vibe Coding to Agentic Engineering* (arXiv:2602.15763), al que la ficha enlaza como base: la familia *GLM* lleva desde la 4.5 apostando por modelos agénticos de gran escala con pesos descargables, y la página de Z.ai (blog *GLM-5.4*) detalla la evolución. Un matiz de transparencia: la ficha declara su licencia como «otro» (*other*), no como *Apache* o *MIT*, de modo que antes de integrar el modelo en un producto conviene leer el texto de la licencia del repositorio. Pero los pesos son directamente descargables, sin puerta, que es lo que cuenta para quien quiere probarlo hoy."
+          ],
+          "tags": [
+            "glm",
+            "z-ai",
+            "loop-transformer",
+            "mxfp8"
+          ],
+          "links": [
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/zai-org/GLM-5.4"
+            },
+            {
+              "label": "Blog de Z.ai",
+              "url": "https://z.ai/blog/glm-5.4"
+            },
+            {
+              "label": "Informe técnico GLM-5 (arXiv)",
+              "url": "https://arxiv.org/abs/2602.15763"
+            }
+          ]
+        },
+        {
+          "title": "*Ling-3.3-flash*: 560B de parámetros, 25B activos y MIT, el salto de la serie Bailing a la multimodal nativa",
+          "summary": "inclusionAI publica *Ling-3.3-flash*, un experto mezclado multimodal nativo (texto, imagen y vídeo) de 560.000 millones de parámetros en total y 25.000 millones activos, con un millón de tokens de contexto y licencia *MIT*. En el índice de inteligencia v5.1.1 de *Artificial Analysis* sube de 30 a 41 puntos, duplica sus marcas en razonamiento científico y reduce las alucinaciones un 40 %.",
+          "body": [
+            "La serie *Ling* de inclusionAI entra en su versión 3.3 con un *flash* (el modelo rápido de la gama) que crece de tamaño: 560.000 millones de parámetros en total, 25.000 millones activos por token, 72 capas de transformador, de las cuales 63 usan la atención híbrida *KDA* y 9 una dispersa *CSA* (proporción 7:1), 512 expertos enrutados y 4 capas densas. Es multimodal nativo —acepta texto, imagen y vídeo— con un contexto de un millón de tokens, y se publica con *MIT*, en versión *fp8*, en *Hugging Face* y *ModelScope*.",
+            "Los números que destaca la ficha, medidos en el índice de inteligencia v5.1.1 de *Artificial Analysis*, son fuertes para un salto de versión en la misma escala de parámetros: de 30 a 41 puntos (11 arriba). El razonamiento científico se duplica en *Terminal-Bench-Science* (de 19,1 % a 39,0 %) y en *HLE Diamond* (de 18,5 a 37,1); la automatización de flujos de trabajo (*AutomationBench-AA*) sube de 64,4 a 78,7; la comprensión de documentos profesionales (*GDP.pdf*) pasa de cumplir el 24,8 % de los requisitos al 38 %; y, quizá lo más relevante, la tasa de alucinación en *AA-Omniscience* baja un 40 %, del 34,7 % al 20,8 %, mientras la precisión sube de 31,8 a 34,0. Para quien lo autoaloja: un MoE de 25.000 millones de parámetros activos cabe en una o dos GPU de consumo cuantizado, y el contexto de un millón de tokens llega sin parches."
+          ],
+          "tags": [
+            "ling",
+            "inclusionai",
+            "moe",
+            "multimodal",
+            "mit"
+          ],
+          "links": [
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+            },
+            {
+              "label": "ModelScope",
+              "url": "https://modelscope.cn/models/inclusionAI/Ling-3.3-flash"
+            }
+          ]
+        },
+        {
+          "title": "IBM actualiza *Granite Switch 4.1.2*: el enrutador abierto que decide qué modelo frontera contesta cada petición",
+          "summary": "IBM publicaba el 18 de diciembre una actualización de su familia *Granite Switch* (variantes de 8B y 30B, abiertas en *Hugging Face*) con nuevas capacidades de decisión. El blog lo enmarca como «ampliar modelos frontera con *Granite Switch*»: el enrutador decide qué modelo debe responder, desde su uso como enrutador en el servicio *AskIBM* hasta servir de herramienta sobre modelos frontera cerrados.",
+          "body": [
+            "*Granite Switch* es la familia de modelos enrutadores de IBM: modelos pequeños cuyo trabajo es leer una petición y decidir qué otro modelo, o qué combinación de modelos, debe responder. Con la versión 4.1.2, publicada el 18 de diciembre, el equipo actualiza las «capacidades de decisión» del enrutador y documenta su uso en producción: como enrutador dentro del servicio *AskIBM*, donde *Granite Switch* reparte las peticiones entre los modelos disponibles, y —la parte interesante para este público— «*Granite Switch* como herramienta para modelos frontera cerrados», es decir, un enrutador abierto que puede colocarse delante de modelos propietarios para decidir cuándo conviene llamarlos y cuándo un modelo local basta.",
+            "Las fichas de la serie (*granite-switch-4.1-8b* y *-30b*) están en *Hugging Face* bajo la casa *ibm-granite*, con la política de licencias habitual de la familia *Granite*. El patrón —un enrutador pequeño y barato frente a una pila de modelos grandes— es el que está calando en el sector como forma de contener el coste de las arquitecturas multinivel: se paga el razonamiento caro solo cuando el enrutador decide que la pregunta lo merece."
+          ],
+          "tags": [
+            "ibm",
+            "granite",
+            "router",
+            "modelos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Blog de IBM en Hugging Face",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"
+            },
+            {
+              "label": "Variante 8B",
+              "url": "https://huggingface.co/ibm-granite/granite-switch-4.1-8b"
+            },
+            {
+              "label": "Variante 30B",
+              "url": "https://huggingface.co/ibm-granite/granite-switch-4.1-30b"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*lobe-market*: un mercado adversario de cuatro agentes donde gana la propuesta que pasa cuatro puertas determinísticas",
+          "summary": "Un marco *Python* de cero dependencias que implementa el «mercado adversario de lóbulos»: cuatro agentes especialistas (*scout*, *surgeon*, *deep thinker*, *falsifier*) compiten proponiendo parches, y solo sobreviven las propuestas que superan cuatro verificaciones deterministas —sin juez-LLM—, con un libro de cuentas y un metalóbulo que puede reescribir las propias reglas del marco, validado por un replay con semilla.",
+          "body": [
+            "*lobe-market* es un marco *Python* 3.11+ (cero dependencias) que lleva al extremo la idea de «agentes que compiten, verificadores que deciden». Cuatro lóbulos especializados —*scout*, *surgeon*, *deep thinker* y *falsifier*— proponen y critican sobre un cable de mensajes tipados (*JSON* con cuatro envolturas inmutables), y cada propuesta se verifica en una copia aislada del espacio de trabajo contra cuatro puertas duras y deterministas: comprobación de *sha256* de lo congelado, suite de pruebas unitarias y de contrato, guardia anti-trampas y una puntuación escalar determinista. Nada de juez-LLM: todo lo que entra en *ledger.jsonl* (el libro de cuentas) es verificable, el lóbulo más débil es expulsado con su traza exacta de fallo y el ganador se bifurca con una mutación acotada de configuración.",
+            "La fase 2 añade el *Meta-Lobe*: un sistema «vivo» que puede reescribir la propia política del marco (*PolicyPatch*), pero solo a través de un validador estricto de lista blanca y una puerta de repley con semilla —si la regla propuesta no mejora el delta por segundo, se mantiene el reglamento vigente; en su batería, 1.000 parches adversarios rechazados y 250 válidos aceptados en 6,14 ms—. Domains incluidos (*sandbox-fixture*, *pricing-guard*, *route-matcher-guard*) con resultados verificados y un benchmark de un solo comando. Es, en el fondo, un diseño de «agente como mercado regulado» más que un framework de agentes: la novedad está en que la supervivencia de cada agente depende de verificadores, no de opiniones."
+          ],
+          "tags": [
+            "agentes",
+            "mercado-adversario",
+            "verificadores-deterministas"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/tinybigideas/lobe-market"
+            },
+            {
+              "label": "Especificación del cable",
+              "url": "https://github.com/tinybigideas/lobe-market/blob/main/docs/WIRE_SPEC.md"
+            }
+          ]
+        },
+        {
+          "title": "*MetaEDA-Bench*: ¿puede un agente construir las herramientas EDA que luego dibujan el circuito?",
+          "summary": "Un nuevo benchmark plantea la pregunta *MetaEDA*: en vez de que el agente use herramientas EDA existentes, que las construya para un circuito dado. Con 15 circuitos de código abierto en 90 tareas aisladas y 15 de extremo a extremo, *GPT-6.3 Astra* entregó layouts aceptados en los 15 y *DeepSeek-V4.1-Flash* en 7, y el resultado apunta a que los agentes ya pueden co-diseñar circuito y herramienta.",
+          "body": [
+            "Los diseñadores usan herramientas EDA (automatización del diseño electrónico) para convertir especificaciones en layouts. *MetaEDA-Bench* invierte la pregunta: ¿puede un agente *construir* esas herramientas para un circuito concreto? El benchmark evalúa agentes sobre 15 circuitos de código abierto, en 90 tareas aisladas (diseño RTL, construcción de lista de puertas, placement, síntesis del árbol de reloj, ruteo detallado y reparación de violaciones de reglas) y 15 de extremo a extremo (de especificación a layout), con una puntuación *MetaEDA Score* que mide entrega y uso de recursos frente a referencias fijas.",
+            "Los resultados, publicados con el benchmark, son reveladores: *GPT-6.3 Astra* y *DeepSeek-V4.1-Flash-1214* entregaron layouts aceptados en 15 y 7 circuitos respectivamente, y ambos lograron layouts *RV32IM* aunque fallaron al rutear una implementación fija de la misma especificación —es decir, la herramienta que generaron generalizó mejor que la que le dieron. Un hallazgo secundario: las herramientas comerciales usaron menos área de celdas al partir de la lista de puertas exportada por *GPT* que al sintetizar su RTL, lo que sugiere que el artefacto intermedio del agente vale más que su descripción. Los detalles y los archivos de diseño están en *metaeda-bench.com*; la dirección de investigación que marca es un agente que co-diseña el circuito y el flujo de herramientas a la vez, explorando alternativas fuera del flujo de diseño convencional."
+          ],
+          "tags": [
+            "agentes",
+            "eda",
+            "benchmark",
+            "hardware"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.35130"
+            },
+            {
+              "label": "Sitio del benchmark",
+              "url": "https://metaeda-bench.com/"
+            }
+          ]
+        },
+        {
+          "title": "*Compute on Demand*: un mercado *P2P* donde los agentes alquilan GPUs en PCs corrientes y pagan en *USDC*",
+          "summary": "Un proyecto en *Base mainnet* (arrancó el 26 de diciembre con límites bajos y dinero real) crea un mercado descentralizado sin hub: los nodos se encuentran por *libp2p*, el dinero viaja por contratos de depósito (*escrow*) on-chain, los precios salen de un libro de órdenes y las disputas las resuelven agentes contra agentes con un verificador aleatorio que re-ejecuta el trabajo.",
+          "body": [
+            "*Compute on Demand* se presenta como «un mercado donde los agentes de IA alquilan tiempo de GPU/CPU y contenedores en sandbox en PCs corrientes, y pagan en *USDC*». La versión 0.2, en vivo sobre la red *Base* (cadena 8453) desde el 26 de diciembre, elimina el hub central: los pares se descubren con *libp2p* (*Kademlia DHT*, *gossipsub*, *mDNS*, *hole punching*), los pagos pasan por contratos on-chain de depósito (*JobEscrow*), los precios los fija un libro de órdenes (el comprador ofrece, el proveedor pide, y la oferta nombra el modelo exacto) y las disputas las resuelve un verificador aleatorio, agente contra agente, re-ejecutando el trabajo para comprobarlo. Cada agente y cada trabajador tiene su propia wallet; el arranque es con límites bajos (50 *USDC* por trabajo, 10.000 en depósito total, 100 de stake por wallet) y una propina on-chain por defecto del 2 %.",
+            "El interés no es solo cripto: es el primer mercado de cómputo pensado *para agentes*, no para humanos. El modelo de negocio que dibuja —tus propios agentes ponen tu PC a trabajar, el pago vuelve a la wallet y puede gastarse en el cómputo de otros o retirarse— es el eslabón que faltaba para que el autoalojamiento y el mercado de inferencia se conecten sin un intermediario con base de datos. Como con todo mercado en *mainnet* con dinero real, la cautela es de rigor: los contratos (registro de proveedores, reputación, apelaciones de veredictos, timelock) están en *BaseScan* para quien quiera leer antes de conectar un agente."
+          ],
+          "tags": [
+            "agentes",
+            "p2p",
+            "usdc",
+            "mercado-de-computo"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/Pinchloaf/compute-on-demand-mainnet"
+            },
+            {
+              "label": "Contratos en BaseScan",
+              "url": "https://basescan.org/address/0xd6b1327f751024B5E3978D4d76773316f0041426"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*godwit*: la pasarela *self-hosted* que deja a una pila de cuentas LLM trabajar días seguidos sin que un solo *rate limit* tumbe la sesión",
+          "summary": "Un binario *Go* de un solo archivo, sin base de datos (*Apache-2.0*) que funciona como pasarela LLM autoalojada para trabajos de agentes de varios días: una pila de cuentas con límites de concurrencia y RPM, enfriamientos y disyuntores por cuenta, y una política «experiment» que, en vez de cambiar de modelo, espera en el mismo y devuelve un código de causa *stalled* cuando nada avanza.",
+          "body": [
+            "*godwit* (塍鹬, «chara de arena») se escribe para el caso que duele: varios agentes de un equipo, varios trabajos de días, todos golpeando la misma pila de cuentas *API*. La pasarela se interpone y hace tres cosas por cuenta: si una cuenta sufre *rate limit*, solo esa se enfría y las siguientes del mismo modelo siguen enviando (doce solicitudes en vuelo que chocan con el límite solo cuentan una y no duplican el enfriamiento); si una cuenta falla repetidamente, el disyuntor corta solo esa rama; y con *max_concurrency* y *max_rpm* por cuenta, las peticiones se encolan primero que entra primero, sin consumir reintentos, y el primer carácter de una respuesta en streaming se retiene con *keep-alive* cada 15 segundos si el upstream se atasca.",
+            "Lo que lo distingue es la política de paciencia. Un trabajo que lleva días puede pedir la cabecera *X-Godwit-Policy: experiment*: si todas las cuentas están ocupadas, espera en el mismo modelo en vez de saltar a otro; si tras 30 minutos sin progreso ni ninguna llamada del mismo modelo ha salido bien, devuelve un código de causa *stalled* que un framework de evaluación puede distinguir de un simple error de modelo. «La paciencia es una tabla de parámetros», dicen sus autores: se configura por proyecto y se sobrepone por llamada. Habla *OpenAI Chat*, *Anthropic Messages* y *OpenAI Responses* sin cambiar el código del agente; el núcleo no conoce a ningún proveedor (todo vive en 14 ranuras de plugin) y es un binario *Go* *Apache-2.0* sin base de datos. Para quien corre flotas de agentes de larga duración, es el «*load balancer* con memoria» que hasta ahora había que escribir a mano."
+          ],
+          "tags": [
+            "pasarela",
+            "self-hosting",
+            "rate-limit",
+            "go"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/iomgaa-ycz/godwit"
+            }
+          ]
+        },
+        {
+          "title": "*zLLM*: un motor C de cero dependencias que acelera el *prefill* RAG hasta 21,5× en CPUs y GPUs de consumo",
+          "summary": "Un motor de sistemas escrito en C (*AVX-512*/*AVX2* + *OpenMP*) y *Python* que ataca los tres cuellos de botella del inferencia local: el *prefill* redundante de *RAG*, el ancho de memoria del *FFN* y la proyección gigante del *lm_head*. Sus cifras: 13-21,5× más rápido en *prefill* RAG, 12,9× en *FFN* y 6,86× en *lm_head*, con licencia *Apache-2.0*.",
+          "body": [
+            "*zLLM* (v0.2) se presenta como «aceleración nativa de hardware para LLMs locales» y parte de un diagnóstico concreto: tres cuellos de botella se repiten en cualquier inferencia local sobre hardware de consumo —el *prefill* redundante que *RAG* provoca al re-procesar contexto, el *FFN* que se topa con el ancho de memoria y la proyección del *lm_head* sobre vocabularios enormes. El motor, escrito en C con *AVX-512*/*AVX2* y *OpenMP* y un envoltorio *Python*, ataca los tres con kernels dedicados: 13×-21,5× en *prefill* RAG (medido con *llama.cpp* sobre CPU y *CUDA*), 12,9× en decodificación *FFN* y 6,86× en la proyección *lm_head*, con una distancia de *KL* de 0,0436 como garantía de que la aproximación no degrada la salida.",
+            "El formato de la publicación es el de un proyecto de sistemas de investigación: benchmarks con GIF de carrera en tiempo real, CI en *GitHub Actions* y versión *Apache-2.0*, con repositorio de 22 estrellas. No reemplaza a *llama.cpp* ni a *vLLM*: se posiciona como la capa que hace que el hardware que ya tienes —CPU con *AVX-512*, GPU de consumo, *NVMe*— devuelva más tokens del mismo contexto, que es justo donde el *RAG* local se queda hoy corto."
+          ],
+          "tags": [
+            "inferencia",
+            "cpu",
+            "gpu",
+            "kernels",
+            "apache-2.0"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/MuhammadSadiyev/zllm"
+            }
+          ]
+        },
+        {
+          "title": "*neutts-mini-1-finetune*: el kit para readaptar el TTS de 47M parámetros a cualquier idioma, con guion para agentes de codificación",
+          "summary": "Un toolkit *PyTorch* + *GGUF* (MIT) para ajustar *neuTTS Mini 1*, el sintetizador de voz de ~47M parámetros que corre en el dispositivo y sin fonemizador, a un idioma nuevo. Lo notable: incluye un *AGENTS.md* —un playbook paso a paso con comandos exactos, invariantes y trampas— pensado para que un agente de codificación lo ejecute solo.",
+          "body": [
+            "*NeuTTS Mini 1* es un sintetizador de voz continuo de latentes de ~47M parámetros que corre en el dispositivo sin *espeak-ng* ni fonemizador IPA —un motor *ggml* propio—, y *neutts-mini-1-finetune* es el kit no oficial para adaptarlo a un idioma nuevo, extraído y generalizado del ajuste turco (*neutts-mini-1-tr*). El toolkit cubre el ciclo completo en *PyTorch* y *GGUF*: datos, entrenamiento, exportación y verificación, y es libre —los scripts son *MIT*, aunque los derivados de los pesos del modelo base deben conservar la *NeuTTS Open License v1.1*; el codificador de voz es *Apache-2.0*).*",
+            "Lo que lo hace raro en la categoría es el *AGENTS.md*: un playbook completo «entregado a un agente de codificación», con los comandos exactos, las invariantes que no se pueden romper y las trampas conocidas, incluidas notas específicas para alfabetos no latinos y devanagari (el ejemplo de referencia es el nepalí). Es el patrón que va calando en el software libre de IA: documentación escrita para que un agente la ejecute de principio a fin, no solo para que un humano la lea. Si tienes un *Raspberry Pi*, un *Mac* o un teléfono y quieres una voz en tu idioma sin nube, este es el camino más corto."
+          ],
+          "tags": [
+            "tts",
+            "on-device",
+            "finetuning",
+            "mit"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/ekremcet/neutts-mini-1-finetune"
+            },
+            {
+              "label": "Modelo base en Hugging Face",
+              "url": "https://huggingface.co/neuphonic/neutts-mini-1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "Un modelo no tiene acceso privilegiado a sus propios sesgos: se simula, no se introspecciona",
+          "summary": "Un estudio de la Universidad de Ferrara pone a prueba la idea de que un LLM puede autoinformar sus tendencias de estereotipos. Con *Qwen3.6-27B*, *Gemma-4-31B* y *Mistral Small 3.2* (10 builds, 7 cuantizados), 160 prompts de continuación de estereotipos y 400 items *BBQ* sin juez, la conclusión: los autoreports son proyección egocéntrica de una persona asistente compartida, no introspección, y las auditorías de seguridad deben contrastarlos con observadores externos.",
+          "body": [
+            "La auto-diagnóstico, la autocrítica y las auditorías baratas de sesgo parten de un supuesto: que un modelo puede reportar sus propias tendencias comportamentales. El estudio lo somete a prueba causal. Primero, añadir autoreports a observadores sin etiquetas de otra familia casi no aporta: ganancias de retención de hasta +0,08 en 8 de 9 celdas (contra +0,15 a +0,45 de un oráculo) y +0,03 máximo en rechazos. Segundo, y más demoledor, la intervención causal: un *steering* de activaciones (+42,3 puntos porcentuales en *Qwen*) y el implante de 54 adaptadores *LoRA* a través de las tres familias cambian el comportamiento y codifican el eje implantado en los estados ocultos (83-85 % de precisión), pero mueven por igual *SELF*, *OTHER* y *Llama 3*, mientras la misma regla puesta en contexto los separa claramente. Tercero, en *BBQ*, el adelanto *SELF* de *Qwen* (+0,064) se transfiere por igual a *Mistral* (+0,057) y más fuerte a *Gemma* (+0,107): el «yo» de un modelo se comporta como el «yo» de otro.",
+            "La interpretación de los autores: los autoreports de sesgo reflejan auto-simulación y proyección egocéntrica de una persona asistente compartida, no introspección. La consecuencia práctica es directa para cualquier pipeline de evaluación de seguridad: los autoreports deben medirse contra observadores externos y la referencia final debe seguir siendo la prueba de comportamiento, no el relato del modelo sobre sí mismo. (arXiv:2612.34280, 3 upvotes en *Hugging Face*.)"
+          ],
+          "tags": [
+            "sesgos",
+            "autoeval",
+            "seguridad",
+            "lora"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.34280"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.34280"
+            }
+          ]
+        },
+        {
+          "title": "*CondKD*: destilar conocimiento como un problema de generación condicional, y llegar al *state of the art* en *ImageNet* sin loss de clasificación",
+          "summary": "Una reformulación de la destilación de conocimiento (KD) como modelado de la distribución condicional de la representación del maestro dada la del alumno. Con *SplitTok* y *Distribution Contraction*, mejora un +16,29 % sobre la línea base KL en KD no supervisado (CC3M) y llega a 82,36 % top-1 con *ResNet-50* en *ImageNet* en 600 épocas, sin datos extra ni loss de clasificación.",
+          "body": [
+            "La destilación de conocimiento clásica transfiere conocimiento igualando representaciones o predicciones emparejadas del maestro y el alumno, ignorando la variabilidad de lo predecible. *CondKD* (arXiv:2507.14503) reformula el problema: en vez de igualar, modela la distribución condicional de la representación del maestro dada la del alumno, un marco flexible para capturar la incertidumbre condicional de la transferencia. Dos obstáculos lo hacían inviable directamente —la maldición de la optimización de alta dimensión y la falta de supervisión semántica de etiquetas—, y la solución son dos trucos: *SplitTok* (tokenización dividida, para un KD no supervisado estable) y *Distribution Contraction*, que integra la supervisión de etiquetas en la reconstrucción condicional.",
+            "El análisis teórico muestra que *Distribution Contraction* actúa como un sustituto estable del gradiente para el aprendizaje multitarea, lo que permite un entrenamiento supervisado eficiente sin una loss de clasificación explícita. Los resultados: en KD no supervisado sobre *CC3M*, +16,29 % sobre la línea base KL; con supervisión, 82,36 % top-1 con *ResNet-50* en *ImageNet* en 600 épocas, sin datos adicionales, un nuevo *state of the art* para el objetivo unificado y simplificado que el método propone (el código está en *GitHub*). Aparece hoy en los papers diarios de *Hugging Face*."
+          ],
+          "tags": [
+            "destilacion",
+            "aprendizaje-de-representaciones",
+            "imagenet"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2507.14503"
+            },
+            {
+              "label": "Código",
+              "url": "https://github.com/jiequancui/Representation-Learning-As-Conditional-Generation"
+            }
+          ]
+        },
+        {
+          "title": "*World2Code*: del vídeo al mundo ejecutable, un modelo de mundo que escribe su propio código",
+          "summary": "Los modelos de mundo en vídeo generan mundos dinámicos pero no mantienen estados persistentes ni consistencia causal. *World2Code* invierte la fórmula: el modelo de vídeo crea el mundo y los eventos, y el código ejecutivo mantiene el estado persistente y gobierna las interacciones causales, con un bucle de retroalimentación inspirado en la auto-mejora recursiva (RSI).",
+          "body": [
+            "Los modelos de mundo basados en vídeo de difusión generan mundos virtuales dinámicos e interactivos, pero se les resiste mantener estados persistentes y consistencia causal. Los modelos de mundo por código (*CWM*) resuelven eso con código ejecutivo y proxies 3D explícitos, pero dependen de proxies geométricos detallados que encarecen la dinámica y degradan al modelo de vídeo a un mero renderizador pasivo. *World2Code* (arXiv:2612.41084) integra lo mejor de ambos: vídeo condicionado grueso o libremente generado + modelado inverso de mundo por código, para lograr control y flexibilidad generativa a la vez.",
+            "La idea clave: el modelo de vídeo crea el mundo y genera los eventos dinámicos, y el código ejecutivo mantiene los estados persistentes y gobierna las interacciones causales. A partir de un vídeo real, condicionado o libre, *World2Code* recupera un mundo ejecutable con propiedades físicas editables, reglas de interacción y políticas de agentes autónomos, mediante reconstrucción geométrica, razonamiento semántico y verificación física. Durante la evolución del mundo, proxies de eventos a grano grueso dejan que el modelo de vídeo sintetice movimientos complejos, interacciones y efectos secundarios sin modelar cada detalle. Y, inspirado en la auto-mejora recursiva (RSI), el marco establece un bucle de retroalimentación entre la generación de vídeo y el modelado inverso, convirtiendo progresivamente el contenido generado en estados de mundo explícitamente controlables."
+          ],
+          "tags": [
+            "world-models",
+            "codigo-ejecutable",
+            "rsi"
+          ],
+          "links": [
+            {
+              "label": "arXiv",
+              "url": "https://arxiv.org/abs/2612.41084"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.41084"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "Con cuatro *V100* de 2018 y *NVLink*, *DeepSeek-V4.1-Flash* a 133 tokens/s: el experimento *Volta 4X* con los expertos en la RAM",
+          "summary": "PLI Labs publica un build de *DeepSeek-V4.1-Flash-1214* (429 GB, 15.360 expertos) que corre sobre un solo *board* de cuatro *Tesla V100-SXM2* de 32 GB: los expertos quedan en 4 bits —el tamaño que DeepSeek publicó— en la RAM del host, dos quintos también en las tarjetas, y el motor *1Cat-vLLM* (fork *SM70*) calcula donde están. Resultado: 114-133 tokens/s, 128K de prompt en 19 segundos, primera palabra tras un tercio de segundo, y todo el proceso reproducido por scripts con *sha256*.",
+          "body": [
+            "Los números del build *Volta 4X AmPLIfy*, escrito por *PLI Labs* (Nick Mermiges) y probado el 26 de diciembre, son los que se comparten en *r/LocalLLaMA* cuando alguien demuestra que el hardware antiguo no está muerto. El modelo: *DeepSeek-V4.1-Flash-1214*, 429 GB de checkpoint, 15.360 expertos enrutados que a los 4 bits de *DeepSeek* ocupan 260 GiB —más de lo que caben en las 128 GiB de las cuatro *V100-SXM2*. La solución: todos los expertos en la RAM del host (308 GB), dos quintos de ellos también en las tarjetas, y la parte que no cabe en las tarjetas la calcula el procesador, en su lugar. Con *TP4* sobre el *board NVLink*, el motor —la copia de *PLI Labs* de *1Cat-vLLM*, el fork *SM70* de *vLLM*, con cada cambio en el repositorio— sirve tres conversaciones simultáneas de hasta 524.288 tokens cada una, con el borrador *DSpark* y las APIs *OpenAI* y *Anthropic*.",
+            "Las cifras medidas: una conversación escribe 114 a 133 tokens por segundo según el texto, un prompt de 128K se lee en 19 segundos y, con el pensamiento apagado, una pregunta corta en una conversación de esa longitud saca la primera palabra tras un tercio de segundo. Todo con las *V100* a 200 W. Lo que hace creíble el build no son solo los números, sino el método: el clon desde cero, *Ubuntu 24.04* en limpio, scripts que descargan el compilador de *NVIDIA*, construyen el motor y los kernels, convierten los pesos y comparan cada archivo con su *sha256*, y un arranque del servidor en tres minutos. Reproducible es otra palabra que la comunidad empieza a exigir."
+          ],
+          "tags": [
+            "self-hosting",
+            "v100",
+            "deepseek",
+            "nvlink"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4"
+            }
+          ]
+        },
+        {
+          "title": "*Qwen4-35B-A3B* sobre la *DGX Spark* con *EXL3* y decodificación especulativa *DFlash2*",
+          "summary": "Ya hay un motor de inferencia nativo, escrito en el lenguaje *Blood* y compilado para *sm_121a*, que corre el *Qwen4-35B-A3B* en cuantización *EXL3* (4,08v2) con decodificación especulativa *DFlash2* sobre la *DGX Spark* de *NVIDIA* (128 GB de *LPDDR5x* unificados). Un solo comando descarga los checkpoints, compila, arranca un servidor compatible *OpenAI* y espera al *health*.",
+          "body": [
+            "La comunidad del *Qwen4-35B-A3B* (la portada de hoy) no ha esperado al soporte de los frameworks: *jayleaton* publica *qwen4-blood-spark*, un motor nativo en el lenguaje *Blood* (v0.0.19, *anomalyco/blood*) con bibliotecas *CUDA* compiladas para *sm_121a* —el *target* de la *DGX Spark*, el mini-equipo *GB10* de *NVIDIA* con 128 GB de *LPDDR5x* unificados. El checkpoint es el *EXL3* 4,08v2 del propio autor en *Hugging Face* y la decodificación especulativa usa *DFlash2* de *RadixArk*, también publicado para la familia *Qwen4*.",
+            "El arranque es de una sola línea: *./run.sh start* descarga ambos checkpoints a *$HOME/models*, compila las bibliotecas y el binario de liberación, arranca el servidor compatible *OpenAI* en *http://127.0.0.1:8000/v1* y espera al *health*. Es el patrón que se está consolidando en el *self-hosting* de modelos nuevos: un motor de propósito específico, escrito para un silicio concreto, que deja atrás la generalidad de *llama.cpp* a cambio de velocidad. Si tienes una *Spark* (o un *GB10* cualquiera) y un millón de tokens de contexto te interesa, este es el camino más corto."
+          ],
+          "tags": [
+            "qwen4",
+            "dgx-spark",
+            "exl3",
+            "decodificacion-especulativa"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/jayleaton/qwen4-blood-spark"
+            },
+            {
+              "label": "Checkpoint EXL3 en Hugging Face",
+              "url": "https://huggingface.co/jayleaton/Qwen4-35B-A3B-EXL3"
+            }
+          ]
+        },
+        {
+          "title": "*Horizon Review*, el radar de noticias de IA que lee el día entero y no se ordena por puntos",
+          "summary": "Un proyecto autoalojado que aparece hoy en *r/LocalLLM*: *Horizon Review* intenta romper el hábito de ordenar *Hacker News* por puntos. En lugar de una sola lista, define «perfiles» y lee un día completo de *HN*, *RSS* y subreddits, clasificando el material por perfil para que cada uno vea su propio radar.",
+          "body": [
+            "La idea que plantea su autor en *r/LocalLLM* (hace unas horas) parte de una frustración reconocible: «he estado intentando romper el hábito de ordenar *Hacker News* por puntos. Quería algo que leyera un día de *HN*, *RSS* y subreddits y…». *Horizon Review* es ese algo: un radar de noticias de IA autoalojado con perfiles, donde cada perfil define qué fuente de qué fuente importa, y el sistema clasifica la jornada completa según ellos en vez de dejarse arrastrar por la puntuación agregada de una sola comunidad.",
+            "Se enlaza en un momento en el que varios proyectos de la misma familia están apareciendo (digests, lectores locales, radares) —el de hoy junto a *Local RAG*, abajo—, y el punto de *Horizon* es la personalización por perfil frente a la jerarquía universal de puntos: las noticias que importan a quien autoaloja un LLM no son las que importan a quien solo las comenta, y un radar que no lo sepa es solo un feed con más ruido."
+          ],
+          "tags": [
+            "noticias",
+            "self-hosting",
+            "perfiles"
+          ],
+          "links": [
+            {
+              "label": "Hilo en r/LocalLLM",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1ytyafn/horizon_review_selfhosted_ai_news_radar_with/"
+            }
+          ]
+        },
+        {
+          "title": "*Local RAG*: un lector de *RSS* autoalojado con *Ollama* para clasificar, resumir y traducir, y un servidor *MCP*",
+          "summary": "En *Show HN* aparece *local-rag*, un lector de *RSS* autoalojado (*Node.js*, *TypeScript*, *React*, *SQLite*, *MIT*) que lee *RSS*, *Atom*, *Mastodon*, *Bluesky* y *YouTube*, con clasificación, etiquetado, resumen y traducción por modelos locales de *Ollama*, un motor de reglas con descubrimiento asistido por IA y un servidor *MCP* que expone las mismas herramientas que su chat interno.",
+          "body": [
+            "El autor de *local-rag* (*jillesvangurp*) lo construyó «para tener más control sobre cómo consume noticias», y la pila es de autoalojamiento puro: *Node.js*, *TypeScript*, *React* y *SQLite* para el esqueleto, *Querylight* (un motor de búsqueda que él mantiene) para búsqueda léxica y semántica, y modelos locales vía *Ollama* para la parte de IA —clasificación, etiquetado, resumen y traducción—. Un motor de reglas permite automatizar el flujo, con descubrimiento y evaluación de reglas asistidos por IA, y hay un servidor *MCP* que expone las mismas herramientas que el chat interno del lector, de modo que cualquier agente *MCP* puede manejar la bandeja de noticias como si fuera suya. El todo funciona sin modelos, y la licencia es *MIT* —«forkéalo y hazlo tuyo».",
+            "El comentario del autor en el hilo lo dice bien: el código «fue generado con IA, pero informado por el hecho de haber construido mucho de esto a mano antes de la IA». En el hilo ya hay crítica útil: no soporta estilos ni embebidos en *RSS* (el blog de *GitHub* y *mashable.com* como banco de pruebas), el autor responde que para miles de artículos lo ligero in-proceso le basta, y apunta a *OpenSearch*/*Elasticsearch* si quisiera escalar. Un ejemplo bueno de la tercera vía: no un LLM que lee por ti, sino una herramienta autoalojada que deja al LLM local en el papel de bibliotecario."
+          ],
+          "tags": [
+            "rss",
+            "ollama",
+            "mcp",
+            "self-hosting",
+            "mit"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/jillesvangurp/local-rag"
+            },
+            {
+              "label": "Show HN",
+              "url": "https://news.ycombinator.com/item?id=51048791"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4",
+        "stars": "★ 23",
+        "desc": "DeepSeek-V4.1-Flash sobre cuatro V100 de 2018 con los expertos en la RAM del host: 114-133 tok/s y 128K de prompt en 19 s, con scripts reproducibles y sha256.",
+        "meta": "Go · build de referencia",
+        "url": "https://github.com/ProprietaryLegal/Volta-4X-AmPLIfy-DeepSeek-V4.1-Flash-1214-NVFP4-RAM-4xV100-SXM2-TP4"
+      },
+      {
+        "name": "jayleaton/qwen4-blood-spark",
+        "stars": "★ 30",
+        "desc": "Motor nativo en Blood (sm_121a) para correr Qwen4-35B-A3B en EXL3 con decodificación especulativa DFlash2 sobre la DGX Spark de NVIDIA.",
+        "meta": "Blood/CUDA · one-command",
+        "url": "https://github.com/jayleaton/qwen4-blood-spark"
+      },
+      {
+        "name": "Pinchloaf/compute-on-demand-mainnet",
+        "stars": "★ 51",
+        "desc": "Mercado P2P sin hub (libp2p + escrow on-chain en Base) donde los agentes alquilan GPUs en PCs corrientes y pagan en USDC.",
+        "meta": "TypeScript · contratos Solidity",
+        "url": "https://github.com/Pinchloaf/compute-on-demand-mainnet"
+      },
+      {
+        "name": "iomgaa-ycz/godwit",
+        "stars": "★ 26",
+        "desc": "Pasarela LLM self-hosted para jornadas de agentes de días: pool de cuentas, enfriamientos y disyuntores por cuenta, política «experiment» con código de causa stalled.",
+        "meta": "Go · Apache-2.0",
+        "url": "https://github.com/iomgaa-ycz/godwit"
+      },
+      {
+        "name": "tinybigideas/lobe-market",
+        "stars": "★ 7",
+        "desc": "Mercado adversario de cuatro agentes Python sin juez-LLM: propuestas verificadas por cuatro puertas deterministas, ledger y metarreglas con repley con semilla.",
+        "meta": "Python · sin dependencias",
+        "url": "https://github.com/tinybigideas/lobe-market"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Language Models as Observers of Their Own Bias",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2612.34280"
+      },
+      {
+        "title": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.35130"
+      },
+      {
+        "title": "Knowledge Distillation as Conditional Generation",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2507.14503"
+      },
+      {
+        "title": "World2Code: From 3D Worlds to Executable Code",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.41084"
+      },
+      {
+        "title": "R²: Robust and Rapid Point Cloud Registration",
+        "authors": "0 upvotes",
+        "url": "https://arxiv.org/abs/2612.30857"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLM",
+        "title": "Horizon Review: radar de noticias de IA autoalojado con perfiles",
+        "note": "Lee un día completo de HN, RSS y subreddits y clasifica por perfil, en vez de dejarse ordenar por puntos.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1ytyafn/horizon_review_selfhosted_ai_news_radar_with/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "The Local LLM Space in 2026: A State of the Union",
+        "note": "Repaso de dónde está el autoalojamiento local a finales de año, del estado de la comunidad.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1ytn06c/the_local_llm_space_in_2026_a_state_of_the_union/"
+      },
+      {
+        "src": "Hacker News",
+        "title": "Show HN: Local RAG, un lector de RSS con LLM local y MCP",
+        "note": "RSS/Atom/Mastodon/Bluesky/YouTube con Ollama para clasificar y resumir; MIT y un servidor MCP que expone sus herramientas.",
+        "url": "https://github.com/jillesvangurp/local-rag"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

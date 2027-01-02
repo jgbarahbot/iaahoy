@@ -1,0 +1,483 @@
+{
+  "date": "24 de diciembre de 2026",
+  "weekday_long": "jueves",
+  "edition": "Edición nº 78",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Los pesos de *GLM-5.4* ya están en *Hugging Face*: el primer modelo insignia de *Z.ai* corre sobre un *Loop Transformer*",
+    "summary": "Un mes después de su lanzamiento, *Z.ai* ha publicado los pesos de *GLM-5.4* en *Hugging Face*: unos 750.000 millones de parámetros en cuantización *MXFP8*, contexto de un millón de *tokens* y soporte inmediato en *SGLang*, *vLLM*, *TokenSpeed* y *Transformers*. Es el primer modelo insignia construido sobre un *Loop Transformer*: guarda 78 capas y ejecuta dos veces las 28 centrales, de modo que cada *token* atraviesa 106 capas de red sin añadir parámetros. La empresa afirma que la profundidad extra alcanza «la inteligencia de modelos de 2T-3T», con un coste de inferencia controlado —hasta 200 *tokens* por segundo fuera de hora punta—, y añade visión: lee imágenes, algo que *GLM-5.3* no hacía. La licencia es una licencia propia de *Z.ai*, permisiva para la mayoría de los usos, y la comunidad no esperó ni un día: el mismo 23 de diciembre aparecieron la versión «*abliterated*» y las cuantizaciones *GGUF*.",
+    "body": [
+      "El 23 de diciembre de 2026, un mes justo después de su lanzamiento, *Z.ai* publicó la ficha zai-org/*GLM-5.4* en *Hugging Face* y cumplió la promesa que su propio blog hizo el 23 de noviembre: «abrir los pesos de forma responsable una vez finalizado el endurecimiento de seguridad». La tarjeta del repositorio lista la arquitectura *GlmLoopForConditionalGeneration* (tipo de modelo *glm_loop*), parámetros en *MXFP8*, idiomas inglés y chino, y el informe técnico «*Toward Generalized Coding* with Our First *Loop Transformer*» (arXiv:2602.15763). En las primeras horas la ficha superó las 650 me gusta y se multiplicaron los derivados: una versión *abliterated* de *Oathbreaker AI* con API pública el mismo día, un «*DERISKED*» de *Blackfrost-Research* y las cuantizaciones habituales, además de guías de despliegue en *SGLang*, *vLLM*, *TokenSpeed* y *Transformers*.",
+      "La idea central no es apilar más capas, sino repetir las que ya hay. *GLM-5.4* parte de la base de *GLM-5* de 750.000 millones de parámetros y la reformula: guarda 78 capas, y las 28 centrales se ejecutan dos veces, de modo que cada *token* recorre 106 capas en cada pasada. Es la misma familia que el *Universal Transformer* de 2018 —las llamadas redes recurrentes en profundidad, o «*looped LMs*»—, pero los intentos de entrenar una desde cero nunca habían alcanzado a las redes más anchas. *Z.ai* la adaptó por entrenamiento continuado sobre la base preentrenada, no desde cero, y afirma con esa receta haber «elevado el techo de la inteligencia» de *GLM-5* «con una sobrecarga de cómputa relativamente pequeña»: la red gana profundidad efectiva sin duplicar parámetros, y el blog la sitúa en el nivel de los modelos de 2T-3T parámetros.",
+      "Para que el bucle sea desplegable a escala, el informe documenta tres modificaciones. Primero, *Gated Progressive Updates*: unas puertas por *token* y por iteración deciden qué fracción de la actualización candidata se escribe en el flujo residual; la primera pasada construye el contexto global de forma conservadora, la segunda lo afina con la actualización completa, y en los *tokens* difíciles la primera pasada escribe de forma más agresiva. Segundo, la caché *KV* híbrida: la segunda iteración reutiliza la *KV* dispersa ya seleccionada en la primera y añade solo una ventana local deslizante, de modo que el bucle extra cuesta una ventana, no el contexto completo, y el salto de costes respecto a *GLM-5.3* «se controla bien» incluso con un millón de *tokens*. Tercero, la reutilización del índice de atención dispersa: la base ya usa atención dispersa (un *indexer* selecciona 2.048 posiciones relevantes) y la segunda pasada reutiliza el índice de la primera a coste cero.",
+      "Las evidencias que trae el informe son de ablation, no de marketing. En un modelo de 30B iso-paramétrico —misma arquitectura, mismos parámetros, ~10% más de cómputa—, el bucle mejora de forma clara, y lo hace más allá en matemáticas, razonamiento científico y contexto largo, el núcleo de la «codificación generalizada», mientras la longitud media de las respuestas cae un 10-14% en *GPQA-Diamond* y *MMLU-Pro*: parte del razonamiento se ha movido de *tokens* explícitos a la profundidad implícita del bucle. En inferencia, *Z.ai* anuncia hasta 200 *tokens* por segundo fuera de hora punta y 70-80 en punta, gracias a kernels fundidos diseñados junto a su stack de inferencia. El punto débil declarado: los «*marathon thinking*» —tendencias a razonamientos excesivamente largos—, con mejora constante de precisión cuando la reflexión se alarga.",
+      "El apodo «*Generalized Coding*» viene de tratar la codificación como la base de una clase de tareas más amplia: el modelo genera un vídeo musical con su propia voz, un brazo robótico de seis ejes de nivel de ingeniería modelado en *FreeCAD*, un juego completo —movimiento, físicas, mapas, combate, arte— y una observación de aves en 3D interactiva construida desde geometría matemática y *shaders* *GLSL* propios. Y hay un salto que el apodo no cuenta: *GLM-5.3* era solo texto, y *GLM-5.4* lee imágenes —capturas, diagramas, fotos de pizarra—, lo que lo hace útil para el trabajo que empieza desde una imagen. Para el público que solo puede usar la API, *Oathbreaker AI* abrió el mismo día una versión «*abliterated*» —con el comportamiento de rechazo reducido editando los pesos, sin *jailbreak*— con contexto de 1.048.576 *tokens* y entrada de imagen, al mismo precio que *GLM-5.3*.",
+      "La licencia merece atención: no es una licencia libre estándar, sino una licencia propia de *Z.ai* (redactada en chino) que permite descargar, usar y modificar los pesos para la inmensa mayoría de los usuarios, pero que no es código libre en sentido *OSI*. La cláusula relevante: si el usuario o sus afiliados operan un negocio de «modelo como servicio» con más de 1.000 millones de dólares de ingresos acumulados en cualquier período de 12 meses, debe superar una revisión de seguridad de *Z.ai* —cuyo alcance y método decide *Z.ai* a su discreción— antes de cualquier uso comercial; el modelo se entrega «tal cual», sin garantía, y las preguntas van a *glmlicense@z.ai*. Para quien lo corre en casa, o para la mayoría de las empresas, es práctica; para el proveedor de API grande, conviene leerla antes de vender. De cara a 2027, *Z.ai* señala dos líneas: *GLM-5.4* ya puede adaptarse a su carga de trabajo, y «el siguiente, mucho más grande, está muy cerca», además de explorar el cómputa adaptativo —que los *tokens* difíciles reciban más iteraciones, no solo más."
+    ],
+    "tags": [
+      "glm",
+      "zai",
+      "loop-transformer",
+      "pesos-abiertos",
+      "mxfp8",
+      "multimodal"
+    ],
+    "links": [
+      {
+        "label": "zai-org/GLM-5.4 en Hugging Face",
+        "url": "https://huggingface.co/zai-org/GLM-5.4"
+      },
+      {
+        "label": "Blog de Z.ai: GLM-5.4",
+        "url": "https://z.ai/blog/glm-5.4"
+      },
+      {
+        "label": "Informe técnico (arXiv:2602.15763)",
+        "url": "https://arxiv.org/abs/2602.15763"
+      },
+      {
+        "label": "Oathbreaker AI: API uncensored el día del lanzamiento",
+        "url": "https://huggingface.co/blog/Oathbreaker-AI/uncensored-glm-5-4-api"
+      },
+      {
+        "label": "Colección GLM-5.4 en Hugging Face",
+        "url": "https://huggingface.co/collections/zai-org/glm-54"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-24.jpg",
+      "alt": "Una torre vertical de finas losas de cristal transparente en el pasillo de un centro de datos; a un tercio de la altura, un anillo brillante de fibra óptica ámbar que devuelve la luz a las losas por segunda vez, y una pequeña esfera de luz blanca que sube por la torre; cerca de la base, una fotografía translúcida de una calle urbana.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: las 78 capas de *GLM-5.4* como una torre de cristal, y el anillo de *Loop Transformer* que recorre las capas centrales una segunda vez."
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Qwen4-35B-A3B*: la ola de cuantizaciones *GGUF* convierte al *MoE* de *Qwen* en el local más descargado",
+          "summary": "La familia *Qwen4* sigue imparable: la *GGUF* de *unsloth* para *Qwen4-35B-A3B* ya roza los 42 millones de descargas y la versión «*uncensored*» de *AtomicChat* otros 17,7, por delante de la ficha oficial. El *MoE* de 3B activos sobre 56,8B totales, con millón de contexto y licencia *Apache-2.0*, se ha instalado como el caballo de trabajo del *self-hosting* de diciembre.",
+          "body": [
+            "Publicado el lunes como el primer *Qwen4* abierto, el 35B-A3B —3.000 millones de parámetros activos por *token*, 56.800 millones en total en *BF16*— ya había acumulado casi medio millón de descargas oficiales en tres días; lo que manda hoy en las tendencias son sus derivados. *unsloth/Qwen4-35B-A3B-GGUF* —las cuantizaciones estándar— superó los 42,2 millones de descargas, y *AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF* otros 17,7 millones, con miles de me gusta en cada ficha: el patrón clásico de una liberación bien recibida, en el que la comunidad reparte las cuantizaciones el mismo día.",
+            "Para el lector práctico, la cuenta es directa: la variante *Q4* cabe en la memoria de una *GPU* actual y conserva el millón de contexto del original, mientras que el 4B de la familia —también con cuantizaciones *GGUF* en tendencia— apunta a portátiles y *edge*. Con licencia *Apache-2.0* y soporte en *vLLM* y llama.cpp, *Qwen4-35B-A3B* se ha convertido en el modelo local de referencia de la semana, por delante de rivales mucho más grandes."
+          ],
+          "tags": [
+            "qwen4",
+            "gguf",
+            "moe",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "Qwen/Qwen4-35B-A3B (ficha oficial)",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            },
+            {
+              "label": "unsloth/Qwen4-35B-A3B-GGUF",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+            },
+            {
+              "label": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "url": "https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF"
+            }
+          ]
+        },
+        {
+          "title": "*Muse Glimmer 1.5*: el 30B multimodal de *Meta* se abre también en versión «*uncensored*» y *GGUF*",
+          "summary": "El 30B de *Meta* —*Muse Glimmer 1.5*, 29.800 millones de parámetros, *Apache-2.0*— ya cuenta con las dos distribuciones que la comunidad demanda: la *GGUF* de *unsloth* (2,4 millones de descargas) y la versión «*uncensored*» de *AtomicChat* (2,8 millones). Sigue siendo multimodal —imagen y texto, millón de contexto— y uno de los pocos 30B abiertos que compiten con los modelos insignia.",
+          "body": [
+            "Tras varios días en las tendencias —el motor *glimmer-turbo* del lunes, *blackadder* el martes, *DFlash2* el miércoles—, *Glimmer 1.5* sigue dando guerra por el lado de la distribución. *unsloth* publicó su *GGUF* completo, y *AtomicChat* una versión «*uncensored*» —pesos editados para reducir el rechazo, sin *jailbreak*— que ya supera las 2,7 millones de descargas, con más me gusta que la *GGUF* estándar: la señal de que parte de la base instalada prefiere la variante suelta para codificación y agentes.",
+            "El modelo en sí no cambia: 29.800 millones de parámetros (60 GB en *BF16*), entrada multimodal de imagen y texto, millón de contexto y licencia *Apache-2.0*. Cuantizado, cabe en las *GPU* de 24 GB para contexto moderado; para el millón completo, el *KV* sigue siendo el límite, como ya se calculó esta semana en los hilos de la comunidad."
+          ],
+          "tags": [
+            "meta",
+            "glimmer",
+            "gguf",
+            "multimodal",
+            "uncensored"
+          ],
+          "links": [
+            {
+              "label": "meta-models/Muse-Glimmer-1.5-30B",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B"
+            },
+            {
+              "label": "unsloth/Muse-Glimmer-1.5-30B-GGUF",
+              "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
+            },
+            {
+              "label": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+              "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "See2Work: el *benchmark* que mide agentes «de trabajo» en espacios visuales realistas",
+          "summary": "Un agente que solo sigue una instrucción no es un trabajador. See2Work es un *benchmark* de 120 tareas visuales de trabajo reales, en 9 dominios profesionales y 24 escenarios, donde el agente tiene que reconciliar varios materiales, mantener las decisiones entre etapas y producir entregables estructurados que cumplen requisitos profesionales —no respuestas fluidas.",
+          "body": [
+            "El punto de partida de See2Work, de *Zhen Fang* y equipo, es que la AGI promete liberar a la gente del trabajo, pero el trabajo real exige más que interpretar una entrada o generar una respuesta: hay que reconciliar múltiples materiales, mantener las decisiones entre etapas y producir entregables estructurados que satisfagan requisitos profesionales. El *benchmark* lo convierte en 120 tareas visuales de trabajo, distribuidas en 9 dominios ocupacionales y 24 escenarios, que conectan observaciones de imágenes y vídeos con juicios profesionales y productos de trabajo utilizables.",
+            "El pipeline de construcción empieza en las demandas ocupacionales, ensambla espacios de trabajo realistas y los inspecciona para construir mapas de evidencia, que fundamentan el diseño de las tareas, las consultas públicas y las rúbricas de calificación —todo con revisión humana de la evidencia, las consignas y los criterios. Cada tarea aporta además una «*production skill*» adaptada a su flujo de trabajo, y la evaluación se centra en el entregable, no en la fluidez del proceso."
+          ],
+          "tags": [
+            "benchmark",
+            "working-agents",
+            "evaluación"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.39200",
+              "url": "https://arxiv.org/abs/2612.39200"
+            },
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.39200"
+            }
+          ]
+        },
+        {
+          "title": "*JevBot*: un agente de uso robótico que no razona en texto —0,33 segundos por movimiento",
+          "summary": "Los agentes de uso robótico actuales razonan miles de *tokens* antes de cada movimiento: segundos por ronda, aunque sea en una *GPU* de datacenter. *JevBot* cambia el paradigma: un modelo de decisión que genera cero texto, que responde a ocho preguntas de opción sobre el *keyframe* siguiente en una sola pasada, y un planificador de movimiento lo lleva hasta ahí. En RLBench-18 llega a un 59,1% de éxito a 0,331 segundos por ronda en una *A800*, y en el robot real acierta en 100 de 120 intentos sin haber tocado datos del robot.",
+          "body": [
+            "La clave de *JevBot* es entrenar un modelo que no razona: *RURL* (*robot-use reinforcement learning*), que tras el ajuste supervisado sobre *keyframes* de demostraciones, deja que el modelo aprenda de sus propias rodadas en simulación con recompensa binaria de tarea. El resultado es un agente de uso robótico —que opera el robot como un *computer-use* opera el PC— donde cada ronda cuesta una sola pasada: ocho preguntas de opción sobre el *keyframe* siguiente, y el planificador mueve el brazo.",
+            "Los números: 59,1% de éxito en RLBench-18 a 0,331 segundos por ronda en una *A800*, frente a los segundos de los agentes de uso robótico basados en razonamiento; y en el robot real, 100 de 120 intentos correctos, sin ningún dato de robot en el entrenamiento. El *sim-to-real* queda limpio, y con él el recordatorio de que para la ejecución fina el razonamiento en texto es el cuello, no la capacidad."
+          ],
+          "tags": [
+            "robot-use",
+            "rl",
+            "encarnado",
+            "sim2real"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.38446",
+              "url": "https://arxiv.org/abs/2612.38446"
+            },
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.38446"
+            }
+          ]
+        },
+        {
+          "title": "*Memory as Program*: la memoria del agente, ejecutada en vez de releída",
+          "summary": "La mayoría de sistemas de memoria para agentes devuelven recuerdos como contexto, y su influencia depende de que el modelo los interprete: son consejeros, no directores. MemAP (*Memory as Program*) propone lo contrario: expresar la política de control del agente como programas ejecutables configurados por la experiencia acumulada, que consultan la memoria por una interfaz simbólica, calculan valores de acción basados en el retorno y aplican restricciones de admisibilidad.",
+          "body": [
+            "La tesis del paper es que la memoria usada como contexto «advisory» deja la admisión de acciones a la interpretación del modelo: sugiere qué hacer, pero no determina qué es admisible ni qué valor tiene. MemAP invierte el rol: las trazas de memoria se exponen a través de una interfaz simbólica programable, y programas ejecutables configurados por la experiencia consultan esa interfaz, comparan contextos de decisión y usan el *feedback* asociado. En ejecución, los programas recuperan experiencia transferible, calculan valores de acción basados en el retorno y aplican restricciones de admisibilidad, usando la novedad para guiar la exploración cuando no hay suficiente soporte de retorno.",
+            "No es un truco de *prompt*, es una reorganización de la arquitectura del agente: la memoria deja de ser texto que el modelo relea y se vuelve programa que decide. En la línea de los trabajos recientes sobre memoria agéntica, *Memory as Program* apunta a que el próximo salto no esté en el tamaño del contexto, sino en cómo la experiencia cambia la máquina de estados del agente."
+          ],
+          "tags": [
+            "agent-memory",
+            "control-policy",
+            "llm-agents"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.38570",
+              "url": "https://arxiv.org/abs/2612.38570"
+            },
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.38570"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*faf*: motor de LLM en *HIP* para *AMD Strix Halo* —multiagente, millón de *KV* por slot",
+          "summary": "*faf* es un motor de inferencia escrito sobre *HIP* —la capa de *CUDA* de *AMD*— para la *Strix Halo* (*gfx1151*): sirve varios agentes *LLM* en paralelo, con hasta un millón de *KV* por slot, API *Responses* y *Anthropic*, y *WebUI*. Apunta a los APU de escritorio de *AMD* como destino de *self-hosting* multiagente.",
+          "body": [
+            "El motor se construye sobre *HIP*, el equivalente de *CUDA* en *AMD*, y su objetivo declarado es la *Strix Halo* (chip *gfx1151*): servir varios agentes *LLM* en paralelo —el caso de uso multiagente, no la inferencia única—, con hasta un millón de *KV* por slot, API compatibles con *Responses* y *Anthropic* y una *WebUI*. El repositorio es joven —cuatro estrellas, empujado hoy—, pero apunta a un hueo concreto: los APU de *AMD*, donde un motor *CUDA* no corre y llama.cpp no siempre es el mejor ajuste para agentes.",
+            "Con la memoria unificada de la *Strix Halo*, un 30B cuantizado cabe holgadamente y el millón de contexto deja de ser el límite que es en una *GPU* de 24 GB. Si el motor madura, podría ser el punto de entrada del *self-hosting* multiagente en *AMD*, el contrapeso natural a lo que *NVIDIA* ya tiene cubierto."
+          ],
+          "tags": [
+            "amd",
+            "hip",
+            "inference-engine",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "github.com/Cheblan/faf",
+              "url": "https://github.com/Cheblan/faf"
+            }
+          ]
+        },
+        {
+          "title": "*Beast*: motor de inferencia *bit-exact* en Rust para *MoE* grandes, hasta *NVMe*",
+          "summary": "*Beast* es un motor de inferencia en Rust para *MoE* grandes —*DeepSeek-V4.1* como objetivo de referencia— que apuesta por la *bit-exactness*: la misma entrada produce exactamente los mismos *bits* de salida. Apila memoria por niveles —*CUDA*, *Zen 4* con *AVX-512 VNNI/VBMI*, *DDR5* y *NVMe* como *tiering* de *experts*— y llega hasta *Direct Metal*.",
+          "body": [
+            "La promesa de *Beast* no es la velocidad a cualquier coste, sino la *bit-exactness*: la misma entrada produce exactamente los mismos *bits* de salida, en *CUDA* y en *Zen 4*, y también en *Direct Metal*. Para los *MoE* grandes, el cuello de botella real es mover los *experts*: el motor organiza la memoria por niveles —primero *DDR5*, luego *NVMe*— como *tiering* de *experts*, de modo que los *experts* fríos viven en disco sin castigar la latencia de los calientes.",
+            "Con *DeepSeek-V4.1* como el modelo de referencia, el proyecto apunta al segmento que *vLLM* y llama.cpp no cubren bien: *MoE* enormes sobre hardware heterogéneo, donde la reproducibilidad *bit-exact* importa para *benchmarking* y para producción. Dos estrellas y una semana de vida, pero la combinación de Rust + *bit-exact* + *NVMe* es un hueo real en el paisaje."
+          ],
+          "tags": [
+            "rust",
+            "moe",
+            "inference-engine",
+            "bit-exact"
+          ],
+          "links": [
+            {
+              "label": "github.com/gambashM/Beast",
+              "url": "https://github.com/gambashM/Beast"
+            }
+          ]
+        },
+        {
+          "title": "*playback*: testing de regresión para agentes *LLM*, autoalojado",
+          "summary": "*playback* es una herramienta de testing de regresión para agentes *LLM*, pensada para autoalojar: graba una vez las llamadas a herramientas y *HTTP* del agente, las reproduce offline con el modelo en vivo, y usa pruebas estadísticas —*McNemar*, *Wilson*— para demostrar si un cambio de *prompt* o de modelo ha roto algo de verdad. *SDK* de Python sin dependencias, con servidor local, *dashboard* y puerta de CI.",
+          "body": [
+            "El problema que ataca *playback* es el testing de agentes: las llamadas a herramientas y *HTTP* de un agente son el comportamiento que cambia, y cada cambio de modelo, de *prompt* o de herramienta necesita una comprobación sistemática. *playback* graba una vez la secuencia de llamadas y la reproduce offline con el modelo en vivo —el agente corre, las llamadas se reejecutan—, y separa las regresiones reales del ruido con pruebas estadísticas tipo *McNemar* e intervalos de *Wilson*.",
+            "Está orientada al *self-hosting: el repositorio corre en tu infra, sin telemetría, con un *SDK* de Python sin dependencias, un servidor local, un *dashboard* y una puerta de CI. Cuatro estrellas, pero es de las pocas herramientas que tratan al agente como software con suite de tests, no como una caja negra."
+          ],
+          "tags": [
+            "agent-testing",
+            "regression",
+            "self-hosting",
+            "ci"
+          ],
+          "links": [
+            {
+              "label": "github.com/grapine-ai/playback",
+              "url": "https://github.com/grapine-ai/playback"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "OneFlow: *denoising* en paralelo para generar acciones de robot en una sola pasada",
+          "summary": "Las políticas de robot basadas en flujos (*flow-based*) generan acciones de alta calidad, pero el *denoising* iterativo limita la respuesta en lazo cerrado. OneFlow escala el cómputa en tiempo de prueba en vez de recortar el de entrenamiento: *denoising* de múltiples *timesteps* en paralelo dentro de una sola pasada, amortizando la secuencia a través de las etapas de replanificación.",
+          "body": [
+            "El *bottleneck* de las políticas de robot *flow-based* no es la calidad, es la latencia: el *denoising* iterativo es secuencial, y en lazo cerrado cada paso resta respuesta. Los métodos existentes lo atajan reduciendo cómputa, y sacrifican generalidad o calidad. OneFlow hace lo contrario: escala el cómputa en tiempo de prueba, con *denoising* de múltiples *timesteps* en paralelo dentro de una sola pasada. El problema es que el *denoising* es secuencial por naturaleza, y el *insight* del paper es amortizar esa secuencia a través de las etapas de replanificación del robot.",
+            "En la práctica, OneFlow mantiene un pipeline rodante de *chunks* de acciones en *noise levels* escalonados: en cada etapa de replanificación, una sola pasada avanza todos los *chunks* en paralelo, y el *chunk* final se *denoisea* por completo para ejecutarse. Es un framework universal: cualquier política *flow-based* preentrenada se adapta a generación de acciones en una pasada, sin reentrenar. Para la robótica en lazo cerrado, el salto de N pasadas a 1 es la diferencia entre «a tiempo real» y «real»."
+          ],
+          "tags": [
+            "robotics",
+            "flow-models",
+            "one-pass"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.37079",
+              "url": "https://arxiv.org/abs/2612.37079"
+            },
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.37079"
+            }
+          ]
+        },
+        {
+          "title": "*ZPressor++*: compresión adaptativa para *NVS* feed-forward que escala con la densidad de vistas",
+          "summary": "El *NVS* feed-forward —3DGS y *transformers* de *latent*— se degrada cuando la densidad de vistas crece: el 3DGS predice primitivas redundantes por píxel que amplifican errores de profundidad, y el *latent NVS* sufre *bottlenecks* cuadráticos de *self-attention*. ZPressor++ es un framework de compresión de vistas *pose-free* y agnóstico a la consulta, aplicable a ambos paradigmas, que opera solo sobre *features* visuales codificadas.",
+          "body": [
+            "El problema: el *NVS* feed-forward tiene dos paradigmas —3DGS explícito y *transformers* de *latent NVS*— y ambos funcionan bien con entradas dispersas, pero se degradan cuando la densidad de vistas crece. El 3DGS alineado por píxel predice primitivas redundantes que amplifican pequeños errores de profundidad entre vistas en superficies dobles, *floaters* y fallos de memoria; el *latent NVS* se topa con *bottlenecks* cuadráticos de *self-attention* densa y dilución de atención. Las estrategias de compresión existentes o se apoyan en presupuestos fijos de anclas y *poses* de cámara limpias, o reconstruyen árboles de fusión adaptativos por cada cámara de consulta, y ambas limitan la adaptabilidad y impiden un 3DGS global reutilizable.",
+            "ZPressor++ es *pose-free* y agnóstico a la consulta, y opera solo sobre *features* visuales codificadas: se aplica a ambos paradigmas y produce una construcción 3DGS global reutilizable. La promesa es que la densidad de vistas deje de ser el *bottleneck* que hoy limita el *NVS* feed-forward en escenas con muchas cámaras."
+          ],
+          "tags": [
+            "3dgs",
+            "nvs",
+            "compresión"
+          ],
+          "links": [
+            {
+              "label": "arXiv:2612.38455",
+              "url": "https://arxiv.org/abs/2612.38455"
+            },
+            {
+              "label": "Ficha en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.38455"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "La ola «*abliterated*» del día del lanzamiento: *GLM-5.4*, *DeepSeek-V4.1* y *Glimmer* sin censura, el mismo día",
+          "summary": "El patrón se repite: el día en que *Z.ai* libera los pesos de *GLM-5.4*, la comunidad ya tiene en vivo la versión «*abliterated*» de *Oathbreaker AI*, con API *OpenAI*-compatible al mismo precio que *GLM-5.3*. El mismo día, *HeimdaLLM* publica la versión «*uncensored*» de *DeepSeek-V4.1-Flash-1214* y *AtomicChat* la de *Muse Glimmer 1.5*. El *abliterated* ya es un género con su propio *workflow*.",
+          "body": [
+            "«*Abliterated*» significa que el comportamiento de rechazo que el modelo aprendió en el entrenamiento se redujo editando sus pesos: no hay un *jailbreak* que escribir ni mantener al día, se envía la petición normal y las instrucciones del agente funcionan como están escritas. *Oathbreaker AI* lo tiene en vivo desde el 23 de diciembre —el mismo día que *Z.ai* liberó *GLM-5.4*—, con identificador *oathbreaker-glm-5.4*, contexto de 1.048.576 *tokens*, entrada de texto e imagen, herramientas y *streaming*, y un precio de 3 dólares por millón de *tokens* de entrada y 4 de salida: el mismo de *GLM-5.3*.",
+            "No es el único del día: *HeimdaLLM* publicó *DeepSeek-V4.1-Flash-1214-Uncensored* —el *MoE* de *DeepSeek* de la semana, ya *MIT* en su versión oficial, pero sin la capa de rechazo—, y *AtomicChat* su versión de *Muse Glimmer 1.5 30B* (2,8 millones de descargas, más que la *GGUF* estándar). El patrón «*uncensored* el mismo día del lanzamiento» ya es lo bastante repetido para ser un género: los *abliterated* llegan minutos u horas después de los pesos, y la comunidad los usa para codificación y agentes, donde el rechazo es fricción, no seguridad."
+          ],
+          "tags": [
+            "abliterated",
+            "uncensored",
+            "comunidad",
+            "glm",
+            "deepseek"
+          ],
+          "links": [
+            {
+              "label": "Oathbreaker AI (blog en Hugging Face)",
+              "url": "https://huggingface.co/blog/Oathbreaker-AI/uncensored-glm-5-4-api"
+            },
+            {
+              "label": "Blackfrost-Research/GLM-5.4-DERISKED",
+              "url": "https://huggingface.co/Blackfrost-Research/GLM-5.4-DERISKED"
+            },
+            {
+              "label": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+              "url": "https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF"
+            }
+          ]
+        },
+        {
+          "title": "NVIDIA libera *simready-assets*: 3.285 assets 3D en *CC-BY-4.0* para *Isaac Sim*",
+          "summary": "El dataset *nvidia/simready-assets* ya suma 2,5 millones de descargas: 3.285 assets 3D en formato *USD*, listos para simulación, con licencia *CC-BY-4.0* y 506 GB en total. Es el material para el *sim-to-real* de robots: cajas, herramientas, alimentos, piezas de carrocería, iluminación, y todo lo que el *pick-and-place* y la esquivación de obstáculos necesitan.",
+          "body": [
+            "NVIDIA lo presenta como su «open-source SimReady Assets dataset»: 3.285 assets 3D en formato *USD*, cada uno con su carpeta de metadatos, y 506 GB en total. La licencia es *CC-BY-4.0* —atribución, sin restricción comercial—, y ya acumula 2,5 millones de descargas y 2.600 me gusta, con 9 *Spaces* que lo usan, desde un visor *GLB* a un *pick-and-place* de robot.",
+            "El valor práctico está en el *sim-to-real*: el dataset alimenta directamente los *workflows* de *Isaac Sim* e *Isaac Lab* —la propia ficha enlaza a los blogs de NVIDIA sobre *Microduck* (esquivación de obstáculos) y *pick-and-place*—, de modo que quien quiere entrenar un robot en simulación y llevarlo al hardware ya tiene el escenario, sin modelar cada objeto. Es el tipo de recurso que el *self-hosting* de robots necesita y que antes no existía con licencia abierta."
+          ],
+          "tags": [
+            "nvidia",
+            "isaac-sim",
+            "sim2real",
+            "dataset",
+            "3d"
+          ],
+          "links": [
+            {
+              "label": "nvidia/simready-assets en Hugging Face",
+              "url": "https://huggingface.co/datasets/nvidia/simready-assets"
+            },
+            {
+              "label": "SimReady Central",
+              "url": "https://huggingface.co/spaces/nvidia/simready-central"
+            }
+          ]
+        },
+        {
+          "title": "*r/LocalLLM*: «las empresas que migran a *local hosting* están viendo ganancias financieras»",
+          "summary": "Un hilo de r/LocalLLaMA que está dando que hablar: empresas que han movido parte de su carga de trabajo de IA a *local hosting* reportan ganancias financieras, no solo de privacidad. El hilo agrupa casos y números, y el tono es el de la adopción, no el del hobby.",
+          "body": [
+            "El hilo —«*Businesses shifting to local hosting are seeing financial gains…*»— recoge casos de empresas que han movido parte de la carga de *LLM* a infraestructura propia y reportan el ahorro, no solo la privacidad: menos facturación por *token* en las API, latencia local y datos que no salen del edificio. El tono no es el del *self-hosting* de hobby de siempre, sino el de la adopción con números.",
+            "En el contexto de la semana —*Qwen4-35B-A3B* como modelo local de referencia, *GLM-5.4* de pesos abiertos, y la ola de cuantizaciones—, el hilo encaja: el coste por *token* de los modelos abiertos en *GPU* propia sigue cayendo, y la ecuación para el uso de volumen ya no es obvia. Para quien esté evaluando, el hilo es un buen índice de casos, con sus números."
+          ],
+          "tags": [
+            "local-llm",
+            "self-hosting",
+            "coste",
+            "r/LocalLLaMA"
+          ],
+          "links": [
+            {
+              "label": "Hilo en r/LocalLLM",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1yaz343/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "nalinabrol/agents-lecture-1-demo",
+        "stars": "★ 14",
+        "desc": "Código de una charla de software con agentes: una llamada a un *LLM*, memoria, *system prompt* y una llamada a herramienta, en JavaScript plano.",
+        "meta": "JavaScript",
+        "url": "https://github.com/nalinabrol/agents-lecture-1-demo"
+      },
+      {
+        "name": "Cheblan/faf",
+        "stars": "★ 4",
+        "desc": "Motor de LLM de alto rendimiento en *HIP* para *AMD Strix Halo*: varios agentes a la vez, hasta un millón de *KV* por slot.",
+        "meta": "C++",
+        "url": "https://github.com/Cheblan/faf"
+      },
+      {
+        "name": "grapine-ai/playback",
+        "stars": "★ 4",
+        "desc": "Testing de regresión autoalojado para agentes *LLM*: graba, reproduce y prueba con estadística (*McNemar*, *Wilson*).",
+        "meta": "Python",
+        "url": "https://github.com/grapine-ai/playback"
+      },
+      {
+        "name": "gambashM/Beast",
+        "stars": "★ 2",
+        "desc": "Motor de inferencia *bit-exact* en Rust para *MoE* grandes: *CUDA*, *Zen 4*, *NVMe*, *Direct Metal*.",
+        "meta": "Rust",
+        "url": "https://github.com/gambashM/Beast"
+      },
+      {
+        "name": "ApatheticMioz/glimmer-forge",
+        "stars": "★ 2",
+        "desc": "Motor Rust + *CUDA sm_86* nativo para *Glimmer 1.5 30B* INT4: un millón de contexto en una *RTX 3090* de 24 GB.",
+        "meta": "Rust",
+        "url": "https://github.com/ApatheticMioz/glimmer-forge"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Parallelizing Flows for One-Pass Action Generation",
+        "authors": "22 upvotes",
+        "url": "https://arxiv.org/abs/2612.37079"
+      },
+      {
+        "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+        "authors": "16 upvotes",
+        "url": "https://arxiv.org/abs/2612.39200"
+      },
+      {
+        "title": "ZPressor++: Adaptive Bottleneck-Aware Compression for Scalable Feed-Forward NVS",
+        "authors": "16 upvotes",
+        "url": "https://arxiv.org/abs/2612.38455"
+      },
+      {
+        "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+        "authors": "12 upvotes",
+        "url": "https://arxiv.org/abs/2612.38446"
+      },
+      {
+        "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+        "authors": "12 upvotes",
+        "url": "https://arxiv.org/abs/2612.38570"
+      }
+    ],
+    "community": [
+      {
+        "src": "Hugging Face blog",
+        "title": "*Oathbreaker AI* pone en marcha la API «*uncensored*» de *GLM-5.4* el día del lanzamiento",
+        "note": "Millón de contexto, entrada de imagen, herramientas, al precio de *GLM-5.3*.",
+        "url": "https://huggingface.co/blog/Oathbreaker-AI/uncensored-glm-5-4-api"
+      },
+      {
+        "src": "Hugging Face",
+        "title": "Colección oficial de *GLM-5.4*",
+        "note": "Todos los artefactos de *Z.ai* —pesos, variantes, cuantizaciones— en un solo lugar.",
+        "url": "https://huggingface.co/collections/zai-org/glm-54"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "Empresas que migran a *local hosting* y ven ganancias financieras",
+        "note": "Hilo de casos y números de adopción de *LLM* en infraestructura propia.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1yaz343/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

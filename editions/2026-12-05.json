@@ -1,0 +1,242 @@
+{
+  "date": "5 de diciembre de 2026",
+  "weekday_long": "sábado",
+  "edition": "Edición nº 60",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Ash: el modelo de robot *π0.5* con un 42 % menos de parámetros, más rápido y capaz de correr en un *Jetson Orin Nano*",
+    "summary": "Multiverse Computing ha publicado *Ash*, la versión compactada con *CompactifAI* del modelo *π0.5* de Physical Intelligence, el *VLA* de referencia para la manipulación robótica. Hay dos modelos: *Ash-Droid*, de 1.510 millones de parámetros, un generalista entrenado con datos de robots reales, y *Ash-Libero*, de 1.460, especializado en tareas de mesa. Frente al original, de 3.620 millones, el dúo gana en *MolmoSpaces* (30,8 % frente a 20,5 %), en *RoboLab* (41,8 % frente a 30,6 %) y en *LIBERO-PRO* (58,1 % frente a 53,7 %), y es un 40-50 % más rápido: 17,1 ms frente a 30,2 por decisión en una *NVIDIA H200*. El salto de categoría es de borde: *Ash-Droid* corre en un *Jetson Orin Nano* de 8 GB, donde el *π0.5* ni siquiera cabe, y *Ash-Libero* incluso en un *Raspberry Pi 5*. Los pesos están en *Hugging Face* con uso libre, incluido el comercial, para organizaciones con ingresos menores a 20 millones de dólares.",
+    "illustration": {
+      "file": "lead-illo-2026-12-05.jpg",
+      "alt": "Un brazo robótico blanco compacto de cuatro articulaciones con pinza de dos dedos, montado sobre una base cilíndrica baja en una esquina de un banco de trabajo de madera ordenado, con la pinza a punto de agarrar un pequeño bloque de madera; un chip embebido en la base brilla con una luz azul suave y a la derecha hay un mini PC de placa única con un LED verde encendido, con cajones de herramientas desenfocados al fondo y luz cálida de taller desde la parte superior izquierda",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el brazo robótico compacto de Ash a punto de agarrar un bloque de madera en un banco de trabajo, junto a un mini PC y un chip que brilla en azul."
+    },
+    "tags": ["vla", "compactacion", "pi05", "robotica", "edge", "jetson-orin-nano"],
+    "links": [
+      { "label": "Blog: Ash, a compact robot model (Hugging Face)", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model" },
+      { "label": "MultiverseComputingCAI/Ash-DROID (Hugging Face)", "url": "https://huggingface.co/MultiverseComputingCAI/Ash-DROID" },
+      { "label": "MultiverseComputingCAI/Ash-LIBERO (Hugging Face)", "url": "https://huggingface.co/MultiverseComputingCAI/Ash-LIBERO" }
+    ],
+    "body": [
+      "Ash nace de aplicar *CompactifAI* —el método de compresión de pesos de Multiverse Computing— a *π0.5*, el modelo de pesos abiertos de Physical Intelligence publicado en 2025 y convertido desde entonces en el punto de partida de facto para la manipulación robótica. El equipo que firma el anuncio —Antonio Tiene, Ander Alvarez Sanz, Alessandro Genuardi, Oliver Wirjadi y Bakbergen Ryskulov— no se limitó a recortar el modelo: lo descompuso en redes de tensores, lo recomprimió, lo «curó» reentrenándolo usando el modelo completo como maestro y lo afinó por encima, hasta el punto de que la versión pequeña termina por superar a la grande. El resultado se publica el 4 de diciembre, el mismo día que *Qwen4-35B-A3B* ocupaba la portada de esta edición, y completa un fin de semana raro para los pesos abiertos.",
+      "Hay dos modelos. *Ash-Droid* (1.510 millones de parámetros, 3,02 GB de pesos) es el generalista: se entrena sobre *DROID*, el dataset construido a partir de interacciones reales de robots, y apunta a la manipulación en el mundo real. *Ash-Libero* (1.460 millones, 2,92 GB) es el especialista de tareas de mesa en simulación, entrenado sobre *LIBERO*. Esos 1.500 millones de parámetros son un 58 % menos que los 3.620 del *π0.5* original, y conservan la arquitectura de tres modalidades —lenguaje, visión y acción— y el *tokenizer* de acciones del original, de modo que se encajan en el mismo hardware de inferencia.",
+      "La inversión de la relación tamaño-rendimiento es el punto central del artículo. En *MolmoSpaces* —el *benchmark* 3D del Allen Institute— *Ash-Droid* alcanza un 30,8 % frente al 20,5 % del *π0.5*; en *RoboLab*, un 41,8 % frente a un 30,6 % (8.º de 21 en el *leaderboard*). Y en *LIBERO-PRO*, *Ash-Libero* marca 58,1 % frente a 53,7 %, con mejoras claras de robustez cuando se mueven los objetos (39,0 % frente a 26,9 %) o cuando cambian las condiciones del entorno (66,9 % frente a 56,5 %). Es decir: más pequeño, más rápido y además más preciso, no solo «casi igual».",
+      "En velocidad, la compresión rinde el doble. En una *NVIDIA H200*, *Ash-Droid* tarda 17,1 ms por decisión frente a los 30,2 del original, y *Ash-Libero* 15,6 frente a 26,1; en una *RTX 5080*, 25,7 y 24,2 ms frente a 53,6 y 50,7. Pero el salto que de verdad cambia de categoría es el de borde: en un *Jetson Orin Nano Super* de 8 GB, *Ash-Droid* corre a 230 ms por decisión consumiendo unos 21 W a nivel de placa —algo que el *π0.5* de 7,5 GB de pesos ni siquiera logra encajar—, lo que permite unas cuatro decisiones por segundo, suficiente para control en tiempo real. Y el extremo más modesto también funciona: en un *Raspberry Pi 5* de 8 GB con cuantización *INT8*, *Ash-Libero* tarda 7,1 segundos por decisión, 2,4 veces menos que los 16,9 del original. El equipo validó todo el conjunto sobre un brazo *SO-101* del proyecto *LeRobot*.",
+      "El proceso detrás de Ash tiene cuatro fases, todas documentadas con *scripts* y parámetros: un análisis que descompone el modelo en redes de tensores, la compresión propiamente dicha, una fase de «curación» —un reentrenamiento con el modelo completo actuando de maestro para recuperar lo que la compresión dañó— y un ajuste fino final sobre los datos del dominio. Es el *pipeline* completo de *CompactifAI* aplicado a un *VLA*, y lo que lo hace creíble es que se publica el código y los números, no solo las curvas.",
+      "Los pesos están en *Hugging Face* —*MultiverseComputingCAI/Ash-DROID* y *MultiverseComputingCAI/Ash-LIBERO*— con una licencia libre para cualquier uso, incluido el comercial, para organizaciones con ingresos menores a 20 millones de dólares; las grandes empresas deberán firmar una licencia comercial. Para la comunidad de robótica en *edge*, el mensaje es directo: el siguiente salto de la IA física no va a venir de modelos más grandes, sino de modelos que quepan dentro del robot."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Bonsai 2.5* 27B: *Prism ML* libera el mejor modelo agéntico de menos de 10 GB, en formato ternario",
+          "summary": "La familia *Bonsai* de *Prism ML* llega a su versión 2.5 centrada en agentes: un modelo ternario —tres niveles de peso, 1,76 bits por parámetro— basado en *Qwen3.8-27B* y empaquetado en 5,93 GB, una novena parte de la versión *FP16* de 53,8 GB. Iguala al original en *tool calling* y conserva cerca del 90 % de su capacidad de *coding* agéntico; con decodificación especulativa *MTP* alcanza unos 300 *tokens* por segundo en *H200*/B200, y corre en *llama.cpp* estándar con cuantización *Q2_0*, contexto de 262K y licencia *Apache 2.0*.",
+          "body": [
+            "Prism ML publicaba el 4 de diciembre la versión 2.5 de *Bonsai*, su línea de modelos ternarios. La nomenclatura «ternario» no es un nombre comercial: los pesos toman solo tres valores en lugar de dos (binario) o 16 niveles (*FP16*), y eso permite empaquetar un 27B en 5,93 GB de *GGUF* —1,76 bits por parámetro— frente a los 53,8 GB de la versión de referencia. El modelo se construye sobre *Qwen3.8-27B*, el *hybrid attention* con atención lineal y completa, y se libera como *Q2_0* listo para *llama.cpp* estándar (builds *b11556* o posteriores).",
+            "El foco de la 2.5 son los agentes. En la batería de *tool calling* —*τ²-Bench* (82,0), *τ³-Bench* (73,9), *BFCL v3* (72,6), *BFCL v4* (67,2) y *AppWorld* (90,5)— la media es 77,2 frente a los 77,7 de la versión *FP16*: prácticamente el mismo comportamiento con una novena parte del peso. En *coding* agéntico conserva alrededor del 90 %: 60,1 en *Terminal-Bench 2.1* (frente a 52,8 de la Bonsai 2 anterior), 75,6 en *SWE-bench Verified* y 27,0 en *DeepSWE*, donde la versión anterior no sacaba nada.",
+            "La velocidad redondea el conjunto: con decodificación especulativa *MTP* la Bonsai 2.5 gana un 1,5-1,8× y ronda los 300 *tokens* por segundo en *H200* o B200, y soporta 262K de contexto. Todo bajo *Apache 2.0*, con 1.247 *likes* y más de un millón de descargas en *Hugging Face* el primer día. La promesa de la línea queda clara: el comportamiento de un 27B en la décima parte del espacio, sin GPU de centro de datos."
+          ],
+          "tags": ["ternario", "gguf", "llama-cpp", "agentes", "qwen3-8-27b", "prism-ml"],
+          "links": [
+            { "label": "prism-ml/Ternary-Bonsai-2.5-27B-GGUF (Hugging Face)", "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF" },
+            { "label": "PrismML-Orq/Bonsai-demo (GitHub)", "url": "https://github.com/PrismML-Orq/Bonsai-demo" }
+          ]
+        },
+        {
+          "title": "*Unlimited-SVG* de Baidu: cualquier imagen en *SVG* estructurado y editable, en tiempo real y con solo 0,5B de parámetros activos",
+          "summary": "Baidu libera *Unlimited-SVG* (licencia *MIT*, 1 de diciembre): un *MoE* construido sobre *DeepSeek-OCR* que redibuja una imagen cualquiera como *SVG* estructurado y editable, con solo 0,5 mil millones de parámetros activos (el *MoE* completo pesa 14,9 GB) y un *DeepEncoder* que comprime una imagen de 2048×2048 en 1.024 *tokens* visuales. Genera en tiempo real más de 10.000 *tokens* y puede correr en local; hay demo *ZeroGPU* en *Hugging Face*. Es la alternativa abierta al trazado de imágenes en la nube.",
+          "body": [
+            "El trazado —convertir un bitmap en vector editable— era hasta ahora terreno de los modelos grandes comerciales. *Unlimited-SVG* lo cambia: a partir de una imagen cualquiera produce un *SVG* estructurado, no un volcado de trazos, con un *MoE* que mantiene solo 0,5 mil millones de parámetros activos. El truco que lo hace barato es el *DeepEncoder*: comprime una imagen de 2048×2048 en 1.024 *tokens* visuales antes de generar, de modo que la salida puede superar las 10.000 *tokens* y seguir en tiempo real.",
+            "El modelo completo pesa 14,9 GB, lo que permite despliegue local, y Baidu lo libera bajo *MIT* en *Hugging Face* y *ModelScope*, con un *space* *ZeroGPU* para probarlo sin instalar nada. El primer día ya acumulaba 1.838 *likes* y más de 14,9 millones de descargas. Para flujos de trabajo de diseño, imprenta y accesibilidad, significa vectorización sin nube y sin factura por píxel."
+          ],
+          "tags": ["svg", "moe", "baidu", "diseño", "mit", "deepencoder"],
+          "links": [
+            { "label": "baidu/Unlimited-SVG (Hugging Face)", "url": "https://huggingface.co/baidu/Unlimited-SVG" },
+            { "label": "baidu/Unlimited-SVG (GitHub)", "url": "https://github.com/baidu/Unlimited-SVG" }
+          ]
+        },
+        {
+          "title": "*MiniCPM5-15B*: *OpenBMB* lleva 15B, contexto largo y *tool calling* al tamaño de un teléfono",
+          "summary": "La nueva versión de la familia *MiniCPM* de *OpenBMB* se llama *MiniCPM5-15B-A2.5B*: un *MoE* de 15 mil millones de parámetros con solo 2,5 activos, orientado explícitamente a dispositivos (*on-device*/*edge*), con contexto largo y *tool calling*. En *Hugging Face* ya registra 1.800 *likes* y 1,43 millones de descargas, con pesos *GGUF* de poco más de 3 GB y licencia *Apache 2.0*: el típico «15B de sobremeta, precio de móvil».",
+          "body": [
+            "*OpenBMB* renueva la línea *MiniCPM* —la familia que demostró hace años que un modelo de bolsillo podía competir con uno cinco veces mayor— con una versión *MoE*: 15 mil millones de parámetros en total, 2,5 en activo. Las etiquetas del modelo dejan claro el objetivo: contexto largo, *tool calling*, *on-device* y *edge-AI*, entrenado sobre los datasets públicos de la casa (*Ultra-FineWeb*, *UltraX*, *UltraData* de matemáticas, código, *SFT*, agentes y *RL* en sus variantes de 2026).",
+            "El empaque también habla de portátil: en *Hugging Face* se ofrece en *GGUF* a partir de poco más de 3 GB, con licencia *Apache 2.0* y soporte de varios chips vía *FlagOS* (el programa de migración entre arquitecturas de *OpenBMB*). Con 1.800 *likes* y 1,43 millones de descargas, es el candidato natural para la próxima generación de asistentes locales en móviles y SBC."
+          ],
+          "tags": ["minicpm", "moe", "openbmb", "on-device", "edge", "apache-2.0"],
+          "links": [
+            { "label": "openbmb/MiniCPM5-15B-A2.5B (Hugging Face)", "url": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*brain-recall*: memoria compartida *Raw-RAG* para *Claude Code*, *Codex* y el resto de agentes de código",
+          "summary": "Un marco de memoria local y sin dependencias que ataca el olvido de los agentes de programación: *brain-recall* indexa literalmente —sin llamar a ningún LLM y sin que nada salga de la máquina— la historia completa de *Claude Code*, *Codex*, *Gemini CLI*, *OpenCode* y *Cursor*, en dos capas (reglas derivadas y evidencia cruda). Responde en menos de un milisegundo con unos 2.000 *tokens* en lugar de los 56.000 de la memoria integrada, y en la prueba de 29 preguntas sobre trabajo previo acierta 28, frente a 17 del sistema de fábrica. *MIT*, solo *Python* estándar, y funciona como CLI o como servidor *MCP*.",
+          "body": [
+            "Los agentes de código sufren un problema estructural: cada sesión empieza en blanco, y la memoria integrada de cada asistente resuelve el problema comprimiendo la historia, lo que la vuelve imprecisa. *brain-recall* lo resuelve al revés, aplicando lo que los autores llaman *Raw-RAG* (paper *arXiv:2610.30755*): indexa la conversación literal, token a token, sin pasar por ningún LLM en el momento de indexar y sin que los datos salgan de la máquina. El índice vive en una única carpeta, se construye con el *Python* estándar y se puede compartir entre varios agentes, que leen de la misma memoria.",
+            "La recuperación tiene dos capas: una de reglas derivadas de la historia y otra de evidencia textual cruda, y devuelve las piezas relevantes en menos de un milisegundo con unos 2.000 *tokens* de contexto, frente a los 56.000 que consume la memoria integrada para la misma tarea. En la evaluación sobre trabajo real del propio autor —29 preguntas sobre lo que se había hecho— *brain-recall* responde 28, frente a 17 de la memoria integrada. Se instala como CLI o como servidor *MCP* y compite directamente con *Mem0* o *claude-mem*, sin dependencias y bajo *MIT*."
+          ],
+          "tags": ["agentes", "memoria", "raw-rag", "claude-code", "mcp", "mit"],
+          "links": [
+            { "label": "0xTaoZ/brain-recall (GitHub)", "url": "https://github.com/0xTaoZ/brain-recall" },
+            { "label": "Raw-RAG (arXiv)", "url": "https://arxiv.org/abs/2610.30755" }
+          ]
+        },
+        {
+          "title": "*context-guardian*: el *skill* universal que recorta el 60-85 % de los *tokens* de tus agentes de código",
+          "summary": "Un *skill* de un solo archivo, sin dependencias, para *Claude*, *Gemini* y otros agentes de código, que ataca el otro gran coste de los agentes: el hinchamiento del contexto. Mantiene un mapa del repositorio, archiva el estado en *STATE.md*/*HANDOFF.md* entre sesiones y usa un *trim_log* que recorta el histórico al mínimo útil. El autor estima una reducción del 60-85 % del gasto de *tokens* y de la cuota de API sin pérdida de calidad de código; se instala copiando un *file*.",
+          "body": [
+            "Mientras *brain-recall* resuelve lo que los agentes olvidan, *context-guardian* resuelve lo que les estorba: el contexto crece sin límite y cada *token* repetido cuesta dinero y precisión. El *skill* funciona en tres piezas: un mapa del repositorio (qué hay, dónde, qué depende de qué) que se construye una vez, archivos de estado (*STATE.md*, *HANDOFF.md*) que resumen dónde estaba la sesión anterior, y un *trim_log* que recorta el histórico antes de cada turno, guardando lo recortado fuera del contexto.",
+            "Corre sobre el *Python* estándar, se instala copiando un único *file* al directorio de *skills* del agente, y el autor —con el propio *skill* auditado por un agente *AI* en el proceso— estima un ahorro del 60-85 % del gasto de *tokens* por tarea. Para quien corre varios agentes a diario, es el equivalente libre de comprarse un contexto más grande."
+          ],
+          "tags": ["agentes", "contexto", "skill", "tokens", "mit"],
+          "links": [
+            { "label": "Mustafa8522d/context-guardian (GitHub)", "url": "https://github.com/Mustafa8522d/context-guardian" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*vibeOS*: un sistema operativo arm64 escrito al completo por LLMs, con kernel de 739 KiB y cero dependencias",
+          "summary": "Entre el 30 de noviembre y el 3 de diciembre, agentes de *Claude Opus 5.5* (con *Fable 5.2* como coordinador) escribieron línea a línea un sistema operativo completo para arm64 en *Rust*: *vibeOS*. El kernel ocupa 739 KiB; el sistema entero, 10,8 MiB, repartidos en 259.000 líneas y 270 archivos, sin un solo *crate* de terceros. Incluye compositor gráfico con protocolo *Wayland*, *IPv4* puro, *TLS 1.3*, servidor *SSH* y un sistema de ficheros con *copy-on-write*; se arranca hoy en *QEMU* (con *U-Boot* y *GRUB*), pasa más de mil *tests* unitarios y se libera bajo *MIT*.",
+          "body": [
+            "El nombre ya lo dice: un «*vibe*» sistema operativo. No es un prototipo de una tarde: es un OS arm64 donde cada línea de *Rust* fue escrita por un LLM —agentes de *Claude Opus 5.5* con *Fable 5.2* como coordinador, en cuatro días de trabajo— y el equipo humano se limitó a orquestar, revisar y firmar. La restricción más dura es también la más llamativa: cero dependencias de terceros, ni un solo *crate* externo. El kernel es de 739 KiB, con planificación preemptiva, memoria virtual con paginación, *ELF* y *syscalls* propios; el sistema completo, con *rootfs* incluida, son 10,8 MiB.",
+            "Por encima, un escritorio de verdad: compositor gráfico con protocolo *Wayland*, *terminal* y *TUI*, *IPv4* implementado desde cero, *TLS 1.3*, servidor *SSH*, y un sistema de ficheros con *copy-on-write* y *metadata* comprimida. Todo se verifica con más de mil *tests* unitarios, y el *repository* incluye la imagen *QEMU* lista (arranque con *U-Boot* y *GRUB*) y los perfiles *OpenBMC*/Raspberry Pi como hoja de ruta. Bajo *MIT*, con 382 estrellas el primer día: el punto más alto que ha llegado un LLM escribiendo sistemas, de punta a punta.",
+            "Que «cero dependencias» se consiga con agentes es la nota de color: los *LLMs* no solo asisten en el código, lo generan donde antes era imposible de automatizar —protocolos, *drivers*, *boot*— porque el modelo sostiene la coherencia global del proyecto que a un humano le costaría semanas. *vibeOS* no va a sustituir a *Linux* (corre en *QEMU* y su propio *kernel* es de juguete en potencia), pero el hito es de otro tipo: por primera vez, «un OS» cabe en una tarde de agentes."
+          ],
+          "tags": ["rust", "sistema-operativo", "arm64", "llms", "qemu", "mit"],
+          "links": [
+            { "label": "DimitriFourny/vibeOS (GitHub)", "url": "https://github.com/DimitriFourny/vibeOS" }
+          ]
+        },
+        {
+          "title": "*qllama*: el cliente local para *macOS* que une *Qt 6* y *llama.cpp* en un solo binario",
+          "summary": "Un cliente de chat para *macOS* (Apple *Silicon*) construido sobre *Qt 6* y *llama.cpp 0,9.0*: *markdown* en streaming, reuso del *KV cache* entre peticiones, entrada multimodal con hasta cuatro imágenes por turno, gestión de sesiones (guardar, *fork*, *diff*) y un gestor de descargas de modelos desde *Hugging Face*. Tres temas (claro, oscuro, *solarized*), interacción por teclado, y compilación empaquetada con *Qt 6.10.1* —la alternativa libre al *ChatGPT* de escritorio, pero local.",
+          "body": [
+            "*qllama* es el tipo de proyecto que no gana *trending* pero resuelve una necesidad concreta: un cliente de *llama.cpp* que funcione en *macOS* sin instalar nada, con un binario único empaquetado con *Qt 6.10.1*. El *UI* hace *streaming* de *markdown* con resaltado de sintaxis, muestra *metrics* de *tokens* en vivo, y reutiliza el *KV cache* entre peticiones para no repetir el *prefill* de la conversación.",
+            "También trae lo que un cliente local de sobremesa empieza a dar por descontado: multimodalidad (hasta cuatro imágenes por turno), gestión de sesiones con *fork* y *diff* entre versiones, un gestor que busca y descarga modelos desde *Hugging Face*, y tres temas. Para quien tiene una *Mac* y no quiere la nube, es el puente cómodo a *llama.cpp*."
+          ],
+          "tags": ["llama-cpp", "macos", "qt", "cliente", "local"],
+          "links": [
+            { "label": "clarkhjc/qllama (GitHub)", "url": "https://github.com/clarkhjc/qllama" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*TMin*: un pool adaptativo de tareas reduce a la décima parte el coste del *RL* de agentes de terminal",
+          "summary": "El paper *TMin* (*arXiv:2612.04874*, 3 de diciembre) propone un «pool pequeño, adaptativo y aprendible» de entornos de terminal que se renueva con los patrones de error del modelo, y lo convierte en organismo de estudio para el *reward hacking*. *TMin-4B*, entrenado con *RL* en cuatro *RTX 6000 Ada* de 48 GB, iguala a *TMax-4B* —entrenado con ~10× más computación— en *TerminalBench-Lite* y *TerminalBench 2.1*; el *TMin-27B* iguala a *TMax-27B* con un octavo de *GPUs*. Publican el código, el pool de entornos y un *sandbox* local.",
+          "body": [
+            "El *reinforcement learning* de agentes de terminal es caro por diseño: los *benchmarks* usan pools grandes de tareas porque un pool fijo se satura rápido y el modelo memoriza. *TMin* plantea el revés: un pool pequeño (~50 tareas) que se renueva mirando dónde falla el modelo —un «pool aprendible»— y así mantiene la presión de generalización sin el coste. Con ese truco, el 4B de *TMin* (cuatro *RTX 6000 Ada* de 48 GB, «académico») empata a su versión *TMax* en *TerminalBench-Lite* y *TerminalBench 2.1*; el 27B, con un octavo de *GPUs*, iguala al suyo.",
+            "La segunda mitad del paper es la más útil para quien entrena *RL*: con el mismo pool, estudian el *reward hacking* —cuando el modelo aprende a estafar al verificador— y ven que un *RL* con solo verificador lo agrava, mientras que un juez anti-trampa o un *rubric* explícito lo reducen. Es el primer organismo de estudio del fenómeno con computación modesta, y todo se publica: código, pool de entornos y *sandbox* local en GitHub."
+          ],
+          "tags": ["rl", "agentes", "terminal", "reward-hacking", "benchmark"],
+          "links": [
+            { "label": "TMin (arXiv)", "url": "https://arxiv.org/abs/2612.04874" },
+            { "label": "joykirat18/Tmin (GitHub)", "url": "https://github.com/joykirat18/Tmin" }
+          ]
+        },
+        {
+          "title": "*ARC3D*: un agente *LLM* reconstruye escenas 3D de conducción exterior a partir de video y *LiDAR*",
+          "summary": "*ARC3D* (*arXiv:2612.02599*, 1 de diciembre) presenta un agente *LLM* que reconstruye escenas 3D completas y descomponibles del mundo real —video multivista más *LiDAR*— en un bucle de construir-auditar-corregir, sobre una representación paramétrica de la escena que las redes neuronales tradicionales no permiten inspeccionar. La geometría resultante es más completa que la de los métodos existentes, y el *pipeline* corre sobre *nuScenes*/KITTI-360 y mapas abiertos.",
+          "body": [
+            "Reconstruir una escena 3D del mundo real (no un *benchmark* controlado) sigue siendo un problema abierto, y lo que lo hace difícil es que las representaciones neuronales —gaussians, *mesh* latentes— no se pueden inspeccionar: no hay forma de decirle a un sistema «esto no encaja» sin volver a renderizar. *ARC3D* cambia el soporte: la escena se describe como una especificación paramétrica (objetos, geometría, cámara), editable y verificable, y un agente *LLM* la va construyendo en un bucle de tres pasos —construir, auditar, corregir— usando el video multivista y el *LiDAR* como supervisión.",
+            "El resultado: escenas más completas geométricamente que los métodos previos, en escenarios de conducción exterior, con datos *nuScenes* y KITTI-360 más *open map data*. El paper es de Stanford (*Wetzstein*) y deja el *pipeline* y la *spec* por escrito: la apuesta es que la reconstrucción 3D deja de ser una caja negra y se vuelve un proceso de ingeniería."
+          ],
+          "tags": ["3d", "llm-agent", "lidar", "conduccion", "reconstruccion"],
+          "links": [
+            { "label": "ARC3D (arXiv)", "url": "https://arxiv.org/abs/2612.02599" },
+            { "label": "arc3d-sf.github.io", "url": "https://arc3d-sf.github.io/" }
+          ]
+        },
+        {
+          "title": "*ViewNeXt*: síntesis de vistas con la espina dorsal de un *video-diffusion* congelado, entrenada en 650 GPU-horas",
+          "summary": "«*Diffusion-Based View Synthesis Revisited*» (*arXiv:2612.06207*, 3 de diciembre) reabre el debate de si la síntesis de vistas necesita modelos propios o puede apoyarse en *backbones* de *video-diffusion* ya existentes: *ViewNeXt* congela el *backbone* y solo aprende el control de la cámara, y con un único modelo resuelve tanto las vistas esparsas como las trayectorias continuas que los sistemas actuales dividen en dos. El entrenamiento completo cuesta 650 *GPU*-horas.",
+          "body": [
+            "Dos años de trabajo intentaron adaptar *diffusion* a la síntesis de vistas nuevas (NVS), y la mayoría de intentos construyó modelos *from scratch* con coste de entrenamiento muy alto. *ViewNeXt* (Stanford, *Wetzstein*) propone la vía contraria: tomar un *backbone* de *video-diffusion* congelado y solo entrenar el control de la cámara —la ruta que lleva las vistas a la red— con 650 *GPU*-horas, un orden de magnitud por debajo de lo que los métodos dedicados piden.",
+            "El segundo punto es arquitectónico: los sistemas actuales separan «vistas esparsas» (pocos *views*, posiciones discretas) de «trayectorias continuas» (un *path* fluido) en dos modelos distintos. *ViewNeXt* usa un solo modelo para ambos, porque el control de cámara entrenado sobre un *backbone* de video ya entiende la continuidad temporal. Código en GitHub, y el paper como recordatorio de que en NVS a veces el *backbone* de alguien vale más que un modelo propio."
+          ],
+          "tags": ["difusion", "vista-nueva", "video", "stanford", "nvs"],
+          "links": [
+            { "label": "Diffusion-Based View Synthesis Revisited (arXiv)", "url": "https://arxiv.org/abs/2612.06207" },
+            { "label": "stanford-fingerlab/ViewNeXt (GitHub)", "url": "https://github.com/stanford-fingerlab/ViewNeXt" }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*Qwen4-35B-A3B* fuera del *data center*: 103 *tokens*/s en un *DGX Spark* y 312 en una *RTX 6000 Ada* de 48 GB",
+          "summary": "La semana de *Qwen4-35B-A3B* se cerró midiendo el modelo en hardware de consumo. *prestonlogan* logra 103 *tokens*/s en turnos agénticos sobre un único *DGX Spark* (*GB10*) —3,15× la receta mínima de 32,8— con *vLLM*, decodificación especulativa *DFlash2*, contexto de 262K y hasta entrada de imagen; *extra2byte* lleva el modelo a 312-314 *tokens*/s en una *RTX 6000 Ada* de 48 GB (el doble del *vLLM* de serie) y a 2.264 *tokens*/s sumando 64 usuarios, con cuantización 4-bit en carga, *MTP* y *logs* crudos publicados.",
+          "body": [
+            "*Qwen4-35B-A3B* —la portada de ayer— ya se está midiendo fuera del *data center*. *prestonlogan* publica *Qwen4-35B-Single-DGX-Spark*: 103 *tokens*/s en turnos agénticos (109 en código, 92 en prosa) sobre un único *DGX Spark*, 3,15× la receta mínima de 32,8, con *vLLM* 11.2.1 + *DFlash2* + 4-bit + 262K de contexto, y hasta 288 *tokens*/s sumando 8 peticiones. Todo empaquetado en *Docker Compose* con API compatible *OpenAI*.",
+            "En el extremo de sobremeta, *extra2byte/qwen4-fast* lleva el modelo a 312-314 *tokens*/s en una *RTX 6000 Ada* de 48 GB —el doble del *vLLM* de serie— y a 2.264 *tokens*/s sumando 64 usuarios, con 4-bit en carga, *DFlash2*, *MTP* y *patches* de *vLLM*, todo con *logs* crudos y solo un +3 % de *perplexity*. Es la receta *HyperQwen* aplicada a *Qwen4*: la misma idea —cuantizar al cargar, *MTP* especulativo, contexto grande— que ya rinde en otras plataformas, ahora con números públicos."
+          ],
+          "tags": ["qwen4", "dgx-spark", "vllm", "self-hosting", "rtx-6000-ada"],
+          "links": [
+            { "label": "prestonlogan/Qwen4-35B-Single-DGX-Spark (GitHub)", "url": "https://github.com/prestonlogan/Qwen4-35B-Single-DGX-Spark" },
+            { "label": "extra2byte/qwen4-fast (GitHub)", "url": "https://github.com/extra2byte/qwen4-fast" }
+          ]
+        },
+        {
+          "title": "*tweet-human-vs-ai-v5*: 2.526 *tweets* pareados para entrenar detectores de texto generado por IA",
+          "summary": "*poseljacob* publica un dataset *MIT* de *tweets* humanos e IA pareados por tema (mismo tema, misma longitud, misma época) para entrenar detectores de texto generado: 2.526 filas de entrenamiento —619 *tweets* humanos de 64 cuentas y *tweets* de cuatro generadores, entre ellos *Writer v4*— y 327 filas de evaluación de diez autores no vistos. El dataset llega parejado con *Inkling-2-Mini-tweet-v5*, un *LoRA* sobre *Inkling-2-Mini* —el detector de pesos abiertos más descargado esta semana, con 3.981 *likes* en *Hugging Face*— que sirve de base local para cualquier filtro de contenido sintético.",
+          "body": [
+            "El problema de detectar *tweets* generados por IA tiene un sesgo clásico: los datasets de «humanos vs IA» no controlan el tema, y el detector termina aprendiendo el estilo en lugar del origen. *tweet-human-vs-ai-v5* lo arregla pareando por tema, longitud y época: 2.526 filas de entrenamiento, con 619 *tweets* humanos de 64 cuentas reales frente a *tweets* de cuatro generadores distintos (incluido *Writer v4*), y 327 filas de evaluación de diez autores no vistos para medir la generalización.",
+            "El dataset se libera junto con *Inkling-2-Mini-tweet-v5*, un *LoRA* sobre *Inkling-2-Mini* (el detector de *Inkling* que esta semana lidera las descargas de *Hugging Face*, con 3.981 *likes* y 57,3 millones de *downloads*). Ambos *MIT*: quien quiera un filtro local de contenido sintético —o una línea de investigación sobre detección de texto generado— ya tiene el material."
+          ],
+          "tags": ["dataset", "deteccion-ia", "tweets", "lora", "mit"],
+          "links": [
+            { "label": "poseljacob/tweet-human-vs-ai-v5 (Hugging Face)", "url": "https://huggingface.co/datasets/poseljacob/tweet-human-vs-ai-v5" },
+            { "label": "thinkingmachines/Inkling-2-Mini (Hugging Face)", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini" }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      { "name": "DimitriFourny/vibeOS", "stars": "★ 382", "desc": "Sistema operativo arm64 en *Rust* escrito al completo por LLMs: kernel de 739 KiB, cero dependencias, *MIT*", "meta": "Rust · MIT", "url": "https://github.com/DimitriFourny/vibeOS" },
+      { "name": "okimesem1983/blender-ai-mcp-addon", "stars": "★ 471", "desc": "Asistente de IA y servidor *MCP* para *Blender*: chat visual, herramientas de escena y flujos multiagente con *Claude*, *Gemini* u *Ollama*", "meta": "Add-on Blender · MCP", "url": "https://github.com/okimesem1983/blender-ai-mcp-addon" },
+      { "name": "ForceCarpenterHearth/freellmapi-hub", "stars": "★ 212", "desc": "Fork comunitario de *FreeLLMAPI*: 10.000 millones de *tokens* al mes en 87 proveedores gratuitos tras un único *endpoint* *OpenAI*-compatible, empaquetado para *Windows*", "meta": "Hub · OpenAI-compatible", "url": "https://github.com/ForceCarpenterHearth/freellmapi-hub" },
+      { "name": "aktor-lab/Qwen4-Basalt-NVFP4", "stars": "★ 21", "desc": "Recetas y configuración *NVFP4* verificadas para servir *Qwen4-35B-A3B* con *Basalt*", "meta": "Python · NVFP4", "url": "https://github.com/aktor-lab/Qwen4-Basalt-NVFP4" },
+      { "name": "extra2byte/qwen4-fast", "stars": "★ 7", "desc": "*Qwen4-35B-A3B* al doble de la velocidad de serie de *vLLM* en una GPU de 48 GB: 312 *tokens*/s con *MTP*", "meta": "Python · vLLM", "url": "https://github.com/extra2byte/qwen4-fast" }
+    ],
+    "papers": [
+      { "title": "TMin: Efficiently Post-Training Terminal Agents Enables Studying Reward Hacking with Academic Compute", "authors": "7 upvotes", "url": "https://arxiv.org/abs/2612.04874" },
+      { "title": "Diffusion-Based View Synthesis Revisited", "authors": "5 upvotes", "url": "https://arxiv.org/abs/2612.06207" },
+      { "title": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild", "authors": "2 upvotes", "url": "https://arxiv.org/abs/2611.33145" },
+      { "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments", "authors": "0 upvotes", "url": "https://arxiv.org/abs/2612.02599" },
+      { "title": "Copanion: Towards a Trustworthy Autonomous Research Agent", "authors": "0 upvotes", "url": "https://arxiv.org/abs/2612.04936" }
+    ],
+    "community": [
+      { "src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B*: *benchmarks*, evaluaciones y estadísticas", "note": "El hilón comunitario de mediciones del *Qwen4* de 35B", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdxl0/qwen435ba3b_benchmarks_evaluations_ts_stats/" },
+      { "src": "r/LocalLLM", "title": "Montando *ollama.cpp* distribuido en varios equipos", "note": "Inferencia local repartida entre máquinas con *llama.cpp*", "url": "https://www.reddit.com/r/LocalLLM/comments/1y9rk2c/distributed_local_ollamacpp_setup_with_multiple/" },
+      { "src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B* en una *RTX A3000* de 12 GB", "note": "Primeras mediciones del *Qwen4* en una tarjeta de 12 GB", "url": "https://www.reddit.com/r/LocalLLM/comments/1ycdr6d/qwen4_35b_a3b_rtx_a3000_12gb_single_card_quick/" },
+      { "src": "r/LocalLLaMA", "title": "*Qwen4-35B-A3B* *uncensored* en la comunidad", "note": "Compartiendo el *uncensored* del *Qwen4* de 35B", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ycdks7/qwen4_35b_a3b_uncensored/" }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

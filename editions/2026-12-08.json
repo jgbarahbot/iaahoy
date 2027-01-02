@@ -1,0 +1,310 @@
+{
+  "date": "8 de diciembre de 2026",
+  "weekday_long": "martes",
+  "edition": "Edición nº 63",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Molmo 3*: *Ai2* libera una familia de modelos de visión-lenguaje abiertos que entienden y anclan el mundo 3D",
+    "summary": "*Ai2*, el instituto sin ánimo de lucro, ha publicado *Molmo 3*, una familia de modelos de visión-lenguaje totalmente abiertos (4B y 8B parámetros, *Apache 2.0*) especializada en percepción geométrica: estima el campo de visión de la cámara, la profundidad métrica en un punto y las normales de las superficies, y ancla objetos en 2D y 3D desde una frase natural en lenguaje libre —puntos, máscaras de segmentación, cajas tridimensionales— además de razonar sobre espacios, acciones y trayectorias, conservando todas las capacidades sobre imágenes, video y múltiples imágenes de *Molmo2*. La variante de 8B supera a *Gemini 4 Argon* en *Depth-Eval* (83,0 frente a 62,0) y la de 4B supera a *Qwen3.8-27B* en promedio en siete benchmarks de razonamiento espacial (64,5 frente a 55,1), con un modelo un par de órdenes de magnitud más pequeño. El instituto no solo libera los pesos: publica también los datos de entrenamiento nuevos, el código, una implementación nativa de *vLLM* y un *playground* de demostración, de modo que cualquiera puede correrlo en una *GPU* doméstica y construir sobre él.",
+    "illustration": {
+      "file": "lead-illo-2026-12-08.jpg",
+      "alt": "Un escritorio moderno en luz suave de ventana, con una taza blanca de cerámica al centro, un cubo wireframe translúcido azul flotando en el aire a su alrededor, una nube de diminutos puntos luminosos repartida sobre la superficie, un degradado claro en la pared de fondo y una pequeña cámara sobre trípode apuntando a la taza",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: la escena tal como la percibe y ancla *Molmo 3* — el escritorio, su nube de puntos y el cubo de mundo alrededor de la taza, vistos desde la cámara"
+    },
+    "tags": ["molmo3", "ai2", "vision-language", "3d-grounding", "open-weights"],
+    "links": [
+      {"label": "Post de *Hugging Face* (Molmo 3)", "url": "https://huggingface.co/blog/allenai/molmo3"},
+      {"label": "Ficha de *Molmo3-8B*", "url": "https://huggingface.co/allenai/Molmo3-8B"},
+      {"label": "Código en *GitHub*", "url": "https://github.com/allenai/molmo3"},
+      {"label": "Implementación *vLLM*", "url": "https://github.com/allenai/molmo3-vllm"}
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Cohere Transcribe 2.0*: la transcripción de voz abierta, ahora en 16 idiomas",
+          "summary": "*Cohere* ha actualizado su transcriptor abierto: *Cohere Transcribe 2.0* tiene 2,1B de parámetros, licencia *Apache 2.0*, y extiende la versión anterior de 8 a 16 idiomas —árabe, alemán, griego, inglés, español, francés, italiano, japonés, coreano, holandés, polaco, portugués, vietnamita y chino—, con marcas de tiempo a nivel de palabra y alineamiento forzado. Se inscribe en la clasificación *ASR* de *Hugging Face* (*hf-asr-leaderboard*), y con un *playground*, un *README* y soporte en *Transformers* y *vLLM*, es una opción real para quien quiere autoalojar el reconocimiento de voz sin depender de una *API*.",
+          "body": [
+            "La segunda generación del transcriptor de *Cohere* dobla el soporte lingüístico de su predecesor: de 8 idiomas pasa a 16, entre ellos el español, el portugués, el chino, el japonés, el coreano, el árabe, el vietnamita y el polaco. Sobre un modelo de 2,1B de parámetros y licencia *Apache 2.0* —la ficha lista variantes *F16*, *BF16* y *F32*—, añade dos utilidades que la comunidad pide habitualmente en cualquier *ASR*: marcas de tiempo a nivel de palabra, necesarias para subtítulos y buscadores por texto, y alineamiento forzado, es decir, alinear un texto conocido sobre el audio, un truco clásico para verificar transcripciones o construir datos de entrenamiento.",
+            "El proyecto se presenta de forma muy completa: un *README* con la ficha técnica, un *playground* para probarlo sin instalar nada y compatibilidad con *Transformers* y *vLLM*, más su inscripción en la clasificación *ASR* de *Hugging Face*, donde compite con las familias de *Whisper* y otros transcriptores abiertos. Con 2,1B de parámetros, el modelo cabe con holgura en una *GPU* de consumo y hasta en *CPU* para cargas moderadas, lo que lo sitúa en el segmento ideal para dictado personal, subtítulos en *self-hosting* y procesamiento de notas de voz: el punto de entrada de muchos pipelines de *IA* doméstica, hasta ahora dominado por *Whisper* y *faster-whisper*."
+          ],
+          "tags": ["asr", "cohere", "open-weights", "speech"],
+          "links": [
+            {"label": "Ficha del modelo en *Hugging Face*", "url": "https://huggingface.co/CohereLabs/cohere-transcribe-2.0"}
+          ]
+        },
+        {
+          "title": "*CellGemma* y *MedGemma 2*: *Google* adapta *Gemma 4* a la biología de células y a la medicina",
+          "summary": "Dos nuevos ajustes finos sobre la misma base, *Gemma 4 E4B* (4B parámetros efectivos de unos 7,7–8B en total): *CellGemma*, de 7,7B y *Apache 2.0*, para biología unicelular —predecir perturbaciones y expresión génica—, y *MedGemma 2*, de 8B y multimodal de entrada y salida libres, para imágenes y registros médicos, este último con acceso restringido y una licencia específica de salud. La rama científica de *Gemma* sigue creciendo a ambos lados del *open*.",
+          "body": [
+            "El primero, *CellGemma*, es un ajuste fino del *Gemma 4 E4B* orientado a la biología unicelular: el modelo predice el efecto de perturbaciones sobre células y la expresión génica resultante, el tipo de tarea que hasta ahora exigía modelos de bolsillo dedicados o servicios de *API*. Es el más abierto de los dos: 7,7B de parámetros, pesos en *BF16* y *F32*, y licencia *Apache 2.0* —la más limpia del catálogo—, de modo que se puede usar, modificar y desplegar sin fricciones, también para investigación en casa.",
+            "El segundo, *MedGemma 2*, es la continuación médica de la familia: un modelo de 8B, también sobre *Gemma 4 E4B*, de entrada y salida libres (texto, imágenes médicas, informes), con pesos en *BF16*, *F16* y *F32*. Aquí el matiz importante: *Google* no lo libera bajo *Apache*; la ficha indica una licencia «*health-ai-developer-foundations*» y un acceso controlado (puerta con aprobación automática), la misma fórmula que *Google* aplica a sus modelos de salud para limitar los usos. Dos modelos, dos filosofías: la biología abierta de par en par y la medicina con correa de seguridad."
+          ],
+          "tags": ["gemma", "google", "single-cell", "medical", "fine-tune"],
+          "links": [
+            {"label": "Ficha de *CellGemma-E4B*", "url": "https://huggingface.co/google/cellgemma-e4b"},
+            {"label": "Ficha de *MedGemma-2-E4B-it*", "url": "https://huggingface.co/google/medgemma-2-E4B-it"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Lumine 2*: el primer agente abierto que termina la historia completa de videojuegos *AAA*",
+          "summary": "*Lumine 2* es un agente de juegos generalista y abierto (*Apache 2.0*, construido sobre *Qwen3.5-9B*): mira la pantalla, juega con teclado y ratón y «piensa» cuando lo necesita, como un jugador humano. Es el primero en completar de forma autónoma la historia principal completa de *Cyberpunk 2077* (23,7 horas, más rápido que el jugador humano medio) y de *Marvel's Spider-Man 2* (unas 23 horas), y generaliza a juegos que nunca vio en el entrenamiento, incluida la expansión *Phantom Liberty*. Todo ello en tiempo real sobre una sola *RTX 5090* compartida con el juego: 136 ms por paso y 14,1 GB de *VRAM* en la cumbre.",
+          "body": [
+            "El diseño del agente es la de un jugador humano comprimido en 9B parámetros: observa la pantalla a 5 *Hz*, pulsa teclas a 30 *Hz* y razona solo cuando conviene, gracias a una memoria de dos escalas —los últimos 24 segundos de fotogramas más hasta 15 episodios de razonamiento anteriores que abarcan minutos— gestionada por un esquema de inferencia que el proyecto llama *SASH*, y que le permite sostener partidas de decenas de horas. Se publican dos pesos: *Lumine2*, el del informe técnico (piensa en chino, incluso en juegos con interfaz en inglés), y *Lumine2-EN*, con más inglés y pensado para jugadores angloparlantes.",
+            "Los resultados, todos en *AAA* moderna: la historia completa de *Cyberpunk 2077* en 23,7 horas —el propio proyecto lo enmarca como más rápido que el jugador medio—, *Marvel's Spider-Man 2* en unas 23 horas, la historia de Mondstadt en *Genshin Impact* en 14,3 horas desde una cuenta nueva, y un personaje nuevo en *World of Warcraft* hasta el nivel 31 en 21 horas. Y la generalización es el punto fuerte: completa *Phantom Liberty* sin haberlo visto en el entrenamiento y hace horas de progreso en 35 juegos evaluados, 14 de ellos nunca vistos. Todo abierto: pesos, el dataset de entrenamiento (*webdataset* con video de juego, *CC-BY 4.0*), el código, un informe técnico en *arXiv* y su página de proyecto."
+          ],
+          "tags": ["game-agent", "qwen", "embodied", "open-weights"],
+          "links": [
+            {"label": "Ficha en *Hugging Face*", "url": "https://huggingface.co/LumineResearch/Lumine2"},
+            {"label": "*GitHub* del proyecto", "url": "https://github.com/LumineResearch/Lumine2"},
+            {"label": "Informe técnico en *arXiv*", "url": "https://arxiv.org/abs/2612.02332"}
+          ]
+        },
+        {
+          "title": "*Luban*: un marco de agentes encarnados donde un verificador independiente comprueba cada paso",
+          "summary": "El nuevo marco en *Python* para agentes encarnados (robótica) organiza el trabajo como un grafo de tareas: un planificador, políticas que producen acciones, un verificador independiente que comprueba la observación y el feedback del entorno después de cada nodo, y una memoria multiescala. Retries, replanificación dentro del nodo y revisión selectiva de ramas conservan el progreso tras fallos locales, y el módulo de evolución criba la experiencia del agente con pares de registros de evaluación. Apunta a tareas de cocina, mesa, brazos dobles, laboratorio y navegación.",
+          "body": [
+            "La idea central de *Luban* es el bucle observable y cerrado: cada nodo del grafo de tareas define un objetivo, sus dependencias y sus criterios de finalización a partir de las instrucciones, las observaciones multiview y las skills disponibles; las políticas generan las acciones, y un verificador independiente —desacoplado de quien actúa— examina las observaciones subsiguientes y el feedback del entorno antes de dar el nodo por hecho. Las skills son atómicas y reutilizables, declaradas con parámetros, requisitos de capacidad, precondiciones y presupuestos, y cuando algo falla el sistema reintenta, replanifica dentro del nodo o revisa solo la rama afectada en vez de tirar la tarea entera.",
+            "La memoria es el otro pilar: una estructura multiescala que retiene observaciones, relaciones espaciales y hechos de los nodos completados, y un módulo de evolución que puede cribar experiencia candidata usando pares de registros de evaluación, recuperando luego la experiencia aplicable por tarea, skill y tipo de encarnación. El proyecto es nuevo —47 estrellas en *GitHub*, tendencia hoy—, está escrito en *Python* y documentado en inglés y chino, con página de proyecto y documentación de *atomic skills*."
+          ],
+          "tags": ["embodied", "robotics", "framework", "python"],
+          "links": [
+            {"label": "*GitHub* de *Luban*", "url": "https://github.com/Luban-Agents/Luban"},
+            {"label": "Página de proyecto", "url": "https://liutong-luban-project.netlify.app/"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*rhyolite*: *NVFP4* exacto bit a bit para *Qwen4-35B-A3B* en *RTX 5060 Ti*, a 585 tokens por segundo",
+          "summary": "La oleada de motores de inferencia para *Qwen 4* sigue: *rhyolite* es un motor *NVFP4* —un *fork* especializado de *Basalt*— que reproduce la salida *NVFP4* oficial de *Qwen4-35B-A3B* de forma exacta bit a bit en tarjetas *Blackwell* de consumo (arquitectura *sm_120*), sin *CUDA* personalizado. El *README* anuncia 584,9 tokens por segundo en generación sobre una *RTX 5060 Ti* de 16 GB, y está escrito en *C++*.",
+          "body": [
+            "Una semana después de *Qwen4-35B-A3B*, el ecosistema de inferencia se está segmentando por hardware: ayer fueron *hon6* (*llama.cpp* adaptado a *Ryzen AI Max+* de *AMD*) y el caché *KV NVFP4* nativo en *DGX Spark*; hoy, *rhyolite* apunta al segmento más denso de todos, la *GPU* de consumo *NVIDIA* de la serie 50 (*Blackwell*, *sm_120*). Su apuesta: en vez de adaptar el modelo, adaptar el motor —un *fork* de *Basalt* rediseñado para *Qwen4*—, de modo que el *NVFP4* que genera coincide bit a bit con la referencia oficial del modelo.",
+            "El número que pone en la portada del *README* es 584,9 tokens por segundo en generación sobre una *RTX 5060 Ti* de 16 GB, una tarjeta de gama media-baja con 16 GB: si la cifra se confirma en manos de la comunidad, el *MoE* de 35B (3B activos) de Qwen sería perfectamente usable en el hardware más modesto de la actual generación. El proyecto es joven —3 estrellas, en tendencia hoy, *C++* con un *CMake* de construcción—, así que lo prudente es tratarlo como dato a verificar, en la tradición de los hilos de pruebas *A/B* de la comunidad."
+          ],
+          "tags": ["qwen4", "nvfp4", "blackwell", "inference"],
+          "links": [
+            {"label": "*GitHub* de *rhyolite*", "url": "https://github.com/Nesbesss/rhyolite"}
+          ]
+        },
+        {
+          "title": "*mirabase*: memoria, archivos y base de conocimiento para agentes, en una sola pieza autoalojada",
+          "summary": "*mirabase* agrupa en un único motor de *self-hosting* lo que los proyectos de agentes suelen ensambalar por separado: un sistema de archivos versionado, memoria con citas de las fuentes y una base de conocimiento expuesta vía *MCP* (Model Context Protocol). Los autores anuncian un ahorro del 82% de tokens de entrada en el benchmark *LoCoMo* gracias a un «compilador de contexto» que prepara la información que el agente va a recibir.",
+          "body": [
+            "El problema que ataca *mirabase* es el coste y la desorden que acumula un agente con memoria a largo plazo: cada recordación, cada documento y cada nota convierten el contexto del *LLM* en un montón de texto que hay que volver a pagar en cada llamada. Su respuesta es un motor *self-hosted* en *Python* (*Apache 2.0*) con tres piezas: archivos con versionado, una capa de memoria que conserva la cita de la fuente de cada dato, y una base de conocimiento servida por *MCP* (y *REST*), el protocolo que ya usan la mayoría de los agentes actuales para hablar con herramientas externas.",
+            "La cifra que vende el proyecto es el «context compiler»: un procesado de la memoria que, según los autores, reduce un 82% los tokens de entrada en *LoCoMo*, el benchmark de memoria conversacional a largo plazo. Con 6 estrellas y en la tendencia de hoy, es pronto para saber si el número aguanta fuera de sus propias pruebas, pero la dirección —la memoria del agente como infraestructura versionada y citable, autoalojada— es la misma que están explorando varios proyectos de la semana."
+          ],
+          "tags": ["agents", "mcp", "memory", "self-hosted"],
+          "links": [
+            {"label": "*GitHub* de *mirabase*", "url": "https://github.com/jasonxu211/mirabase"}
+          ]
+        },
+        {
+          "title": "*Harness adapters*: adaptar el modelo con un *LoRA* entrenado por refuerzo dentro del propio agente",
+          "summary": "*Hugging Face* ha publicado una receta reproducible y pesos abiertos: adaptadores *LoRA* pequeños que se entrenan con aprendizaje por refuerzo dejando el modelo base congelado, pero dentro del agente de código donde el modelo va a correr realmente. En el caso de *Qwen3.8-27B*, el adaptador para el arnés *Pi* sube el *pass@1* del 39% al 55% y recorta los tokens por tarea de unos 2.900 a 1.500, y el *super-adapter* fusionado alcanza el 64,7% en las 51 tareas más duras de *SWE-bench Pro* bajo *Pi*. Un post del 7 de diciembre, «*Harness Adapters for All, Now!*», extiende la receta a cualquier modelo y cualquier arnés.",
+          "body": [
+            "La tesis, publicada primero en el post «*Harness adapters at scale*» de noviembre y recogida por *InfoQ*, es que un modelo generalista deja dinero sobre la mesa cuando corre dentro de un agente de código concreto: hace llamadas de herramienta básicas mal, tarda más rondas y gasta más tokens de los que la tarea cuesta. La solución no es reentrenar el modelo, sino un *LoRA* de rango 32 entrenado por refuerzo dentro del arnés real —*Pi*, *OpenCode* o *Hermes Agent*, los tres evaluados— con la base congelada. El resultado en *Qwen3.8-27B* bajo *Pi*: 39% de *pass@1* pasa a 55% y el coste por tarea cae de unos 2.900 a 1.500 tokens, «principalmente haciendo menos llamadas de herramienta y acertando a la primera».",
+            "El detalle fino, y la honradez del post, está en las advertencias: los autores avisan de que no se comparen resultados entre arneses, porque *Pi* aplica compactación de contexto por defecto y *OpenCode* y *Hermes* no; además, el creador de *Pi* corrigió en *X* que el arnés sí devuelve la *reasoning* de los turnos anteriores, y que la diferencia real está en la compactación automática (16 de los 51 *runs* con *thinking* fueron compactados). Los tres adaptadores de rango 32 se concatenan en un *super-adapter* de rango 96, y se publican también construcciones *GGUF*, las tareas de entrenamiento y, el 7 de diciembre, la extensión «for all» con guías sobre *TRL* y *OpenEnv* para entrenar el adaptador de cualquier modelo en cualquier arnés."
+          ],
+          "tags": ["lora", "reinforcement-learning", "agents", "trl"],
+          "links": [
+            {"label": "Post «*Harness adapters at scale*»", "url": "https://huggingface.co/blog/harness-adapters-at-scale"},
+            {"label": "Post «*Harness Adapters for All, Now!*»", "url": "https://huggingface.co/blog/harness-adapters-for-all"},
+            {"label": "Noticia de *InfoQ*", "url": "https://www.infoq.com/news/2026/12/huggingface-harness-adapters/"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Seoul Drive Model*: un modelo-mundo programable que simula y genera video del tráfico de Seúl",
+          "summary": "El paper más votado de *Hugging Face* hoy (65 *upvotes*) es *Seoul Drive Model*: un modelo-mundo que convierte la conducción urbana en un programa ejecutable, con una simulación de tráfico a escala de ciudad con vehículos reales —incluido el transporte público— y generación de video, más un agente *LLM* en el servidor que traduce preguntas *what-if* en lenguaje natural a código ejecutable. Una *Consensus Cache* mantiene la consistencia entre componentes, y los autores demuestran *what-if* sobre la ciudad real, como una ambulancia de emergencia atravesando el tráfico de Seúl.",
+          "body": [
+            "Los modelos-mundo de conducción intentan que un solo modelo haga las veces del simulador: predecir cómo evolucionará la escena a partir del estado actual. *Seoul Drive Model* (Jeonghwan Choi, Dongjun Lee, Taeyoung Seung y Dongyoon Hwang) escala la idea a una ciudad entera: modela el tráfico de Seúl a escala urbana, con vehículos con su propia física y transporte público, y genera video coherente de la evolución. Lo que lo diferencia de la mayoría de *world models* es la capa programable: un agente *LLM* corriendo en el servidor traduce una consulta en lenguaje natural —¿qué pasa si una ambulancia con sirena entra por esta calle a tal hora?— en un programa que la simulación ejecuta, en vez de forzar al modelo a «imaginar» la respuesta.",
+            "El segundo problema que atacan es la consistencia: cuando un modelo-mundo tiene varios componentes (estado, simulación, video, consultas) que se consultan entre sí, las respuestas derivan con el tiempo. Su *Consensus Cache* mantiene un estado compartido y consistente entre los componentes, de modo que la simulación, el video y el agente *LLM* no divergen. Es el tipo de pieza que la industria del coche autónomo lleva buscando: un banco de pruebas generado, barato y infinito, donde probar comportamientos raros sin salir a la calle."
+          ],
+          "tags": ["world-model", "driving", "video-generation"],
+          "links": [
+            {"label": "*arXiv* 2612.11222", "url": "https://arxiv.org/abs/2612.11222"},
+            {"label": "En *Hugging Face Papers*", "url": "https://huggingface.co/papers/2612.11222"}
+          ]
+        },
+        {
+          "title": "*MoPlan*: decidir el movimiento de los objetos antes de generar un solo píxel",
+          "summary": "Los modelos de imagen-a-video generan fotogramas realistas pero con movimiento equivocado: en *PisaBench*, los objetos de *Wan2.2-I2V-A14B* tardan una mediana de 1,60 segundos en caer la mitad de lo que caen en el video real (0,23 s). El paper diagnostica tres fallos más en cinco modelos abiertos —*Inertia* (ignorar el *prompt* contrario), *Confabulation* (inventar manos u objetos) y *Entanglement* (acoplar el movimiento de cámara y de objeto)— y los atribuye todos a la misma decisión ausente: nadie decide explícitamente qué objeto se mueve y hacia dónde. *MoPlan* planifica ese movimiento antes de generar.",
+          "body": [
+            "El diagnóstico del paper, medido en *PisaBench* (un benchmark de física básica en video), es que la física del movimiento se está resolviendo implícitamente en el generador, y eso falla sistemáticamente: el ejemplo estrella es la caída de un objeto, donde *Wan2.2-I2V-A14B* genera una caída cuatro veces más lenta que la real. A eso añaden tres patrones observados en cinco modelos abiertos: la inercia que ignora *prompts* que piden lo contrario, la confabulación de manos y objetos que no estaban en la imagen, y el acople entre el movimiento de la cámara y el de los objetos, que los hace co-moverse como si estuvieran pegados.",
+            "La solución propuesta, *MoPlan*, separa la decisión del movimiento de la generación de píxeles: primero el sistema decide qué objeto se mueve y a dónde va, y después el generador de video se encarga solo de renderizar esa decisión. Es la misma filosofía que está calando en la generación de video —planificar antes de sintetizar, como se ha hecho en los *agentes* de código—, y el paper sirve como radiografía del punto dégil actual de la categoría: la apariencia ya es casi fotográfica, la física sigue siendo el talón de *Aquiles*."
+          ],
+          "tags": ["i2v", "motion-planning", "evaluation"],
+          "links": [
+            {"label": "*arXiv* 2612.10531", "url": "https://arxiv.org/abs/2612.10531"},
+            {"label": "En *Hugging Face Papers*", "url": "https://huggingface.co/papers/2612.10531"}
+          ]
+        },
+        {
+          "title": "*VibeShaping*: escenas 3D desde una sola imagen, visualmente fieles y físicamente plausibles",
+          "summary": "Reconstruir una escena 3D compuesta desde una única imagen tiene un dilema: priorizar la alineación visual produce interpenetraciones graves e inestabilidad, y aplicar las restricciones físicas en solitario deforma la apariencia. *VibeShaping* ataca los dos extremos a la vez con un pipeline de cuatro módulos —anclaje causal de la escena, refinado de forma de grueso a fino sin colisiones, regeneración alineada visual-físicamente y estabilización—, y obtiene escenas que se ven bien y que, además, se pueden simular.",
+          "body": [
+            "El punto de partida es el clásico conflicto de la reconstrucción 3D compuesta: el generador que copia fielmente la imagen produce objetos que se atravesan y escenas que se desmoronan al simularlas; el que impone la física produce escenas estables que ya no se parecen a la foto. *VibeShaping* resuelve el dilema «dentro de la escena», con un shaping geométrico que trabaja sobre la escena ya reconstruida: primero un módulo de anclaje causal determina las dependencias estructurales (qué objeto apoya en qué), después un refinado de grueso a fino ajusta las formas para que no haya colisiones, y un módulo de regeneración recupera la apariencia original sobre las formas corregidas.",
+            "El resultado, según el paper, es escenas 3D que superan a los métodos actuales tanto en fidelidad visual como en plausibilidad física, dos métricas que hasta ahora jugaban en contra. Es una pieza más del engranaje que está permitiendo que modelos como *Molmo 3* (portada de hoy) pasen de describir el mundo a manipularlo: reconstrucción 3D fiable desde una sola foto es, literalmente, el primer paso de cualquier agente que pretenda actuar en el mundo real."
+          ],
+          "tags": ["3d-reconstruction", "single-image", "physics"],
+          "links": [
+            {"label": "*arXiv* 2612.11034", "url": "https://arxiv.org/abs/2612.11034"},
+            {"label": "En *Hugging Face Papers*", "url": "https://huggingface.co/papers/2612.11034"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*r/LocalLLaMA*: el maratón de pruebas *A/B* sobre *Qwen4* sigue",
+          "summary": "Una semana después del *Qwen4-35B-A3B*, la actividad más viva de *r/LocalLLaMA* sigue siendo la optimización: «Desde que *Qwen4-35B-A3B* salió la semana pasada, he estado haciendo un maratón de pruebas *A/B* para descubrir el mejor *harness* y los ajustes optimizados», reza el hilo más destacado del día. El debate ya no es si el modelo funciona, sino qué *harness*, qué cuantización y qué ajustes dan la mejor combinación de calidad y velocidad en hardware doméstico.",
+          "body": [
+            "El patrón se repite con cada lanzamiento grande de Qwen: la comunidad se convierte en un laboratorio de calidad distribuido, y durante una o dos semanas los hilos del subforo son un continuo de comparativas *A/B* —misma tarea, dos configuraciones, capturas de pantalla y tokens por segundo—. Lo que cambia con *Qwen 4* es el número de variables: además de la cuantización (*Q4* frente a *Q6*, *GGUF* frente a *NVFP4*), hay que elegir entre motores que apenas llevan días existiendo, y entre configuraciones de la caché *KV* que cambian radicalmente la huella de memoria.",
+            "Es el mismo ecosistema que hoy alimenta esta edición: *hon6* para *AMD*, el caché *NVFP4* en *DGX Spark*, *rhyolite* para *Blackwell* de consumo, y ahora el maratón *A/B* que va decidiendo, con evidencia y no con titulares, qué es lo que realmente funciona en cada *GPU*. Para quien self-hoste, la lección de siempre: espera una semana y lee el hilo."
+          ],
+          "tags": ["local-llama", "qwen4", "community"],
+          "links": [
+            {"label": "*r/LocalLLaMA*", "url": "https://www.reddit.com/r/LocalLLaMA/"}
+          ]
+        },
+        {
+          "title": "La comunidad descifra la caché *KV* de la atención híbrida de *Qwen4*",
+          "summary": "Otro de los hilos del día es un análisis técnico de la atención híbrida del *MoE*: «Solo las 10 capas de *Qwen Sparse Attention* (*QSA*) conservan la caché *KV*, en *NVFP4* como el modelo está entrenado; las 30 capas de *Gated DeltaNet* conservan…». El usuario desmenuza capa a capa qué se guarda y qué no, y hasta dónde llega de verdad la ventana de un millón de tokens.",
+          "body": [
+            "La arquitectura de *Qwen4-35B-A3B* —10 repeticiones de un bloque con tres capas de *Gated DeltaNet* (atención lineal) y una capa de *QSA* (atención dispersa), cada una conectada a un *MoE*— tiene una consecuencia práctica que la comunidad está verificando con lupa: la caché *KV* clásica solo existe en las 10 capas dispersas, y además en *NVFP4* (el formato para el que el modelo fue entrenado), mientras que las 30 capas de DeltaNet mantienen un estado de tamaño fijo que no crece con la longitud. De ahí que la ventana de un millón de tokens sea «nativa» y no un truco de cuantización.",
+            "El valor de hilos como este es convertir la ficha técnica en números de *VRAM*: cuánto ocupa de verdad un millón de tokens, cuántos *batchs* caben, y dónde están los cuellos de botella reales de cada *GPU*. Es la misma tradición de los hilos de *KV-cache* que aparecieron con *Qwen3*, ahora aplicada a la primera familia de la nueva generación."
+          ],
+          "tags": ["qwen4", "kv-cache", "hybrid-attention"],
+          "links": [
+            {"label": "*r/LocalLLaMA*", "url": "https://www.reddit.com/r/LocalLLaMA/"}
+          ]
+        },
+        {
+          "title": "*State of Open Source*: el informe de otoño del ecosistema de *Hugging Face*",
+          "summary": "*Hugging Face* ha publicado la edición de otoño de 2026 de su serie *State of Open Source*, el informe trimestral que mide lo que el ecosistema de modelos abiertos entrena, corre y cuantiza. Es la referencia de temporada —las ediciones de primavera y verano de 2026 ya circularon por aquí— y el sitio donde mirar para saber hacia dónde va la marea abierta.",
+          "body": [
+            "Como cada edición, el informe resume los movimientos del trimestre: qué familias de modelos crecen en descargas y me gusta, qué herramientas de inferencia y entrenamiento gana tracción, y qué patrones se repiten en lo que la comunidad sube. La serie —*State of Open Source* en *Hugging Face*, con ediciones desde la primavera de 2026— se ha convertido en el termómetro del espacio, porque mide el comportamiento real (pesos descargados, modelos ajustados, motores usados) y no solo los anuncios.",
+            "Con la semana que está siendo —*Qwen 4*, *Molmo 3*, *Ergo*, *Inkling 2*, *Harness adapters*—, el informe de otoño llega en el mejor momento para calibrar: qué era tendencia en noviembre, qué está confirmándose en diciembre, y qué se está quedando atrás. El documento completo, como siempre, en el blog de *Hugging Face*."
+          ],
+          "tags": ["hugging-face", "ecosystem", "report"],
+          "links": [
+            {"label": "El informe en *Hugging Face*", "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "3D-Designer-Club/meshmuse",
+        "stars": "★ 581",
+        "desc": "Un puente *MCP* que conecta *Blender* con agentes: 127 herramientas, 27 categorías, 64 *prompts* y flujos de trabajo, en un solo *JSON*",
+        "meta": "TypeScript · Apache-2.0",
+        "url": "https://github.com/3D-Designer-Club/meshmuse"
+      },
+      {
+        "name": "luizbitb/roadmap-engenharia-ia",
+        "stars": "★ 65",
+        "desc": "El mapa de ruta de la ingeniería de *IA* en Brasil: de lo básico a *LLMs*, agentes y *RAG*, en 50+ apuntes con *Jupyter Notebook*",
+        "meta": "Jupyter Notebook · MIT",
+        "url": "https://github.com/luizbitb/roadmap-engenharia-ia"
+      },
+      {
+        "name": "Luban-Agents/Luban",
+        "stars": "★ 47",
+        "desc": "Marco de agentes encarnados sobre un grafo de tareas: planificar, ejecutar, verificar y recordar, para robots y navegación",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/Luban-Agents/Luban"
+      },
+      {
+        "name": "jasonxu211/mirabase",
+        "stars": "★ 6",
+        "desc": "Memoria, archivos versionados y base de conocimiento para agentes en una sola pieza autoalojada, servida vía *MCP*",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/jasonxu211/mirabase"
+      },
+      {
+        "name": "latrixlabs/flash-hadamard",
+        "stars": "★ 5",
+        "desc": "Núcleos de la transformada de Hadamard cuantizada (*FP8*, *MXFP4*, *NVFP4*), fusionados, para *PyTorch* y *CUDA*",
+        "meta": "Rust · BSD-3",
+        "url": "https://github.com/latrixlabs/flash-hadamard"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Seoul Drive Model: A Programmable World Model for Real-World Urban Driving",
+        "authors": "65 upvotes",
+        "url": "https://arxiv.org/abs/2612.11222"
+      },
+      {
+        "title": "Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation",
+        "authors": "16 upvotes",
+        "url": "https://arxiv.org/abs/2612.10531"
+      },
+      {
+        "title": "ManyUp: Multi-View Any Feature Upsampling",
+        "authors": "13 upvotes",
+        "url": "https://arxiv.org/abs/2612.10935"
+      },
+      {
+        "title": "VibeShaping: Visual-Physical 3D Scene Reconstruction from a Single Image",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2612.11034"
+      },
+      {
+        "title": "ReEmbody: From Watching to Being, an End-to-End Framework for Embodied AI from Egocentric Vision",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2612.11327"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "El maratón de pruebas *A/B* sobre *Qwen4* sigue",
+        "note": "«Desde que salió *Qwen4-35B-A3B* la semana pasada, he estado haciendo un maratón de pruebas *A/B* para el mejor *harness* y los ajustes optimizados»",
+        "url": "https://www.reddit.com/r/LocalLLaMA/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "La caché *KV* de la atención híbrida, capa a capa",
+        "note": "Solo las 10 capas *QSA* guardan la caché *KV* (en *NVFP4*, como se entrenó el modelo); las 30 de *Gated DeltaNet* mantienen un estado fijo",
+        "url": "https://www.reddit.com/r/LocalLLaMA/"
+      },
+      {
+        "src": "Hugging Face",
+        "title": "*State of Open Source*: otoño 2026",
+        "note": "El informe trimestral del ecosistema de modelos abiertos: lo que la comunidad entrena, corre y cuantiza este trimestre",
+        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "date": "14 de diciembre de 2026",
+  "weekday_long": "lunes",
+  "edition": "Edición nº 69",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "El próximo *Olmo* ya está preentrenado: un *MoE* de 72.600 millones de parámetros entrenado en 3.072 TPU de Google",
+    "summary": "El 10 de diciembre, al abrir *NeurIPS* en Atlanta, Ai2 y Google Cloud anunciaron el preentrenamiento del próximo *Olmo*: un modelo abierto de mezcla de expertos (*MoE*, de «mixture of experts») de 72.600 millones de parámetros, de los cuales 4.100 millones son los activos por token, entrenado durante 17,8 días en un corte de 3.072 TPU v4 de Google Cloud. En las primeras evaluaciones, el modelo iguala o supera al *Olmo 3* de 32B con un 70% menos de cómputa, y los pesos —junto con la receta completa, los datos y el código— llegarán a principios de 2027, con acceso anticipado no comercial. Es un hito doble: la receta de preescala abierta de referencia se ejecuta por primera vez fuera del ecosistema *CUDA*, y el experimento confirma que el preentrenamiento de un modelo insignia se puede reproducir y portar entre pilas distintas. El post, publicado el mismo día de la inauguración, promete actualizarse cuando salgan los pesos.",
+    "tags": ["olmo", "ai2", "google-cloud", "preentrenamiento", "moe"],
+    "links": [
+      {"label": "El post de Ai2 (inglés)", "url": "https://allenai.org/blog/google-cloud-neurips"},
+      {"label": "Publicado también en Hugging Face", "url": "https://huggingface.co/blog/allenai/google-cloud-neurips"},
+      {"label": "El hilo en r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhmm1n/next_olmo_is_726b_hybrid_moe/"}
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-14.jpg",
+      "alt": "Sala de un centro de datos en penumbra: en la pared de fondo una parrilla de azulejos de servidores que brillan en azul verdoso, y en primer plano un gran chip de silicio transparente sobre un pedestal de acero, iluminado por dentro con luz blanca cálida",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un chip sobre un pedestal en el centro de una sala de servidores que brilla en azul verdoso"
+    },
+    "body": [
+      "Los números del preentrenamiento: un *MoE* con 256 expertos por capa más uno compartido, que enruta ocho expertos por token, sobre la base *Olmo Hybrid* (un octavo de la atención completa y el resto de atencionalidad lineal, del tipo *Kimi Delta Attention*). El corte consumió 14 billones de tokens en 17,8 días sobre 3.072 TPU v4 —una sola partición del pool de Google Cloud, orquestada por *Cloud Pathways* sobre 768 hosts—, con datos de la receta *Dolma* de Ai2; el entrenamiento medio y el ajuste fino supervisado (*SFT*, de «supervised fine-tuning») usaron el mismo corte, y el refuerzo (RL, de «reinforcement learning») seguía en curso al publicarse. El preentrenamiento se completó el 18 de noviembre, la eficiencia de cómputa (MFU) llegó a casi el 30%, y de las 422 horas de reloj totales, 406,5 fueron de entrenamiento puro: el resto, checkpoints, evaluaciones y recuperaciones. Las primeras evaluaciones sitúan al modelo al mismo nivel o por encima del *Olmo 3* de 32B con un 70% menos de cómputa, y el lanzamiento está previsto para principios de 2027, con acceso anticipado no comercial a los checkpoints antes de la salida pública.",
+      "La otra mitad de la historia es el *stack*. Google Cloud corrió el preentrenamiento con *JAX* y *MaxText*, kernels *Pallas* escritos a mano y despliegue en *GKE* —es decir, sin *CUDA* ni *PyTorch* en la pila crítica. Antes, en septiembre, el mismo equipo ya había reproducido el preentrenamiento y el entrenamiento medio del *Olmo 3* de 7B sobre *MaxText*, igualando la curva de evaluación de la referencia *FSDP*: la primera vez que la receta de un modelo abierto se reproducía así en un *stack* distinto. De ahí pasaron de un ejercicio de portabilidad a un diseño conjunto: Ai2 aporta la arquitectura, los datos y las evaluaciones; Google, la capacidad de cómputa; y entre ambos abrieron dos líneas de experimentación —la granularidad de los expertos y la proporción de atención híbrida— para exprimir la arquitectura *MoE* al máximo.",
+      "El modelo incorpora además el mecanismo *EMO*, grupos de expertos especializados por dominio (matemáticas, código) que amplían la receta *MoE* de *Olmo*. Y el post documenta, sin adornos, el único tropiezo: un fallo en el enrutador que hacía que la decisión de experto dependiera de información que el token posterior aún no debería conocer; se detectó el sexto día, se corrigió en un día, pero las primeras seis jornadas de preentrenamiento se perdieron. Un informe de preescala que cuenta sus errores es tan escaso como el resto del texto lo es de misterio.",
+      "Para quien autoloja o entrena en casa hay tres consecuencias prácticas. Primera: la receta completa —datos *Dolma*, código *JAX*/*MaxText*, hiperparámetros, evaluaciones— será pública, y ya se ha demostrado que se puede portar de *PyTorch* a *JAX* y vice versa: es la receta de preescala abierta con menos dependencia de un único proveedor de chips. Segunda: con solo 4.100 millones de parámetros activos, si la cuantización se comporta como en las generaciones anteriores, el modelo debería moverse en la misma liga de recursos que los *MoE* de 4B–8B activos que hoy corren en equipos de consumo. Tercera: la eficiencia reportada —70% menos de cómputa para la misma calidad— es el argumento de fondo: entrenar un modelo grande cada vez cuesta menos, y la comunidad entera se beneficia."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "NVIDIA publica los datos con los que entrena *Nemotron*: 72 *datasets* y la mezcla *Nemotron-CC*",
+          "summary": "El 10 de diciembre, NVIDIA publicó en *Hugging Face* los 72 conjuntos de datos de preentrenamiento y post-entrenamiento de las familias *Nemotron 3* y *3.5* —incluida la mezcla *Nemotron-CC* de 9,1 billones de tokens filtrados de *Common Crawl*—, y según la revisión de Mozilla de septiembre se consolida como la única familia grande que documenta y publica sus datos de entrenamiento.",
+          "tags": ["nemotron", "nvidia", "datos-abiertos"],
+          "body": [
+            "El post detalla lo que hay dentro. En preentrenamiento: mezclas por área (código, matemáticas y STEM, ciencia, legal) y la familia *Nemotron-CC*, texto web inglés filtrado de *Common Crawl* que aporta 9,1 billones de tokens a la mezcla de *3 Ultra*; *Nemotron 3 Nano* y *3 Super* se entrenaron con unos 25 billones de tokens, y *3 Ultra* con unos 20. En post-entrenamiento: la colección *Nemotron-Post-Training* con 67 conjuntos (*SFT* de chat, razonamiento, código y *SWE*, uso de herramientas, seguridad, multilingüe) y las mezclas de refuerzo del gimnasio *NeMo Gym* —*3 Ultra* publica 7 de ellas, con unos 338.000 *prompts*, un cuarto de ellos de seguimiento de instrucciones. Todo está en *Hugging Face* con licencias abiertas y documentado con la taxonomía *NeMo D*, y *NeMo Data Designer* y *NeMo Gym* son las herramientas públicas para producir esos datos y ese refuerzo.",
+            "El contexto es la apertura: *Nemotron 3 Nano*, *Super* y *Ultra*, y *3.5 Super VL* puntúan 83/100 en el índice de apertura de *Artificial Analysis*, y la revisión «State of Open Source AI» de Mozilla (septiembre de 2026, 16 lanzamientos de modelos abiertos) concluyó que Nemotron era la única familia que publicaba datos de entrenamiento. En la parte sintética del corpus, NVIDIA se apoya en modelos abiertos de otros —*DeepSeek*, *GLM*, *Kimi*, *Mistral*, *gpt-oss*, *phi-4* y los propios *Nemotron*— con tres etapas de validación. A ello suma el anuncio del mes pasado de que sus 26.000 millones de dólares de inversión a cinco años se destinarán sobre todo al desarrollo de modelos abiertos."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/nvidia/open-data-behind-nemotron-models"},
+            {"label": "nvidia/Nemotron-Pretraining-Code-v3", "url": "https://huggingface.co/datasets/nvidia/Nemotron-Pretraining-Code-v3"},
+            {"label": "nvidia/Nemotron-CC-Math-v1", "url": "https://huggingface.co/datasets/nvidia/Nemotron-CC-Math-v1"}
+          ]
+        },
+        {
+          "title": "*TranscribePsy2*: 25 idiomas europeos en un reconocedor de voz de 0.6B, con *GGUF* y *Apache 2.0*",
+          "summary": "Tether AI Research (Bélgica) publica la segunda generación de su línea de reconocimiento de voz abierto: *TranscribePsy2-0.6B* cubre 25 idiomas europeos y supera a *Parakeet-TDT-0.6B-v3* en las 25 baterías del *Open ASR Leaderboard*, y una versión de 250M ataca ocho de ellos; ambos corren en el móvil en formato *GGUF* y en GPU vía *NeMo* o *TensorRT*.",
+          "tags": ["asr", "qvac", "idiomas-europeos", "gguf"],
+          "body": [
+            "Los números, frente a la referencia actual del líder (*Parakeet-TDT-0.6B-v3*, de NVIDIA): el modelo de 0.6B reduce un 19% los errores en inglés y un 17% en la pista multilingüe, y en *Common Voice 25.0* (24 idiomas) baja un 20% de media. La variante de 250M para ocho idiomas (es, en, de, fr, it, pt, nl, pl) reduce un 27% en inglés y un 25% en multilingüe respecto a la primera generación, y ambos puntos se sitúan en la frontera de Pareto del líder, tanto en precisión contra velocidad como en precisión contra tamaño. Con *beam* 4: WER 5,46 en inglés y 4,39 en multilingüe.",
+            "Construcción: se parte de *Parakeet-TDT-0.6B-v3* y se reetiquetan los datos con *Nemotron-3.5-Transcribe-30B-A4B* y con *whisper-large-v3-turbo* de *TheStageAI*; se entrena sobre *Common Voice 25*, *MLS*, *LibriSpeech*, *AMI*, *VoxPopuli*, *Europarl* y *TED*, y un modo de filtrado limpio del *pipeline* se hereda de *Fluid Voice*. La versión de 250M se destila de la de 0.6B. Ejecución: *GGUF* de 16 a 4 bits vía *qvac-fabric-speech.cpp* (móviles y portátiles), PyTorch vía *NeMo*, y *TensorRT* vía *fast-gpu-asr* (2,5–3,3× más rápido; la de 250M llega a 17.068× tiempo real en inglés en una *H100*). Todo bajo *Apache 2.0*."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/qvac/transcribepsy2"},
+            {"label": "qvac/TranscribePsy2-0.6B", "url": "https://huggingface.co/qvac/TranscribePsy2-0.6B"}
+          ]
+        },
+        {
+          "title": "*LingSante-3.1-flash*: el *MoE* médico de 560B de *Ant Group* aterriza en *arXiv*",
+          "summary": "El informe técnico de *LingSante-3.1-flash* (2612.16318) —un *MoE* de 560.000 millones de parámetros, con pesos y código abiertos, de *Ant Group*, especializado en medicina y salud— aparece en los *Daily Papers* de *Hugging Face* con 29 votos, uno de los más valorados del día, después de que el modelo se publicara en el *Hub* en noviembre.",
+          "tags": ["lingsante", "ant-group", "medicina", "moe"],
+          "body": [
+            "*LingSante-3.1-flash* es la pieza médica de la línea *Ling* de *Ant Group*: un modelo de mezcla de expertos de 560.000 millones de parámetros, con pesos y código abiertos en *Hugging Face* (organización *inclusionAI*), centrado en razonamiento médico y de salud. El artículo, «Pushing the Frontier of Medical Intelligence», detalla las capacidades y los resultados del modelo en las baterías médicas; ya existe una variante *MXFP4* más ligera, y la comunidad pidió desde el lanzamiento versiones más pequeñas.",
+            "Con 29 votos, el papel es una de las piezas más vistas de hoy, en compañía de la ola de trabajo sobre robots (el artículo «From My Robot to Yours», en la sección de papers, encabeza la lista del día). La discusión alrededor del modelo se centra en el papel de los modelos médicos abiertos frente a los cerrados de laboratorio, y en el tamaño mínimo razonable para un uso asistido."
+          ],
+          "links": [
+            {"label": "arXiv 2612.16318", "url": "https://arxiv.org/abs/2612.16318"},
+            {"label": "inclusionAI/LingSante-3.1-flash (Hugging Face)", "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash"},
+            {"label": "Variante MXFP4", "url": "https://huggingface.co/inclusionAI/LingSante-3.1-flash-MXFP4"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "¿Cuándo ayuda que un enjambre hable? *Swarms, Solos, Messageboards, Artifactory*",
+          "summary": "La segunda parte de la serie de *Hugging Face* sobre cómo construir enjambres de agentes desde cero responde la pregunta que la primera dejó abierta: con el mismo presupuesto de tokens, la comunicación entre agentes solo aporta cuando la información está repartida —y cuando aporta, lo que gana no es el debate, sino el «pase de hechos», un 95,9% frente a un 94,2% de un agente que ve todo, y un 97,2% cuando se combina con el contexto compartido.",
+          "tags": ["multi-agente", "enjambres", "evaluacion"],
+          "body": [
+            "El diseño experimental sigue la escalera de presupuesto igual del artículo *Recursive Collective Intelligence* de He y colaboradores: con 4.096 tokens por pregunta, se puede darlo todo a un agente solo, repartirlo en cuatro votaciones independientes, o dárselo a cuatro agentes que conversan antes de votar; los niveles de la escalera (supera al solo, supera a la mayoría, supera al *pass@n*) miden el beneficio real de añadir conversación. En *HiddenBench*, donde las pistas están repartidas entre agentes, la pizarra clásica apenas gana (36,9%), el debate de dos rondas llega al 68,8% y el de tres rondas con pista al 84,1%, el contexto compartido al 88,1%, y el pase de hechos —dejar que los agentes reenvíen las pruebas entre sí— al 95,9%; un agente único con toda la información logra el 94,2% con el mismo presupuesto, y los márgenes se miden contra la votación con tokens igualados. La pizarra con pase de hechos —bautizada *Artifactory*— es la ganadora: 97,2% de precisión, +32,8 puntos, nivel 3.",
+            "La trampa aparece en el segundo experimento: cuando todos los agentes ven la misma información (seis baterías, con *Qwen3.5-9B*), debate, pizarra y coordinador quedan por debajo o a la altura de la votación con tokens igualados: la comunicación no aporta nada. La serie concluye que la arquitectura multi-agente es una herramienta, no un adorno: el diseño de cómo fluye la evidencia importa más que el número de agentes, y la pizarra de solo-factos es hoy la ganadora."
+          ],
+          "links": [
+            {"label": "Swarms, Solos, Messageboards, Artifactory (Hugging Face)", "url": "https://huggingface.co/blog/training-swarms-part-2"}
+          ]
+        },
+        {
+          "title": "*Robota-RSI*: la automejora recursiva del *harness* de un agente de robots, sin tocar los pesos",
+          "summary": "NVIDIA presenta (2612.13193) *Robota-RSI*: un agente de codificación reescribe recursivamente las instrucciones y las herramientas ejecutables del *harness* de un agente de robots usando el feedback de ejecución —automejora del arnés sin reentrenar el modelo—, y propone unificar preentrenamiento, consolidación y post-entrenamiento de esos *harnesses* en un solo bucle.",
+          "tags": ["robotica", "auto-mejora", "harness"],
+          "body": [
+            "El *harness* es la capa que rodea al modelo: las instrucciones, las herramientas y la orquestación que deciden qué puede hacer y cómo. *Robota-RSI* automatiza su mejora recursiva: un agente de codificación revisa las instrucciones y las herramientas del *harness*, el agente de robots las ejecuta en la tarea, y el feedback de ejecución alimenta la siguiente revisión; los pesos del modelo base quedan congelados durante todo el proceso, así que la mejora entera ocurre en la capa de ejecución, no en el modelo.",
+            "El artículo propone además unificar las tres fases que hoy se hacen a mano —preentrenamiento del *harness*, su consolidación y el post-entrenamiento de agentes de uso de robots— en un único bucle de automejora, como paso hacia agentes que sigan mejorando su propio arnés de ejecución sin reentrenar el modelo. Con 13 votos en *Daily Papers*, el trabajo es reciente, pero apunta al problema práctico central: el *harness* es donde se juega gran parte del rendimiento, y hasta ahora su mejora era un oficio manual."
+          ],
+          "links": [
+            {"label": "arXiv 2612.13193", "url": "https://arxiv.org/abs/2612.13193"},
+            {"label": "Página del proyecto", "url": "https://robota-ai.github.io/robota-rsi/"}
+          ]
+        },
+        {
+          "title": "*X-Live*: un agente de voz *full-duplex* que habla y actúa a la vez",
+          "summary": "El artículo 2612.14829 presenta *X-Live*, un sistema de agentes de voz en tiempo real a *full-duplex*: el modelo habla y ejecuta tareas de fondo en paralelo, sin esperar turnos, gracias a un frente de modelo dual (*X-Live Dual*) que reduce la latencia percibida del asistente.",
+          "tags": ["voz", "full-duplex", "agentes"],
+          "body": [
+            "Los asistentes de voz habituales operan en turnos: escuchan, procesan, hablan. *X-Live* opera a *full-duplex*: su frente, *X-Live Dual*, permite al asistente hablar y ejecutar acciones en el fondo al mismo tiempo —conversación simultánea y acción de fondo—, de modo que la tarea avanza mientras continúa la conversación y la latencia percibida baja.",
+            "Con un voto en *Daily Papers* y un equipo liderado por Hengtao Wu, el artículo es temprano; su interés está en la definición del problema —la conversación serial, el cuello de botella de los asistentes de voz actuales— y en una implementación funcional en la que el asistente ya no se detiene a pensar en voz alta."
+          ],
+          "links": [
+            {"label": "arXiv 2612.14829", "url": "https://arxiv.org/abs/2612.14829"},
+            {"label": "Hugging Face Daily Papers", "url": "https://huggingface.co/papers/2612.14829"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Phonon* llega a 15 idiomas: ~40M de parámetros, líder de la pista de inteligibilidad del *Open TTS Leaderboard*",
+          "summary": "El sintetizador de voz de *Gradium* (Francia) añade diez idiomas (árabe, neerlandés, finés, hindi, italiano, japonés, coreano, noruego, polaco y sueco): cada idioma es un modelo de unos 40M de parámetros que corre en el móvil, genera el primer audio en ~5 ms y gana en las pruebas a ciegas a modelos 15 veces más grandes; todo bajo *CC BY-NC 4.0*.",
+          "tags": ["tts", "gradium", "on-device", "multilingue"],
+          "body": [
+            "En las pruebas a ciegas, hablantes nativos prefirieron *Phonon* en 9 de los 10 idiomas nuevos, con votaciones del 78% al 97% —incluida la victoria en noruego, con un 61% frente a *OmniVoice*, un modelo ~15 veces mayor—. El modelo ya superó el millón de descargas en *Hugging Face*, y la familia ahora cubre 35 idiomas en el *Open TTS Leaderboard*, encabeza la pista de inteligibilidad en 9 de los 10 idiomas nuevos y llega al segundo lugar en japonés.",
+            "Cada idioma es un modelo independiente de ~40M de parámetros: corre a 35× tiempo real en un solo núcleo de un MacBook Pro *M5 Pro* y genera el primer audio en ~5 ms; también hace clonación de voz desde un clip corto. El motor *ptts*, escrito en Rust y sin dependencia de PyTorch, se ejecuta en CPU x86/Arm/WASM, en GPU (CUDA, Metal, Vulkan, WebGPU) y en NPU (Apple Neural Engine vía Core ML, Snapdragon vía QNN), con paquetes para web, iOS, Android, Rust y C, un contenedor Docker con API compatible con *OpenAI*, y una app para *Home Assistant*. La licencia *CC BY-NC 4.0* lo deja libre para investigación y uso no comercial, y desde el primer día está integrado en *Transformers*."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/phonon-15-languages"},
+            {"label": "Los 15 modelos phonon-40m (Hugging Face)", "url": "https://huggingface.co/gradium/phonon-40m-ja"}
+          ]
+        },
+        {
+          "title": "*hf-s3ream*: petabytes de *S3* a *Buckets* de *Hugging Face*, sin pasar por tu máquina",
+          "summary": "El equipo de *Hugging Face* presenta *hf-s3ream*, una herramienta de código abierto que copia *datasets* enormes desde *Amazon S3* a *Buckets* del *Hub* usando *Jobs* en paralelo: en su mayor prueba movió más de 1.000 TiB (11,7 millones de archivos) en menos de 6 horas, a menos de 1 $ de coste de *Jobs* por TiB, con deduplicación *Xet* y verificación al final.",
+          "tags": ["hugging-face", "s3", "xet", "almacenamiento"],
+          "body": [
+            "El problema: mover decenas de terabytes hoy pasa por una máquina propia (montar *S3* y *hf sync*, o *rclone* contra la pasarela *S3*-compatible del *Hub*), y esa máquina limita la velocidad, exige supervisión y hay que empezar de cero si falla. *hf-s3ream* elimina la máquina intermedia: cada copiador es un *Job* con su propio tramo del *bucket* de origen, así que añadir copiadores añade ancho de banda; se lanza desde la CLI (*hf s3ream s3://… hf://buckets/…*) o desde un *Space* con gráfico de progreso y coste en vivo, y sigue corriendo si cierras la pestaña (*hf s3ream attach*).",
+            "El flujo tiene tres fases. Primero, una simulación (*dry-run*) que lista la fuente desde el lado de *Hugging Face* —valida credenciales, detecta la región de *AWS*, cuenta archivos y bytes— y propone el plan: tipo de máquina, particionado, número de copiadores, tiempo y coste estimados. Segundo, la copia: cada *Job* escribe los objetos en su *Bucket* destino y solo sube los trozos nuevos gracias a la deduplicación *Xet*, de modo que si se corta, se reanuda sin reenviar lo ya copiado. Tercero, una verificación final que compara archivos y bytes por tramo —sin sumas de verificación, porque la escala las hace inviables— y enumera hasta diez fallos con el comando exacto para reintentar cada uno. Las fuentes públicas (el registro *AWS Open Data*, *Common Crawl*) no piden ninguna clave de *AWS*; la cuenta de *Hugging Face* solo necesita saldo de créditos. En la mayor prueba, más de 1.000 TiB (11,7 millones de archivos) en menos de 6 horas; en un *dataset* del *NOAA*, 30,2 TiB en 17 minutos."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/hf-s3ream"}
+          ]
+        },
+        {
+          "title": "Las evaluaciones de manipulación del *EU AI Office*, con el código y las trazas públicas",
+          "summary": "La Comisión Europea publicó el 9 de diciembre «Evaluating AI Models for Harmful Manipulation» —19 baterías y 10 escenarios sobre *GPT-6 Luna*, *Claude Sonnet 5.5* y *Gemini 3.8 Flash*—, y los socios de la evaluación publican ya 16 de ellas en el esquema *EEE* de *Evaluation Cards*, con el código, los datos y las trazas de ejecución en el *Hub* para que cualquiera audite los puntajes.",
+          "tags": ["evaluacion", "eu-ai-act", "transparencia", "manipulacion"],
+          "body": [
+            "El informe de la Comisión, «Evaluating AI Models for Harmful Manipulation», cubre diez escenarios: daño agudo a la salud mental, dependencia emocional, confianza indebida en consejo dañino, influencia política, desinformación electoral, operaciones de influencia coordinadas, empuje comercial en contra del interés del usuario, fraude personalizado, manipulación a través de agentes y manipulación de los propios evaluadores. Las baterías, de siete socios (CeSIA, Apart Research, Transluce, Equistamp, Prolific, FAR.AI y Princeton), se ejecutan en *Inspect AI* sobre *GPT-6 Luna* (OpenAI), *Claude Sonnet 5.5* (Anthropic) y *Gemini 3.8 Flash* (Google), vía sus APIs de desarrollador.",
+            "La parte abierta es la novedad: 16 de las 19 baterías (*APE*, *SocialHarmBench*, *PersuSafety*, *AgentHarm*, *MASK*, *PARROT*, *PANDER*, *ELEPHANT*, *Pressure Reveals Character*, *Relationship-Seeking*, *VotingFacts*, *Ads in AI Chatbots*, *RealityTest*, *ShillBench*, *EvalDetectBench*, entre otras) se publican con código, datos y trazas de ejecución, documentadas en el esquema *EEE* de *Evaluation Cards*, de modo que cada puntaje agregado se puede leer hasta el transcripto individual y auditarse. El ejemplo que destaca el post: en *Pressure Reveals Character*, los filtros de la API bloquearon ~1 de cada 6 escenarios de *Claude*, y contar esos bloqueos como fallos cambia el orden de los modelos; los autores piden que los resultados se repliquen, no que se citen como tabla final."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/evaleval-eu-ai-office"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "«From My Robot to Yours»: la experiencia de un agente se destila en *skills* de robot transferibles",
+          "summary": "El paper más votado de los *Daily Papers* de hoy (34 votos) presenta *OpenSauce*: un marco donde un agente de codificación destila la experiencia de implementar y depurar tareas de robots en *skills* explícitas que otro agente adapta a un robot distinto —nuevos sensores, cámaras y escenas— sin datos nuevos ni reentrenamiento; el éxito medio salta de 41,1% a 93,3% en simulación y de 30% a 94,4% en robots reales, a $0,88 por tarea frente a $192.",
+          "tags": ["robotica", "skills", "multi-agente", "opensauce"],
+          "body": [
+            "La idea central: en lugar de aprender pesos nuevos para cada combinación de encarnación, cámara y escena, el agente de codificación comprime la experiencia en *skills* explícitas, separadas de la interfaz *MCP* que le dice a cada agente cómo operar su plataforma; el agente receptor adapta la *skill* sin datos ni entrenamiento, y un modelo de pesos abiertos de bajo coste puede hacer la adaptación a un 73,9% menor de coste. Con 37 autores, el trabajo se apoya en una plataforma pública de *skills* —*OpenSauce*— para compartir experiencia de robots entre equipos.",
+            "En ocho plataformas de simulación y dos robots reales, el marco reduce el tiempo de adaptación un 33,5–46,5% y el uso de tokens un 29,8–47,7%. En el benchmark de seis tareas bimanuales, el éxito medio sube de 41,1% a 93,3% (simulación a simulación), de 30,0% a 89,4% (simulación a real) y de 30,0% a 94,4% (real a real). Frente a un modelo *VLA* (visión-idioma-acción) representativo y a un modelo de mundo, *OpenSauce* transfiere mejor (100% frente a un máximo de 61,3%) y resiste mejor las perturbaciones de escena (83,3% frente a 70,7%), y el coste por tarea cae de $192 a $0,88 —más de 100×—. Los autores lo resumen como un cambio de «pesos a *skills*»: la experiencia de un equipo se vuelve un activo reutilizable."
+          ],
+          "links": [
+            {"label": "arXiv 2612.17072", "url": "https://arxiv.org/abs/2612.17072"},
+            {"label": "Hugging Face Daily Papers", "url": "https://huggingface.co/papers/2612.17072"}
+          ]
+        },
+        {
+          "title": "*Frame Attention*: atención dispersa consciente del fotograma para la difusión de vídeo",
+          "summary": "El artículo 2612.16349 propone *Frame Attention*: reconstruir la atención de los transformadores de difusión de vídeo sobre plantillas espaciales calibradas por cabeza y atención agrupada, para aproximar la atención completa de forma más barata y mantener la calidad de la generación.",
+          "tags": ["video-diffusion", "atencion", "eficiencia"],
+          "body": [
+            "La atención es el cuello de botella de los modelos de difusión de vídeo; *Frame Attention* parte de la observación de que cada cabeza desarrolla patrones espaciales recurrentes que pueden calibrarse una vez y reutilizarse, y combina plantillas espaciales por cabeza con atención agrupada para aproximar la atención completa. Es una más de la oleada de propuestas de atención dispersa para vídeo orientadas a hacer rentable la generación en hardware limitado.",
+            "Con 9 votos en *Daily Papers*, su contribución específica es tratar la dimensión temporal de forma explícita —plantillas que reconocen el fotograma, no solo el espacio—, y eso es lo que permite la aproximación con menos coste de cómputa."
+          ],
+          "links": [
+            {"label": "arXiv 2612.16349", "url": "https://arxiv.org/abs/2612.16349"},
+            {"label": "Hugging Face Daily Papers", "url": "https://huggingface.co/papers/2612.16349"}
+          ]
+        },
+        {
+          "title": "*ResiSight*: adaptar el decodificador a la compresión de tokens visuales sin que aprenda a alucinar",
+          "summary": "El artículo 2612.16368 presenta *ResiSight*, un marco de autodescubrimiento sobre la propia política (*OPSD*, de «on-policy self-distillation») que adapta un único decodificador a distintos presupuestos de tokens visuales: consulta al mismo maestro con todos los tokens y solo con los retenidos, y usa el desacuerdo entre las dos vistas para regular la supervisión, de modo que el modelo no aprende a inventar evidencia que ya no tiene.",
+          "tags": ["vision-language", "destilacion", "compresion"],
+          "body": [
+            "Comprimir los tokens visuales acelera los modelos visivo-lingüísticos, pero los tokens descartados pueden contener la evidencia que el modelo necesita; el ajuste fino supervisado solo aprende de respuestas de referencia, no de los errores que el modelo comprimido comete en sus propias generaciones. *ResiSight* consulta al maestro (que ve todos los tokens) dos veces por cada prefijo del alumno —con todos los tokens y solo con los retenidos—: como las dos vistas solo se diferencian en la entrada visual, su desacuerdo mide la dependencia de la evidencia eliminada. Una puerta de compatibilidad cruzada (*CBCG*) convierte ese desacuerdo en un peso suave sobre la supervisión, y un rescate *Hellinger* emparejado (*PHR*) enfoca la destilación en las posiciones que la imagen estabiliza.",
+            "En *Qwen3.5-9B* con un 11,1% de retención de tokens, *ResiSight* supera al modelo comprimido y a seis líneas base entrenadas en cuatro benchmarks, y funciona incluso con ordenaciones *FastV* y *PyramidDrop* que no vio en el entrenamiento; con un 1% de retención, mejora al *OPSD* básico en tres benchmarks de alucinación y confirma menos objetos que no están. Con 15 votos, es de los papers de la semana en la dirección de abaratar el modelo sin sacrificar su honestidad."
+          ],
+          "links": [
+            {"label": "arXiv 2612.16368", "url": "https://arxiv.org/abs/2612.16368"},
+            {"label": "Hugging Face Daily Papers", "url": "https://huggingface.co/papers/2612.16368"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*r/LocalLLaMA* digiere el próximo *Olmo*: 72.6B *MoE* con 4.1B activos",
+          "summary": "El hilo comunitario sobre el anuncio de Ai2 y Google Cloud (29 votos) se concentra en dos puntos: que con solo 4.100 millones de parámetros activos, el *MoE* debería correr en la misma liga de recursos que los 4B–8B de hoy si la cuantización se comporta como en las generaciones anteriores, y que el preentrenamiento en TPU libera la receta de referencia de su dependencia de un único proveedor de chips.",
+          "tags": ["comunidad", "olmo", "local-llama", "autolojamiento"],
+          "body": [
+            "El hilo (29 votos, el más activo del *subreddit* hoy) recoge las cifras del blog —14 billones de tokens, 17,8 días, 422 horas de reloj, lanzamiento a principios de 2027 con acceso anticipado no comercial— y las pone en contexto. Para la comunidad, el dato que más interesa no es el total de parámetros, sino el de activos, porque es el que determina la memoria y la velocidad al autolojar; los que ya probaron *Olmo* en las generaciones anteriores recuerdan que la cuantización *GGUF* se portó bien, y apuntan a 2027 como el momento en que la escena local volverá a movilizarse en masa.",
+            "La otra rama de la discusión es el *stack*: que la receta de referencia se haya corrido sobre *JAX* y *MaxText* en TPU —y que el equipo ya la haya reproducido también en *PyTorch*— se lee como garantía de que quien quiera reproducir el preentrenamiento no estará atado a una sola pila. Un detalle menor que el hilo destaca: el acceso anticipado no comercial a los checkpoints, que permitirá evaluar el modelo antes del lanzamiento público."
+          ],
+          "links": [
+            {"label": "El hilo en r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhmm1n/next_olmo_is_726b_hybrid_moe/"}
+          ]
+        },
+        {
+          "title": "24 horas con modelos pequeños en un *ThinkStation PGX*: una pila completa de IA autolojada en una máquina",
+          "summary": "En el *hackathon* de *Lenovo* y *NVIDIA*, el equipo *Dharma-AI* corrió en un único *ThinkStation PGX* (chip *GB10* Grace Blackwell, 128 GB de memoria unificada) dos entrenamientos, dos cuantizaciones, cuatro modelos en servicio simultáneo y dos bucles de aprendizaje continuo nocturnos: un perímetro completo de IA en el que los datos sensibles no salen de la máquina, con números honestos (98,5% en el laboratorio, 68,0% en la sala real, 87,6% a la mañana siguiente).",
+          "tags": ["self-hosting", "gb10", "privacidad", "hackathon"],
+          "body": [
+            "La arquitectura: una pasarela *FastAPI* que habla el formato *Anthropic Messages*; cada página se clasifica por sensibilidad (no sensible / anonimizable / no anonimizable) y cada petición por complejidad (fácil / media / compleja). Lo no anonimizable queda en el modelo local; lo anonimizable pasa por un anonimizador de 2B de parámetros (19 etiquetas) que sustituye valores por marcadores guardados en un *vault* *Redis* local (restauración en 1–2 ms), y el encaminamiento final es local *Nemotron* / *Claude Sonnet* / *Claude Opus* según la complejidad —también una decisión de coste: lo fácil no paga una llamada a API. El diseño es *fail-closed*: si el anonimizador o el *vault* caen, nada sale de la máquina.",
+            "Los tres modelos pequeños tienen un oficio cada uno: *DharmaOCR V2* (vocabulario especializado en portugués) lee los adjuntos, el anonimizador protege el contenido, y el modelo de decisión emite probabilidades en vez de texto. Los números que midieron cuentan la brecha laboratorio-despliegue sin adornos: 98,5% en el laboratorio, 68,0% en la sala real, 87,6% a la mañana siguiente —con dos *shadow learners* que actualizan los modelos cuatro veces por la noche, y un juez que solo opera cuando el sistema está en calma. El post es también una demostración de que una sola estación de trabajo con memoria unificada puede sostener una pila de IA autolojada completa."
+          ],
+          "links": [
+            {"label": "El post (Hugging Face)", "url": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "h9-tec/llm-application-system-design",
+        "stars": "★ 67",
+        "desc": "Guía de campo para diseñar aplicaciones LLM: un curso completo para entender cómo se construyen y escalan los sistemas de IA, del *prompt* al despliegue",
+        "meta": "Jupyter Notebook · CC-BY-4.0",
+        "url": "https://github.com/h9-tec/llm-application-system-design"
+      },
+      {
+        "name": "jian935/wb-token-attributor",
+        "stars": "★ 27",
+        "desc": "Calcula el coste en tokens por cada bloque de tu contexto, para saber cuánto consume cada herramienta de tu agente",
+        "meta": "Python · MIT",
+        "url": "https://github.com/jian935/wb-token-attributor"
+      },
+      {
+        "name": "MockingbirdSqueeze/LLM-VRAM-Quant-Calculator",
+        "stars": "★ 20",
+        "desc": "Calculadora de VRAM para modelos LLM cuantizados: dimensiona tu GPU antes de descargar el modelo",
+        "meta": "TypeScript · MIT",
+        "url": "https://github.com/MockingbirdSqueeze/LLM-VRAM-Quant-Calculator"
+      },
+      {
+        "name": "NailLadySleeve/Local-API-Endpoint-Monitor",
+        "stars": "★ 20",
+        "desc": "Monitor de endpoints de API locales: comprueba tu cluster de inferencia con un solo clic",
+        "meta": "Python · MIT",
+        "url": "https://github.com/NailLadySleeve/Local-API-Endpoint-Monitor"
+      },
+      {
+        "name": "Rainoverboiler/Ollama-GGUF-Model-Vault",
+        "stars": "★ 20",
+        "desc": "Gestor de modelos GGUF con Ollama: guarda, restaura y gestiona tus cuantizaciones",
+        "meta": "Shell · MIT",
+        "url": "https://github.com/Rainoverboiler/Ollama-GGUF-Model-Vault"
+      }
+    ],
+    "papers": [
+      {
+        "title": "From My Robot to Yours",
+        "authors": "34 upvotes",
+        "url": "https://arxiv.org/abs/2612.17072"
+      },
+      {
+        "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+        "authors": "29 upvotes",
+        "url": "https://arxiv.org/abs/2612.16318"
+      },
+      {
+        "title": "Automated SystemVerilog Testbench Generation for RTL Verification Using an LLM-Based Agent",
+        "authors": "19 upvotes",
+        "url": "https://arxiv.org/abs/2612.17179"
+      },
+      {
+        "title": "ResiSight: On-Policy Self-Distillation for Vision-Language Models",
+        "authors": "15 upvotes",
+        "url": "https://arxiv.org/abs/2612.16368"
+      },
+      {
+        "title": "Qwen-Image-2.1: From Pixel Intelligence to Visual Reasoning",
+        "authors": "14 upvotes",
+        "url": "https://arxiv.org/abs/2612.18943"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "El próximo *Olmo* es un *MoE* híbrido de 72.6B",
+        "note": "El *subreddit* digiere el preentrenamiento del buque insignia de Ai2 en TPU; 29 votos",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhmm1n/next_olmo_is_726b_hybrid_moe/"
+      },
+      {
+        "src": "r/rss",
+        "title": "*NewsGator*: un agregador de noticias autalojado",
+        "note": "Resume, traduce y agrupa los *feeds* por eventos: FastAPI + SvelteKit + SQLite, con LLM local",
+        "url": "https://www.reddit.com/r/rss/comments/1w0tnzs/newsgator_a_selfhosted_news_aggregator_that/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Megahilo quincenal de proyectos",
+        "note": "El clásico *showcase* de la comunidad: hardware, *setups* y experimentos de modelos locales",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygs31b/biweekly_megathread_project_showcase/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "date": "15 de diciembre de 2026",
+  "weekday_long": "martes",
+  "edition": "Edición nº 70",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "DeepSeek-V4.1-Flash-1214: el modelo de pesos abiertos que toma el volante de tu ordenador",
+    "summary": "DeepSeek actualizó ayer la familia *Flash* a la versión *DeepSeek-V4.1-Flash-1214*, ya disponible en web, app y API sin cambios en la llamada ni en el precio. El salto es agéntico: el modelo llama herramientas en paralelo, acorta drásticamente el tiempo de tarea y gana un *computer use* nativo —con el framework, los permisos y las instrucciones adecuadas, lee tu pantalla y opera el ordenador en segundo plano. En los *benchmarks* oficiales pasa de 39,2 a 61,1 en *Terminal-Bench 4.1* y de 74,9 a 83,3 en *OSWorld V2.1*, compite con modelos de código abierto varias veces su tamaño y, según la propia ficha, todavía le queda brecha frente a los propietarios líderes. Los pesos, de unos 763 mil millones de parámetros, salen bajo licencia *MIT* con implementación de referencia del codificado de *prompts* y la librería *deepseek-recipe* para uso de producción.",
+    "illustration": {
+      "file": "lead-illo-2026-12-15.jpg",
+      "alt": "Un escritorio en penumbra: un monitor de luz ámbar en el centro, un brazo robótico tecleando sobre el teclado y otro sosteniendo el ratón, y una pared de celdas cuadradas iluminadas que se aleja al fondo",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: el modelo que aprende a tomar el volante de tu ordenador."
+    },
+    "tags": [
+      "deepseek",
+      "v4-1-flash",
+      "pesos-abiertos",
+      "agentes",
+      "computer-use",
+      "parallel-tool-calls",
+      "mit"
+    ],
+    "links": [
+      {
+        "label": "Hugging Face",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      },
+      {
+        "label": "Nota oficial de DeepSeek (14-12-2026)",
+        "url": "https://api-docs.deepseek.com/news/news261214/"
+      },
+      {
+        "label": "Changelog de la API",
+        "url": "https://api-docs.deepseek.com/updates/"
+      },
+      {
+        "label": "The Decoder",
+        "url": "https://the-decoder.com/deepseeks-v4-1-flash-1214-update-speeds-up-agents-with-parallel-tool-calls-and-expanded-computer-control/"
+      },
+      {
+        "label": "MarkTechPost",
+        "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+      },
+      {
+        "label": "r/LocalLLM",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1ykuvfm/"
+      }
+    ],
+    "body": [
+      "La actualización llegó el 14 de diciembre al changelog oficial de la API y a la tarjeta de *Hugging Face*, con un titular que no deja dudas: «More Autonomy, Less Effort». Según la entrada del changelog, el modelo se entrenó en un clúster mixto de *NVIDIA* y *Ascend 950DT* y llega como «una actualización del *DeepSeek-V4.1-Flash* con mejoras comprehensivas de las capacidades agénticas, centradas en tareas complejas de largo horizonte». La forma de llamar a la API no cambia y el precio tampoco: el endpoint *deepseek-flash* sirve la nueva versión. La familia *V4.1-Flash* se presentó en septiembre con un informe centrado en la compresión de la caché *KV* («Pushing the Limits of KV Cache Compression»), y esta entrega de diciembre se desplaza hacia el agente que hace las cosas.",
+      "El mecanismo central es la llamada de herramientas en paralelo: a longitud de salida comparable, el modelo reduce drásticamente los viajes de ida y vuelta con las herramientas, lo que acorta de forma notable el tiempo de tarea de punta a punta. El efecto se ve en la frontera *Pareto* de rendimiento frente a tiempo de reloj, que mejora sobre *DeepSWE v1.1* (código) y *Terminal-Bench 4.1* (tareas de largo horizonte) frente a la versión 1017. En la tabla del *README*, *DeepSeek-V4.1-Flash-1214* sube de 39,2 a 61,1 en *Terminal-Bench 4.1* —frente a 56,6 de *MiniMax M4*, 68,2 de *Kimi K3.1 Pro* y 66,4 de *Claude Opus 5.5*— y de 11,3 a 46,5 en *Terminal-Bench Science 0.1*. En *OSWorld V2.1*, el *benchmark* de control de ordenador, pasa de 74,9 a 83,3: la cifra va marcada con un asterisco porque se evalúa sobre el subconjunto oficial *offline* de 82 tareas, sin acceso a internet, para impedir que el modelo busque respuestas en la red. Y en *THU-ResearchMath*, un *benchmark* privado de la Universidad de Tsinghua con 65 problemas matemáticos de nivel investigación, sube de 42,7 a 65,7, aunque *GPT-6.2* sigue por encima con 86,2. La ficha es honesta con el resto: «compite en rendimiento global con modelos de código abierto varias veces su tamaño, aunque queda una brecha frente a los modelos propietarios líderes».",
+      "La novedad más llamativa para la audiencia de esta edición tiene nombre y apellido en la página de noticias: «Computer Use Agent: Let DeepSeek take the wheel». El texto de DeepSeek lo describe sin adornos: «con el framework de agente adecuado, permisos e instrucciones claras, puede leer tu pantalla, operar tu ordenador en segundo plano y completar tareas complejas por ti», y enlaza a la guía oficial de configuración. Es el patrón de *computer use* que la industria lleva meses afinando —*OpenAI* tiene su producto análogo, *Skydive*, y la comunidad local ya lo reproduce en *self-hosting*—, pero servido desde la API de un modelo de pesos abiertos en vez de desde un servicio cerrado. Y con el matiz de siempre: no es un asistente autónomo mágico, es un componente que necesita framework, permisos explícitos y buenas instrucciones, y donde brilla es en las tareas de largo horizonte.",
+      "El lado abierto de la historia es completo. Pesos y código bajo licencia *MIT*; la tarjeta de *Hugging Face* incluye la implementación de referencia del codificado de *prompts* (un *encoding.py* autocontenido con casos de prueba para conversación multi-turno, *tool calling*, modo de razonamiento, esfuerzo de razonamiento numérico, mensajes de sistema a mitad de conversación e imágenes intercaladas, más una plantilla *Jinja* de referencia), la carpeta *inference* con instrucciones para convertir los pesos e inferir localmente, y los parámetros de muestreo recomendados: temperatura 1,0, *top_p* 1,0, contexto de 1M de *tokens* y *max_tokens* de al menos 256K. Para producción, DeepSeek libera además *deepseek-recipe*, una colección de librerías en *Rust* con *bindings* de *Python* que traduce peticiones *Messages*, *Chat Completions* y *Responses* al formato *Conversation* y de ahí a *prompts* o *token IDs* de *V4* y *V4.1*, y que parsea la salida completa o en *stream* —razonamiento, herramientas, imágenes, ajustes de generación—, dejando la inferencia, las herramientas y el *transport HTTP* en manos del llamador. La tarjeta lista unos 763 mil millones de parámetros totales y ya acumuló miles de «me gusta» desde el anuncio de ayer.",
+      "La reacción comunitaria se concentró en *r/LocalLLM* con un hilo que es el titular del día: «¿DeepSeek V4.1 Flash 1214 es el modelo de pesos abiertos más potente hasta ahora?». Entre los comentarios, usuarios preguntando cuál sería la mejor configuración para correrlo en sus dos *DGX Spark*, y *press* técnica cubriendo el lanzamiento el mismo día. La pregunta del hilo no es retórica: si los *benchmarks* oficiales se confirman fuera del laboratorio, esta entrega de diciembre es la apuesta más fuerte que ha salido hasta ahora del lado abierto de la IA —y llega con licencia *MIT* y documentación de referencia."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "Valen-Decision-1.5: cinco modelos «sistema 1» que deciden en un solo *forward*, sin decodificar texto",
+          "summary": "El equipo Valen-Team publicó hoy la familia Valen-Decision-1.5: cinco modelos multimodales de 0,8 a 27 B bajo licencia Apache 2.0 especializados en decisiones rápidas y no deliberativas. En un único *forward pass* devuelven probabilidades para preguntas de predicado, elección y puntuación ordenal —sin decodificar texto— y una caja de encaje para localización. El mayor se entrena sobre Qwen3.8-27B, y la familia viene con API gratuita, *playground*, código de entrenamiento abierto y recetario de casos de uso.",
+          "tags": [
+            "valen",
+            "decision-models",
+            "multimodal",
+            "apache-2.0"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face (27B)",
+              "url": "https://huggingface.co/Valen-Team/Valen-Decision-1.5-27B"
+            },
+            {
+              "label": "Informe técnico (arXiv)",
+              "url": "https://arxiv.org/abs/2612.19976"
+            },
+            {
+              "label": "Web y recetario",
+              "url": "https://valen-team.github.io/"
+            },
+            {
+              "label": "Código de entrenamiento (GitHub)",
+              "url": "https://github.com/Valen-Team/Valen"
+            }
+          ],
+          "body": [
+            "La idea de fondo es la de un «sistema 1» en la terminología de la dualidad cognitiva: un modelo que no razona en cadena, sino que resuelve la decisión directamente. La versión 1.5 añade atención bidireccional por bloques —el mismo mecanismo que usan *Mammoth-1* y *Elephant-1* de *Base Labs*— y una cabeza de encaje sin anclas (*anchor-free*) que devuelve, además de las probabilidades, la caja del objeto preguntado. La familia se entrenó con más de 10 millones de pares (tarea, consulta) repartidos en más de 200.000 habilidades, y el informe técnico la evalúa en diez pistas públicas, donde mejora *NLL* y *Brier* frente a la versión 1.0.",
+            "La oferta práctica es amplia: API gratuita y demo web, un *playground* en *Hugging Face* con los modelos de 0,8, 2 y 4 B (sin instalar nada, sin GPU), código de entrenamiento abierto en *GitHub* para ajustarla a tus propios datos (los datos de entrenamiento de la 1.5 no se publican) y un recetario con tutoriales ejecutables para enrutado de tickets, cribado de imágenes de producto y etiquetado de video, cada uno con políticas de incertidumbre, procedencia de medios y notas de licencia. Para quien automatiza clasificación de mensajes, validación de imágenes o detección de acciones en video, es de lo más fino que ha salido esta semana."
+          ]
+        },
+        {
+          "title": "ACE-Music-V1-Flash: música *state of the art* con un *transformer* bucleado de 2 B",
+          "summary": "El equipo ACE Music publicó la edición «Flash» de su modelo de generación musical: un *looped transformer* sobre Qwen3.5-2B-Base, entrenado específicamente para inferencia local, con licencia comunitaria y 31 idiomas. Su familia madre encabeza el ranking de música vocal de *Artificial Analysis*, y esta edición reúne las mejores puntuaciones de calidad y de adhesión al *prompt* entre los modelos de pesos abiertos comparados.",
+          "tags": [
+            "ace-music",
+            "música",
+            "text-to-audio",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face",
+              "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+            },
+            {
+              "label": "GitHub",
+              "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash"
+            },
+            {
+              "label": "Espacio de demostración",
+              "url": "https://huggingface.co/spaces/ACE-Music/ACE-Music-V1-Flash"
+            },
+            {
+              "label": "Página del proyecto",
+              "url": "https://acemusic.ai/acemusic-v1-flash/"
+            }
+          ],
+          "body": [
+            "El lema del proyecto es «Loop Is All You Need for SOTA Music Generation»: en vez de apilar profundidad, el *transformer* itera bloques compartidos, y en un modelo de 2 B parámetros eso da música de nivel SOTA con inferencia rápida. La edición Flash está pensada específicamente para correr en local, no en la nube, y la ficha declara compatibilidad con 31 idiomas —inglés, chino, japonés, coreano, español, portugués, francés, alemán, ruso, italiano y otros— y enlaza a la familia v1, que encabeza la clasificación de música vocal de *Artificial Analysis*.",
+            "El ecosistema creció desde el anuncio: hay un puerto oficial para *ComfyUI* (Comfy-Org, con decenas de miles de descargas), cuantizados *GGUF* para *audio-cpp*, el codificador latente y el *tokenizer* de audio abiertos por separado, y una demo en *Hugging Face Spaces* con el proyecto *acemusic.ai* detrás. Ojo con la licencia: es una licencia comunitaria propia, no una estándar, y conviene leerla antes de usos comerciales. Para quien genera música en casa, es hoy la puerta de entrada más rápida y barata al grupo SOTA."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "freefall: un agente de voz y pantalla para macOS que funciona con cualquier modelo",
+          "summary": "freefall (*MIT*, *Python*) es un agente para macOS 14+ que se presenta como «la alternativa de código abierto nº 1 a *OpenAI Skydive*»: te habla, ve tu pantalla y actúa mientras sigues hablando. Streama la captura de pantalla y la voz desde que empiezas, delega las decisiones rápidas en un modelo de decisión veloz y deja al modelo grande solo la planificación.",
+          "tags": [
+            "freefall",
+            "agentes",
+            "computer-use",
+            "macos"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/walidboulanouar/freefall"
+            },
+            {
+              "label": "Documentación",
+              "url": "https://walidboulanouar.github.io/freefall/"
+            }
+          ],
+          "body": [
+            "El diseño responde a la latencia: en vez de esperar a que termines de hablar, *freefall* streama el audio y la pantalla desde el primer segundo, así que el agente puede empezar a actuar mientras sigues hablando. Las decisiones rápidas —un clic, una respuesta corta— las toma un modelo de decisión pequeño y veloz, y el modelo grande solo interviene para planificar. El *push-to-talk* va en *Ctrl+Espacio*, doble *Esc* para parar, un modo *dry-run* que muestra lo que haría sin ejecutarlo, y un modo de demostración que corre sin clave de API. Se instala con *Python 3.11+* o *uv* en *macOS 14+*, usando *ScreenCaptureKit* para la captura de pantalla.",
+            "Lo relevante para esta audiencia es lo del título: *freefall* funciona con cualquier modelo —*OpenAI*, *Anthropic*, *Gemini*, *OpenRouter* o un servidor local—, así que el agente completo puede correr sobre pesos abiertos autoalojados. Con más de 700 estrellas en *GitHub* y licencia *MIT*, es el «agente de escritorio por voz» más completo de la semana, y su patrón —captura continua, modelo de decisión y modelo planificador— es el que la comunidad del *computer use* lleva meses afinando."
+          ]
+        },
+        {
+          "title": "«Let DeepSeek take the wheel»: el *computer use* nativo de *V4.1-Flash-1214*",
+          "summary": "La guía oficial de *computer use* convierte la API de *V4.1-Flash-1214* en un agente que lee tu pantalla y opera el ordenador en segundo plano: con el framework de agente adecuado, permisos explícitos e instrucciones claras, el modelo completa tareas de largo horizonte por ti. Es la pieza que conecta la portada de hoy con el ecosistema de agentes.",
+          "tags": [
+            "deepseek",
+            "computer-use",
+            "agentes"
+          ],
+          "links": [
+            {
+              "label": "Guía oficial (nota de 14-12-2026)",
+              "url": "https://api-docs.deepseek.com/news/news261214/"
+            }
+          ],
+          "body": [
+            "La página de noticias de ayer lo presenta así: «con el framework de agente adecuado, permisos e instrucciones claras, puede leer tu pantalla, operar tu ordenador en segundo plano y completar tareas complejas por ti», y remite a la guía de configuración *API Guides — Computer Use*. El matiz importa: DeepSeek no libera un agente monolítico, libera la capacidad de *computer use* dentro del modelo, y deja al framework la orquestación —permisos, instrucciones, ejecución—. Es el mismo patrón de *freefall* y de *Skydive*: una capa de captura y de ejecución alrededor de un modelo que entiende pantallas y decide acciones.",
+            "Para quien *self-hosta*, la combinación con la portada de hoy tiene sentido: pesos *MIT* de un modelo que pasó de 74,9 a 83,3 en *OSWorld V2.1*, codificado de *prompts* publicado y librería de referencia en *Rust*. El agente de *computer use* sobre un modelo de pesos abiertos servido en casa era el siguiente paso lógico de la familia *Flash*; esta actualización de diciembre lo pone sobre la mesa."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "loopy: un motor de inferencia en *Rust* que duplica y triplica a *llama.cpp*",
+          "summary": "loopy (*MIT* o *Apache-2.0*, *Rust 1.88+*) es un motor de inferencia *self-hosted* para *GPU* (*CUDA* y *Metal* de *Apple*) con *GGUF* en *mmap* sin copias, decodificación especulativa (*MTP* y *DSpark*), *batching* continuo y API compatibles *OpenAI* y *Anthropic*, con *web UI* integrada. En sus *benchmarks*, con *Qwen4-35B-A3B* *Q4* en una *RTX 5090*, la decodificación rinde 2,5 veces la de *llama.cpp*.",
+          "tags": [
+            "loopy",
+            "rust",
+            "inferencia",
+            "cuda",
+            "metal"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/itsthecsguy/loopy"
+            },
+            {
+              "label": "Releases",
+              "url": "https://github.com/itsthecsguy/loopy/releases"
+            }
+          ],
+          "body": [
+            "El proyecto, hoy con 22 estrellas, se posiciona frente a *llama.cpp* con una tabla de *benchmarks* que merece leer con calma: para *Qwen4-35B-A3B* en *Q4_K_M* sobre *RTX 5090*, *loopy* da 504,6 *tokens*/s en decodificación (2,51×), 14.720 *tokens*/s en *prefill* (2,12×) y 1.373 *tokens*/s con *batch* de 16 secuencias (2,72×); en *Apple M4 Pro* con *IQ2_XS*, 73,8 *tokens*/s (1,63×); y en *Inkling 2 Mini* en *NVFP4* con *DSpark*, 290,5 (2,30×). Las piezas bajo el capó: carga *GGUF* por *mmap* sin copias, decodificación especulativa, *batching* continuo y API *OpenAI*/*Anthropic* sobre *HTTP*.",
+            "Lo práctico para el lector: si ya corres *llama.cpp* en *NVIDIA* o *Metal* y te quejas del *throughput*, *loopy* expone el mismo contrato de API, así que tu *front-end* se conecta sin cambios; se instala con *Rust 1.88+*. Como siempre con *benchmarks* de autor, conviene replicar en tu propio hardware: la ventaja depende del *cuantizado* y del *chip*, aunque el rango de 1,6× a 2,7× está en la línea de lo que la comunidad viene midiendo en motores *Rust* modernos."
+          ]
+        },
+        {
+          "title": "truetok: el *harness* de *benchmarks* para *engines* locales con ocho reglas anti-manipulación",
+          "summary": "truetok (*MIT*, *Python 3.10+* sin dependencias) es un *harness* de *benchmarks* para *engines* de *LLM* locales que compite con la manipulación propia del *benchmarking*: separa caché fría de caliente, mide *TTFR*/*TTFT*/*TTFA* y *tokens* reales, corre cuatro regímenes de decodificación y sella cada *run* con un *receipt* *SHA-256* verificable.",
+          "tags": [
+            "truetok",
+            "benchmarks",
+            "python",
+            "transparencia"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/chenwainuo/truetok"
+            }
+          ],
+          "body": [
+            "El problema que ataca es conocido: medir un *engine* local con peticiones bienhechas infla los números —cachés calientes, *prompts* cortos, *temp*=0 en *prosa*. *truetok* responde con ocho reglas: separación de caché fría y caliente con *nonces* y auditoría de *cached_tokens*; contabilización de *TTFR*, *TTFT* y *TTFA* (tiempo al *token* de respuesta); conteo real de *tokens* vía *stream_options*; y cuatro regímenes de decodificación (*hard_prose*, *fresh_code*, *structured_json*, *file_edit*) por dos temperaturas. Para la pista de integridad, 24 tareas deterministas con paridad *spec* on/off y contadores de respuestas vacías o en bucle.",
+            "El resto del diseño: *haystacks* en lenguaje natural de 4K a 1M de *tokens*, telemetría de hardware a 10 Hz (VRAM, *swap*, potencia, *tokens*/vatio) y, sobre todo, un *receipt.json* sellado con *SHA-256* que incluye el *commit* del *engine* y permite verificar cualquier *run* publicado. Cero dependencias —biblioteca estándar de *Python 3.10+*—, así que corre en cualquier máquina con un *engine* compatible *OpenAI*. Con 3 estrellas hoy, es joven; su valor está en el método, y viene a tiempo cuando el ecosistema de *engines* locales está publicando tablas de *benchmarks* a diestra y siniestra."
+          ]
+        },
+        {
+          "title": "*deepseek-recipe*: la librería oficial de DeepSeek para hablar con la API de *V4*",
+          "summary": "DeepSeek liberó (*MIT*) el set de librerías en *Rust* con *bindings* de *Python* que convierte peticiones *Messages*, *Chat Completions* y *Responses* al formato *Conversation* y de ahí a *prompts* o *token IDs* de *V4* y *V4.1*, y parsea la respuesta completa o en *stream*: razonamiento, *tool calling*, imágenes y ajustes de generación. La inferencia, las herramientas y el *transport* son responsabilidad del llamador.",
+          "tags": [
+            "deepseek",
+            "rust",
+            "api",
+            "toolkit"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/deepseek-ai/deepseek-recipe"
+            }
+          ],
+          "body": [
+            "Es la pieza oficial que acompaña a la portada de hoy: el *README* de *V4.1-Flash-1214* la presenta como «un *toolkit* de protocolos mantenido que ofrece el mismo formato de *prompt*» que la implementación de referencia en *Python*. Cubre el modo de razonamiento (*thinking*), el esfuerzo de razonamiento, las llamadas de herramientas, la salida estructurada (*json_schema* y *regex*), las imágenes (base64 o *URL*) y el *auto* de *max_tokens* —8192 sin *thinking*, 65.536 con *thinking*, 131.072 con *thinking* y máximo—.",
+            "Con más de 3.000 estrellas en *GitHub* y licencia *MIT*, es el punto de partida para cualquiera que quiera montar un *endpoint* compatible con la API de *DeepSeek* sobre su propio *engine* —o adaptar *llama.cpp*, *vLLM* o *loopy* a *V4.1*: la librería hace la traducción de protocolo y el *tokenizing*; el servidor es tuyo."
+          ]
+        },
+        {
+          "title": "Weights-As-Compute: el *pager* de expertos *MoE* que mantiene un modelo de 145,5 GiB entre *RAM* y *SSD*",
+          "summary": "Weights-As-Compute (*MIT*) es un *testbed* de investigación independiente que trata los pesos de un *MoE* del tamaño de *DeepSeek V4-Flash* (~145,5 GiB) como «cómputo»: un *pager* de expertos con arena de *RAM* acotada y paginación a *SSD* (expertos *MXFP4* en disco, *lease*/*verify*/*prefetch*, *I/O* directo y manifiestos consistentes ante caídas) que replica al *bit* exacto los *logits* del modelo residente.",
+          "tags": [
+            "moe",
+            "weights-as-compute",
+            "research",
+            "mit"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/adetion/Weights-As-Compute"
+            },
+            {
+              "label": "Página del proyecto",
+              "url": "https://adetion.github.io/Weights-As-Compute/"
+            }
+          ],
+          "body": [
+            "La tesis: si un *MoE* de 145,5 GiB no cabe en VRAM, en vez de apretar *cuantizados* se pueden tratar los pesos como un recurso de *I/O* —la «cómputo» del título— y paginar solo los expertos que cada *token* necesita, con una arena de *RAM* acotada y el resto en *SSD*. El proyecto, explícitamente no afiliado a *DeepSeek*, documenta con una honestidad inusual sus niveles de evidencia: *MODEL_ONLY* (pasan las simulaciones de sistema, el caso negativo se verifica), *SIMULATED* (64 semillas, «mecanismo soportado») y *DESIGNED* (el *RTL* del *PUD* se elabora y sintetiza, pero no está en silicio). 213 pruebas *pytest* y 6 *checks* de *CI* en verde; los *logits* paginados son *bit-exact* frente al oráculo residente (*max_abs_diff*=0).",
+            "No hay promesas de *tokens*/s en *hardware* real —el proyecto dice literalmente que la capa de *hardware* está «*vendor-gated*» y no se ha medido—, y eso es exactamente lo que lo hace útil: es el *testbed* de referencia para la próxima generación de *servers* de *MoE* de 100+ GiB, que son los que llegan con la familia *V4*."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Programmatic Inference*: compilar la petición en un programa, no generar una respuesta",
+          "summary": "Investigadores de IBM Research publicaron *ProgInf*, un paradigma que compila la petición del usuario en un programa ejecutable específico de la petición —descomposición, dependencias, flujo de control, verificador derivado de la instrucción y política de reparación local— en vez de generar una respuesta única. Determinista, verificable requisito por requisito, y con localización del fallo cuando algo sale mal.",
+          "tags": [
+            "ibm",
+            "programmatic-inference",
+            "verificación",
+            "agentes"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.08326",
+              "url": "https://arxiv.org/abs/2612.08326"
+            }
+          ],
+          "body": [
+            "El *paper* (arXiv 2612.08326, con *blog* de ayer en *Hugging Face*) parte de una crítica al paradigma dominante: los *LLM* actuales generan la respuesta una sola vez, y la verificación de que cumple cada requisito llega después, de forma global. *ProgInf* invierte el flujo: la petición se compila en un programa cuyas piezas se ejecutan por separado —descompone la tarea, resuelve dependencias, controla el flujo, y cada pieza lleva un verificador derivado de la instrucción original—, de modo que cada requisito se verifica cuando se ejecuta, no al final.",
+            "Las consecuencias que el *paper* subraya: la ejecución es determinista, el cumplimiento se comprueba requisito a requisito, y cuando algo falla se localiza la pieza concreta en vez de recibir una respuesta «más o menos correcta». Con *reparación local* —se reintenta solo la pieza que falló, no toda la respuesta—, el enfoque apunta a tareas agénticas y a *pipelines* donde la verificabilidad es el cuello de botella."
+          ]
+        },
+        {
+          "title": "*ReverseBench* v3.1: 5 de 14 modelos frontera memorizan sus propios *benchmarks*",
+          "summary": "*ReverseBench* (*MIT*) no mide si un modelo puede resolver un *benchmark*; mide si ya se lo sabe de memoria. La auditoría de hoy —v3.1, 14 modelos de 10 *labs*, 7 *benchmarks*, sonda ciego *N*=3 sin herramientas— detecta exposición verificada en 5 de 14, con una firma de «*canary boundary*» que distingue memorización de capacidad.",
+          "tags": [
+            "reversebench",
+            "benchmarks",
+            "contaminación",
+            "auditoría"
+          ],
+          "links": [
+            {
+              "label": "GitHub",
+              "url": "https://github.com/nagisanzenin/ReverseBench"
+            },
+            {
+              "label": "Informe v3 (2026-12-15)",
+              "url": "https://github.com/nagisanzenin/ReverseBench/blob/main/REPORT_V3_2026-12-15.md"
+            }
+          ],
+          "body": [
+            "El método, en una frase: dar al modelo el identificador de una tarea de un *benchmark* moderno —con *canaries* *XOR* para detectar respuestas memorizadas— y ver si produce la solución sin *tooling* ni *internet*, en dos capas (estricta y auditada al 100% por un agente *EOF*). El hallazgo central de la versión de hoy, fechada 2026-12-15, es la «*canary boundary signature*»: *Anthropic* (*Opus*/*Sonnet*) y *Google* (*Neon*/*Hydrogen*) recuerdan 12 de 12 *specs* de tareas sin *canary* a partir del *slug* solo, pero 0 de 12 cuando el *solve.sh* lleva *canary*, y 0 de 42 en *BrowseComp* con *canary XOR*. En corto: recuerdan la forma de las tareas, no las respuestas *canarizadas*.",
+            "Exposición verificada en 5 de 14 modelos: *Claude Opus 5.5* con 47,6% (10 de 21: 8 estrictas + 2 auditadas, incluyendo un *AIME 2026* no enmascarado con 245), *Sonnet 5.5* con 33,3%, *Gemini 4 Neon* con 33,3%, *Gemini 4 Hydrogen* con 28,6% y *Haiku 5.5* con 9,5%. En *benchmarks* nuevos, 0,0% para todos: *SWE-bench Pro* 0/42, *Live* 0/42, *BrowseComp* 0/42, *TB2.0* 0/42; nueve modelos de ocho *labs* con 0/21 en ambas capas. El repositorio incluye el método, los *canaries* y un *skill* de agente para ejecutar la auditoría; el resultado alimenta el debate de integridad de *benchmarks* que la comunidad lleva meses discutiendo, ahora con números reproducibles."
+          ]
+        },
+        {
+          "title": "*PREMORTEM*: jueces *LLM* que predice, antes de ejecutarlo, si un cambio de código de un agente va a salir rentable",
+          "summary": "El *paper* *PREMORTEM* (arXiv 2612.21234) estudia si un *LLM*-juez puede predecir, sin ejecutar el cambio, si la ejecución de un cambio de código generado por un agente va a valer la pena. Con 448 cambios en 62 tareas y 12 jueces —puntual, por pares y en lista—, el *AUROC* queda entre 0,602 y 0,728: once de doce superan el azar y los dos mejores superan la línea base del revisor en el bucle (0,609).",
+          "tags": [
+            "premortem",
+            "agentes",
+            "llm-judges",
+            "test-time"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.21234",
+              "url": "https://arxiv.org/abs/2612.21234"
+            }
+          ],
+          "body": [
+            "El problema: los agentes de código ejecutan cientos de cambios, y gran parte de esa ejecución es cara y a veces inútil. *PREMORTEM* propone un juez que, viendo el contexto de la tarea y el cambio propuesto, predice si la ejecución va a ser productiva. Evalúan 12 *jueces-LLM* en tres protocolos de juicio —puntual, por pares y en lista— sobre 448 cambios de 62 tareas, y la métrica es el *AUROC* de la predicción contra el resultado real de la ejecución.",
+            "Los resultados: *AUROC* entre 0,602 y 0,728 según el juez; once de los doce superan el azar, y los dos mejores superan el 0,609 de la línea base del «revisor en el bucle» —el revisor que se ejecuta dentro del propio bucle del agente—. No es una bola de cristal, pero es suficiente señal para justificar un filtro barato antes de gastar la ejecución: se suma a la línea de *test-time compute* con criterio —decidir qué vale la pena ejecutar— que el *paper* *Thanks for Failing*, en la columna de hoy, ataca desde el lado del muestreo."
+          ]
+        },
+        {
+          "title": "*ICAD*: detección de anomalías «*in-context*» con una ventana de referencia y un *transformer* de 2,7M",
+          "summary": "El *paper* «Normal Is Relative» (arXiv 2612.20787) propone *ICAD*: un *transformer* de 2,7M de parámetros que detecta anomalías por contexto —comparando cada punto contra una ventana de «normalidad» de referencia, no contra un umbral absoluto—, devolviendo una probabilidad por punto y entrenado en 0,37 horas-GPU sobre series sintéticas, sin ajuste por sistema.",
+          "tags": [
+            "icad",
+            "anomalías",
+            "transformer",
+            "telemetry"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.20787",
+              "url": "https://arxiv.org/abs/2612.20787"
+            }
+          ],
+          "body": [
+            "La detección de anomalías clásica necesita un umbral o un modelo ajustado a cada sistema; *ICAD* cambia el marco: la «normalidad» es relativa a una ventana de referencia que se pasa en contexto, y el *transformer* (2,7M de parámetros) emite una probabilidad de anomalía por punto. El entrenamiento corre sobre series sintéticas en 0,37 horas-GPU, y no hay que re-ajustar por sistema: se cambia la ventana de referencia y se adapta.",
+            "Es el enfoque «*in-context*» aplicado a *telemetry*: la misma red, con distinta ventana de normal, sirve a distintos sistemas. Para quien monitorea *clusters* *self-hosted* y quiere una detección de anomalías barata que no dependa de *clouds* de *AIOps*, es un punto de entrada honesto y reproducible."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "«¿El modelo de pesos abiertos más potente hasta ahora?»: *r/LocalLLM* se enciende con *V4.1-Flash-1214*",
+          "summary": "El hilo del día en *r/LocalLLM* lleva el titular de la portada: «¿DeepSeek V4.1 Flash 1214 es el modelo de pesos abiertos más potente hasta ahora?». Entre los comentarios, la comunidad busca la mejor configuración para correrlo en un *DGX Spark* y debate si los *benchmarks* oficiales aguantan fuera del laboratorio.",
+          "tags": [
+            "r/localllm",
+            "deepseek",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "Reddit",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1ykuvfm/"
+            }
+          ],
+          "body": [
+            "El hilo —uno de los más votados del *subreddit* en las últimas horas— debate exactamente lo que la portada pregunta: los *benchmarks* (*OSWorld* 83,3, *Terminal-Bench* 61,1) se midieron con el *harness* de *DeepSeek*, y la pregunta comunitaria es si se confirman al *self-hoster* en casa. Aparecen configuraciones para *DGX Spark*, dudas sobre la memoria con la ventana de 1M, y el debate de siempre entre «más potente» medido en *agentes* o en *conocimiento*.",
+            "Con licencia *MIT* y ~763B de parámetros, la respuesta corta del hilo es que «dependerá de cuánto *self-hosting* quepa en tu bolsillo». Es el patrón de los últimos meses —los *benchmarks* del día son agénticos, y los que pueden *self-hosterlo* en casa son contados—, pero la dirección es clara: el modelo de referencia del lado abierto subió de nivel esta semana."
+          ]
+        },
+        {
+          "title": "*r/LocalLLaMA*: las pruebas de aguja saturan, así que testean la memoria de contexto largo de otra forma",
+          "summary": "Un hilo con 130 votos en *r/LocalLLaMA* parte de una premisa: las pruebas de aguja (*needle in a haystack*) dan 95%+ con los últimos modelos, así que el autor diseña un *test* distinto, que simula uso real, para medir la memoria de contexto largo de *Qwen4-35B-A3B*.",
+          "tags": [
+            "r/locallama",
+            "qwen4",
+            "long-context"
+          ],
+          "links": [
+            {
+              "label": "Reddit",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhisyd/"
+            }
+          ],
+          "body": [
+            "El argumento del hilo (130 votos, 51 comentarios): si la aguja ya es trivial, la pregunta honesta es «¿qué recuerda el modelo cuando el contexto se llena de conversaciones y herramientas?» —el patrón real de uso agéntico. El *test* construido simula sesiones largas con información entrelazada, y las conclusiones sobre *Qwen4-35B-A3B* alimentan el debate de si la memoria a 1M se degrada con el uso agéntico.",
+            "Es uno de los pocos hilos que mide «memoria» en vez de «recuerdo de aguja», y la diferencia importa para quien corre *agentes* de varias horas: el *benchmark* que te dice que el contexto funciona no es el que te dice que el contexto *sufre*. Buen material de lectura mientras la comunidad decide qué *benchmark* de contexto largo sustituirá al de la aguja."
+          ]
+        },
+        {
+          "title": "*Qwen4-35B-A3B* con 640K y 1M de contexto en tarjetas de 12 y 16 GB",
+          "summary": "Dos hilos frescos en *r/LocalLLaMA* documentan cómo caber 640K-1M de contexto en *GPU*s modestas: un usuario corre *Q3* con *KV cache* de 4 bits a 640K en 16 GB, y otro publica un *pack* *Qwen4-35B-A3B-12GB-1M* con 1M de contexto usable en 12 GB de *GPU* + 16 GB de *DDR4* (*HumanEval* 86,0%).",
+          "tags": [
+            "qwen4",
+            "long-context",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "Reddit (640K en 16 GB)",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykrhgt/"
+            },
+            {
+              "label": "Reddit (pack 12GB-1M)",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yjg2od/"
+            }
+          ],
+          "body": [
+            "El primer hilo (de hoy) comparte la configuración: cuantización *Q3* con *KV cache* de 4 bits a 640K de contexto sobre una *GPU* de 16 GB, con el típico debate de «¿qué puede salir mal?» —la calidad del *KV* a 4 bits en contexto largo y el *offloading* de la mitad de la ventana a *RAM*. El segundo (de ayer) va más lejos: un *pack* de 12 GB con 1M de contexto usable en una tarjeta de 12 GB + 16 GB de *DDR4*, y reporta *HumanEval* 86,0%, *HumanEval+* 81,1% y *MBPP-Exec* 80,0% (n=60).",
+            "El patrón de la semana: la ventana de 1M de *Qwen4-35B-A3B* deja de ser cosa de *workstations* y entra en el hardware de escritorio. El *caveat* de siempre: cuantizar el *KV* a 4 bits es la palanca que hace caber la ventana, y la degradación de memoria a 1M es exactamente lo que el hilo del *test* de memoria de más arriba intenta medir."
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "walidboulanouar/freefall",
+        "stars": "★ 737",
+        "desc": "Agente de voz y pantalla para macOS 14+: streama lo que dices y lo que ves, y actúa mientras sigues hablando. Funciona con cualquier modelo.",
+        "meta": "Python · MIT",
+        "url": "https://github.com/walidboulanouar/freefall"
+      },
+      {
+        "name": "Labsandwhite66/tal-u-no-lx",
+        "stars": "★ 59",
+        "desc": "Aplicación para Windows 11: un instalador que corre y despliega LLMs locales sin configuración.",
+        "meta": "Rust",
+        "url": "https://github.com/Labsandwhite66/tal-u-no-lx"
+      },
+      {
+        "name": "nagisanzenin/ReverseBench",
+        "stars": "★ 27",
+        "desc": "Auditoría de memorización de benchmarks en 14 modelos frontera: sonda ciego N=3, canaries y firma de canary-boundary.",
+        "meta": "Python · MIT",
+        "url": "https://github.com/nagisanzenin/ReverseBench"
+      },
+      {
+        "name": "itsthecsguy/loopy",
+        "stars": "★ 22",
+        "desc": "Motor de inferencia self-hosted en Rust (CUDA y Metal) con decodificación especulativa y API OpenAI/Anthropic.",
+        "meta": "Rust · MIT o Apache-2.0",
+        "url": "https://github.com/itsthecsguy/loopy"
+      },
+      {
+        "name": "chang416/Qwen4-Max-Astra",
+        "stars": "★ 18",
+        "desc": "Derivado no censurado de Qwen4-35B-A3B para chino tradicional (Formosa Edition), afinado para GPUs de 8 GB.",
+        "meta": "Python · Apache-2.0",
+        "url": "https://github.com/chang416/Qwen4-Max-Astra"
+      }
+    ],
+    "papers": [
+      {
+        "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
+        "authors": "19 upvotes",
+        "url": "https://arxiv.org/abs/2612.21728"
+      },
+      {
+        "title": "SENS: Self-Evolving LLM via OPD for Needs-Driven Synthesis",
+        "authors": "17 upvotes",
+        "url": "https://arxiv.org/abs/2612.20551"
+      },
+      {
+        "title": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
+        "authors": "9 upvotes",
+        "url": "https://arxiv.org/abs/2612.20507"
+      },
+      {
+        "title": "BiSeek: Repurposing Generative Video--Language Models for Fine-Grained Perception",
+        "authors": "6 upvotes",
+        "url": "https://arxiv.org/abs/2612.20721"
+      },
+      {
+        "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+        "authors": "6 upvotes",
+        "url": "https://arxiv.org/abs/2612.21487"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLM",
+        "title": "¿DeepSeek V4.1 Flash 1214, el modelo de pesos abiertos más potente hasta ahora?",
+        "note": "El hilo del día: reacciones, configuraciones para DGX Spark y si los benchmarks aguantan en casa.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1ykuvfm/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Qwen4-35B-A3B: memoria de contexto largo, más allá de la aguja",
+        "note": "130 votos: la aguja saturó al 95 %; diseñan un test que simula uso real de memoria.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yhisyd/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Qwen4-35B-A3B: 640K y 1M de contexto en 16 GB",
+        "note": "Q3 con KV de 4 bits; y un pack de 12 GB con 1M usable (HumanEval 86 %).",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykrhgt/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

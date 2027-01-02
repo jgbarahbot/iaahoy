@@ -1,0 +1,317 @@
+{
+  "date": "1 de enero de 2027",
+  "weekday_long": "viernes",
+  "edition": "Edición nº 86",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*River-1-Base*: 2,66 billones de pesos abiertos, 52.800 millones activos y un millón de contexto —cuatro personas y sesenta días",
+    "summary": "River AI, un equipo de cuatro personas liderado por Igor Babuschkin, cofundador de *xAI*, ha publicado *River-1-Base*, un modelo fundacional de pesos abiertos con 2,66 billones de parámetros, de los que solo 52.800 millones se activan por token: una espesura 50,4 veces menor que la de cualquier otro modelo autoregresivo público. Entrenado sobre 15,42 billones de tokens —la mitad que *DeepSeek-V4-Pro-Base*—, el equipo afirma haberlo superado en *SWE-bench* y en *MATH* con la mitad del cómputo. Todo corrió sobre 2.304 *GPU GB300* con un stack propio en Rust y CUDA, a un coste total de unos 7,5 millones de dólares, y los pesos ya están en Hugging Face bajo una licencia permisiva que exige conservar el nombre «River» en los modelos derivados.",
+    "illustration": {
+      "file": "lead-illo-2027-01-01.jpg",
+      "alt": "Un vasto laboratorio oscuro de noche: una larga mesa negra sobre la que se alza una retícula cristalina de miles de nodos, en su mayoría dormidos; en el centro, un único núcleo compacto que brilla en ámbar cálido; al fondo, una figura pequeña en bata oscura, empequeñecida por la estructura.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: la retícula dormida de *River-1-Base* y su único núcleo activo brillando en ámbar, con la figura empequeñecida del pequeño equipo que la construyó."
+    },
+    "tags": ["river-1-base", "river-ai", "moE", "pesos-abiertos", "contexto-1m"],
+    "links": [
+      {"label": "Anuncio oficial — river.ai/river-1-base", "url": "https://river.ai/river-1-base"},
+      {"label": "Hugging Face — riverai-org/River-1-Base", "url": "https://huggingface.co/riverai-org/River-1-Base"},
+      {"label": "r/singularity — discusión", "url": "https://www.reddit.com/r/singularity/comments/1yyd5rw/"}
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Stem Fission* de *Meta*: de la canción a voz, batería, bajo y resto, y el oído humano ya no nota la diferencia",
+          "summary": "Meta ha publicado *Stem Fission*, una familia de tres modelos con licencia *MIT* que separa una canción en sus cuatro fuentes —voz, batería, bajo y resto—, y en la prueba de escucha a ciegas del *paper* los oyentes humanos la valoran tan bien como las pistas originales.",
+          "body": [
+            "Separar una mezcla musical en sus componentes —la voz, la batería, el bajo y todo lo demás— es el problema clásico de la «fisión» de audio. *Stem Fission*, publicado por *Meta* el 24 de diciembre bajo licencia *MIT*, dice haber llegado al punto en que la separación ya no se nota: en la prueba de escucha a ciegas del *paper* (arXiv: 2612.27694), los oyentes humanos valoran las pistas generadas tan alto como las pistas originales, la marca de referencia que ningún sistema anterior había alcanzado.",
+            "La familia trae tres pesos. *v1-Large* (1.034 millones de parámetros, 4,1 GB en disco, 7 GB de memoria *GPU* en *bf16*) es el modelo por defecto; *v1-Small* (444 millones, 1,8 GB, 4 GB de memoria) apunta a equipos modestos; y *dereverb-v1-Large* (909 millones) devuelve, además de la voz aislada, la reverberación que la acompañaba, el matiz que los sistemas anteriores tiraban por la borda. El código de inferencia está en *facebookresearch/stem-fission*, ya hay seis *Spaces* en Hugging Face corriendo el modelo, y el *paper* detalla el método. Para quien monta sistemas *DIY* de música, karaoke o podcast, es el modelo a tener en 2027."
+          ],
+          "tags": ["stem-fission", "meta", "audio", "musica"],
+          "links": [
+            {"label": "Hugging Face — facebook/stem-fission", "url": "https://huggingface.co/facebook/stem-fission"},
+            {"label": "GitHub — facebookresearch/stem-fission", "url": "https://github.com/facebookresearch/stem-fission"},
+            {"label": "arXiv — 2612.27694", "url": "https://arxiv.org/abs/2612.27694"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Banyan* y *ARD* 1.0: los agentes de Hugging Face ya no cargan los datos, los averiguan y los piden",
+          "summary": "Hugging Face estabili­za su protocolo *ARD* 1.0 (descubrimiento de recursos por agentes) junto a *Banyan*, un índice consultable por *MCP* sin clave *API*: en vez de cargar recursos en el *prompt*, el agente descubre qué existe y llama directamente a cada editor —tiempo por consulta un 65 % menos, coste un 50 % menos, misma precisión.",
+          "body": [
+            "El problema que ataca es el de los agentes que trabajan sobre recursos externos: modelos, datos, servidores *MCP*, *Skills*. Hasta ahora, la forma de darles acceso era enumerarlo todo en el *prompt*, que es caro, se estira sin límite y envejece. *ARD* 1.0, el protocolo de descubrimiento de recursos que Hugging Face introdujo en junio junto a *hf discover*, se estabili­za hoy: define sobres de metadatos claveados por tipo de medio, y un formato de descripción llamado *OKF* (de «Open Knowledge Format») que es, sencillamente, Markdown con frontmatter —legible por el agente y por cualquier humano.",
+            "*Banyan* es la primera implementación pública: nació en banyan.neuralweb.dev y ya vive en Hugging Face, donde federal el endpoint *Discover* de la plataforma y expone su índice a través de un endpoint *MCP* (huggingface-banyan-search.hf.space) que no pide clave *API*. El índice se construye sobre las descripciones *OKF* de los recursos: 125.000 variables catalogadas «barely scratches the surface», dice el post, y el modelo de embebido que lo busca es un *bge-small-en-v1.5* de 33,4 millones de parámetros.",
+            "La demo del post es el tipo de consulta que antes obligaba a cargar datos enteros: «¿*Apple* gastó más en *I+D* en 2023 que todo España?» El agente descubre dos fuentes —los *XBRL* de la *SEC* y el Banco Mundial—, lee sus fichas *OKF* y llama directamente a cada editor, sin intermediarios. El resultado: 29.915 millones de dólares de *Apple* contra unos 24.200 millones de España; sí, con un margen de 5.700 millones.",
+            "Y los números del *benchmark* —18 preguntas, 5 ejecuciones cada una, 720 intentos, descubrimiento en vivo frente a *prompt* cargado—: el tiempo por consulta cae un 65 % (de 130,8 a 45,9 segundos), los *tokens* un 56 % (de 41.200 a 18.300) y el coste un 50 % (de 4,30 a 2,15 céntimos), con la precisión igualada o mejorada. El mensaje de fondo: cuando el agente puede averiguar qué datos existen y pedirlos sobre la marcha, la economía del contexto deja de ser el cuello de botella —y los modelos pequeños dejan de estar en desventaja."
+          ],
+          "tags": ["banyan", "ard", "mcp", "agentes", "hugging-face"],
+          "links": [
+            {"label": "Hugging Face — *Agentic Resource Discovery*", "url": "https://huggingface.co/blog/agentic-resource-discovery"},
+            {"label": "Endpoint *MCP* — huggingface-banyan-search", "url": "https://huggingface-banyan-search.hf.space/mcp"}
+          ]
+        },
+        {
+          "title": "*berserker*: un *harness* de Rust para agentes de seguridad que corren sin vigilancia",
+          "summary": "Un *harness* en Rust, sin dependencia de proveedor, para montar agentes autónomos de pruebas de seguridad y *bug-bounty* que funcionan con *LLM* locales o en la nube y están diseñados para ejecuciones largas sin supervisión.",
+          "body": [
+            "Publicado esta semana en GitHub (*mikedesu/berserker*, licencia *AGPL-3.0*, 10 estrellas), *berserker* no es un modelo sino el armazón sobre el que corre un agente de seguridad: orquesta las llamadas al *LLM*, gestiona el bucle de prueba y ataque y está pensado para que se deje corriendo horas sin que nadie le mire. Es *provider-agnostic* —funciona con *LLM* locales o en la nube—, y el repositorio trae la suite de evaluación."
+          ],
+          "tags": ["berserker", "seguridad", "bug-bounty", "rust"],
+          "links": [
+            {"label": "GitHub — mikedesu/berserker", "url": "https://github.com/mikedesu/berserker"}
+          ]
+        },
+        {
+          "title": "*local-delegate-mcp*: delega a tu *LLM* local las tareas que más *tokens* comen",
+          "summary": "Un servidor *MCP* en JavaScript que intercede entre los agentes de la nube (Claude Code, *Codex*, *Cursor*, Antigravity) y tu *LLM* local: las tareas que más *tokens* consumen se resuelven en tu equipo, y al agente de la nube solo le vuelve el resultado.",
+          "body": [
+            "La idea: un agente en la nube no necesita hacer todo él. *local-delegate-mcp* (*hwsy162122*, *MIT*) se monta como servidor *MCP* y ofrece una herramienta de delegación: el agente de la nube (Claude Code, *Codex*, *Cursor*, Antigravity) la llama con la tarea, el *MCP* la resuelve con tu *LLM* local —Basalt, *llama.cpp*, *Ollama*, *vLLM*— y devuelve solo el resultado. El agente principal gasta *tokens* solo en la parte que de verdad exige su capacidad; lo repetitivo y voluminoso se queda en tu equipo. Para quien corre agentes de código en la nube y siente que la factura de *tokens* no acaba nunca, es la pieza que recorta el gasto sin tocar el modelo."
+          ],
+          "tags": ["mcp", "llm-local", "delegacion", "costes"],
+          "links": [
+            {"label": "GitHub — hwsy162122/local-delegate-mcp", "url": "https://github.com/hwsy162122/local-delegate-mcp"}
+          ]
+        },
+        {
+          "title": "*shellsleuth*: un agente *SSH* de solo lectura que investiga tus equipos Linux",
+          "summary": "Un agente en Python que, a través de *SSH*, diagnostica un equipo Linux usando únicamente comandos de una lista blanca y dejando una traza de auditoría en *JSONL*: seguro por diseño para apuntarlo a máquinas reales.",
+          "body": [
+            "*shellsleuth* (*murphy-lulu*) ataca el problema del triaje remoto: en vez de dar a un *LLM* un *shell* abierto y rezar, el agente solo puede ejecutar comandos preaprobados, una lista blanca que lo hace seguro por diseño para apuntarlo a máquinas reales. Deja una traza de auditoría en *JSONL* de cada paso, y el repositorio incluye una suite de evaluación de seis escenarios reproducibles para medir su capacidad de diagnóstico. Es un ejemplo más de la tendencia del año: agentes con capacidad acotada por arquitectura, no por *prompt*."
+          ],
+          "tags": ["shellsleuth", "ssh", "agentes", "auditoria"],
+          "links": [
+            {"label": "GitHub — murphy-lulu/shellsleuth", "url": "https://github.com/murphy-lulu/shellsleuth"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Meta-Infer*: inferencia de contexto largo para *GPU* unidas por *PCIe*",
+          "summary": "Un motor de inferencia en Python, con licencia *Apache 2.0*, pensado para el hardware de laboratorio más común —varias *GPU* conectadas por *PCIe*, sin interconexión de alta velocidad—: cálculo de bajo bit, comunicación cuantizada y caché *KV* optimizada para contexto largo.",
+          "body": [
+            "*Meta-Infer* (*Meta-Stone-AI*, *Apache 2.0*, 19 estrellas esta semana) se escribe desde el principio para el hardware que hay en la mayoría de los laboratorios: varias *GPU* comunicadas por *PCIe* —no por un *NVLink* de alta velocidad—. Sus tres palancas: cálculo de bajo bit, comunicación cuantizada entre *GPU* (el *PCIe* deja de ser el cuello de botella) y una caché *KV* afinada para contextos largos. Es el motor que aparece cuando el contexto de los modelos crece más rápido que el ancho de banda, y se declara «hardware-aware» para la interconexión *PCIe*, el caso que la mayoría de los motores abiertos dan por perdido."
+          ],
+          "tags": ["meta-infer", "inferencia", "pcie", "contexto-largo"],
+          "links": [
+            {"label": "GitHub — Meta-Stone-AI/Meta-Infer", "url": "https://github.com/Meta-Stone-AI/Meta-Infer"}
+          ]
+        },
+        {
+          "title": "*huli*: chat y código con un modelo local, en una app Linux nativa",
+          "summary": "Una aplicación nativa de Linux en Rust y *egui* —sin motor web— para chatear y programar con un modelo que corre en tu propia máquina.",
+          "body": [
+            "El patrón se repite: las apps de chat con *LLM* locales son casi siempre una página web dentro de un contenedor. *huli* (*HungLuuSB*, *MIT*) va en la dirección contraria: Rust + *egui*, una app nativa y ligera, para chatear y trabajar en código con un modelo que corre en tu equipo, sin navegador de por medio. Con 3 estrellas es un proyecto temprano, pero es el ejemplo más claro de la rama de clientes ligeros que crece alrededor de la IA local."
+          ],
+          "tags": ["huli", "rust", "clientes", "ia-local"],
+          "links": [
+            {"label": "GitHub — HungLuuSB/huli", "url": "https://github.com/HungLuuSB/huli"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*DreamOne*: «soñar» en vídeo para un modelo unificado del mundo y la acción",
+          "summary": "El *paper* con más *upvotes* de la semana en Hugging Face (22): un modelo unificado de mundo-acción que se auto-mejora «soñando» —generando vídeo de lo que le pasaría—, a partir de vídeo y sin supervisión adicional.",
+          "body": [
+            "La intuición detrás de *DreamOne* (arXiv: 2612.51192) es la que se ha consolidado este año: un modelo que predice el mundo y la acción en un solo espacio puede «soñar» con su propio futuro en vídeo, y comparar ese sueño con lo que realmente pasa para corregirse. En *DreamOne* el ciclo se hace solo a partir de vídeo, sin supervisión adicional, y se usa como mecanismo de auto-mejora de un modelo unificado de mundo-acción.",
+            "Con 22 *upvotes* es el *paper* más votado de la semana en el listado de Hugging Face, y encaja en la rama «mundo-acción» que va de los *world models* a los agentes robóticos: la apuesta es que el generador, soñando, termina siendo también su propio supervisor."
+          ],
+          "tags": ["dreamone", "world-models", "auto-mejora"],
+          "links": [
+            {"label": "arXiv — 2612.51192", "url": "https://arxiv.org/abs/2612.51192"}
+          ]
+        },
+        {
+          "title": "*webProgramBench*: ¿puede un agente de código reconstruir una aplicación en vivo a ciegas?",
+          "summary": "Un *benchmark* nuevo para agentes de código: en vez de programas de cajón, reconstruir desde cero aplicaciones web en producción, interactuando con ellas en modo *black-box* —sin ver su código—.",
+          "body": [
+            "*webProgramBench* (arXiv: 2612.44359, 11 *upvotes*) mide una habilidad más difícil que la de los *benchmarks* clásicos de código: dado el comportamiento de una aplicación web en producción —su interfaz, sus respuestas, su *API* observable—, ¿puede un agente de código reconstruirla desde cero, interactuando con ella en negro, sin ver su código? El *benchmark* convierte eso en un problema de ingeniería inversa asistida por *LLM*, y es de las pocas mediciones serias de lo que los agentes de código realmente comprenden cuando solo pueden ver la superficie."
+          ],
+          "tags": ["webprogrambench", "agentes", "benchmarks"],
+          "links": [
+            {"label": "arXiv — 2612.44359", "url": "https://arxiv.org/abs/2612.44359"}
+          ]
+        },
+        {
+          "title": "*Reflex-RUA*: agentes de uso de robots más rápidos y baratos",
+          "summary": "Los *RUA* (agentes que hacen que un *VLM* use herramientas para un robot) suelen ser lentos y caros: *Reflex-RUA* co-evoluciona *wrappers* ligeros con una mezcla de políticas, reservando el *VLM* grande para lo que de verdad exige razonamiento.",
+          "body": [
+            "*Reflex-RUA* (arXiv: 2612.47935, 10 *upvotes*) ataca el coste de los agentes de uso de robots: en vez de llamar a un *VLM* grande para cada decisión, co-evoluciona *wrappers* ligeros junto a una mezcla de políticas que resuelven la parte repetitiva, y el modelo grande solo se consulta cuando la tarea de verdad exige razonamiento. El resultado, según el *paper*, es un agente más rápido y más barato por tarea. La receta —reducir el bucle de decisión a una mezcla barata de especialidades— es la misma que lleva meses aplicándose a los agentes de software."
+          ],
+          "tags": ["reflex-rua", "robotica", "vls"],
+          "links": [
+            {"label": "arXiv — 2612.47935", "url": "https://arxiv.org/abs/2612.47935"}
+          ]
+        },
+        {
+          "title": "*Dropout Forcing*: regularización histórica sin sesgo para vídeo de un minuto",
+          "summary": "Los generadores de vídeo autoregresivos dependen de sus propios fotogramas ya generados para mantener la consistencia, y degradan a escala de minutos: *Dropout Forcing* propone una regularización histórica sin sesgo para que la consistencia aguante el minuto.",
+          "body": [
+            "Generar vídeo a escala de minuto con un modelo autoregresivo tiene un fallo conocido: la calidad se degrada cuanto más lejos llega la secuencia, porque el modelo usa como contexto sus propios fotogramas ya generados y esos errores se acumulan. *Dropout Forcing* (arXiv: 2612.49296, 6 *upvotes*) propone una regularización histórica sin sesgo: durante el entrenamiento el modelo aprende a apoyarse en su propio pasado sin que ese paso le introduzca sesgo, y el resultado en el *paper* es un vídeo de un minuto consistente de principio a fin. El problema de la generación larga es, para los laboratorios, el próximo gran frente tras el contexto de texto."
+          ],
+          "tags": ["dropout-forcing", "video", "generacion-larga"],
+          "links": [
+            {"label": "arXiv — 2612.49296", "url": "https://arxiv.org/abs/2612.49296"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "El índice de Anna's Archive, preservado en Hugging Face: la carta, no el tesoro",
+          "summary": "Una nueva colección de Hugging Face publica el metadato bibliográfico de Anna's Archive —entre 1.000 millones y 10.000 millones de filas, 55 columnas—: no el contenido, sino la carta: qué existe, dónde y en qué formatos, para que la bibliografía sobreviva aunque caigan los servidores.",
+          "body": [
+            "Anna's Archive es, para quien no lo sepa, una de las mayores bibliotecas de la web: un índice de «toda la información» —libros, *papers*, software, sitios enteros— que vive y muere según caigan sus servidores. Lo que ha subido *maurienne-ai* a Hugging Face (*annas_archive_index*, 581 *me gusta* y más de 51.000 descargas) no es el contenido: es el metadato bibliográfico, una instantánea en *parquet* de entre 1.000 millones y 10.000 millones de filas (55 columnas: identificadores, formatos, fechas, usos) que describe qué recursos indexa el archivo. El metadato, a diferencia de los terabytes de contenido, cabe en un disco normal, se versiona y se puede verificar.",
+            "Es el clásico movimiento de preservación digital: la carta del tesoro es más pequeña y más durable que el tesoro. Si mañana Anna's Archive cae, este índice permite saber qué existía, dónde estaba y en qué formatos —la base para cualquier esfuerzo de re-agregación o recuperación. Para la comunidad del *self-hosting*, además, es un catálogo: qué hay disponible para alojar uno mismo."
+          ],
+          "tags": ["annas-archive", "preservacion", "datasets"],
+          "links": [
+            {"label": "Hugging Face — maurienne-ai/annas_archive_index", "url": "https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet"}
+          ]
+        },
+        {
+          "title": "Nueva megahilo de proyectos en *r/LocalLLaMA*: la vitrina quincenal de lo que la comunidad se construye",
+          "summary": "Está abierta la nueva megahilo quincenal de *r/LocalLLaMA* (*Project Showcase*), la ventana en la que la comunidad muestra lo que está construyendo con modelos locales —apps, ajustes finos, *RAG*, hardware— y pide retroalimentación.",
+          "body": [
+            "Cada dos semanas, *r/LocalLLaMA* abre su megahilo de vitrina: un hilo donde la comunidad muestra lo que está construyendo con modelos locales, y donde la retroalimentación entre usuarios suele dar con las mejores recetas de *self-hosting*. El de esta semana llega justo cuando la conversación del subreddit la están marcando los lanzamientos de diciembre —*River-1-Base* y *Stem Fission* entre ellos—, así que cabe esperar una tanda de experimentos con pesos abiertos de nuevo cuño."
+          ],
+          "tags": ["localllama", "comunidad", "self-hosting"],
+          "links": [
+            {"label": "r/LocalLLaMA — [Bi-Weekly Megathread] Project Showcase", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xtjze2/biweekly_megathread_project_showcase/"}
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Píldoras para aprender",
+      "notes": [
+        {
+          "title": "Píldora 3 — Prompt",
+          "summary": "Un *prompt* es lo único que un modelo de lenguaje recibe: el texto que se convierte en *tokens* y entra en su contexto antes de que genere nada. Suena trivial, pero es la única superficie de contacto entre quien pide y el modelo —y la calidad de la respuesta se juega, en gran parte, en cómo se escribe.",
+          "body": [
+            "Un modelo de lenguaje no «lee» nada por su cuenta: lo único que recibe es el texto que le pasas, el *prompt*. Ese texto se convierte en *tokens* (las unidades que el modelo realmente maneja —ni palabras ni letras, sino fragmentos) y se coloca en su contexto; el modelo, a partir de ese contexto y de sus pesos, predice los *tokens* siguientes uno a uno. No hay nada más: si no está en el *prompt* —o en sus pesos, que son fijos—, el modelo no lo sabe.",
+            "La analogía: el *prompt* es como el pedido que le escribes a un cocinero muy capaz pero que no lee el pensamiento. «Hazme algo con pescado» y «pavellones de gamba, con patatas nuevas y salsa de mostaza, para cuatro» no producen el mismo plato; y si el cocinero no sabe qué entiendes por «algo con pescado», te pregunta o supone. Con un modelo pasa igual: cuanto más detalles, restricciones y ejemplos le des, menos tiene que suponer —y menos probabilidad de que te devuelva algo que no pediste.",
+            "Y la forma importa, no solo el contenido: la instrucción al principio y los datos al final, delimitadores claros, un formato de salida explícito («responde en JSON con estas claves») —cuentan. El *prompt* de hoy además rara vez es tu frase: es lo que un sistema monta alrededor de tu frase, y ahí es donde se nota el coste —cada *token* del *prompt* cuesta y ocupa contexto. De ahí que la «economía del contexto» sea hoy una disciplina en sí misma: el *prompt* ha dejado de ser un truco y es, cada vez más, ingeniería.",
+            "Para seguir: el *paper* de hoy *Banyan* (un caso real de economía del contexto en agentes), la página de *River-1-Base* (para ver qué cabe en un millón de *tokens* de contexto), y el blog de *tokenizers* 1.0.0 de Hugging Face (el que convierte tu texto en *tokens*, pieza por pieza)."
+          ],
+          "tags": ["pildora", "prompt", "tokens", "contexto"],
+          "links": [
+            {"label": "Hugging Face — *Banyan* y *ARD* 1.0", "url": "https://huggingface.co/blog/agentic-resource-discovery"},
+            {"label": "river.ai — *River-1-Base*", "url": "https://river.ai/river-1-base"},
+            {"label": "Hugging Face — *tokenizers* v1.0.0", "url": "https://huggingface.co/blog/tokenizers-v1-release"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "Meta-Stone-AI/Meta-Infer",
+        "stars": "★ 19",
+        "meta": "Python",
+        "desc": "motor de inferencia «hardware-aware» para contexto largo en *GPU PCIe*: cálculo de bajo bit, comunicación cuantizada y caché *KV* optimizada.",
+        "url": "https://github.com/Meta-Stone-AI/Meta-Infer"
+      },
+      {
+        "name": "mikedesu/berserker",
+        "stars": "★ 10",
+        "meta": "Rust",
+        "desc": "*harness* de agentes de seguridad autónomos, *provider-agnostic* (*LLM* locales o en la nube), para ejecuciones largas sin vigilancia.",
+        "url": "https://github.com/mikedesu/berserker"
+      },
+      {
+        "name": "HungLuuSB/huli",
+        "stars": "★ 3",
+        "meta": "Rust",
+        "desc": "app Linux nativa en Rust y *egui* para chatear y programar con un modelo local, sin motor web.",
+        "url": "https://github.com/HungLuuSB/huli"
+      },
+      {
+        "name": "hwsy162122/local-delegate-mcp",
+        "stars": "★ 2",
+        "meta": "JavaScript",
+        "desc": "servidor *MCP* que delega las tareas que más *tokens* comen de los agentes de la nube a tu *LLM* local.",
+        "url": "https://github.com/hwsy162122/local-delegate-mcp"
+      },
+      {
+        "name": "murphy-lulu/shellsleuth",
+        "stars": "★ 2",
+        "meta": "Python",
+        "desc": "agente *SSH* de solo-lectura: un *LLM* investiga un equipo Linux con comandos en lista blanca y traza de auditoría en *JSONL*.",
+        "url": "https://github.com/murphy-lulu/shellsleuth"
+      }
+    ],
+    "papers": [
+      {
+        "title": "DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models",
+        "authors": "22 upvotes",
+        "url": "https://arxiv.org/abs/2612.51192"
+      },
+      {
+        "title": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+        "authors": "11 upvotes",
+        "url": "https://arxiv.org/abs/2612.44359"
+      },
+      {
+        "title": "Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies",
+        "authors": "10 upvotes",
+        "url": "https://arxiv.org/abs/2612.47935"
+      },
+      {
+        "title": "Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation",
+        "authors": "6 upvotes",
+        "url": "https://arxiv.org/abs/2612.49296"
+      },
+      {
+        "title": "Compiling Omni-Modality via Unified Programmatic Representation",
+        "authors": "4 upvotes",
+        "url": "https://arxiv.org/abs/2612.48314"
+      }
+    ],
+    "community": [
+      {
+        "src": "Hugging Face",
+        "title": "El índice de Anna's Archive, preservado como *dataset*",
+        "note": "el metadato bibliográfico de la mayor biblioteca de la web: la carta, no el tesoro.",
+        "url": "https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«[Bi-Weekly Megathread] Project Showcase»",
+        "note": "la vitrina quincenal de lo que la comunidad se construye con modelos locales.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xtjze2/biweekly_megathread_project_showcase/"
+      },
+      {
+        "src": "GitHub",
+        "title": "*tridem*: correr *Mistral 5 Nano* en tarjetas *NVIDIA* asequibles",
+        "note": "un proyecto nuevo en *Cuda* para bajar el coste del *self-hosting* de *Mistral 5 Nano*.",
+        "url": "https://github.com/saikiran-rs/tridem"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

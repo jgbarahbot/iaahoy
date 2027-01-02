@@ -1,0 +1,252 @@
+{
+  "date": "18 de diciembre de 2026",
+  "weekday_long": "viernes",
+  "edition": "Edición nº 73",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Mistral 5* «NemoChonk»: clase frontera en una sola GPU, preentrenado junto a *NVIDIA*",
+    "summary": "Mistral ha publicado *NemoChonk*, la primera familia de *Mistral 5*: dos modelos *MoE* de pesos abiertos (el *Nano*, 95.2B totales con 6.7B activos, y el *Flash*, 422.1B con 24.1B activos), preentrenados en conjunto con *NVIDIA* a través de la *Nemotron Coalition*, con contexto de 1M de tokens y multimodalidad. El *Nano* corre en una sola *H100* o *H200*, y su índice de inteligencia supera al de *Inkling 2 Small* y *Qwen4-35B-A3B*; el *Flash* queda a un pelo de *DeepSeek V4.1-Flash* (40.4 frente a 40.6). Ambos están en estado *Preview* y se publican bajo la nueva «*Mistral 5 Ecosystem Open-Weight License*».",
+    "illustration": {
+      "file": "lead-illo-2026-12-18.jpg",
+      "alt": "En una sala de servidores iluminada por tiras de luz azul y verde, una mano humana sostiene un pequeño cubo translúcido con un circuito luminoso en su interior; detrás, una pared de racks de GPU con ventiladores girando.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un chip compacto de pesos abiertos en la palma de una mano, frente a un muro de racks de GPU, la frontera en una sola tarjeta."
+    },
+    "tags": ["mistral-5", "nemochonk", "moe", "nvidia", "pesos-abiertos"],
+    "links": [
+      {"label": "Tarjeta de NemoChonk-Nano-95B-A7B-Preview", "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"},
+      {"label": "Tarjeta de NemoChonk-Flash-422B-A24B-Preview", "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"}
+    ],
+    "body": [
+      "Mistral ha publicado la primera generación de su nueva familia *Mistral 5*, a la que ha codificado *NemoChonk*: dos modelos *MoE* de gran tamaño, el *NemoChonk-Nano-95B-A7B* (95.2B parámetros totales, 6.7B activos por token) y el *NemoChonk-Flash-422B-A24B* (422.1B totales, 24.1B activos), ambos marcados como *Preview* en *Hugging Face*. Tres cosas llaman la atención. Primero, es la primera familia de Mistral preentrenada en conjunto con *NVIDIA*: las dos compañías han anunciado el entrenamiento conjunto a través de la *Nemotron Coalition*, el consorcio cuyo objetivo es alinear el entrenamiento de pesos abiertos en el ecosistema. Segundo, la arquitectura sigue la línea *MoE* de los últimos años —mucha capacidad total, un subconjunto pequeño activo por token— y ambos modelos aceptan 1M de tokens de contexto, admiten entrada de imágenes (texto e imagen en, texto fuera) y permiten ajustar el nivel de esfuerzo de razonamiento entre *low*, *high* y *max* (por defecto *high*). Y tercero, el punto que más matices merece, la licencia: ambos modelos salen bajo la «*Mistral 5 Ecosystem Open-Weight License*», una licencia no estándar (la tarjeta la registra como *other* en *Hugging Face*), así que no es un *Apache 2.0* limpio. El tokenizer es *n4-v6* (vocabulario de unas 262.000 entradas) y la tarjeta oficial lista unos 50 idiomas; la precisión recomendada para desplegar es *MXFP4*, con *FP8* como alternativa práctica.",
+      "El *Nano* es el que cambia la conversación del despliegue local y autogestionado: con 6.7B parámetros activos, la tarjeta estima que corre en una sola *H100* o *H200* a *FP8*. Es decir, capacidad de clase frontera en un único servidor de GPU en lugar de un rack de treinta y dos. Los números lo sostienen. En el índice de inteligencia de *Artificial Analysis* (*Intelligence Index v5.0.2*, esfuerzo de razonamiento máximo) el *NemoChonk-Nano* consigue 35.7, por delante de *Inkling 2 Small* (30.7), *Qwen4-35B-A3B* (24.7) y *Qwen3.8-Flash-Next* (28.2); en *AA-Briefcase* toma 54.6 y en *AutomationBench-AA* 70.2. En agentes, *Terminal-Bench 4.1* sube a 32.8 frente a 13.6, 21.2 y 24.2 de esos tres modelos, aunque el *Coding Agent Index v2.1* se queda en 31.1, por debajo de *GLM-5.3-Flash* (36.8), de modo que la victoria en agentes de código no es completa. Y el dato más llamativo es la ciberseguridad: el *Cyber Index v1* provisional sitúa al *Nano* en 64.4, contra 49.9 de *GLM-5.3-Flash*, y *CyberGym-E2E-AA* en 83.2.",
+      "El *Flash* (422.1B totales, 24.1B activos) apunta al otro extremo: la tarjeta lo presenta como el modelo «para copilotos de código, flujos agénticos y tareas multietapa complejas», y muestra inferencia en un clúster de 8 × *H100*. Su *Intelligence Index* toma 40.4 —prácticamente empatado con *DeepSeek V4.1-Flash-1214* (40.6), y muy por encima de *GLM-5.3* (31.3) y *Amazon Ergo* (38.0)— y su *Cyber Index* toma 65.0. O sea: dos escalones, uno asequible (una sola *H100*) y otro que compite con los de bandera, ambos con multimodalidad y un millón de tokens de contexto.",
+      "Lo que este anuncio dice sobre la IA de pesos abiertos importa más que los números puros y señala una dirección. Que Mistral y *NVIDIA* preentrenen en conjunto una familia de pesos abiertos —y que la *Nemotron Coalition* se consolide como el lugar donde ocurre esa colaboración— significa que la frontera se está industrializando entre quienes controlan el hardware de entrenamiento y las familias de modelos. Para quien autogestiona, el *Nano* es un objetivo realista: una GPU de centro de datos, contexto de un millón, multimodalidad y esfuerzo de razonamiento ajustable, algo que el año pasado exigía un clúster completo. Las salvedades son tres: ambos modelos son *Preview* (las tarjetas no acumulaban descargas públicas al cierre de esta edición), la licencia no es *Apache 2.0* ni *Llama* (conviene leerla antes de construir un producto encima), y el requisito de hardware *NVIDIA* deja fuera a la GPU de consumo de la opción «local». Pero la combinación —calidad frontera, GPU única, pesos abiertos— acaba de llegar por primera vez en una de las familias comerciales grandes, y eso cambia el punto de partida de toda la discusión."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*DeepSeek-V4.1-Flash-1214*: la actualización entrenada a medias con *NVIDIA* y *Ascend*",
+          "summary": "El 14 de diciembre *DeepSeek* publicó *V4.1-Flash-1214*, la actualización mayor del modelo más pequeño de la familia *V4.1*: esta vez se entrenó en conjunto sobre GPU de *NVIDIA* y *Ascend 950DT* de *Huawei*, mejora en tareas agénticas de largo horizonte y estrena un «*computer use*» que lee la pantalla y trabaja en segundo plano. El endpoint sigue siendo *deepseek-flash* sin cambios de precio, y *DeepSeek* abre por primera vez al exterior su *API* interna de búsqueda, que indexa cientos de miles de millones de páginas.",
+          "tags": ["deepseek", "v4-1-flash", "computer-use", "ascend", "agentes"],
+          "links": [
+            {"label": "Changelog oficial de DeepSeek", "url": "https://api-docs.deepseek.com/updates/"},
+            {"label": "Sitio de DeepSeek", "url": "https://www.deepseek.com/"}
+          ],
+          "body": [
+            "El *V4.1-Flash* nació el 10 de septiembre como el más pequeño de la nueva familia arquitectónica de *DeepSeek*: nativamente multimodal, con 90.9 en *GPQA Diamond*. Desde entonces ha acumulado checkpoints (una actualización 1017 en octubre, y ahora la 1214), y lo más notable de esta no es la puntuación sino el entrenamiento: la nota del changelog dice que se entrenó conjuntamente sobre GPU de *NVIDIA* y *Ascend 950DT* de *Huawei*, es decir, sobre dos pilas de silicona que compiten directamente. Para el ecosistema abierto, y para quien sigue el desbloqueo entre el hardware americano y el chino, eso es un dato por sí mismo.",
+            "Las mejoras van por el lado agéntico, con énfasis en «tareas complejas de largo horizonte». Los números publicados: *Terminal Bench 4.1* llega a 61.1 (un salto claro respecto al checkpoint 1017) y *THU-ResearchMath* toma 65.7, un conjunto privado de 65 problemas de matemáticas de nivel de investigación de la Universidad de Tsinghua. Dos detalles prácticos que valen la pena: incorpora llamadas de herramientas en paralelo (varias a la vez) para acortar el tiempo de tarea de punta a punta, y mejora en modelado 3D, reconstrucción de escenas dinámicas a partir de vídeo y escritura de kernels.",
+            "La novedad grande es el *computer use*: el modelo lee la pantalla y puede operar en segundo plano, y *DeepSeek* documenta que funciona en su propio harness y en otros —*Codex*, *Claude Code*, *OpenCode*— sobre los backends *DSH CUA*, *Trycua* y *Codex CUA*. O sea, no es un sistema cerrado: son capacidades que se enchufan a las pila agénticas ya existentes.",
+            "La otra noticia es que *DeepSeek* ha abierto su *DeepSeek Search* *API*, el buscador interno: indexa cientos de miles de millones de páginas web, es multilingüe, opera en tiempo real y filtra el ruido de *SEO* y el contenido generado con IA. Para quien construye agentes, una capa de búsqueda con esas características —y sin el precio por consulta de los grandes proveedores— es un complemento directo de un modelo *Flash* barato y rápido."
+          ]
+        },
+        {
+          "title": "*Molmo 3* en *vLLM*: salidas de segmentación y «apuntado sin texto»",
+          "summary": "El *Allen Institute* (*Ai2*) ha publicado un plugin de *vLLM* para *Molmo 3*, la actualización de su modelo de visión-lenguaje *Molmo 2* lanzada hace unas semanas: añade dos salidas que los runtime de inferencia no sirven habitualmente —segmentación y «apuntado sin texto»— mediante *vLLM-Omni*, de modo que el modelo abierto puede generar máscaras y coordenadas directamente, sin pasar antes por una frase.",
+          "tags": ["molmo-3", "vllm", "vision-lenguaje", "segmentation", "pesos-abiertos"],
+          "links": [
+            {"label": "Blog de Ai2: Molmo 3 en vLLM", "url": "https://huggingface.co/blog/allenai/molmo3-vllm"},
+            {"label": "Investigación del Allen Institute", "url": "https://allenai.org/research"}
+          ],
+          "body": [
+            "*Molmo 3* se publicó hace unas semanas como la actualización de *Molmo 2*, la familia de modelos de visión y lenguaje del *Ai2*. La novedad de hoy no es el modelo sino su inferencia: el blog oficial, publicado en las últimas horas, describe un plugin de *vLLM* que usa *vLLM-Omni*, la rama multimodal del runtime, para servir dos tipos de salida nuevos.",
+            "Ambas salidas van «más allá del texto generado»: segmentación (el modelo produce la máscara de la región de la imagen) y apuntado sin texto (el modelo entrega las coordenadas del objeto sin antes generar la frase que lo describe). Es decir, *vLLM* puede ahora servir modelos de visión que emiten salidas visuales estructuradas —máscaras, coordenadas— y no solo un flujo de texto, y lo hace dentro de la infraestructura de serving estándar de los modelos abiertos.",
+            "Por qué importa: los agentes y robots que necesitan «señalar» o «seccionar» dejan de depender de una cadena de pasos propietaria; el runtime estándar del ecosistema abierto absorbe esos tipos de salida, y *Molmo 3* —como el resto de la familia *Molmo*— sigue siendo abierto. Es la infraestructura acercándose a lo que los modelos multimodales abiertos ya saben hacer."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*SmolSwarm*: modelos pequeños que aprenden a colaborar (y qué aprenden exactamente)",
+          "summary": "El equipo de *Hugging Face* ha publicado *SmolSwarm*, una receta para convertir modelos abiertos pequeños en compañeros de trabajo eficaces dentro de enjambres de agentes: afinar *Qwen3.5-9B* sobre ejemplos de sus propias colaboraciones exitosas (*self-distillation*). El resultado: un «equipo» de 4 agentes entrenados iguala la precisión de un equipo de 16 de la base con una fracción de los tokens, y el modelo acaba aprendiendo comportamientos concretos de colaboración —callar cuando toca, reconocer que ha recibido una respuesta— que el entrenamiento normal de «solo» no produce.",
+          "tags": ["smolswarm", "swarms", "self-distillation", "agentes", "hugging-face"],
+          "links": [
+            {"label": "Blog de Hugging Face: SmolSwarm", "url": "https://huggingface.co/blog/smolswarm"},
+            {"label": "Modelo SmolSwarm-9B en Hugging Face", "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"}
+          ],
+          "body": [
+            "Los enjambres de agentes funcionan, pero son voraces: el blog recuerda que un enjambre de 1.000 agentes que construyó *PyBot* consumió del orden de medio billón de tokens. La pregunta que aborda el trabajo es cómo obtener la calidad de un enjambre grande con agentes más pocos y más pequeños. La respuesta es una receta de entrenamiento sencilla: tomar *Qwen3.5-9B*, ejecutar las tareas multiagente, recoger las trayectorias donde el equipo tuvo éxito y afinar el modelo sobre ellas —*self-distillation*, o el modelo aprendiendo de sus propias colaboraciones exitosas. El resultado está publicado como *SmolSwarm-9B* en *Hugging Face*.",
+            "El efecto es en precisión por token. Un «*Team@4*» de agentes entrenados iguala la precisión de un «*Team@16*» de la base con una fracción de los tokens: en *AoPS Bench* el equipo entrenado toma 76% (frente al 65% de la configuración secuencial con presupuesto de tokens equivalente) y en *SmallMath* 85.2% (80.3% la de comparación); con 16 agentes se pasa del 82% en *AoPS*. El detalle instructivo es lo que el modelo realmente aprendió: la proporción de agentes «silenciosos» (los que no hablan de más) baja del 84% al 37%, las menciones del estilo «he recibido tu respuesta» se triplican, y el *Team@4* gana 12.6 puntos en *AoPS*. La colaboración, al final, es una habilidad de comunicación.",
+            "El contrafactual es el dato más valioso: si en su lugar se entrena el modelo sobre soluciones individuales (*Solo-SFT*), el individuo mejora (50.5 → 54.2) pero el equipo empeora (*Team@4*: 69.8 → 60.6). Saber más, en otras palabras, no enseña a trabajar con otros, y la receta funciona porque destila la dinámica de equipo exitosa y no las respuestas. Los autores apuntan al siguiente paso: refuerzo multiagente con *GRPO*, que ya están corriendo."
+          ]
+        },
+        {
+          "title": "*Recurva*: la infraestructura que falta para la auto-mejora recursiva",
+          "summary": "«*Recurva*: *Explicit Recursive Self-Improvement* via *Nested Loops»* (14 votos) propone lo que le falta a la literatura de *RSI*: una infraestructura para diseñar, ejecutar, depurar y auditar procesos de auto-mejora recursiva. El núcleo es un protocolo de bucles anidados independiente del algoritmo que separa el feedback visible para el método de una evaluación sellada que no puede ver —y su caso de estudio sube la tasa de reproducción de *CyberGym* de 28.47% a 42.87%, mientras que en un entorno sin feedback en línea no encuentra mejora significativa, lo que habla bien del rigor del método.",
+          "tags": ["recurva", "rsi", "auto-mejora", "evaluacion", "harness"],
+          "links": [
+            {"label": "Recurva en arXiv", "url": "https://arxiv.org/abs/2612.29132"}
+          ],
+          "body": [
+            "La auto-mejora recursiva —el sistema que mejora al sistema que lo mejora— se está debatiendo mucho, pero casi siempre como afirmación y no como procedimiento reproducible. *Recurva* la aborda como un problema de ingeniería: una infraestructura que permita definir un proceso de auto-mejora, ejecutarlo, depurarlo y auditarlo. El núcleo es un protocolo de bucles anidados independiente del algoritmo: un bucle interior donde el método trabaja con el feedback que se le permite ver (lo que el paper llama *X*) y un bucle exterior que mide contra una evaluación sellada que el método no puede ver (*Y*), la única medida honesta de si la mejora existe de verdad.",
+            "El paper valida el protocolo con un caso de estudio: *Harness²*, una configuración de auto-mejora aplicada a la tarea de reproducir *CyberGym*, que sube la tasa de reproducción del 28.47% al 42.87%. Y el resultado negativo es igual de valioso: en *Harvey LAB*, un entorno sin feedback en línea y con poco margen para mejorar, el método no muestra mejora significativa. Es decir, la infraestructura distingue la mejora real del sobreajuste al feedback visible, que es exactamente el fallo que la mayoría de los trabajos de *RSI* tienden a esconder.",
+            "Por qué importa para la IA abierta: si los laboratorios empiezan a correr bucles de auto-mejora, lo que separará el avance creíble del marketing es una infraestructura de auditoría de este tipo, con evaluaciones selladas y protocolos reproducibles. *Recurva* no promete que la *RSI* funcione; aporta la herramienta para comprobarlo, y eso es la pieza que faltaba."
+          ]
+        },
+        {
+          "title": "*Ash*: un brazo robótico real dirigido por un agente desde un *Jetson* de 8 GB",
+          "summary": "El post del *Hugging Face* blog de *Multiverse Computing* (publicado en las últimas horas) demuestra a *Ash*, su agente, dirigiendo un brazo robótico físico desde un *Jetson* de 8 GB, con habilidades aprendidas en simulación: la receta «simulación primero, despliegue en una tarjeta barata» acaba de bajar de nuevo el suelo de precio de la IA física.",
+          "tags": ["ash", "robots", "jetson", "sim-to-real", "agentes"],
+          "links": [
+            {"label": "Ash on a real robot arm (Hugging Face blog)", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"}
+          ],
+          "body": [
+            "La demostración de *Multiverse Computing* en el blog de *Hugging Face* lleva el título que lo dice todo: «*Ash* drives a real robot arm from an *8 GB Jetson*, with skills learned in simulation». El agente *Ash* controla un brazo robótico físico y corre entero en un *Jetson* de 8 GB; las destrezas que ejecuta no se aprendieron en el robot, sino en simulación, y se transfirieron al hardware real.",
+            "Es un punto más de la tendencia de los últimos meses: el agente robótico ya no necesita una estación de trabajo. Combinar simulación al mundo real (*sim-to-real*) con un modelo que cabe en pocos gigabytes pone un brazo físico sobre una tarjeta más barata que una gráfica de gama media, y abre la puerta a despliegues —talleres, laboratorios, hogares— que hasta ahora exigían un servidor en medio de la habitación."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Diffusers.js*: modelos de difusión en el navegador, a velocidad nativa",
+          "summary": "*Hugging Face* ha publicado *Diffusers.js*, la biblioteca *JavaScript* (el paquete *npm* *@huggingface/diffusers*) que ejecuta modelos de difusión localmente en el navegador a velocidad nativa gracias a kernels de *WebGPU* propios. Sin servidor y sin clave de *API*: el prompt no sale del dispositivo. La primera versión trae ocho familias de modelos: imágenes (*Qwen-Image 2.1*, *FLUX.3 Klein*, *Ideogram 4.6*, *DreamLite*, *Bonsai Image*, *Kandinsky ImageSR 2.0*), vídeo (*Wan 2.1*) y composición musical.",
+          "tags": ["diffusers-js", "webgpu", "navegador", "on-device", "javascript"],
+          "links": [
+            {"label": "Blog de Hugging Face: Diffusers.js", "url": "https://huggingface.co/blog/diffusersjs"},
+            {"label": "Repositorio huggingface/diffusers.js en GitHub", "url": "https://github.com/huggingface/diffusers.js"}
+          ],
+          "body": [
+            "*Diffusers.js* lleva al navegador lo que la biblioteca *Python* *diffusers* hace en el servidor: una interfaz para ejecutar modelos de difusión, pero compilada contra *WebGPU* con kernels propios, de modo que corre a velocidad nativa sobre la tarjeta gráfica del dispositivo en lugar de ahogarse en *WASM*. La distribución es un paquete *npm* corriente, así que se integra en una página web o una *PWA* como cualquier otra dependencia.",
+            "La diferencia de privacidad es el argumento de venta de verdad: no hay servidor, no hay clave de *API*, el modelo se descarga desde un *CDN* o el disco, y el prompt jamás sale del dispositivo. El blog documenta ocho familias: generación de imágenes (*Qwen-Image 2.1*, *FLUX.3 Klein*, *Ideogram 4.6*, *DreamLite*, *Bonsai Image*, *Kandinsky ImageSR 2.0*), vídeo (*Wan 2.1*) y composición musical.",
+            "Junto a *transformers.js* (mismo ecosistema), completa el cuadro: la pila completa de modelos generativos puede correr en el dispositivo y en la web abierta. El límite sigue siendo la memoria de la GPU de consumo y la cuantización, pero el patrón —el modelo como dependencia, no como servicio— es la expresión más directa todavía del «primero lo local» en IA abierta."
+          ]
+        },
+        {
+          "title": "*Granite Switch 4.1.2* (*IBM*): el modelo compacto que decide lo que la frontera no tiene que hacer",
+          "summary": "*IBM* ha publicado la nota técnica de *Granite Switch 4.1.2* (17 de diciembre): un modelo compacto con un «*Decision* adapter» mejorado, cuya función es decidir —en nombre del modelo de frontera— qué tareas no le corresponden. En el sistema interno de *IBM* (*AskIBM*), la nota reporta un corte del 2.3× en la latencia de routing frente a usar un modelo frontera en una sola GPU.",
+          "tags": ["granite-switch", "ibm", "routing", "decision", "hibrido"],
+          "links": [
+            {"label": "Nota técnica en Hugging Face", "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2"},
+            {"label": "IBM Research: Artificial Intelligence", "url": "https://research.ibm.com/artificial-intelligence"}
+          ],
+          "body": [
+            "La premisa está en el subtítulo de la nota, firmada por *Abraham Daniels*, *Kate Soule* y *Luis Lastras*: «your frontier model shouldn't have to make every decision». *Granite Switch* es un modelo pequeño que se coloca delante del de frontera y decide a dónde enrutar cada petición —los casos baratos y directos se resuelven sin invocar al modelo grande y caro—. La actualización *4.1.2*, publicada el 17 de diciembre, mejora el *Decision* adapter, el componente que toma la decisión de enrutamiento.",
+            "La nota reporta que, en el sistema interno *AskIBM* de *IBM*, el *Switch* corta la latencia de routing 2.3 veces respecto a usar un modelo frontera (en el caso citado, *Claude Sonnet 5*) en una sola GPU. El patrón es el estándar para infraestructuras híbridas: un modelo local y barato como primera puerta, y el modelo grande (frontera o local) solo cuando realmente merece la pena —la forma más directa de recortar coste y latencia en despliegues que mezclan modelos abiertos y cerrados."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*DirectAct*: el experto de acciones predice el chunk entero sin *denoising*",
+          "summary": "«*DirectAct*: Action Experts Can Just Predict the Action Chunk without Denoising» (12 votos) ataca el coste de generar acciones en modelos de *flow matching* para robots: en *Fast-WAM* y en un *VLA* estilo *π0.5*, un solo paso de inferencia determinista predice el *chunk* de acciones completo, sin el bucle iterativo de *denoising*. El resultado: en *RoboTwin*, los baselines de un solo paso y *MeanFlow* pierden más de 12 puntos frente al de 10 pasos, mientras *DirectAct* se queda por debajo de 0.25; en *LIBERO*, a 0.5 del mejor.",
+          "tags": ["directact", "vla", "flow-matching", "robots", "accion"],
+          "links": [
+            {"label": "DirectAct en arXiv", "url": "https://arxiv.org/abs/2612.29037"}
+          ],
+          "body": [
+            "Los modelos mundo-acción (*WAM*) y los *VLA* predican las acciones del robot con *flow matching*: un bucle de diez o más pasos de *denoising* hasta que el *chunk* de acciones sale. En el control en tiempo real, esa latencia es el problema. *DirectAct* propone saltarse el bucle: el experto de acciones predice el *chunk* completo en un solo paso determinista, sin *denoising*.",
+            "La comparación del paper es el argumento. En la configuración *Fast-WAM*/*RoboTwin*, las alternativas rápidas «honestas» —predicción de un solo paso y *MeanFlow*— pierden más de 12 puntos frente al baseline de 10 pasos, y *DirectAct* no llega a 0.25; en *LIBERO* se queda a 0.5 puntos del mejor. Es decir: se puede tener velocidad (un solo paso) y calidad (pérdida prácticamente nula) a la vez, que es justamente la propiedad que hace el modelo usable en un brazo real, donde la frecuencia de control no espera un bucle de difusión."
+          ]
+        },
+        {
+          "title": "*SubtleLens*: un agente que percibe los cambios no verbales de una interacción",
+          "summary": "«*Agentic Behavioral Perception* with *SubtleLens*: *Evolving Harnesses* for *Nonverbal Shifts* in *Dyadic Interaction*» (11 votos) plantea un *testbed* para agentes que perciben cambios conductuales en interacciones cara a cara en vídeo: el marco *SubtleLens* detecta los cambios no verbales de una dyada, y los «harnesses evolutivos» hacen que la evaluación se adapte al agente en lugar de quedarse como una batería fija de tests.",
+          "tags": ["subtletens", "harness", "dyadico", "percepcion", "agentes"],
+          "links": [
+            {"label": "SubtleLens en arXiv", "url": "https://arxiv.org/abs/2612.29005"}
+          ],
+          "body": [
+            "El trabajo se planta en un problema difícil de evaluar: la percepción de cambios conductuales no verbales en una interacción cara a cara (dyádica) en vídeo —el momento en que la conversación se tuerce, en que un interlocutor se desconecta, en que la interacción cambia de régimen—. *SubtleLens* construye la infraestructura para ello: un *testbed* (*DyadKit*) y un marco de evaluación en el que el harness evoluciona junto con el agente, en lugar de quedarse como un juego estático de pruebas.",
+            "La idea del «harness evolutivo» es la que conviene retener: en la evaluación de agentes, un test fijo se satura y deja de ser informativo; si el marco se adapta a lo que el agente ya resuelve, la medida sigue viva. Para el ecosistema de harnesses que ha crecido alrededor de los agentes abiertos, el paper funciona como un recordatorio de que el cuello de botella se está desplazando del modelo a la evaluación."
+          ]
+        },
+        {
+          "title": "*Depth-MOPD*: destilación de varios maestros sobre profundidad dinámica",
+          "summary": "«*A Fusion of Minds*: Multi-Teacher On-Policy Distillation across Dynamic Depth» cierra la línea de destilación *on-policy* que estuvo en la portada de ayer: un esquema de varios maestros sobre la profundidad dinámica de la red, que cierra cerca del 90% de la brecha entre el modelo base y el especialista, gana 8.2–14.5 puntos sobre el baseline solo de salida, y la selección dinámica de capas ahorra el 39.7% del cómputo de entrenamiento.",
+          "tags": ["mopd", "destilacion", "multi-teacher", "on-policy", "especializacion"],
+          "links": [
+            {"label": "A Fusion of Minds en arXiv", "url": "https://arxiv.org/abs/2612.28238"}
+          ],
+          "body": [
+            "La destilación *on-policy* —el alumno aprende sobre sus propias trayectorias, con supervisión de un maestro— ha sido una de las líneas más productivas de los últimos meses (el *Nanbeige* de la portada de ayer se construyó sobre ella). Este trabajo la escala a varios maestros y a una profundidad variable: la destilación no se aplica solo a la salida final, sino sobre las capas intermedias de la red, y la selección de qué capas usar es dinámica, según la parte del espacio donde el alumno está fallando.",
+            "Los números: el esquema cierra cerca del 90% de la brecha de rendimiento entre el modelo base y el especialista, gana entre 8.2 y 14.5 puntos sobre el baseline de *MOPD* estándar (solo salida) en las tareas informadas, y la selección dinámica de capas ahorra el 39.7% del cómputo de entrenamiento. Para quien autogestiona, la relevancia es directa: especializar un modelo local al coste de una fracción del ajuste fino desde cero, con un maestro que puede ser el modelo grande ya disponible."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "La ola de cuantizaciones de *Qwen4-35B-A3B* ocupa la portada de *Hugging Face*",
+          "summary": "Dos semanas después de que saliera *Qwen4-35B-A3B* (35B totales, 3B activos, *Apache 2.0*, contexto de 1M), su ecosistema de cuantizaciones ha tomado la parte alta de las tendencias de *Hugging Face*: el *GGUF* de *unsloth* (34.9M de descargas), el de *AtomicChat* (13.8M), el *GSQ-RCO-GGUF* de *ISTA-DASLab* (5.5M), variantes *Swift* y una versión que cabe en 6 GB —y una configuración que anuncia 186 tok/s en una GPU de 8 GB.",
+          "tags": ["qwen4", "gguf", "cuantizacion", "self-hosting", "local"],
+          "links": [
+            {"label": "Qwen4-35B-A3B en Hugging Face", "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"},
+            {"label": "unsloth/Qwen4-35B-A3B-GGUF", "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"}
+          ],
+          "body": [
+            "*Qwen4-35B-A3B* se publicó el 3-4 de diciembre: un *MoE* de 35B parámetros totales y 3B activos, con contexto nativo de un millón y entrada de imagen, bajo *Apache 2.0*. Fue el último de la familia *Qwen 4* en llegar a *Hugging Face*, y la comunidad le tomó el pulso a sus cuantizaciones con una velocidad que dice mucho del mercado de inferencia local: el *GGUF* de *unsloth* acumula 34.9M de descargas, el *Uncensored-GGUF* de *AtomicChat* 13.8M, el *GSQ-RCO-GGUF* de *ISTA-DASLab* 5.5M, y la variante *Swift* de *ukisai* y la versión de 6 GB de *LoyalAI* también figuran en la parte alta.",
+            "El dato que más llama la atención es el rendimiento en hardware modesto: la configuración *Qwen4-8G-Turbo* (el repositorio de la misma familia que estuvo en las tendencias de GitHub de hoy) anuncia 186 tok/s con contexto de 1M y 99.8% de aciertos en la caché de prefijo para prompts agénticos, sobre una GPU de 8 GB, con un servidor compatible con *OpenAI*. Con 3B parámetros activos, la matemática cuadra: el modelo es pequeño suficiente para que la cuantización cueste poco, y grande suficiente para que la calidad valga la pena para agentes."
+          ]
+        },
+        {
+          "title": "Internet en vivo para el *LLM* local con una app autogestionada",
+          "summary": "Un desarrollador en *xda-developers* ha publicado la aplicación que construyó para dar a su *LLM* local acceso en vivo a la web —búsqueda y navegación en tiempo real sin pasar por una *API* propietaria—, otra pieza del patrón «local + internet» que la comunidad de self-hosting está ensamblando pieza a pieza.",
+          "tags": ["self-hosting", "internet", "local", "llm", "web"],
+          "links": [
+            {"label": "I gave my local LLM live internet access (xda-developers)", "url": "https://www.xda-developers.com/i-gave-my-local-llm-live-internet-access-with-a-self-hosted-app/"}
+          ],
+          "body": [
+            "El post en *xda-developers* es de los clásicos del autogestionamiento: su autor construyó una aplicación autogestionada que da a su *LLM* local acceso en vivo a la internet —el modelo puede consultar datos actuales sin que la petición pase por una *API* comercial o un agente alojado— y la publica para que cualquiera la reutilice.",
+            "Es parte del mismo patrón de los últimos meses: el *LLM* abierto como motor, y la comunidad construyendo alrededor las piezas que faltan —búsqueda, herramientas, memoria— hasta tener un agente autosuficiente. El argumento que justifica el esfuerzo es la privacidad: los datos de web de la conversación no salen de la casa."
+          ]
+        },
+        {
+          "title": "Un leaderboard de código abierto para modelos locales",
+          "summary": "Un usuario de *r/LocalLLaMA* ha publicado un leaderboard de código abierto que compara los mejores modelos para uso local —un mapa útil del estado del self-hosting, con los números reales de los modelos que caben en hardware de consumo—, y se ha convertido en referencia rápida del subreddit.",
+          "tags": ["leaderboard", "local", "r-localllama", "self-hosting", "ranking"],
+          "links": [
+            {"label": "Hilo en r/LocalLLaMA", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_opensource_ai_leaderboard_that_shows/"}
+          ],
+          "body": [
+            "El hilo en *r/LocalLLaMA* presenta un leaderboard de código abierto que ordena los modelos mejor adaptados al uso local, con los criterios que la comunidad aplica: tamaño, cuantización y rendimiento real en hardware de consumo. El interés de este tipo de rankings —y de su acogida en el subreddit— es que miden lo que al autogestionador le importa de verdad: qué cabe en tu hardware y funciona, no el benchmark del clúster.",
+            "Junto a la ola de cuantizaciones de *Qwen4* (arriba), da un buen retrato del ecosistema local a finales de 2026: el punto dulce se ha asentado en modelos *MoE* de unos 35B totales con 3-4B activos, que corren en una sola GPU de consumo con una cuantización sensata."
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {"name": "RitOnchain/awesome-free-private-ai", "stars": "★ 53", "desc": "«*Qwen 3.8* 27B en 6 GB»: lista de guías para correr el modelo en privado y sin conexión en portátiles —Windows, Mac, Linux y móvil", "meta": "Python · sin licencia", "url": "https://github.com/RitOnchain/awesome-free-private-ai"},
+      {"name": "ProtectorDevastate/gated-deltanet-llm-engine", "stars": "★ 21", "desc": "motor de secuencias para *LLM* con atención lineal (regla delta y puertas de decaimiento): estado recurrente fijo que corta el cómputo y la *KV cache* en contexto largo", "meta": "C · sin licencia", "url": "https://github.com/ProtectorDevastate/gated-deltanet-llm-engine"},
+      {"name": "appergb/Qwen4-8G-Turbo", "stars": "★ 16", "desc": "configuración de *Qwen4-35B-A3B* para 8 GB de *VRAM*: anuncia 186 tok/s, contexto de 1M y servidor compatible con *OpenAI*", "meta": "Python · sin licencia", "url": "https://github.com/appergb/Qwen4-8G-Turbo"},
+      {"name": "yanxi-lin/OpenNPU", "stars": "★ 8", "desc": "*NPU* *FPGA* de código abierto: general propósito, compilador sin especialización y runtime residente en *C11* (VIPLAB, Fudan, StarSilicon)", "meta": "Python · Apache-2.0", "url": "https://github.com/yanxi-lin/OpenNPU"},
+      {"name": "deepbluemoon/mneme", "stars": "★ 7", "desc": "«un segundo cerebro» para agentes de IA sobre *SQLite*: una skill ligera que hace al agente recordar el contexto del trabajo", "meta": "Python · MIT", "url": "https://github.com/deepbluemoon/mneme"}
+    ],
+    "papers": [
+      {"title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops", "authors": "14 upvotes", "url": "https://arxiv.org/abs/2612.29132"},
+      {"title": "DirectAct: Action Experts Can Just Predict the Action Chunk without Denoising", "authors": "12 upvotes", "url": "https://arxiv.org/abs/2612.29037"},
+      {"title": "Agentic Behavioral Perception with SubtleLens: Evolving Harnesses for Nonverbal Shifts in Dyadic Interaction", "authors": "11 upvotes", "url": "https://arxiv.org/abs/2612.29005"},
+      {"title": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?", "authors": "4 upvotes", "url": "https://arxiv.org/abs/2612.29408"},
+      {"title": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring", "authors": "4 upvotes", "url": "https://arxiv.org/abs/2612.25928"}
+    ],
+    "community": [
+      {"src": "xda-developers", "title": "Internet en vivo para el *LLM* local con una app autogestionada", "note": "el desarrollador publica la app que conecta a su modelo local a la web sin *API* comercial", "url": "https://www.xda-developers.com/i-gave-my-local-llm-live-internet-access-with-a-self-hosted-app/"},
+      {"src": "r/LocalLLaMA", "title": "Un leaderboard de código abierto de los mejores modelos para uso local", "note": "comparativa de lo que de verdad cabe y rinde en hardware de consumo", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_opensource_ai_leaderboard_that_shows/"},
+      {"src": "r/LocalLLaMA", "title": "Megathread quincenal *Project Showcase*", "note": "el espacio comunitario para mostrar lo que se está construyendo: agentes, servidores, cuantizaciones", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x9yg86/project_showcase_megathread_bi-weekly/"}
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

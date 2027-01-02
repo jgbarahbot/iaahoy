@@ -1,0 +1,561 @@
+{
+  "date": "21 de diciembre de 2026",
+  "weekday_long": "lunes",
+  "edition": "Edición nº 75",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Mistral 5 («NemoChonk»): dos modelos abiertos que llegan a la frontera, con 1M de contexto",
+    "summary": "Mistral AI ha anunciado la familia *Mistral 5* —bautizada «*NemoChonk*»— en versión preview: *Mistral 5 Nano* (95.000 millones de parámetros, 7.000 millones activos) y *Mistral 5 Flash* (422.000 millones, 24.000 millones activos), desarrolladas en estrecha colaboración con *NVIDIA* y la coalición *Nemotron*. Son modelos de pesos abiertos con un millón de tokens de contexto, que Mistral presenta como «los mejores modelos abiertos por gramo de peso» que se hayan lanzado. *Flash* iguala el rendimiento de los últimos modelos de *DeepSeek*, *GLM* y *Qwen* con menos de la mitad del tamaño, y marca 40,4 en el índice de inteligencia de *Artificial Analysis*. Se publican bajo la licencia *Mistral Ecosystem Open-Weight 5*, una variante de *MIT* que deja el uso libre salvo para quien facture muchísimo con el modelo.",
+    "body": [
+      "La familia *Mistral 5* llega como *preview* de dos modelos de mezcla de expertos (MoE, de «mixture of experts»). *Mistral 5 Nano* (*NemoChonk-Nano-95B-A7B-Preview*) suma 95.000 millones de parámetros en total y activa solo 7.000 millones por token, con entrada de imagen y texto: Mistral dice que entrega «inteligencia de clase frontera a una décima del tamaño del modelo de frontera medio» y que cabe en un solo GPU *Hopper* de *NVIDIA*. *Mistral 5 Flash* (*NemoChonk-Flash-422B-A24B-Preview*) escala a 422.000 millones de parámetros, 24.000 millones activos, con un millón de tokens de contexto; la carta de presentación es que «iguala el rendimiento de los últimos modelos de *DeepSeek*, *GLM* y *Qwen* a un tamaño significativamente menor», y con eso «pone a Europa y a Estados Unidos por delante, o al menos a la par, de China en la frontera abierta». El desarrollo se ha hecho «en estrecha colaboración con *NVIDIA* y la coalición *Nemotron*» —el mismo ecosistema que estos días ha dado *Nemotron-Labs Cascade-3*—, y Mistral lo presenta como la heredera de *Mistral 7B* de hace tres años: un modelo que «golpea por encima de su peso».",
+      "En números: *Flash* marca 40,4 en el índice de inteligencia de *Artificial Analysis* —«el mejor balance de inteligencia de frontera, velocidad, coste y confianza para el 90 % de las cargas de trabajo de IA»—, y en evaluaciones ciegas de *Surge AI* gana 68 % de las veces frente a *Kimi K3.1* y 64 % frente a *DeepSeek V4.1 Flash 1214*. El test más propio de la casa convierte 200 *pull request* fusionados en su monorepo —ninguno presente en los datos de entrenamiento— en tareas de código verificables: la evolución de sus modelos en esa prueba va del 6 % de *Devstral 2* al 60 % de *Mistral Large 4* y al 77 % de *Mistral 5 Flash*, que «iguala a *DeepSeek V4.1 Flash* con menos de la mitad de su tamaño y se acerca a *Claude Opus 5.5*». *Nano*, por su parte, supera a *Mistral Large 4* siendo más de 15 veces más rápido, y destaca en ciberdefensa agéntica, con la tasa de rechazo de tareas maliciosas más alta del sector según Mistral.",
+      "La licencia de ambos *previews* es la *Mistral Ecosystem Open-Weight 5*: «una licencia *MIT* modificada», libre de facto «salvo que ganes mucho dinero con ellos (hospedadores de modelos o grandes empresas)», con el *testing* y el *benchmarking* explícitamente permitidos. El lanzamiento se cuela en la semana más densa de modelos abiertos «ligeros en lo activo»: *Cascade-3* de *NVIDIA* (30B/3B, publicado el 18 de diciembre), *Qwen4-35B-A3B* (35B/3B) y ahora *Mistral 5* (95B/7B y 422B/24B) —todos con un millón de contexto, todos con la misma receta de la mayoría de parámetros dormidos y un puñado activos que hacen el trabajo, para que quepan en poca *VRAM* y se puedan afinar. Mistral, que llegó a *Mistral 5* diez semanas después de *Mistral Large 4*, promete mejoras «pronto»: la familia sigue en *preview*, y los pesos ya están en *Hugging Face*, con recetas de *vLLM* documentadas desde el 18 de diciembre."
+    ],
+    "tags": [
+      "mistral-5",
+      "nemochonk",
+      "moe",
+      "open-weights",
+      "frontier"
+    ],
+    "links": [
+      {
+        "label": "Mistral AI — Mistral 5. Nano and Flash",
+        "url": "https://mistral.ai/news/mistral-5/"
+      },
+      {
+        "label": "NemoChonk-Nano-95B-A7B-Preview (Hugging Face)",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      {
+        "label": "NemoChonk-Flash-422B-A24B-Preview (Hugging Face)",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      },
+      {
+        "label": "vLLM — receta NemoChonk Nano",
+        "url": "https://recipes.vllm.ai/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-21.jpg",
+      "alt": "Una balanza de latón sobre una mesa de laboratorio oscura: en un platillo, un chip de silicio que brilla en ámbar se eleva por encima de una losa negra tres veces más grande, que queda hundida.",
+      "caption": "«Golpea por encima de su peso»: el chip pequeño levanta la losa grande. (Ilustración: *MOSS-Image*)",
+      "credits": "Ilustración generada por *MOSS-Image* (seed 1)"
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Nemotron-Labs Cascade-3*: el 30B de *NVIDIA* con 3B activos, 1M de contexto y licencia *OpenMDW*",
+          "summary": "NVIDIA ha publicado *Nemotron-Labs Cascade-3-30B-A3B*, el tercer modelo de su familia *Nemotron-Labs*: una *MoE* de 30.000 millones de parámetros con solo 3.000 millones activos por token, un millón de contexto, afinada sobre casi un millón de entornos de código y publicada bajo la licencia *OpenMDW 1.1*.",
+          "body": [
+            "El nuevo *Cascade-3* parte de la base *NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16* —la misma de *Cascade-2*— y conserva la arquitectura híbrida *nemotron_h* de 52 capas: 23 de *Mamba*, 23 de *MoE* y 6 de atención, con 128 expertos ruteados (seis por token) más uno compartido, y un vocabulario de 131.000 entradas. El entrenamiento combina *Cascade RL* (refuerzo por cascada) y *MOPD* (destilación on-policy multi-dominio, de «multi-domain on-policy distillation») sobre casi un millón de entornos y tareas repartidos entre reparación de software, terminal, código de interfaz, ciberseguridad y creación 3D —una de las escalas de entornos más grandes vistas en un modelo agéntico de este tamaño.",
+            "Los números de la tarjeta: 95,3 % en *SWE-bench Pro V2* (79,2 % en su variante Hard), 75,7 % en *SWE Verified*, 73,1 % en *SWE Multilingual*, 85,3 % en *Terminal Bench 2.1*, 74,5 % en *CyberGym*, 55,6 % en *NL2Repo*, 84,8 % en *GPQA-Diamond* y 93,8 % en *AIME 2026*. En la comparativa, *Cascade-3* va a la par de *Qwen4-35B-A3B* en *Terminal Bench 2.1* (85,3 frente a 85,7) y por delante en *NL2Repo*, aunque algo por detrás en *Terminal Bench 4.0* y 4.1. La receta de inferencia oficial es *vLLM* en un solo GPU (BF16, contexto de 1M, probado en H100, H200 y GB200), soporta *mini-swe-agent*, *Claude Code*, *OpenCode* y *OpenHands*, y la licencia es *OpenMDW 1.1*: «habilita la apertura de todos los componentes de la distribución de un modelo» y deja la salida del modelo sin restricciones."
+          ],
+          "tags": [
+            "nemotron",
+            "cascade-3",
+            "moe",
+            "agentic-coding",
+            "openmdw"
+          ],
+          "links": [
+            {
+              "label": "NVIDIA Research — Nemotron Cascade-3",
+              "url": "https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/"
+            },
+            {
+              "label": "Tarjeta del modelo en Hugging Face",
+              "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+            },
+            {
+              "label": "Licencia OpenMDW 1.1",
+              "url": "https://openmdw.ai/license/1-1/"
+            },
+            {
+              "label": "Hilo en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yoawx1/nvidia_nemotron_cascade_3_cascade330ba3b/"
+            }
+          ]
+        },
+        {
+          "title": "*Qwen4-35B-A3B*: el primer *Qwen4* abierto, con 1M de contexto de serie",
+          "summary": "La familia *Qwen4* arrancó el 4 de diciembre con su primer modelo abierto: 35.000 millones de parámetros con 3.000 millones activos, atención híbrida de *Gated DeltaNet* y *Qwen Sparse Attention*, un millón de contexto nativo, entrada de imagen y *Apache 2.0*; hoy acumula cerca de 11.000 «me gusta» y 439.000 descargas en *Hugging Face*.",
+          "body": [
+            "El *Qwen4-35B-A3B* combina tres piezas. Primero, una *MoE* de 256 expertos (8 ruteados + 1 compartido, dimensión intermedia 512) con 35.000 millones de parámetros, 3.000 millones activos. Segundo, un módulo *MTP* (predicción de varios tokens, de «multi-token prediction») de una capa, actualizado el 7 de diciembre para ganar velocidad sin tocar los pesos del modelo. Tercero, el detalle más original: 10 millones de embeddings *n-gram* (bigramas y trigramas en la capa 2) que «mejoran la calidad del modelo sin coste de cómputo ni memoria» adicional. La organización de capas es 10 × (3 × (*Gated DeltaNet* → *MoE*) + 1 × (*Qwen Sparse Attention* → *MoE*)): lineal en la mayor parte, con atención dispersa cada cuatro bloques.",
+            "El resultado es un millón de contexto nativo (1.048.576 tokens) con una huella de caché «drásticamente reducida», y una entrada multimodal (imagen y texto). En *Hugging Face* el modelo ya acumula 10.962 «me gusta» y 439.362 descargas, y el ecosistema *GGUF* está completo: la colección de *unsloth* es la más descargada (38,9 millones) y la variante «desensibilizada» de *AtomicChat* llega a 15,9 millones. La tarjeta incluye la receta de *vLLM* (un solo GPU, BF16, hasta 1M de contexto, *moe-backend triton* y caché de prefijo) y la de *SGLang*; cuantizado a 4 bits, el modelo ronda los 10 GB, así que cabe en tarjetas de 16-24 GB."
+          ],
+          "tags": [
+            "qwen4",
+            "moe",
+            "long-context",
+            "open-weights"
+          ],
+          "links": [
+            {
+              "label": "Tarjeta del modelo en Hugging Face",
+              "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+            },
+            {
+              "label": "GGUF de unsloth",
+              "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
+            },
+            {
+              "label": "Página del modelo en Qwen Cloud",
+              "url": "https://www.qwencloud.com/models/qwen4-35b-a3b"
+            }
+          ]
+        },
+        {
+          "title": "*LTX-2.5*: el modelo abierto de vídeo y audio que sigue mandando en las tendencias",
+          "summary": "Publicado en agosto, *LTX-2.5* de *Lightricks* —22.000 millones de parámetros, vídeo y audio sincronizados, escenas multi-toma nativas y hasta 4K— sigue siendo el modelo más descargado de *Hugging Face*: 16.500 «me gusta» y 3,4 millones de descargas, con la variante destilada como la favorita.",
+          "body": [
+            "*LTX-2.5* es el sucesor de *LTX-2* en la familia de *Lightricks*, y la compañía lo enmarca como un «modelo de simulación de mundo»: genera vídeo y audio sincronizados de forma nativa, con escenas multi-toma (varias tomas en una misma generación) y resolución de hasta 4K. Llega en dos variantes —el checkpoint de desarrollo completo y una versión destilada de pocos pasos, más barata de inferir—, y se integra en *ComfyUI* y en la API de *LTX.io*.",
+            "Que siga en lo más alto de las tendencias meses después de su salida habla de la demanda: 16.500 «me gusta» y 3,4 millones de descargas, con la variante *distilled-few-step* como la más popular. Para quien se autoaloja, la cuenta es la de siempre en modelos de vídeo: 22B y una GPU grande; la versión destilada reduce el coste por segundo de vídeo, que es donde estos modelos arden."
+          ],
+          "tags": [
+            "ltx",
+            "video",
+            "world-model",
+            "open-weights"
+          ],
+          "links": [
+            {
+              "label": "Tarjeta del modelo en Hugging Face",
+              "url": "https://huggingface.co/Lightricks/LTX-2.5"
+            },
+            {
+              "label": "LTX.io",
+              "url": "https://ltx.io/"
+            },
+            {
+              "label": "Guía en la wiki de ComfyUI",
+              "url": "https://comfyui-wiki.com/en/models/ltx-video/ltx-2-5"
+            }
+          ]
+        },
+        {
+          "title": "*FLiTo* de *Apple*: de una imagen a una escena 3D en un solo paso",
+          "summary": "*FLiTo* reconstruye una escena 3D completa —con *Gaussian splatting*— a partir de una sola imagen o *frame* de vídeo, corre en *MLX* y se ha entrenado sobre *Objaverse-XL*; se publica bajo la licencia *apple-amlr* y ya está en las tendencias de *Hugging Face*.",
+          "body": [
+            "El laboratorio de investigación de *Apple* publica *FLiTo* (de «imagen a escena», en su página de *Hugging Face*): dado un único *frame* de vídeo o una imagen, reconstruye la escena 3D completa en un solo paso, con *Gaussian splatting* —la representación de escenas como nubes de esferas gaussianas—, y corriendo sobre *MLX*, el *runtime* de *Apple* para sus propios chips. El modelo se ha entrenado sobre *Objaverse-XL*, la mayor colección abierta de objetos 3D (Allen Institute for AI), y la licencia es *apple-amlr*.",
+            "Tres días después del *push* ya está en las tendencias (665 «me gusta»), y la comunidad ha empaquetado un módulo *Swift* para integrarlo en aplicaciones. El interés práctico: pasar de material 2D —una foto, un *frame*— a una escena 3D manipulable sin el *pipeline* clásico de varios pasos, y en Mac de gama alta, sin *GPU* de *NVIDIA*."
+          ],
+          "tags": [
+            "flito",
+            "3d",
+            "gaussian-splatting",
+            "apple"
+          ],
+          "links": [
+            {
+              "label": "apple/FLiTo en Hugging Face",
+              "url": "https://huggingface.co/apple/FLiTo"
+            },
+            {
+              "label": "Objaverse-XL (Allen Institute for AI)",
+              "url": "https://huggingface.co/datasets/allenai/objaverse-xl"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*SmolSwarm*: entrenar enjambres de agentes que colaboran por auto-destilación",
+          "summary": "El equipo de *Hugging Face* publica *SmolSwarm*, una receta abierta para que agentes abertos cooperen mediante un tablero de mensajes: afinando *Qwen3.5-9B* sobre sus propias colaboraciones exitosas (auto-destilación), un equipo de 4 agentes post-entrenados rinde como 16 agentes de base, con una fracción de los *tokens*.",
+          "body": [
+            "El artículo —86 «me gusta», publicado el 17 de diciembre— parte de una cuenta incómoda: construyendo *PyBot*, un chatbot en Python puro comparable a *SmolLM-360M*, un enjambre de 1.000 agentes consumió medio billón de *tokens*. *SmolSwarm* ataca esa factura con una receta simple: agentes sin jerarquía ni división de tareas predefinida que comparten un tablero de mensajes, deciden por sí mismos qué decir, cuándo, y cuándo revisar su respuesta. El truco está en la formación: afinan *Qwen3.5-9B* sobre ejemplos de sus propias colaboraciones exitosas, una forma de auto-destilación.",
+            "Los resultados, evaluados con enjambres de hasta 16 agentes en dos *benchmarks* de matemáticas: un equipo de 4 agentes post-entrenados alcanza una precisión comparable a 16 agentes de base gastando sustancialmente menos *tokens*; el beneficio persiste al escalar a 16 aunque solo se entrenó con equipos de 4 (en los problemas de AoPS más difíciles, la diferencia crece hasta 11,2 puntos); y 4 agentes colaborando superan a un agente solo con el mismo presupuesto de *tokens*, con un 2,4× de velocidad gracias al paralelismo. El hallazgo más curioso: «los que mejor resuelven no son necesariamente mejores compañeros» —afinar sobre soluciones individuales mejora al agente solo pero empeora al equipo. La receta completa y el modelo *SmolSwarm-9B* se han liberado, y los autores insisten en que no hay nada matemático en el método: sirve para cualquier tarea colaborativa verificable."
+          ],
+          "tags": [
+            "agent-swarm",
+            "self-distillation",
+            "huggingface",
+            "collaboration"
+          ],
+          "links": [
+            {
+              "label": "SmolSwarm: learning to collaborate through self-distillation (blog de Hugging Face)",
+              "url": "https://huggingface.co/blog/smolswarm"
+            },
+            {
+              "label": "SmolSwarm-9B en Hugging Face",
+              "url": "https://huggingface.co/HuggingFaceSwarms/SmolSwarm-9B"
+            }
+          ]
+        },
+        {
+          "title": "Un solo *LoRA* para tres niveles de razonamiento: el adaptador «*pi-adapted*» de *Qwen4*",
+          "summary": "*harness-hub/Qwen4-35B-A3B-pi-adapted* es un único adaptador *LoRA* entrenado con *GRPO* que da a *Qwen4-35B-A3B* tres niveles de esfuerzo de razonamiento dentro del agente de código *Pi* —y, a nivel alto, resuelve el mismo 69,3 % de *SWE-bench Pro Hard* que la base a nivel bajo, con un 21 % menos de *tokens* de salida.",
+          "body": [
+            "Un *harness* de agente es el software que le da al modelo sus *prompts* y sus herramientas. *Pi* es uno de esos *harness*es, y su autor, *Younes Bensalmia* (*ybelkada*), ha publicado un adaptador que mejora el comportamiento de *Qwen4-35B-A3B* dentro de él sin tocar el modelo base: un único *LoRA* que cubre tres niveles de esfuerzo de razonamiento (bajo, alto y «extra alto»), entrenado con *GRPO* (optimización de política relativa por grupo, de «Group Relative Policy Optimization») usando el *AsyncGRPOTrainer* de la librería *TRL*, sobre tareas de reparación de software y terminal del conjunto de datos *UltraTerminal*.",
+            "El truco está en el coste: a nivel *high*, el modelo resuelve el mismo 69,3 % (media de 3 intentos) de *SWE-bench Pro Hard* que la base a nivel *low*, pero con un 21 % menos de *tokens* de salida por intento resuelto —el razonamiento extra no cuesta más, ahorra. El adaptador ya tiene su *GGUF* fusionado para *llama.cpp*, y *Hugging Face* ha abierto un espacio de trabajo con más de 40 adaptadores de esta clase, etiquetados «*harness-adapter*», cada uno con su registro público de *benchmarks*: el «*Nibbling*» de *MiniMax* (*MiniMax-M4*), el de Baidu para *ERNIE*, los de *DeepSeek-V4* y *V4.1-Flash*, el de *Kimi K3* y *ORBIT*, que afina modelos de 5B y 30B a la vez para *OpenHands*, *Claude Code*, *OpenCode* y *mini-swe-agent*."
+          ],
+          "tags": [
+            "lora",
+            "grpo",
+            "coding-agent",
+            "harness-adapter"
+          ],
+          "links": [
+            {
+              "label": "El blog: the finest Qwen4 harness adapters",
+              "url": "https://huggingface.co/blog/qwen4-harness-adapters"
+            },
+            {
+              "label": "Qwen4-35B-A3B-pi-adapted en Hugging Face",
+              "url": "https://huggingface.co/harness-hub/Qwen4-35B-A3B-pi-adapted"
+            }
+          ]
+        },
+        {
+          "title": "*Ash*: un agente en un *Jetson* de 8 GB que mueve un brazo robótico real",
+          "summary": "El blog de *Hugging Face* presenta *Ash*, un sistema de agentes que corre en un *Jetson Orin Nano* de 8 GB y controla un brazo robótico real: aprende primero en un mundo abierto simulado, con *Gemma* y *SmolVLM*, y transfiere la política al robot.",
+          "body": [
+            "*Ash* (de Multiverse Computing) es la pieza más tangible de la semana: un sistema de control de robots para el *edge* que cabe en un *Jetson Orin Nano* de 8 GB —una placa del tamaño de la mano— y mueve un brazo robótico de verdad. La clave del enfoque es la simulación: la política se entrena primero en un mundo abierto simulado —con *RoboVRL*, usando *Gemma* y *SmolVLM*—, donde el agente aprende a mapear imágenes en acciones y a predecir consecuencias, y después se transfiere al robot físico (*sim-to-real*).",
+            "El blog lo presenta como el primer sistema de control de robots abierto que usa refuerzo por simulación y transferencia *sim-to-real* en un *edge* de 8 GB, y sus modelos están abiertos en *Hugging Face*. El mismo blog ha publicado estos días *SIREN*, otro agente *sim-to-real* que ya ha pasado del robot al humanoide."
+          ],
+          "tags": [
+            "robotics",
+            "sim-to-real",
+            "edge",
+            "jetson"
+          ],
+          "links": [
+            {
+              "label": "Ash drives a real robot arm from an 8 GB Jetson (blog de Hugging Face)",
+              "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
+            }
+          ]
+        },
+        {
+          "title": "*secret4agent*: dar secretos a tu agente sin pegarlos en el chat",
+          "summary": "Una herramienta nueva resuelve el problema de seguridad de los secretos en la CLI: el agente pide el *secret*, el humano lo aprueba, y un *daemon* lo inyecta como variable de entorno, de modo que nunca acaba escrito en el historial ni en el contexto del modelo.",
+          "body": [
+            "*secret4agent* (de *weisser-dev*) ataca un problema concreto de quien trabaja con agentes desde la terminal: cómo darle un secreto —*token*, clave, credencial— sin que acabe pegado en el historial del chat o en el contexto del LLM. El enfoque es simple: el agente solicita el *secret*, el humano lo aprueba, y un *daemon* local por sesión lo expone como variable de entorno, con un mecanismo de rescate de una sola vez que impide que el valor se reutilice fuera del *call*.",
+            "El *repo* —JavaScript, recién llegado a las tendencias de *GitHub*— encaja en la ola de herramientas pequeñas y locales para agentes que domina la semana, junto a *mcp-agent-orchestrator-sdk* y *llm-speculative-decoding-lab*. Es el tipo de pieza que convierte a los agentes de terminal en algo usable en proyectos serios: la seguridad de las credenciales es el primer obstáculo, no el último."
+          ],
+          "tags": [
+            "secrets",
+            "agent-safety",
+            "cli"
+          ],
+          "links": [
+            {
+              "label": "weisser-dev/secret4agent en GitHub",
+              "url": "https://github.com/weisser-dev/secret4agent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Chotu-TTS*: una síntesis de voz de 1 MB a 100 veces la velocidad real en un solo core",
+          "summary": "La nº 1 de las tendencias de *GitHub*: una síntesis de voz autocontenida de 1 megabyte (142 millones de parámetros cuantizados) que genera audio en *streaming* a unas 100 veces la velocidad real en un único core CPU, en Python o en el navegador, pensada para agentes de voz y dispositivos de *edge*.",
+          "body": [
+            "*Chotu-TTS* (de *zhu-j-faceonlive*) es la nº 1 de las tendencias de *GitHub*: una síntesis de voz de 1 megabyte —142 millones de parámetros cuantizados a Q4, autocontenida— que genera audio en *streaming* a unas 100 veces la velocidad real usando un único core CPU. Corre sin conexión, en Python, y también en el navegador gracias a *ONNX* Runtime C y una versión *WASM* del mismo modelo.",
+            "La propuesta encaja con la línea de la semana de piezas de IA que «quejan en cualquier parte»: un modelo de voz pequeño y autocontenido para agentes de voz, navegadores y dispositivos de *edge*, sin *backend* ni *GPU*."
+          ],
+          "tags": [
+            "tts",
+            "onnx",
+            "wasm",
+            "edge"
+          ],
+          "links": [
+            {
+              "label": "zhu-j-faceonlive/Chotu-TTS en GitHub",
+              "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
+            }
+          ]
+        },
+        {
+          "title": "*blackadder*: motor *bare-metal* en C++17 y *Vulkan* para *AMD*, sin *CPU* de respaldo",
+          "summary": "Publicado hoy: un motor de inferencia *bare-metal* en C++17 y *Vulkan 1.2* para tarjetas *AMD* RDNA2 (*fork* AGPL-3.0 de *orochi*) que corre *Muse Glimmer 1.5* (30B) a 441 *tokens*/s de *prefill* y 61,5 con especulación, con 512K de caché *KV* exactos en una RX 6800 XT de 16 GB.",
+          "body": [
+            "*blackadder* (de *darkfibr*) es un *fork* AGPL-3.0 de *orochi* que busca el camino extremo del hardware *AMD*: todo en *Vulkan 1.2*, a nivel *bare-metal* (sin sistema operativo), sin *CPU* de respaldo y sin dependencia de *CUDA*. En la tarjeta de prueba —una RX 6800 XT de 16 GB— corre *Muse Glimmer 1.5* (30B de *Meta*) a 441 *tokens*/s de *prefill* y 61,5 con la opción de especulación, manteniendo 512K de caché *KV* exactos.",
+            "La advertencia de su *README* es clara: si tu hardware no tiene *Vulkan*, «pasa» —no hay modo *CPU*. Es la pieza que la comunidad de *AMD* que se autoaloja llevaba esperando para correr modelos de 30B con contexto largo fuera del ecosistema de *NVIDIA*."
+          ],
+          "tags": [
+            "vulkan",
+            "amd",
+            "inference-engine",
+            "bare-metal"
+          ],
+          "links": [
+            {
+              "label": "darkfibr/blackadder en GitHub",
+              "url": "https://github.com/darkfibr/blackadder"
+            }
+          ]
+        },
+        {
+          "title": "*mcp-agent-orchestrator-sdk*: un enrutador *MCP* multiagente con «frenos de mano»",
+          "summary": "Un SDK de producción para *MCP* (Protocolo de Contexto de Modelos, de «Model Context Protocol»): enrutador de herramientas multiagente con validación *JSON-Schema*, disyuntores, guardas de coste y trazabilidad *OTel*; *Python*, recién llegado a las tendencias.",
+          "body": [
+            "*mcp-agent-orchestrator-sdk* (de *krishna-bairagi*) es la otra tendencia de la semana: un enrutador de herramientas multiagente para *MCP* pensado para producción, no para *toys*. Trae lo que se espera de un *middleware* serio: validación *JSON-Schema* sobre las llamadas, disyuntores (*circuit breakers*) para herramientas que fallan, guardas de coste y trazabilidad *OTel* (OpenTelemetry).",
+            "*Python*, 17 estrellas en dos días. Encaja en la ola de infraestructura pequeña y local para agentes que domina las tendencias, junto a *secret4agent* y *llm-speculative-decoding-lab* —un *lab* de decodificación especulativa sin pérdidas, con verificación en árbol (*Medusa*/*EAGLE*), *rollback* de caché *KV* compartida por prefijos y *benchmarking* de la ganancia—."
+          ],
+          "tags": [
+            "mcp",
+            "orchestration",
+            "agents"
+          ],
+          "links": [
+            {
+              "label": "krishna-bairagi/mcp-agent-orchestrator-sdk en GitHub",
+              "url": "https://github.com/krishna-bairagi/mcp-agent-orchestrator-sdk"
+            },
+            {
+              "label": "krishna-bairagi/llm-speculative-decoding-lab en GitHub",
+              "url": "https://github.com/krishna-bairagi/llm-speculative-decoding-lab"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Delta3R*: reconstrucción 3D de vídeo en *streaming* que solo memoriza los «deltas»",
+          "summary": "El papel del día (24 votos): reconstrucción 3D en *streaming* con una memoria que comprime solo el cambio entre *frames*; un único paso *feedforward*, sin pose ni profundidad previa, capaz de reconstruir 10.000 *frames* —unos 17 minutos de vídeo— a 2,5 segundos por *frame*.",
+          "body": [
+            "*Delta3R: Delta Memory for Streaming 3D Reconstruction* propone reconstruir escenas 3D de vídeo en *streaming* sin reenviar la reconstrucción completa cada *frame*: la memoria guarda solo el «delta», el cambio respecto al *frame* anterior, y lo comprime. Con un único paso *feedforward* y sin estimaciones previas de pose o profundidad, el sistema reconstruye 10.000 *frames* —equivalentes a unos 17 minutos de vídeo— con una latencia de 2,5 segundos por *frame*.",
+            "El punto fuerte, según los autores, es la escalabilidad: la memoria de deltas crece de forma sublineal, algo que el estado del arte no logra en secuencias largas, y el sistema se ejecuta en un segundo por *frame*. Publicado el 17 de diciembre, es el papel más votado del día en *Hugging Face*."
+          ],
+          "tags": [
+            "3d-reconstruction",
+            "streaming",
+            "memory-compression"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.31363",
+              "url": "https://arxiv.org/abs/2612.31363"
+            },
+            {
+              "label": "Papel en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.31363"
+            }
+          ]
+        },
+        {
+          "title": "*Native-RUA*: un agente que controla un robot por teclado, ratón y terminal",
+          "summary": "El segundo papel del día (13 votos): en lugar de entrenar una política de acciones, un LLM controla la máquina a través de una interfaz normal —teclado, ratón, terminal— y decide sobre estados, no sobre acciones elementales; 97,3 % de éxito de ejecución y +8,9 puntos de media en seis tareas.",
+          "body": [
+            "*Native-RUA: Learning to Use Robots Beyond Action Policies* toma la idea de los agentes informáticos y la lleva al robot: en lugar de una política de acciones específicas, un LLM controla la máquina a través de una interfaz normal —teclado, ratón, terminal— y decide sobre estados, no sobre acciones elementales. Entrenado con *GRPO* (optimización de política relativa por grupo) sobre un ajuste fino supervisado inicial, el sistema alcanza un 97,3 % de éxito de ejecución y una mejora media de +8,9 puntos en seis tareas.",
+            "El valor, según los autores, es la generalización: al razonar sobre estados e interfaces, el agente se adapta a robots y tareas nuevas sin reentrenar una política específica por robot. Publicado el 16 de diciembre."
+          ],
+          "tags": [
+            "robotics",
+            "llm-agents",
+            "grpo"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.28879",
+              "url": "https://arxiv.org/abs/2612.28879"
+            },
+            {
+              "label": "Papel en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.28879"
+            }
+          ]
+        },
+        {
+          "title": "*PITA*: un único flujo multimodal en el espacio de píxeles crudos",
+          "summary": "El tercero del día (12 votos): un solo modelo de flujo que genera texto, imagen, vídeo y audio trabajando directamente en el espacio de píxeles y muestras crudos, sin codificadores por modalidad; una sola señal de distorsión y una sola de recotización.",
+          "body": [
+            "*PITA: Unified Multimodal Flow Modeling in Raw Pixel Space* elimina los codificadores por modalidad y trabaja directamente sobre píxeles crudos (y muestras de audio): un único modelo de flujo que genera texto, imagen, vídeo y audio, entrenado con una sola señal de distorsión y una sola señal de recotización.",
+            "Según los autores, la unificación reduce la brecha de calidad con los modelos modales dedicados y elimina la latencia de la reconstrucción por codificadores; el resultado se presenta como un nuevo punto de entrada para modelos multimodales unificados. Publicado el 17 de diciembre."
+          ],
+          "tags": [
+            "multimodal",
+            "flow-models"
+          ],
+          "links": [
+            {
+              "label": "arXiv 2612.30448",
+              "url": "https://arxiv.org/abs/2612.30448"
+            },
+            {
+              "label": "Papel en Hugging Face",
+              "url": "https://huggingface.co/papers/2612.30448"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "144 ejecuciones de código en una sola RTX 3090: *Glimmer 1.5*, *Qwen3.8-27B*, *Flash-Next*, *Qwen4-35B* y *Nemotron 3*",
+          "summary": "Una de las comparativas locales más serias de la semana, publicada hoy: *bugs* reales de cinco repositorios propios (Python, Rust, C#, React/TypeScript), varios modelos, tres semillas por cada uno —144 ejecuciones en total—, todo en una RTX 3090 de 24 GB con *prefill* de 128k y el comando de *llama-server* incluido para reproducirlo.",
+          "body": [
+            "El hilo «144 coding runs on a single 3090» (r/LocalLLaMA, publicado hace unas horas) es una de las comparativas locales más serias de las últimas semanas: una batería de *bugs* reales tomados de cinco repositorios del propio autor —en Python, Rust, C# y React/TypeScript—, contra varios modelos, con tres semillas por cada ejecución: 144 corridas en total. Todo el *benchmark* corrió en una sola RTX 3090 de 24 GB a 370W de serie, con un Ryzen 7 7900X y 64 GB de DDR5, y compactación automática al 75 % del contexto.",
+            "Los modelos en liza: *Muse Glimmer 1.5*, *Qwen3.8-27B*, *Flash-Next*, *Qwen4-35B* y *Nemotron 3*. El valor del trabajo está en la transparencia: repositorios, *bugs* y comandos públicos, todo sobre una GPU de gama media —el espejo directo de la semana de los «30B con 3B activos», ahora contrastado en condiciones reales de uso, no en *benchmarks*."
+          ],
+          "tags": [
+            "local-llm",
+            "coding",
+            "benchmarking"
+          ],
+          "links": [
+            {
+              "label": "Hilo en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yptgaf/144_coding_runs_on_a_single_3090_glimmer_15_vs/"
+            }
+          ]
+        },
+        {
+          "title": "«¿Cuánta *VRAM* para un millón de contexto?»: la cuenta de *Glimmer 1.5* y *Cascade-3*",
+          "summary": "Dos días después de que *Meta* y *NVIDIA* publicasen sus 30B con 1M de contexto, el hilo más útil de la comunidad calcula la memoria exacta de *Muse Glimmer 1.5-30B* y *Nemotron-Labs Cascade-3-30B-A3B* a partir de sus *config.json*: 14,6 GiB de pesos Q4_K, y 13 GiB de caché *KV* si se quiere el millón completo en FP16.",
+          "body": [
+            "El hilo «VRAM & 1M-context math from config.json» (r/LocalLLM, republicado en r/LocalAIServers) nace de la coincidencia: *Muse Glimmer 1.5-30B* de *Meta* y *Nemotron-Labs Cascade-3-30B-A3B* de *NVIDIA* llegaron casi seguidos, ambos ~30B, ambos con 1M de contexto, y la comunidad se preguntó dónde se iban a poder correr. La respuesta es aritmética: cada modelo publica su *config.json*, y de ahí salen el tamaño de pesos por cuantización y el coste de *KV* por token.",
+            "El resultado del ejercicio: *Glimmer 1.5* tiene pesos Q4_K oficiales diminutos (14,61 GiB, solo texto), así que 8K-128K es trivial, pero un millón de contexto con *KV* en FP16 son 13,08 GiB, que *OOM* en 16 GB; *Cascade-3* tiene la misma cuenta. La conclusión práctica de la semana: el millón de contexto «cabido» depende menos de los pesos que de la caché, y en 16 GB se juega con cuantización de *KV* o contextos intermedios —la misma lección, aplicada a los dos modelos más calientes del mes."
+          ],
+          "tags": [
+            "self-hosting",
+            "vram",
+            "long-context"
+          ],
+          "links": [
+            {
+              "label": "Hilo en r/LocalLLM",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1yp6wql/vram_1mcontext_math_from_configjson/"
+            },
+            {
+              "label": "Republicado en r/LocalAIServers",
+              "url": "https://www.reddit.com/r/LocalAIServers/comments/1yp6zo8/vram_1mcontext_math_from_configjson/"
+            }
+          ]
+        },
+        {
+          "title": "*Qwen4-35B* + *Kiwix*: el par «frío» para investigar sin nube",
+          "summary": "Un setup 100 % local que está dando de qué hablar: *Qwen4-35B-A3B* como cerebro y *Kiwix* como base de conocimiento (Wikipedia y otros catálogos descargados y servidos localmente); con el millón de contexto del modelo y un buen *prompt* de sistema, «se siente como tener un asistente de investigación *offline*».",
+          "body": [
+            "El hilo «Cool combo: Qwen4 35b + Kiwix/Wikipedia» (r/LocalLLaMA) describe un setup completamente local: *Qwen4-35B-A3B* como modelo, *Kiwix* como base de conocimiento —Wikipedia y otros catálogos descargados, servidos en la red local, con recuperación aumentada (RAG, de «retrieval-augmented generation») y *tool calling*— y un *prompt* de sistema «decente». El millón de contexto del modelo es la pieza que hace clic: la enciclopedia entera cabe en la ventana, y todo corre sin salir de casa.",
+            "Es el tipo de combinación que define a la comunidad de *self-hosting*: modelos abiertos, conocimiento local, sin nube. El único «servicio» del setup es *Wikipedia*, y esa ya no va a ninguna parte."
+          ],
+          "tags": [
+            "self-hosting",
+            "rag",
+            "kiwix"
+          ],
+          "links": [
+            {
+              "label": "Hilo en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ym0tr2/cool_combo_qwen4_35b_kiwixwikipedia/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "zhu-j-faceonlive/Chotu-TTS",
+        "stars": "★ 116",
+        "desc": "TTS en *streaming* de 1 MB (142M de parámetros, Q4): unas 100× la velocidad real en un solo core CPU, en Python o navegador (*ONNX*/*WASM*), para agentes de voz y *edge*.",
+        "meta": "JavaScript",
+        "url": "https://github.com/zhu-j-faceonlive/Chotu-TTS"
+      },
+      {
+        "name": "darkfibr/blackadder",
+        "stars": "★ 38",
+        "desc": "Motor *bare-metal* C++17 + *Vulkan 1.2* para *AMD* RDNA2: *Muse Glimmer 1.5* (30B) a 441 *tokens*/s de *prefill* y 61,5 con especulación, en una RX 6800 XT de 16 GB.",
+        "meta": "C++ · AGPL-3.0",
+        "url": "https://github.com/darkfibr/blackadder"
+      },
+      {
+        "name": "yunjingyu/TruthBenchmark",
+        "stars": "★ 26",
+        "desc": "Compara respuestas, precisión, uso de *tokens* y latencia de LLMs en 200 preguntas; corre en servidores compatibles con *OpenAI* y exporta una comparación en MP4.",
+        "meta": "TypeScript",
+        "url": "https://github.com/yunjingyu/TruthBenchmark"
+      },
+      {
+        "name": "krishna-bairagi/llm-speculative-decoding-lab",
+        "stars": "★ 17",
+        "desc": "Lab de decodificación especulativa sin pérdidas: verificación en árbol (*Medusa*/*EAGLE*), *rollback* de caché *KV* compartida por prefijos y *benchmarking* de la ganancia.",
+        "meta": "Python",
+        "url": "https://github.com/krishna-bairagi/llm-speculative-decoding-lab"
+      },
+      {
+        "name": "krishna-bairagi/mcp-agent-orchestrator-sdk",
+        "stars": "★ 17",
+        "desc": "Enrutador de herramientas *MCP* multiagente de producción: validación *JSON-Schema*, disyuntores, guardas de coste y trazabilidad *OTel*.",
+        "meta": "Python",
+        "url": "https://github.com/krishna-bairagi/mcp-agent-orchestrator-sdk"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+        "authors": "24 upvotes",
+        "url": "https://arxiv.org/abs/2612.31363"
+      },
+      {
+        "title": "Native-RUA: Learning to Use Robots Beyond Action Policies",
+        "authors": "13 upvotes",
+        "url": "https://arxiv.org/abs/2612.28879"
+      },
+      {
+        "title": "PITA: Unified Multimodal Flow Modeling in Raw Pixel Space",
+        "authors": "12 upvotes",
+        "url": "https://arxiv.org/abs/2612.30448"
+      },
+      {
+        "title": "WorldMirror 3: Scalable Feed-Forward 3D Reconstruction with Geometry-Aware Sparse Attention",
+        "authors": "8 upvotes",
+        "url": "https://arxiv.org/abs/2612.30758"
+      },
+      {
+        "title": "Demystifying Thinking With Images",
+        "authors": "7 upvotes",
+        "url": "https://arxiv.org/abs/2612.12272"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "144 ejecuciones de código en una sola RTX 3090",
+        "note": "Bugs reales, varios modelos, 3 semillas: 144 corridas en 24 GB, con el comando de *llama-server* para replicarlo.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yptgaf/144_coding_runs_on_a_single_3090_glimmer_15_vs/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "La cuenta de *VRAM* para 1M de contexto en *Glimmer 1.5* y *Cascade-3*",
+        "note": "Pesos Q4_K de 14,6 GiB, y 13 GiB de *KV* en FP16 si se quiere el millón completo: la aritmética desde *config.json*.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1yp6wql/vram_1mcontext_math_from_configjson/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Buena combinación: *Qwen4 35B* + *Kiwix/Wikipedia*",
+        "note": "Modelo local, Wikipedia local y *prompt* de sistema decente: un asistente de investigación *offline* con 1M de contexto.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ym0tr2/cool_combo_qwen4_35b_kiwixwikipedia/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

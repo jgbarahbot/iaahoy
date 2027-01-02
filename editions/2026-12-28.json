@@ -1,0 +1,590 @@
+{
+  "date": "28 de diciembre de 2026",
+  "weekday_long": "lunes",
+  "edition": "Edición nº 82",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*TinyASR*: Telegram abre su voz completa — 75 idiomas en 30 megabytes, sobre tu propio dispositivo",
+    "summary": "Telegram ha publicado *tinyasr*, una pila completa de reconocimiento de voz que funciona íntegramente en local: una librería en *Rust* (con interfaz *C* y *WebAssembly*) y modelos cuantizados a 4 bits que cubren 75 idiomas en paquetes de unos 30 megabytes. La promesa: dictado, transcripción de notas de voz y subtítulos en vivo sin enviar el audio a la nube — 39 veces más rápido que el tiempo real en un teléfono medio, y más de 120 en un portátil reciente. La ficha en *Hugging Face* (organización *TelegramMessenger*) incluye puntos de control en *float32* para afinación, la receta de entrenamiento completa y comparaciones con *MLKit* y el reconocimiento en local de Apple. Todo se distribuye bajo licencia GPL-3.0, y ya está integrado en *Telegram-Android*.",
+    "body": [
+      "*tinyasr* no es solo un modelo: es un tiempo de ejecución completo. El núcleo es una librería en *Rust* sin dependencias, con API en *C* y un build en *WebAssembly*, y kernels optimizados por SIMD para las tres plataformas principales: ARM (*i8mm*, *dotprod*, *NEON*), x86_64 (*AVX-512 VNNI*, *AVX2*) y *WASM SIMD128*. Sobre esa base se montan 75 idiomas, cada uno en un paquete independiente en formato *tzf.gz* de entre 28,7 y 37,9 megabytes, cuantizado a 4 bits y usando unos 46 megabytes de RAM en memoria. Los números de velocidad de la ficha son los que más llaman la atención: 39 veces el tiempo real en un *Galaxy Z Fold7*, más de 120 en un *M5 Pro* con cuatro hilos, y unas 60 incluso en una pestaña de *Chrome* vía *WebAssembly*. Todo ello ya está integrado en *Telegram-Android*: dictado en vivo, transcripción de notas de voz y subtítulos de vídeo y audio, con el audio que nunca sale del teléfono.",
+      "En precisión, la ficha compara *tinyasr* con los dos motores de referencia en local — *MLKit* de Google y el reconocimiento de Apple — en *FLEURS* y *Common Voice 17*, por idioma. El resultado es competitivo en casi toda la tabla: en ruso es el mejor de la tabla (5,1 % de *WER* en *FLEURS*), en inglés queda en 7,8 % (Apple 7,4 %, *MLKit* 11,6 %) y en español en 5,7 % (Apple 4,9 %, *MLKit* 7,4 %). La arquitectura combina un modo de streaming con actualización en tiempo real y una segunda pasada completa (beam 4) que corrige el texto final, y además aporta puntuación, mayúsculas y marcas de tiempo por palabra: las tres cosas que en la práctica deciden si un reconocedor local es usable en una aplicación real.",
+      "Lo que más destaca es que no es una caja negra. La ficha publica puntos de control en *float32* en *safetensors* — es decir, se puede afinar, no solo ejecutar — con la receta completa de entrenamiento: tokenizador, entrenamiento desde cero, afinación, promediar puntos de control, entrenamiento cuantizado consciente (*QAT*) y la exportación final a *tzf.gz*. La pila incluye también dos herramientas colaterales: *tinypar*, un particionador de párrafos de unos 700 KB, y *tinylid*, un identificador de idiomas hablados para 78 idiomas que usa el codificador a 4 bits de *Whisper tiny* en unos 4 megabytes; la detección de voz activa (*VAD*) de *Silero* va ya integrada. La licencia es GPL-3.0, y el código en *Rust* vive en *GitHub* bajo *dkaraush/tinyasr*, un copyleft que obliga a que cualquier aplicación derivada se abra también.",
+      "¿Por qué importa? La voz en local era el último reducto cerrado de los grandes ecosistemas: Apple y Google tienen reconocedores excelentes, pero no afinables, sin formato portable y sin datos de entrenamiento. Telegram ha abierto la pila entera — modelo, tiempo de ejecución, entrenamiento — de modo que puede usarse en cualquier aplicación, en la web o sobre hardware autalojado. Para la comunidad del self-hosting es una vía práctica hacia el dictado local sin servidor; para la investigación, un ejemplo raro de pila de voz de producción de una aplicación de miles de millones de usuarios publicada al completo. Y hay un precedente: si un mensajero puede abrir su pila de voz, esa puerta queda abierta para todos."
+    ],
+    "tags": [
+      "tinyasr",
+      "speech-recognition",
+      "telegram",
+      "on-device",
+      "rust",
+      "wasm"
+    ],
+    "links": [
+      {
+        "label": "Hugging Face — TelegramMessenger/TinyASR",
+        "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+      },
+      {
+        "label": "GitHub — dkaraush/tinyasr",
+        "url": "https://github.com/dkaraush/tinyasr"
+      },
+      {
+        "label": "Demo web en vivo",
+        "url": "https://dkaraush.github.io/tinyasr/web/"
+      },
+      {
+        "label": "GitHub — TelegramMessenger/Telegram-Android",
+        "url": "https://github.com/TelegramMessenger/Telegram-Android"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-28.jpg",
+      "alt": "Un teléfono móvil de pie sobre una pequeña base de madera en el centro de un escritorio de trabajo, con la pantalla llena de una forma de onda de audio en tiempo real de color turquesa y algunos globos de conversación translúcidos; a la derecha, un portátil fino medio abierto con un suave brillo turquesa; entre ambos, un pequeño chip de silicio de pie, con los bordes iluminados por la luz cálida de una lámpara de escritorio; una estantería oscura difuminada en el fondo, ambiente sereno de final de tarde.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un teléfono, un portátil y un chip sobre un escritorio de trabajo, con la onda de audio del reconocedor de voz local en la pantalla."
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Nemotron 4*: NVIDIA anuncia la próxima familia abierta, con un modelo de «decisiones» de 8B",
+          "summary": "NVIDIA ha presentado *Nemotron 4*, la siguiente familia de modelos frontera abiertos: *Nemotron 4 Super* será el primero (a principios de 2027), seguido de *Ultra* y *Lightning*. En el anuncio (1 de diciembre, en *GTC* Washington; versión española del blog el 17) se incluye además *Nemotron 3.5 Decision*, un modelo compacto de 8.000 millones de parámetros para enrutamiento y decisiones (previsto para mediados de diciembre), y el *Model Risk Bench*, un benchmark para evaluar los riesgos de seguridad de los modelos.",
+          "body": [
+            "El anuncio presenta *Nemotron 4* como una familia multimodal abierta para agentes de codificación y trabajo de conocimiento de larga duración: planificación compleja, flujos de trabajo especializados y tareas rutinarias de alto volumen. La nueva arquitectura está diseñada para que los agentes sigan siendo rápidos cuando el contexto crece, y *Nemotron 4 Super* promete hasta cinco veces el rendimiento en benchmarks de codificación, matemáticas y multilingüismo.",
+            "Destacan dos piezas para quien practica. Primera, *Nemotron 3.5 Decision*: el primer modelo de «decisiones» de la familia, con 8.000 millones de parámetros, pesos abiertos y posibilidad de posentrenamiento, pensado para decisiones rápidas a partir de un conjunto de opciones definidas: clasificar documentos o tickets, elegir qué modelo o herramienta usar, verificar si una acción cumple unos criterios, o saber cuándo escalar a un modelo más grande o a un humano. Segunda, *Model Risk Bench*, un benchmark desarrollado con líderes del sector para evaluar riesgos en ciberseguridad, protección de datos, contenido, interacción humano-IA y sesgo.",
+            "La *Nemotron Coalition* sigue creciendo: *Baseten*, *H Company*, *Mistral*, *NAVER*, *Nous Research* y *Perplexity* aportan datos y experiencia, y se incorporan nuevos socios de ciberseguridad como *ReversingLabs* y *Veracode*."
+          ],
+          "tags": [
+            "nemotron",
+            "nvidia",
+            "open-weights",
+            "decision-models",
+            "model-risk-bench"
+          ],
+          "links": [
+            {
+              "label": "NVIDIA Newsroom",
+              "url": "https://nvidianews.nvidia.com/news/nvidia-open-models-advance-frontier-for-enterprises-and-industries"
+            },
+            {
+              "label": "Blog NVIDIA (español)",
+              "url": "https://la.blogs.nvidia.com/blog/nvidia-open-models-advance-frontier-for-enterprises-and-industries/"
+            }
+          ]
+        },
+        {
+          "title": "*Nemotron-Labs-Dory2.0-4B*: 4B con 256K de contexto y atención *GDP* en bucle",
+          "summary": "El programa experimental *Nemotron Labs* de NVIDIA ha publicado *Dory 2.0*, un modelo de 4.000 millones de parámetros con arquitectura «looped» y atención *GDP* (gated delta product), 256.000 tokens de contexto y licencia *OpenMDW 1.1* — ya disponible en *Hugging Face* en formato *GGUF*.",
+          "body": [
+            "*Nemotron Labs* es el ala experimental de los modelos abiertos de NVIDIA: lo que se publica ahí acaba incorporándose a la línea completa (el ejemplo reciente es *Cascade-3-30B-A3B*). *Dory 2.0* se describe como el primer transformer «looped» de la familia de atención *GDP* — la misma que *Mistral 5* combina con *DSA* —, una arquitectura orientada a bajar el coste de los contextos largos. El modelo tiene 4.000 millones de parámetros, 256K de contexto y se publica como un único archivo *safetensors*, con su informe técnico en *arXiv*.",
+            "La licencia es *OpenMDW 1.1* (OpenMDW Foundation), abierta en pesos con las condiciones habituales de la familia de licencias de NVIDIA. La versión *GGUF* (BF16) en *Hugging Face* — 478 me gusta y más de 13.000 descargas esta semana — muestra que la comunidad ya se ha puesto a cuantizar: 4B con 256K de contexto es un perfil que cabe en una GPU de portátil cuantizada."
+          ],
+          "tags": [
+            "nemotron-labs",
+            "gdp-attention",
+            "gguf",
+            "nvidia"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF",
+              "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF"
+            },
+            {
+              "label": "NVIDIA Nemotron",
+              "url": "https://developer.nvidia.com/nemotron"
+            }
+          ]
+        },
+        {
+          "title": "Las 12.000 trazas de *Fable 5*: un set público para destilar",
+          "summary": "La organización *DSFFGFG456* (réplica de la de *greghavens*) ha publicado el set de entrenamiento detrás del episodio «*Fable 5* destilada en un *Qwen4* de pesos abiertos»: 12.490 filas derivadas de 2.380 trazas aceptadas del modelo frontera de codificación *Fable 5*, en formato *parquet*.",
+          "body": [
+            "*Fable 5* es un modelo frontera del género de la codificación, y sus trazas aceptadas — las secuencias de razonamiento y acción con las que resuelve tareas reales de código y depuración — acaban de publicarse en este dataset (488 me gusta, unas 10.600 descargas). En el episodio del 14 de diciembre sirvieron para destilar un *Qwen4* de pesos abiertos con el comportamiento del modelo frontera, como cuenta *David Borish* en su artículo de *LinkedIn*.",
+            "¿Por qué importa? Las trazas de un modelo frontera son la materia prima del posentrenamiento más económico: cada traza aceptada es un ejemplo de profesor verificado, y con sets de este tipo cualquiera puede reproducir la destilación a su propia escala — la misma lógica que se está aplicando ahora a los otros datasets frontera abiertos de la semana."
+          ],
+          "tags": [
+            "fable-5",
+            "distillation",
+            "coding",
+            "qwen4"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — datasets/DSFFGFG456/fable-5-coding-and-debugging-traces",
+              "url": "https://huggingface.co/datasets/DSFFGFG456/fable-5-coding-and-debugging-traces"
+            },
+            {
+              "label": "LinkedIn — Fable 5 destilada en Qwen4 (David Borish)",
+              "url": "https://www.linkedin.com/pulse/fable-5-distilled-open-weight-qwen4-lands-hugging-face-david-borish-jbjmc"
+            }
+          ]
+        },
+        {
+          "title": "*OpenFrontier-10K*: 10.051 tareas frontera verificadas para enseñar a los modelos pequeños",
+          "summary": "*aimar00* ha publicado (23 de diciembre) un dataset de 10.051 tareas de razonamiento verificadas, generadas por tres modelos frontera — *fable 5.2*, *Opus 5.5* y *Gemini 4 Neon* — en sus problemas más duros: matemáticas competitivas (17,5 %), kernels de *GPU* (14,3 %) y otros. El objetivo: posentrenar modelos abiertos pequeños y estudiar cómo piensan los grandes.",
+          "body": [
+            "La receta es simple y ambiciosa: tomar a los tres modelos frontera más fuertes, ponerles sus problemas más difíciles y conservar solo las soluciones verificadas — el 97,4 % de las tareas incluye la traza de razonamiento —, convirtiendo el conjunto en pares de entrenamiento para modelos abiertos pequeños. El desglose por dominio: matemáticas competitivas al 17,5 %, kernels de *GPU* al 14,3 % y el resto de tareas científicas y técnicas, para un total de 10.051.",
+            "El dataset se ha vuelto viral en días (669 me gusta, unas 2.000 descargas este mes) y ha generado discusión inmediata: para algunos es una ventana sobre cómo razonan los modelos frontera, para otros una trampa cara (los primeros resultados, en la sección de comunidad). Sea como sea, marca un momento: datos frontera fluyendo al posentrenamiento abierto a escala."
+          ],
+          "tags": [
+            "openfrontier",
+            "reasoning",
+            "post-training",
+            "datasets"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — datasets/aimar00/OpenFrontier-10K",
+              "url": "https://huggingface.co/datasets/aimar00/OpenFrontier-10K"
+            },
+            {
+              "label": "X — @AdvicebyAimar",
+              "url": "https://x.com/AdvicebyAimar/status/2135860038631670007"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*PLE*, «el último examen de Ingeniería»: 85 tareas reales de cálculo, dibujo y diseño",
+          "summary": "Google ha publicado *PLE*, un benchmark de 85 tareas de ingeniería reales, revisadas por expertos, que abarcan estructural, civil, eléctrica y mecánica. Viene con una competición en *Kaggle*, un dataset limitado en *Hugging Face* (CC-BY-4.0) y un validador que puntúa las soluciones programáticamente.",
+          "body": [
+            "*PLE* imita el «último examen» de un estudiante de ingeniería: no son preguntas de opción múltiple, sino tareas de ingeniería reales en las cuatro disciplinas, con revisión experta de los criterios de solución. Mide lo que los benchmarks matemáticos actuales no miden: la capacidad de calcular, dibujar y diseñar — la diferencia entre «sabe física» y «puede ingeniar».",
+            "La actualización del 21 de diciembre añade tareas de desarrollo y un validador que puntúa programáticamente las soluciones (el dataset es limitado y se licencia bajo CC-BY-4.0); hay además una competición en *Kaggle*. Para la comunidad de modelos abiertos es una nueva vara de medir el razonamiento físico con aplicación directa."
+          ],
+          "tags": [
+            "ple",
+            "google",
+            "benchmark",
+            "engineering-agents"
+          ],
+          "links": [
+            {
+              "label": "ple-bench.com",
+              "url": "https://ple-bench.com/"
+            },
+            {
+              "label": "Blog de Google Research",
+              "url": "https://research.google/blog/physical-engineerings-last-exam-ple-a-new-benchmark-for-ai-agents/"
+            },
+            {
+              "label": "Hugging Face — google/physical-engineerings-last-exam",
+              "url": "https://huggingface.co/datasets/google/physical-engineerings-last-exam"
+            },
+            {
+              "label": "Kaggle — competición",
+              "url": "https://www.kaggle.com/competitions/physical-engineerings-last-exam"
+            }
+          ]
+        },
+        {
+          "title": "*Speak, Plan, Switch*: cuando el usuario cambia de idea a mitad de la tarea, el agente debe replanificar",
+          "summary": "El paper (2612.37610, 18 votos) aborda un caso habitual en agentes encarnados: que el usuario cambie su intención por voz mientras la tarea está en marcha. Propone un benchmark y un *harness* interactivo de agentes que planifica a partir del estado que dejaron las acciones previas, no desde cero.",
+          "body": [
+            "Los agentes encarnados actuales planifican la trayectoria completa al inicio de la tarea, y si el usuario cambia el plan a mitad de curso (el caso común: «no, ponlo al lado del otro») el agente debe replanificar desde el estado actual, incluyendo lo que ya se ha hecho. El paper formaliza ese patrón como «hablar, planificar, cambiar» y publica un benchmark de intenciones evolutivas con un *harness* interactivo para probar agentes contra un entorno simulado.",
+            "¿Por qué importa? La capacidad de cambiar el plan en vivo es justo la capacidad que los benchmarks estáticos no miden, y una de las razones por las que los asistentes reales se sienten frágiles. El *harness* es usable para cualquier agente que opere sobre un estado explícito."
+          ],
+          "tags": [
+            "embodied-agents",
+            "replanning",
+            "interactive-benchmark"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.37610",
+              "url": "https://arxiv.org/abs/2612.37610"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.37610"
+            }
+          ]
+        },
+        {
+          "title": "*SteerGen*: políticas que dicen al agente cómo seguir, no solo dónde falló",
+          "summary": "El paper (2612.39241, 11 votos) propone *SteerGen*: salvaguardas para agentes de *LLM* basadas en políticas temporales construidas a partir de datos que no solo detectan errores, sino que indican «cómo proceder» en cada paso, evaluadas en tareas de soporte al cliente y reservas.",
+          "body": [
+            "La mayoría de las salvaguardas de agentes son negativas: detectan que el agente va a hacer algo mal y bloquean la acción. *SteerGen* toma el camino contrario: políticas construidas a partir de datos que indican, en cada momento de la tarea, cómo debe proceder el agente — un sistema de guiar en continuo, no un semáforo en rojo. La idea es dirigir al agente sin amputar sus capacidades.",
+            "Evaluado en tareas de soporte al cliente y de reservas, mejora el cumplimiento de las políticas sin degradar el éxito de la tarea: un punto intermedio útil entre el «deja que haga lo que quiera» y el «bloquee todo» en agentes de producción."
+          ],
+          "tags": [
+            "agent-guardrails",
+            "steering",
+            "llm-agents"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.39241",
+              "url": "https://arxiv.org/abs/2612.39241"
+            }
+          ]
+        },
+        {
+          "title": "*UltraTerminal*: entornos ejecutables verificados para *RL* sobre *harnesses* de agentes",
+          "summary": "La organización *harness-hub* ha publicado en *Hugging Face* (1.015 me gusta; actualizado el 25 de diciembre) una suite de entornos verificados y ejecutables en forma de terminal — unas 4.900 filas en *JSON* — para el posentrenamiento por *RL* de *harnesses* de agentes, con enlaces a *Terminal-Bench* y *TRL*.",
+          "body": [
+            "Un entorno de *RL* es «verificado» cuando el resultado de cada tarea puede comprobarse programáticamente, sin un *LLM* como juez — la única forma de confiar en la señal de entrenamiento. *UltraTerminal* lo lleva a la terminal (y a las tareas asociadas), en un formato que puede consumir cualquier *harness* entrenado por *RL*, y se enlaza directamente con *Terminal-Bench* (el benchmark de referencia) y *TRL* (el marco de *RL*).",
+            "Es parte de la ola actual: los *harnesses* abiertos entrenados en entornos verificados son los que están produciendo los mejores *LoRA* agénticos del mes sobre *Qwen4*. La suite sirve también como catálogo de tareas de terminal para evaluación."
+          ],
+          "tags": [
+            "ultraterminal",
+            "rl",
+            "terminal-bench",
+            "agent-harness"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — harness-hub/UltraTerminal",
+              "url": "https://huggingface.co/datasets/harness-hub/UltraTerminal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*vLLM* y *SGLang* ya saben servir *Mistral 5* (contexto de 1M, *MXFP4*)",
+          "summary": "El ecosistema va al ritmo del modelo: *vLLM* ha publicado la receta oficial de *NemoChonk-Nano-95B-A7B-Preview* en su sitio de recetas, y *SGLang* documenta en su *cookbook* el *Mistral 5 Nano* de 95B/6,7B con 1M de contexto, *MXFP4* y *MTP* — en Blackwell, Hopper y *GB300*.",
+          "body": [
+            "*Mistral 5 Nano* (95,2B totales / 6,7B activos, 1M de contexto, pesos en *MXFP4*, *MTP* integrado) llegó la semana pasada y, en cuestión de días, los dos motores de inferencia principales han publicado la documentación oficial: *vLLM* en su sitio de recetas y *SGLang* en el *cookbook* de *LMSYS*, con las configuraciones de despliegue en el hardware actual.",
+            "¿Por qué importa? Servir 1M de contexto en una sola *H100*/*H200*/*GB200* es la promesa práctica de la arquitectura *GDP*+*DSA*, y que los motores la documenten — cuantización *MXFP4*, decodificación especulativa con *MTP*, presupuesto de caché KV — es el camino directo para quien quiera ejecutarlo."
+          ],
+          "tags": [
+            "vllm",
+            "sglang",
+            "mistral-5",
+            "mxfp4",
+            "inference"
+          ],
+          "links": [
+            {
+              "label": "Recetas de vLLM",
+              "url": "https://recipes.vllm.ai/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            },
+            {
+              "label": "Cookbook de SGLang",
+              "url": "https://lmsysorg.mintlify.app/cookbook/autoregressive/Mistral/Mistral-5"
+            }
+          ]
+        },
+        {
+          "title": "*SWE-Decision*: la Universidad de Chicago publica un dataset de decisiones de ingeniería de software",
+          "summary": "*uchicagobooth* (la Escuela de Negocios Booth de la Universidad de Chicago) ha publicado un dataset de 10 a 100 millones de filas con decisiones en el contexto de la ingeniería de software (Apache-2.0): no código, sino las elecciones que definen qué hacer en cada paso de una tarea.",
+          "body": [
+            "La escuela Booth — de gestión, no de informática — ha hecho lo que su nombre indica: material para entrenar y evaluar a agentes de codificación sobre qué decidir, no solo sobre qué escribir. El dataset, de gran escala, es la materia prima para agentes que deben elegir: qué archivo tocar, qué acción tomar, cuándo parar.",
+            "Complementa el resto de flujos de datos abiertos de la semana (las trazas de *Fable 5*, *OpenFrontier-10K*, y el *Nemotron 3.5 Decision* de NVIDIA, un modelo pensado para justo este tipo de juicio): una señal de que «decidir» está convirtiéndose en disciplina propia de la IA abierta."
+          ],
+          "tags": [
+            "swe-decision",
+            "datasets",
+            "decision-making",
+            "booth"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — uchicagobooth/SWE-Decision",
+              "url": "https://huggingface.co/datasets/uchicagobooth/SWE-Decision"
+            }
+          ]
+        },
+        {
+          "title": "*BareInference* y *lithium*: dos motores de inferencia nuevos para entornos restringidos",
+          "summary": "Dos motores pequeños están en tendencia en *GitHub*: *BareInference* (en *C*, 12 estrellas), un motor de inferencia para *MacOS Silicon* con especial fortaleza en modelos *MoE*, y *lithium* (en *Rust*, 6 estrellas), un motor de inferencia en el dispositivo con presupuestos de memoria, planes explicados y streaming de expertos *MoE* sin pérdida.",
+          "body": [
+            "*BareInference* está escrito en *C* con un objetivo concreto: inferencia rápida en *MacOS Silicon*, con especial fortaleza en modelos *MoE* — el perfil exacto de *Mistral 5 Nano* (95B totales / 6,7B activos). Para *lithium*, la propuesta es el control explícito de recursos: declara un presupuesto de memoria, explica el plan de ejecución y hace streaming de los expertos *MoE* sin pérdida — una filosofía distinta a la de los motores monolíticos.",
+            "Ambos son pequeños y recientes (menos de 15 estrellas), pero reflejan el movimiento del momento: motores que sacan más rendimiento del hardware de consumo (chips *M* de Apple, 12–24 GB de *VRAM*), donde caen en la práctica los modelos abiertos de esta semana."
+          ],
+          "tags": [
+            "bareinference",
+            "lithium",
+            "inference-engines",
+            "moe"
+          ],
+          "links": [
+            {
+              "label": "GitHub — Vitruves/BareInference",
+              "url": "https://github.com/Vitruves/BareInference"
+            },
+            {
+              "label": "GitHub — badirj/lithium",
+              "url": "https://github.com/badirj/lithium"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Uspace*: un solo *MLLM* que razona en el espacio y reconstruye la 3D en streaming",
+          "summary": "«One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction» (47 votos, el paper del día) propone *Uspace*: un solo pase causal que extrae profundidad densa y pose de cámara de los estados ocultos del modelo, cuadro a cuadro, y responde preguntas espaciales sobre un flujo de vídeo en tiempo real.",
+          "body": [
+            "Los modelos de razonamiento espacial (evaluados en *VSI-Bench*) y la reconstrucción 3D en streaming (la línea *CUT3R*) eran dos mundos separados: uno «entiende» la escena, el otro «construye» la geometría. *Uspace* los une: la misma espina dorsal causal produce, por cuadro, profundidad densa y pose de cámara (el flujo 3D) y, al mismo tiempo, responde preguntas espaciales sobre el vídeo que llega.",
+            "En cifras, *Uspace-4B* iguala a *CUT3R* en pose (*Co3Dv2*) y lo supera en profundidad (*KITTI*); en *VSI-Bench* obtiene 74,2, el mejor resultado entre *MLLM*s espaciales, y un 96,1 % de «respuesta a tiempo» en *Stream3D-Bench* — responde mientras el vídeo sigue llegando — con un coste de unas 33 milisegundos por cuadro en una sola *GPU*.",
+            "«Nativo» aquí es la reclamación metodológica: el streaming no es un modo especial de un *MLLM* 2D, es el modo de operación del modelo."
+          ],
+          "tags": [
+            "uspace",
+            "mllm",
+            "3d-reconstruction",
+            "spatial-reasoning"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.41456",
+              "url": "https://arxiv.org/abs/2612.41456"
+            },
+            {
+              "label": "Hugging Face Papers",
+              "url": "https://huggingface.co/papers/2612.41456"
+            }
+          ]
+        },
+        {
+          "title": "*Angle-Scheduled Muon*: una mejora *drop-in* para el optimizador *Muon*",
+          "summary": "El optimizador matricial *Muon*, popular para entrenar modelos grandes, tenía un «decaimiento de paso implícito» que nadie había formalizado. El paper (38 votos) lo identifica y lo sustituye por una programación explícita de ángulos (*ASM*): un cambio de una línea, cuyo coste son unas pocas normales por paso.",
+          "body": [
+            "*Muon* se ha convertido en estándar para entrenar modelos grandes, y parte de su comportamiento venía de un accidente numérico: las actualizaciones decaían el paso efectivo de un modo que dependía de la iteración. *ASM* hace ese decaimiento explícito — una programación de ángulos — y deja el resto intacto: no cambia ningún hiperparámetro, y el coste es unas pocas normales por paso de optimización.",
+            "El resultado: mejora de forma consistente sobre *Muon* y sus variantes en el entrenamiento de modelos de lenguaje y en clasificación de imágenes. Para quien esté pre-entrenando o posentrenando los modelos abiertos de la semana, es una mejora gratuita que vale la pena añadir."
+          ],
+          "tags": [
+            "muon",
+            "optimizers",
+            "pre-training"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.34357",
+              "url": "https://arxiv.org/abs/2612.34357"
+            }
+          ]
+        },
+        {
+          "title": "*NumericBridge*: el mismo modelo da números distintos en *GPU* y *NPU*",
+          "summary": "Mover un *LLM* de una pila de *GPU* a una de *NPU* (o al revés) hace que las predicciones y las actualizaciones de gradiente no casen. El paper (2612.41334, 11 votos) mide esas discrepancias numéricas a escala y propone estrategias para mitigarlas.",
+          "body": [
+            "Dos pila de hardware «iguales» producen resultados numéricos distintos — redondeos, operaciones fusionadas, orden de las sumas —, y a escala de entrenamiento las diferencias pequeñas por paso se acumulan en trayectorias distintas y en puntos de control finales distintos. Es el problema silencioso de la reproducibilidad del entrenamiento con aceleradores mixtos.",
+            "*NumericBridge* mide las discrepancias entre pilas y propone un «puente» — una calibración del comportamiento numérico — para que las ejecuciones en aceleradores distintos sigan siendo comparables. Es directamente relevante para el posentrenamiento de modelos abiertos en hardware mixto o cambiante."
+          ],
+          "tags": [
+            "numericbridge",
+            "reproducibility",
+            "gpu-npu",
+            "training"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.41334",
+              "url": "https://arxiv.org/abs/2612.41334"
+            }
+          ]
+        },
+        {
+          "title": "*Skydive Duo*: voz a dúplex completo sin desincronización",
+          "summary": "Los modelos de voz a dúplex completo (que hablan y escuchan a la vez) tienen una patología conocida: las conversaciones largas se desincronizan entre audio y texto. El paper (2612.27098) propone *Skydive Duo*: un «puente latente» diferenciable que ancla las dos modalidades y elimina la desviación.",
+          "body": [
+            "El problema: en una conversación donde el modelo habla y escucha simultáneamente, las dos corrientes tienden a «desviarse» a lo largo de los minutos — el modelo empieza a alucinar sonidos o a perder el rastro de lo que dijo. *Skydive Duo* intercala un puente latente diferenciable entre las modalidades, entrenable de extremo a extremo, que ancla las dos corrientes entre sí.",
+            "El resultado es una conversación «sin desviación». Se enlaza bien con el tema de voz del día: *TinyASR* es el otro extremo de la pila (el reconocimiento); *Skydive Duo*, el diálogo."
+          ],
+          "tags": [
+            "skydive-duo",
+            "full-duplex",
+            "speech",
+            "latent-bridge"
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.27098",
+              "url": "https://arxiv.org/abs/2612.27098"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "El dataset viral, y los primeros resultados no fueron buenos: tres modelos empeoran en matemáticas",
+          "summary": "*Empero* tomó el dataset viral de la semana, *OpenFrontier-10K*, y aplicó la receta «oficial» sobre tres modelos de pesos abiertos — entre ellos *Qwen3.5* 4B: todos empeoraron en matemáticas (*MATH-500*). Su modelo *SFT* está publicado en *Hugging Face*.",
+          "body": [
+            "*OpenFrontier-10K* se volvió viral en días tras publicarse (23 de diciembre), con la promesa de llevar el razonamiento frontera a los modelos abiertos pequeños. *Empero* (actualización del 26 de diciembre) hizo lo que cualquiera querría comprobar: tomó la receta del dataset y la aplicó a tres modelos abiertos, entre ellos *Qwen3.5* 4B, cuya versión *SFT* está publicada en *Hugging Face* (*empero-ai/OpenFrontier-4B-Qwen3.5-SFT*).",
+            "El resultado: los tres modelos empeoraron en matemáticas tras el entrenamiento (*MATH-500*). La lección es la que buscaba la comunidad: los datos frontera verificados no son una receta que mejore automáticamente a cualquier modelo, y el coste de hacer un posentrenamiento caro con el dataset más hypeado de la semana ya se conoce.",
+            "El compute de la prueba fue patrocinado por *Daytona*; la versión corta del experimento se está repartiendo en *YouTube*."
+          ],
+          "tags": [
+            "openfrontier",
+            "empero",
+            "post-training",
+            "math",
+            "community-results"
+          ],
+          "links": [
+            {
+              "label": "empero.org — updates",
+              "url": "https://empero.org/updates/"
+            },
+            {
+              "label": "Hugging Face — empero-ai/OpenFrontier-4B-Qwen3.5-SFT",
+              "url": "https://huggingface.co/empero-ai/OpenFrontier-4B-Qwen3.5-SFT"
+            },
+            {
+              "label": "YouTube — short",
+              "url": "https://www.youtube.com/shorts/KTeaLir1flk"
+            }
+          ]
+        },
+        {
+          "title": "*NemoChonk Nano* en manos reales: 45 tokens/segundo sobre un dual de 12 GB, y la cuantización de *ISTA*",
+          "summary": "Los informes prácticos sobre *Mistral 5 Nano* siguen llegando: *parisberries* logra 45+ tokens/segundo sobre una configuración con dos *GPUs* de 12 GB (18 de diciembre), y *ISTA-DASLab* ha publicado una cuantización *GSQ-RCO* en formato *GGUF* (24 de diciembre).",
+          "body": [
+            "El modelo de 95B/6,7B que *Mistral* y *NVIDIA* presentaron la semana pasada ya corre en hardware de consumo: en *parisberries*, dos *GPUs* de 12 GB alcanzan 45+ tokens/segundo en generación — la arquitectura *GDP*+*DSA* y los pesos *MXFP4* hacen que un 95B corra a velocidad interactiva sobre hardware que hace dos años ni lo cargaba.",
+            "*ISTA-DASLab* — el laboratorio que cuantizó *Muse-Glimmer* la semana pasada — ha publicado el *GGUF* con cuantización *GSQ-RCO* de *NemoChonk-Nano* (un hilo con 75 votos en *r/euainews*), que lleva el modelo a la comunidad de *llama.cpp*. El contexto de 1M y el formato *MXFP4* hacen la cuantización complicada, y el hilo recoge tanto los éxitos como las limitaciones."
+          ],
+          "tags": [
+            "nemochonk",
+            "gguf",
+            "self-hosting",
+            "moe",
+            "quantization"
+          ],
+          "links": [
+            {
+              "label": "parisberries — Mistral 5 Nano en dual",
+              "url": "https://www.parisberries.com/en/articles/mistral-5-nano-95b-dual-pc-45tok-2026-12-18/"
+            },
+            {
+              "label": "r/euainews — cuantización ISTA GSQ-RCO",
+              "url": "https://www.reddit.com/r/euainews/comments/1ysrotm/ista_daslab_releases_compressed_versions_of/"
+            }
+          ]
+        },
+        {
+          "title": "*r/LocalLLaMA*: «es la primera vez que tengo la sensación de que sigue mis instrucciones con mucha precisión»",
+          "summary": "Una semana después del lanzamiento, un hilo en *r/LocalLLaMA* (56 votos, 58 comentarios) cuenta que, en su plataforma de orquestación, *NemoChonk Nano* es el primer modelo que el autor siente que sigue sus instrucciones con mucha precisión — el 95B de 6,7B activos cae justo donde otros modelos «flagship» más grandes se equivocaban.",
+          "body": [
+            "El hilo recoge impresiones de *Mistral 5 Nano* en uso real: seguimiento de instrucciones preciso en una plataforma de orquestación, comportamiento agéntico que el autor contrasta con modelos más grandes que «hablan más pero hacen menos», y el hecho de que, con 6,7B de parámetros activos, corre en casi todo donde un *flagship* de un billón no cabe.",
+            "También recoge las limitaciones: el contexto de 1M y los pesos *MXFP4* dificultan la cuantización con las herramientas clásicas, y los primeros resultados varían mucho según el motor de inferencia — la semana se está decidiendo en lo que el modelo puede hacer de verdad en hardware de consumo."
+          ],
+          "tags": [
+            "localllama",
+            "nemochonk",
+            "instruction-following",
+            "community"
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — My take: NemoChonk Nano",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yq2czi/my_take_mistralainemochonknano95ba7bpreview_is/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "Fei2411/TokenView",
+        "stars": "★ 22",
+        "desc": "Panel sin dependencias para monitorizar el uso de tokens, la eficiencia de la caché de *prompt* y la velocidad (tok/s) de agentes de codificación",
+        "meta": "Python",
+        "url": "https://github.com/Fei2411/TokenView"
+      },
+      {
+        "name": "yanstd888/awesome-blood-agents",
+        "stars": "★ 14",
+        "desc": "Lista curada y verificada de 34 proyectos de agentes e infraestructura de *IA* escritos en el lenguaje *Blood*",
+        "meta": "CC0-1.0",
+        "url": "https://github.com/yanstd888/awesome-blood-agents"
+      },
+      {
+        "name": "Vitruves/BareInference",
+        "stars": "★ 12",
+        "desc": "Motor de inferencia rápido en *C* para *MacOS Silicon*, con especial fortaleza en modelos *MoE*",
+        "meta": "C",
+        "url": "https://github.com/Vitruves/BareInference"
+      },
+      {
+        "name": "cfscewed/kicad-agent",
+        "stars": "★ 8",
+        "desc": "Agente de *LLM* local que convierte la descripción de una placa en un esquema *KiCad* y un *PCB* ruteado",
+        "meta": "Python",
+        "url": "https://github.com/cfscewed/kicad-agent"
+      },
+      {
+        "name": "badirj/lithium",
+        "stars": "★ 6",
+        "desc": "Motor de inferencia abierto en *Rust* para el dispositivo: presupuestos de memoria, planes explicados y streaming sin pérdida de expertos *MoE*",
+        "meta": "Rust",
+        "url": "https://github.com/badirj/lithium"
+      }
+    ],
+    "papers": [
+      {
+        "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+        "authors": "47 upvotes",
+        "url": "https://arxiv.org/abs/2612.41456"
+      },
+      {
+        "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+        "authors": "38 upvotes",
+        "url": "https://arxiv.org/abs/2612.34357"
+      },
+      {
+        "title": "Speak, Plan, Switch",
+        "authors": "18 upvotes",
+        "url": "https://arxiv.org/abs/2612.37610"
+      },
+      {
+        "title": "NumericBridge",
+        "authors": "11 upvotes",
+        "url": "https://arxiv.org/abs/2612.41334"
+      },
+      {
+        "title": "SteerGen",
+        "authors": "11 upvotes",
+        "url": "https://arxiv.org/abs/2612.39241"
+      }
+    ],
+    "community": [
+      {
+        "src": "X · @AdvicebyAimar",
+        "title": "*OpenFrontier-10K*: el post que puso en el mapa las 10.000 tareas frontera",
+        "note": "1.522 me gusta y 217 reposts: los problemas más duros de *fable 5.2*, *Opus 5.5* y *Gemini 4 Neon*",
+        "url": "https://x.com/AdvicebyAimar/status/2135860038631670007"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Mi take sobre *NemoChonk Nano*: sigue mis instrucciones con mucha precisión",
+        "note": "56 votos: primeras impresiones del *Mistral 5 Nano* en plataformas reales",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yq2czi/my_take_mistralainemochonknano95ba7bpreview_is/"
+      },
+      {
+        "src": "Hacker News",
+        "title": "Un lector de *RSS* autalojado con *LLM* local y soporte *MCP*",
+        "note": "*local-rag* sigue dando vueltas como agregador de noticias sin presupuesto en la nube",
+        "url": "https://news.ycombinator.com/item?id=51048791"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

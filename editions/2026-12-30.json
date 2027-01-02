@@ -1,0 +1,591 @@
+{
+  "date": "30 de diciembre de 2026",
+  "weekday_long": "miércoles",
+  "edition": "Edición nº 84",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*MiniCPM-o 5.5* de *OpenBMB*: el primer agente omnimodal de *full dúplex* nativo — escucha, habla y actúa al mismo tiempo",
+    "summary": "OpenBMB, el equipo de la Universidad de Tsinghua detrás de la familia *MiniCPM*, ha liberado *MiniCPM-o 5.5*, el primer agente omnimodal de *full dúplex* nativo: escucha, ve, habla, razona y ejecuta herramientas en paralelo, sobre una misma línea de tiempo, en lugar de esperar a su turno en un bucle de conversaciones. Con una arquitectura *MoE* de 35,9 mil millones de parámetros en total (unos 3 mil millones activos por paso) y licencia *Apache 2.0*, se sitúa como el mejor entre los modelos de pesos abiertos en las pruebas de interacción en streaming: 76,6 puntos en *Omni-StreamingEval*, 86,4 en *FDB v1.5* y 60,0 en *FDB v3*. Su arnés *DuFlex* deja al desarrollador decidir qué vigila el modelo, cuándo habla y cuándo actúa en silencio, y la aplicación *CPM-o Desktop* separa la conversación de primer plano de las tareas de fondo que integran agentes como *Codex* o *Claude Code*. Gracias a la técnica *LES 2.0*, además, cabe en tiempo real sobre un *iPad* con chip *M4*: consume 7,6 gigabytes en pico frente a 42,4 antes, y responde en menos de un segundo por fotograma. Publicado el 28 de diciembre, ya lleva más de 450 «me gusta» y docenas de cuantizaciones de la comunidad.",
+    "illustration": {
+      "file": "lead-illo-2026-12-30.jpg",
+      "alt": "Un joven habla con una tableta en su despacho al anochecer: en la pantalla, un anillo de arcos luminosos en el que la mitad de arriba se curva hacia el centro (el sonido que entra) y la de abajo se emite hacia afuera (la voz que sale), la escucha y la respuesta al mismo tiempo",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: dúplex completo — el agente escucha y habla a la vez."
+    },
+    "tags": [
+      "minicpm-o-5-5",
+      "openbmb",
+      "full-duplex",
+      "omni-modal",
+      "moE-35b-a3b",
+      "apache-2-0"
+    ],
+    "body": [
+      "El 28 de diciembre, OpenBMB — el equipo de Tsinghua detrás de la familia *MiniCPM* y del proyecto *CPM* — ha publicado *MiniCPM-o 5.5*, al que presenta como el primer agente omnimodal de *full dúplex* nativo. La diferencia con el resto de asistentes de voz no es de grado, sino de arquitectura: los sistemas habituales, incluidos *Gemini 4 Live*, *GPT-Live-1* o *Doubao-Seed-Realtime*, funcionan en modo dúplex parcial — el modelo empieza en modo dúplex simple y espera a que el usuario termine de hablar antes de responder —, mientras que *MiniCPM-o 5.5* sigue escuchando mientras habla. Lo que lo hace posible es *OmniAgent-Flow*, una extensión del *Omni-Flow* que multiplexa en el tiempo la percepción continua de vídeo y de audio, la generación de voz, el razonamiento de longitud variable y la ejecución de herramientas, todo sobre una línea de tiempo unificada. El resultado es un modelo que puede reaccionar en tiempo real a las interrupciones del usuario y a los cambios de intención, sin pasar por un bucle de turnos. Es un *MoE* de 35,9 mil millones de parámetros en total (*35B-A3B*: unos 3 mil millones activos por paso), bilingüe en inglés y chino, y se publica bajo licencia *Apache 2.0*; es la sucesora de *MiniCPM-o 4.5*, cuyo paper de 2026 ya perseguía la interacción omnimodal en tiempo real.",
+      "En las pruebas que el equipo usa para situarlo, *MiniCPM-o 5.5* se coloca como el mejor entre los modelos de pesos abiertos de la familia de la interacción en streaming: 76,6 puntos en *Omni-StreamingEval*, por delante de los 61,5 de *Doubao-Seed-Realtime-1.0*; 86,4 en *FDB v1.5*, frente a 80,1 de *GPT-Live-1*; y 60,0 en *FDB v3*, por encima de los 59,0 de *Gemini 4 Live* — y sin renunciar a las capacidades generales de visión, lenguaje y razonamiento de sus predecesores. El otro papel que juega es *DuFlex*, el paradigma de interacción dúplex completa: la percepción en tiempo real, el turno de palabra y las políticas de acción se dirigen desde un arnés ligero, sin ninguna máquina de estados externa. El desarrollador describe qué fluxos multimodales vigila el modelo, cuándo debe hablar de forma proactiva y cuándo actuar en silencio, y si la salida se renderiza como voz o como interfaz estructurada. En la práctica, un agente puede estar mirando la cámara y escuchando al usuario mientras, en paralelo, un proceso de razonamiento decide qué hacer y una llamada a una herramienta se ejecuta sin cortar la conversación.",
+      "La publicación incluye también la aplicación *CPM-o Desktop*, que separa la conversación dúplex de baja latencia (el primer plano) de la ejecución de tareas largas y asíncronas (el segundo plano): a través de un bus (*AgentBus*) y de memoria compartida, la app puede despachar, actualizar y cancelar tareas de fondo sin bloquear la conversación en vivo, e integra agentes de codificación externos como *Codex* y *Claude Code*. Y el dato que más ha hecho mella en la comunidad: gracias a *LES 2.0* (lookahead expert scheduling 2.0), que extiende la planificación anticipada de expertos entre capas desde la fase de decodificación a la de prellenado, y a optimizaciones de memoria y de cuantización para el dispositivo, el modelo cabe en tiempo real sobre un *iPad* con chip *M4*. El consumo máximo de memoria baja un 82 % — de 42,4 a 7,58 gigabytes — y la latencia al 95 % por fotograma cae de 2,28 a 0,88 segundos, lo que permite el dúplex completo local, sin nube.",
+      "En cuanto a disponibilidad, el equipo ha preparado un despliegue inmediato sobre hardware de *Huawei Ascend*, *Intel*, *MetaX* y *Houmo AI*, con soporte multichip a través de *FlagOS* y *FlagRelease*, y pesos listos para correr en *vLLM*, *vLLM-Omni*, *SGLang-Omni*, *llama.cpp* y *llama.cpp-omni* (incluidos pesos *GGUF*). Publicado el 28 de diciembre, ya cuenta con más de 450 «me gusta» en *Hugging Face*, una veintena de cuantizaciones de la comunidad y varios espacios de demostración; la conversación en *r/LocalLLaMA* sobre su arquitectura de dúplex completo arrancó ayer por la tarde, y la reseñamos en la sección de comunidad."
+    ],
+    "links": [
+      {
+        "label": "Hugging Face — openbmb/MiniCPM-o-5_5",
+        "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+      },
+      {
+        "label": "GitHub — OpenBMB/MiniCPM-o",
+        "url": "https://github.com/OpenBMB/MiniCPM-o"
+      },
+      {
+        "label": "r/LocalLLaMA — el primer hilo sobre el modelo",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/"
+      },
+      {
+        "label": "arXiv — MiniCPM-o 4.5 (el predecesor)",
+        "url": "https://arxiv.org/abs/2604.27393"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*UltraTerminal*: el entorno de terminal para entrenar agentes por refuerzo",
+          "summary": "*harness-hub* ha publicado *UltraTerminal*, un entorno de aprendizaje por refuerzo de tipo terminal que esta semana entra en la tendencia de *Hugging Face*, con más de 100.000 descargas y cerca de 1.100 «me gusta». Se enmarca en la oleada de entornos de refuerzo para agentes, y llega tras semanas de papeles y marcos del mismo género.",
+          "tags": [
+            "ultraterminal",
+            "rl-environment",
+            "agentes",
+            "refuerzo"
+          ],
+          "body": [
+            "El dataset —etiquetado como entorno de refuerzo y en inglés, creado el 27 de noviembre y actualizado el 25 de diciembre— aparece esta mañana en la lista de tendencias de *Hugging Face* entre la decena de repositorios más seguidos del día. Su momento no es casual: los entornos de terminal para agentes por refuerzo han sido uno de los hilos conductores de los últimos meses, y *UltraTerminal* es el que esta semana está acumulando descargas (107.734) y «me gusta» (1.087).",
+            "La cautela de rigor: su licencia es un «other» propietario, no una de las estándar, así que conviene leerla antes de reutilizar el material. Aun así, su presencia en la tendencia marca que el entrenamiento de agentes en terminales sigue siendo uno de los frentes activos de la investigación aplicada."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — harness-hub/UltraTerminal",
+              "url": "https://huggingface.co/harness-hub/UltraTerminal"
+            }
+          ]
+        },
+        {
+          "title": "*PLE*, el «examen final» de ingeniería física de *Google*, protege su set de desarrollo de los crawlers",
+          "summary": "*Google* ha publicado *Physical-Engineering's Last Exam* (*PLE*), un benchmark de razonamiento en ingeniería física que esta semana está en la tendencia de *Hugging Face* con 862.000 descargas y casi 1.000 «me gusta». Lo notable no es solo el contenido, sino la higiene: el set de desarrollo y el verificador oficial de puntuación están cerrados (*gated*), para impedir que los crawlers del web contaminen la evaluación.",
+          "tags": [
+            "benchmark",
+            "ple",
+            "google",
+            "ingenieria-fisica",
+            "gated"
+          ],
+          "body": [
+            "El dataset, publicado en octubre y actualizado el 21 de diciembre, acompaña a un benchmark sobre razonamiento de ingeniería física y distribuye, además del set de desarrollo, el verificador de puntuación oficial. El acceso está restringido —la plataforma devuelve un 401 a quien no solicita acceso—, y la ficha lo declara explícitamente: el conjunto se protege de los rastreadores web para preservar la integridad de la medición.",
+            "Es el patrón que se está extendiendo entre los benchmarks serios: con los modelos entrenados sobre el web entero, cualquier set publicado a secas se contamina en semanas. Cerrar el set de desarrollo y ofrecer un verificador oficial es la versión 2026 de la sala de exámenes cerrada: el examen se puede ver, pero no se puede memorizar por adelantado."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — google/physical-engineerings-last-exam",
+              "url": "https://huggingface.co/google/physical-engineerings-last-exam"
+            }
+          ]
+        },
+        {
+          "title": "*SimReady* de *NVIDIA*: la librería de activos para simulación, con 3,4 millones de descargas",
+          "summary": "La librería de activos de *NVIDIA* para simulación (*simready-assets*) vuelve a la tendencia de *Hugging Face* con números de referencia del ecosistema: más de 3,4 millones de descargas, 3.275 «me gusta» y una de las licencias más abiertas del lote, *CC-BY 4.0*. Publicó por primera vez en junio y sigue actualizándose — la última vez, el 11 de diciembre.",
+          "tags": [
+            "simready",
+            "nvidia",
+            "simulacion",
+            "cc-by-4.0"
+          ],
+          "body": [
+            "*SimReady* es una de esas piezas de infraestructura silenciosa sobre las que se construye la simulación robótica: activos listos para usar, bajo una licencia *CC-BY* que permite reutilizarlos citando a la fuente. Que siga apareciendo en la tendencia tres meses después de su publicación dice que la demanda de material de simulación no acaba y que la comunidad lo sigue usando como base de sus propios escenarios.",
+            "En el contexto de esta semana, con el dataset *bones/seed* y los papeles de agentes para robots (*SWE-Xplorer*, *Robota-PD*), el cuadro que se dibuja es coherente: el tren del año en curso lleva hacia agentes y robots que se entrenan y evalúan en simulación antes de tocar el mundo físico."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — nvidia/simready-assets",
+              "url": "https://huggingface.co/nvidia/simready-assets"
+            }
+          ]
+        },
+        {
+          "title": "*bones/seed*: el dataset de movimiento y vídeo para robots humanoides",
+          "summary": "El dataset *bones/seed* — movimiento, *motion capture* y vídeo orientado a modelos fundacionales de robots humanoides — aparece esta semana en la tendencia de *Hugging Face* con 26.700 descargas y 1.300 «me gusta», aunque ya tiene meses de vida (marzo de 2026). Su licencia es un «other» no estándar, como suele ser el caso de este tipo de material.",
+          "tags": [
+            "bones-seed",
+            "robotica",
+            "humanoides",
+            "motion-capture"
+          ],
+          "body": [
+            "Publicado en marzo, el dataset combina captura de movimiento y vídeo para entrenar modelos fundacionales de robots humanoides, y su vuelta a la tendencia en diciembre va en la misma dirección que lo demás del día: el material para robots es lo que más se está moviendo en la plataforma justo ahora, junto a los activos de *SimReady* y los entornos de refuerzo.",
+            "Como ocurre con casi todo el material de robótica en *Hugging Face*, la licencia «other» obliga a revisar los términos antes de cualquier reutilización comercial; para trabajo de investigación y prototipos, no obstante, es una de las bases más usadas del momento."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — bones-studio/seed",
+              "url": "https://huggingface.co/bones-studio/seed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*SmolSwarm*: modelos pequeños que aprenden a colaborar por autodestilación",
+          "summary": "*Hugging Face* presenta *SmolSwarm*, un marco para que varios modelos pequeños — la familia «*Smol*» de la plataforma — trabajen como un equipo, aprendiendo a colaborar mediante autodestilación. La entrada del blog, publicada el 17 de diciembre y con 57 votos, llega en la cresta de la oleada de coordinación multiagente que domina esta semana la lista de papeles.",
+          "tags": [
+            "smolswarm",
+            "multiagente",
+            "autodestilacion",
+            "modelos-pequenos"
+          ],
+          "body": [
+            "La idea que lleva el nombre: en lugar de escalar un único modelo, se orquestan varios pequeños y se les enseña a coordinarse, usándose mutuamente como maestros — la autodestilación aplicada a la colaboración. Es la variante multiagente de la receta «enseñar el modelo a imitar a una versión mejor de sí mismo», y encaja con la corriente de estos días, en la que los papeles de coordinación y debate entre agentes son de lo más votado de la lista diaria.",
+            "El interés práctico es el coste: una enjambre de modelos pequeños que se reparten el trabajo puede aproximarse al comportamiento de uno grande gastando menos en cada paso, y siendo además ejecutable en hardware modesto — el mismo argumento que ya aplica *SmolLM* a un solo modelo."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog: SmolSwarm",
+              "url": "https://huggingface.co/blog/smolswarm"
+            }
+          ]
+        },
+        {
+          "title": "De prompt a acción: *NVIDIA* pone a un agente al control de *Microduck* en *Isaac Sim*",
+          "summary": "*NVIDIA* publica en su blog (21 de diciembre, 44 votos) una pieza que recorre la cadena completa del control agéntico: desde el prompt hasta la acción, con el modelo pequeño *Microduck* corriendo dentro de *Isaac Sim* y orquestado por un agente. Es el ejemplo más completo de esta semana de un agente que conduce un simulador robótico, en lugar de una pantalla.",
+          "tags": [
+            "microduck",
+            "isaac-sim",
+            "nvidia",
+            "agentes",
+            "robotica"
+          ],
+          "body": [
+            "La entrada — «*From Prompt to Action: Agentic Control of Microduck*» — toma un modelo pequeño de NVIDIA y lo envuelve en un lazo de agentificación: un agente que traduce instrucciones en acciones dentro del simulador, y el simulador que devuelve el estado al agente. Es el patrón «prompt → percepción → decisión → acción» aplicado a robótica, con la ventaja de que todo ocurre en un entorno cerrado y reproducible.",
+            "El valor del ejemplo está en la integración completa: modelo, simulador y agente de orquestación corriendo juntos, que es justo el nexo que la mayoría de las demos sueltan por el camino. Y el timing encaja con el resto de la semana — dataset de humanoides, librería de activos, entornos de refuerzo."
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — blog: From Prompt to Action",
+              "url": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+            }
+          ]
+        },
+        {
+          "title": "*skydive-sdk*: el *computer-use* de *Skydive*, pero contra tu propio servidor",
+          "summary": "*vibheksoni* publica *skydive-sdk* (Python, 36 estrellas, en tendencia): permite ejecutar el client de *computer use* de *Skydive* — el mismo que usa *ChatGPT* — apuntado a un servidor local en su lugar. Incluye un SDK de Python, un servidor *MCP*, captura de pantalla y de audio, y funciona con cualquier modelo de visión: no requiere login de *ChatGPT*.",
+          "tags": [
+            "skydive-sdk",
+            "computer-use",
+            "mcp",
+            "local-first"
+          ],
+          "body": [
+            "El proyecto desgrana el client de *computer use* que acompaña a *Skydive* y lo re-apunta a un servidor que controlas tú: el agente ve la pantalla y el audio de tu máquina, decide qué hacer y actúa, y el «cerebro» puede ser cualquier modelo de visión que tengas a mano. La pieza de transporte es un servidor *MCP*, lo que lo encaja de inmediato en cualquier ecosistema de agentes que hable el protocolo.",
+            "El valor para quien se autoaloja es doble: la telemetría de la máquina (pantalla, audio, acciones) nunca sale del equipo, y no hay dependencia de una cuenta de un proveedor. Con el número de proyectos de este tipo que aparece cada semana en la tendencia, la frontera se está desplazando del «un bot en la nube que controla tu PC» al «un runtime local que controla tu PC»."
+          ],
+          "links": [
+            {
+              "label": "GitHub — vibheksoni/skydive-sdk",
+              "url": "https://github.com/vibheksoni/skydive-sdk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*demiurge*: un depurador que mira dentro del modelo y desactiva sospechosos",
+          "summary": "*demiurge* (*Aero-by-AI*, C++20 sin dependencias, Linux para AMD e Intel) expone las entrañas de un transformer en ejecución a través de herramientas *MCP*: escucha los candidatos de próximo token, localiza cabezas de atención y expertos por su nombre, desactiva a los sospechosos y deja al modelo re-decidir. En su demo, con un *Qwen4*, rastrear 52.441 piezas de una decisión y quitar tres expertos sospechosos hizo caer el margen de una respuesta incorrecta de 14,8 a 6,3.",
+          "tags": [
+            "demiurge",
+            "mcp",
+            "debug",
+            "interpretabilidad",
+            "qwen4"
+          ],
+          "body": [
+            "El proyecto se presenta como un depurador que funciona sobre el modelo desde el disco: en lugar de tratar al transformer como una caja negra, sus herramientas *MCP* permiten inspeccionar, paso a paso, qué cabezas y qué expertos del *MoE* están contribuyendo a cada decisión, y desactivarlos en caliente mientras el proceso sigue corriendo. El bucle es el de un depurador clásico — escuchar, localizar, interrumpir, re-ejecutar — aplicado al espacio de pesos.",
+            "En la demo publicada, el equipo rastreó 52.441 piezas de la decisión de *Qwen4* entre dos destinos y encontró un puñado de expertos que empujaban la respuesta incorrecta: desactivando a tres sospechosos, el margen a favor de la respuesta errónea cayó de 14,8 a 6,3, y con dieciséis piezas retiradas el margen era 0,3 sin que la respuesta cambiase — los mismos bits de referencia en ambos casos. Está marcado como experimental y corre en Linux con AMD e Intel, pero apunta a la dirección donde la interpretabilidad práctica empieza a parecer depuración de verdad."
+          ],
+          "links": [
+            {
+              "label": "GitHub — Aero-by-AI/demiurge",
+              "url": "https://github.com/Aero-by-AI/demiurge"
+            }
+          ]
+        },
+        {
+          "title": "*claw-shield*: un firewall de confianza cero para los agentes locales",
+          "summary": "*elsyegvirre* publica *claw-shield* (149 estrellas, en tendencia desde el 29 de diciembre): un firewall y sándwich de confianza cero para agentes de IA locales, con *sandboxing*, cuyo objetivo es que el agente trabaje sin borrar la producción ni filtrar el archivo *env*. Va en la línea de las últimas publicaciones sobre seguridad de agentes.",
+          "tags": [
+            "claw-shield",
+            "seguridad",
+            "agentes",
+            "trujino-cero",
+            "sandbox"
+          ],
+          "body": [
+            "El problema que ataca es el clásico de los agentes con acceso a la máquina: el agente necesita permisos para trabajar, y esos mismos permisos le dejan borrar cosas o exfiltrar secretos si se equivoca o si alguien lo inyecta. *claw-shield* introduce un intermediario de confianza cero entre el agente y el sistema: cada acción pasa por un firewall que aplica la *sandbox*, con ejemplos concretos — el agente no borra la producción y el archivo *env* no sale de la máquina.",
+            "Con la marea de agentes locales que está apareciendo esta semana (el *SDK* de *Skydive*, los entornos de refuerzo, los depuradores de modelos), la capa de contención empieza a ser parte de la pila, y no un extra."
+          ],
+          "links": [
+            {
+              "label": "GitHub — elsyegvirre/claw-shield",
+              "url": "https://github.com/elsyegvirre/claw-shield"
+            }
+          ]
+        },
+        {
+          "title": "*ai-secret-guard*: el scanner que impide que las claves de IA caigan en el repositorio",
+          "summary": "*hilligy262* publica *ai-secret-guard* (108 estrellas, en tendencia desde el 29 de diciembre): un scanner rápido, con CLI y con hook de *pre-commit* de git, que busca claves de API, *tokens* de *LLM* y secretos de alta entropia antes de que lleguen al repositorio o a *CI/CD*.",
+          "tags": [
+            "ai-secret-guard",
+            "seguridad",
+            "secrets",
+            "pre-commit",
+            "ci-cd"
+          ],
+          "body": [
+            "El blanco son los errores que multiplican los agentes de código: una clave de API o un *token* de *LLM* que acaba en un archivo de configuración que el agente ha escrito y el humano ha commitado sin leer. *ai-secret-guard* se instala como CLI y como *pre-commit* de git, y añade un patrón específico de alta entropia a la detección clásica, de modo que el secreto se detiene antes del commit y, en su variante, antes de *CI/CD*.",
+            "Complementa bien a herramientas ya habituales — no pretende sustituir a la rotación de claves ni a los gestores de secretos, sino cerrar la brecha de lo que se filtra por descuido en el flujo diario de un proyecto asistido por IA."
+          ],
+          "links": [
+            {
+              "label": "GitHub — hilligy262/ai-secret-guard",
+              "url": "https://github.com/hilligy262/ai-secret-guard"
+            }
+          ]
+        },
+        {
+          "title": "*ClipBrain*: el portapapeles con IA, 100 % local",
+          "summary": "*elsyegvirre* también lleva el portapapeles: *ClipBrain* (223 estrellas, el más votado de la lista) es un gestor de portapapeles con IA que corre 100 % en local — corregir gramática, extraer datos, traducir y formatear con una tecla de atajo —, sin mandar el texto a ninguna nube.",
+          "tags": [
+            "clipbrain",
+            "portapapeles",
+            "local-first",
+            "productividad"
+          ],
+          "body": [
+            "La propuesta: un portapapeles que, además de acumular fragmentos, los procesa al vuelo con un modelo local — corregir la gramática, extraer los datos, traducir, formatear — desde una tecla de atajo. El punto diferencial frente a los asistentes de escritorio en la nube es el 100 % local: el texto del portapapeles, que suele ser lo más personal de toda la máquina, no sale del equipo.",
+            "Es una de esas utilidades pequeñas que resumen la corriente del año: la IA como capa de conveniencia instalada sobre lo que ya tienes, corriendo en tu propio hardware."
+          ],
+          "links": [
+            {
+              "label": "GitHub — elsyegvirre/ClipBrain",
+              "url": "https://github.com/elsyegvirre/ClipBrain"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*When Agents Can Rewrite Model Weights*: editar el modelo sin gradientes, con más control que aprendizaje",
+          "summary": "El paper más votado de la semana (51) toma el pulso a la idea de que los agentes pueden mejorar un modelo editando directamente sus pesos, sin gradientes. Re-evaluando una editación publicada en *MATH-500*, encuentran que el modelo original casi iguala al editado cuando se reintentan las respuestas truncadas; y en 48 sesiones emparejadas sobre checkpoints de *Qwen3.5* concluyen que los agentes controlan muy bien el comportamiento existente, pero hay poca evidencia de que le enseñen a razonar de verdad.",
+          "tags": [
+            "weight-space-programming",
+            "agentes",
+            "edicion-de-pesos",
+            "qwen3-5"
+          ],
+          "body": [
+            "El punto de partida es la re-evaluación: el paper toma la editación publicada que motivó la idea de «agentes que mejoran el razonimiento editando pesos» y la reintenta en *MATH-500* con las respuestas truncadas y el *thinking* desactivado — y el modelo original casi iguala al editado. Gran parte de la mejora reportada, en otras palabras, estaba en el artefacto del reintento, no en el peso editado.",
+            "Para ver hasta dónde llega el *weight space programming* (*WSP*) más allá de arreglar errores de generación, comparan cuatro agentes editores en 48 sesiones emparejadas sobre checkpoints de *Qwen3.5*. El resultado es matizado: los agentes ejercen control sustancial sobre el comportamiento existente — imponer reglas sin recordatorios, resistir ataques que no han visto, mejorar la precisión de decisiones, reparar fallos de entrenamiento —, pero la evidencia de nuevas habilidades de razonamiento es limitada. Y el grado de control depende fuertemente de quién edita: en los mismos checkpoints, las cuatro puntuaciones suben al pasar de *GPT-5.6* a *GPT-6* y de nuevo a *GPT-6.3*. Un experimento aparte muestra que editar una sola fila de salida frena la repetición conservando el 96,6 % de las respuestas nuevas correctas. La conclusión que proponen: una tercera forma de dirigir el entrenamiento, junto al diseño de datos y de algoritmos — entre una actualización de gradiente y otra, el agente diagnostica el fallo, repara el checkpoint y verifica que la mejora persista."
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.44245",
+              "url": "https://arxiv.org/abs/2612.44245"
+            },
+            {
+              "label": "Hugging Face — papers/2612.44245",
+              "url": "https://huggingface.co/papers/2612.44245"
+            }
+          ]
+        },
+        {
+          "title": "*LossSlice*: asignación quirúrgica del crédito en el entrenamiento multi-turno",
+          "summary": "En el entrenamiento de agentes con varios turnos, las acciones cortas se alternan con salidas largas de herramientas, y solo el 9-15 % de las posiciones contribuye a la pérdida. *LossSlice* (11 votos) desacopla el acceso al contexto de la actualización de los tokens en transformers con KV compartido: el modelo sigue viendo la conversación entera, pero la actualización se concentra en las posiciones que de verdad importan.",
+          "tags": [
+            "lossslice",
+            "entrenamiento",
+            "agentes",
+            "credit-assignment",
+            "shared-kv"
+          ],
+          "body": [
+            "El problema que describe es el del gradiente perdido en el entrenamiento agéntico: cuando un agente alterna acciones breves con volúmenes largos de salida de herramientas, la pérdida se reparte entre millones de posiciones de las que la inmensa mayoría no aporta nada medible — solo entre el 9 % y el 15 % contribuyen de verdad. *LossSlice* ataca la contradicción: el modelo necesita ver todo el contexto para razonar, pero actualizar todos los tokens diluye la señal.",
+            "La solución, en transformers con *KV* compartido, es separar lo que se ve de lo que se actualiza: el acceso al contexto completo se mantiene, y la actualización del gradiente se restringe a las posiciones que cuentan. Es la versión del crédito quirúrgico que la semana pasada también perseguía la otra cara del problema (el *loss* concentrado por *KV* compartido), y encaja con la corriente de papers que afinan el entrenamiento de agentes por turnsos."
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.46746",
+              "url": "https://arxiv.org/abs/2612.46746"
+            }
+          ]
+        },
+        {
+          "title": "*PixelWorld*: vídeo físicamente coherente «en píxeles», sin escenas 3D",
+          "summary": "El paper (17 votos) parte de un diagnóstico claro: los generadores de vídeo actuales son realistas pero físicamente incoherentes, y las rutas híbridas que separan la simulación 3D del renderizado por difusión tienden a distorsionar la geometría y a fallar en el contenido de mundo abierto. Su apuesta es programar la física directamente en el espacio de píxeles.",
+          "tags": [
+            "pixelworld",
+            "video-generation",
+            "coherencia-fisica",
+            "difusion"
+          ],
+          "body": [
+            "El argumento: la coherencia física que se consigue hoy con las rutas híbridas — un simulador 3D que guía a la difusión — tiene un coste geométrico, porque la escena reconstruida y la imagen renderizada rara vez se alignan exactamente, y en entornos abiertos, donde no hay escena 3D previa, la ruta simplemente no aplica.",
+            "*PixelWorld* propone el otro extremo del espectro: expresar la dinámica física directamente sobre los píxeles de la secuencia, sin depender de una representación 3D intermedia. Es una apuesta por la coherencia «desde dentro» del espacio de latentes de la difusión, en la línea de quienes creen que la física del vídeo se gana mejor donde el vídeo vive: en píxeles, no en mallas."
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.47147",
+              "url": "https://arxiv.org/abs/2612.47147"
+            }
+          ]
+        },
+        {
+          "title": "*SWE-Xplorer*: exploración autónoma de codebases con búsqueda en árbol",
+          "summary": "*SWE-Xplorer* (6 votos) aplica el escalado en tiempo de prueba a la exploración de codebases: un agente autónomo que navega el repositorio mediante búsqueda iterativa en árbol, expandiendo y verificando ramas sobre el código en lugar de seguir una única línea de razonamiento.",
+          "tags": [
+            "swe-explorer",
+            "agentes",
+            "codebases",
+            "tree-search"
+          ],
+          "body": [
+            "El patrón que importa: en lugar de que el agente «lea» el repositorio de una vez y emita una respuesta, *SWE-Xplorer* lo trata como un espacio de búsqueda — hipótesis, verificación, expansión — y escala el esfuerzo en el momento de la respuesta, no en el del entrenamiento. Es la misma lógica del escalado en tiempo de prueba aplicada a la tarea más repetida de un agente de código: entender un código que no ha escrito."
+          ],
+          "links": [
+            {
+              "label": "arXiv — 2612.44936",
+              "url": "https://arxiv.org/abs/2612.44936"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*r/LocalLLaMA* debate el *MiniCPM-o 5.5* y su arquitectura de dúplex completo",
+          "summary": "El primer hilo comunitario sobre el modelo de Tsinghua arrancó ayer por la tarde (hace unas horas): destaca el 60 % de precisión en *FDB v3* y discute qué significa realmente la interacción de dúplex completo frente al bucle de turnos clásico, con ejemplos como el de «¿y si llueve?» mientras el agente busca el vuelo.",
+          "tags": [
+            "localllama",
+            "minicpm-o-5-5",
+            "full-duplex",
+            "comunidad"
+          ],
+          "body": [
+            "El hilo, publicado hace unas horas, recorre las fichas del modelo y se detiene en dos puntos: la cifra del 60 % de precisión en *FDB v3* — el benchmark de dúplex más exigente de los tres — y la pregunta de fondo, que es si «dúplex completo» es una capacidad nueva o una mejor ejecución de lo que los modelos de turno ya hacían a medias.",
+            "La conversación sigue la pauta de las semanas en que aparece un modelo «omni»: primero la ficha técnica, luego las cuantizaciones, y después la gente poniéndolo a correr en lo que tiene a mano — que, como veremos en la siguiente nota, sigue siendo sobre todo tarjetas de 16 a 24 GB."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — hilo",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/"
+            }
+          ]
+        },
+        {
+          "title": "*Mistral 5 NemoChonk Nano* en *mxfp4* sobre una *RTX 3090*",
+          "summary": "La saga del *MoE* de 95B en hardware de consumo sigue: un hilo nuevo de *r/LocalLLaMA* (hace unas horas) cuenta la ejecución de *NemoChonk-Nano-95B-A7B* cuantizado a *mxfp4* en una *RTX 3090* de 24 GB, la misma clase de tarjeta que corre este equipo.",
+          "tags": [
+            "localllama",
+            "nemochonk",
+            "mistral-5",
+            "mxfp4",
+            "rtx-3090"
+          ],
+          "body": [
+            "*NemoChonk-Nano-95B-A7B* — el *MoE* de *Mistral 5* con 95 mil millones de parámetros en total y 7 mil millones activos — lleva semanas siendo el caballo de batalla del *self-hosting*: fue la portada del 23 de diciembre y reapareció en la del 25. Lo nuevo de este hilo es el cuantizado *mxfp4* corriendo sobre *RTX 3090*, un punto intermedio entre el *fp16* que no cabe y los *GGUF* más agresivos.",
+            "El interés práctico: si un *MoE* de 95B es utilizable en una *RTX 3090* de segunda mano, la frontera de lo que una persona puede correr en casa sigue subiendo una categoría cada pocos meses, sin que nadie tenga que comprar hardware nuevo."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — hilo",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ywdq4d/"
+            }
+          ]
+        },
+        {
+          "title": "«*GLM 5.4 Uncensored*»: la versión sin recortes de la portada del martes",
+          "summary": "Con 468 votos, el hilo más visto de la semana en *r/LocalLLaMA* es el de la variante sin censurar de *GLM-5.4* (754B), el modelo que encabezó la edición del martes: la comunidad compara el comportamiento de la versión abierta con el de la recortada y discute qué hay disponible en pesos.",
+          "tags": [
+            "localllama",
+            "glm-5-4",
+            "uncensored",
+            "comunidad"
+          ],
+          "body": [
+            "El hilo arrancó hace unos siete días, justo después de la publicación de los pesos, y sigue siendo el más votado del subreddit esta semana. El debate, como en casi todos los «uncensored» de la serie: qué cambia realmente al retirar el alineamiento, dónde se nota, y si la diferencia justifica el coste de servir una versión sin recortar.",
+            "Para quien ya corre el *GLM-5.4* del martes en casa, el hilo es la referencia comunitaria para decidir si pasa a la variante libre — y, como siempre, la advertencia de uso responsable va incluida en los primeros comentarios."
+          ],
+          "links": [
+            {
+              "label": "r/LocalLLaMA — hilo",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yrwfsm/"
+            }
+          ]
+        },
+        {
+          "title": "Nota de campo: *NemoChonk-Nano* en una *RX 9070* de 16 GB",
+          "summary": "*denzilferreira.com* publicó el 20 de diciembre la guía más detallada de la semana: *NemoChonk-Nano-95B-A7B* corriendo en una GPU AMD de 16 GB (*RX 9070*) con 64 GB de RAM. Con las banderas exactas de *llama.cpp*, las cifras medidas, qué optimización funcionó (descartar la cabecera de borrador *MTP*) y cuál no (mezclar visión y caché de prefijo: 62 segundos por imagen).",
+          "tags": [
+            "self-hosting",
+            "nemochonk",
+            "rx-9070",
+            "llama-cpp",
+            "amd"
+          ],
+          "body": [
+            "La nota, escrita para quien no tiene 24 GB sino 16, documenta el ajuste fino completo: las banderas de *llama.cpp* que hacen que el *MoE* quepa, la decisión de retirar la cabecera de borrador *MTP* (que libera memoria que en *AMD* no compensa) y la advertencia de no mezclar el contexto de visión con la caché de prefijo — si se hace, cada imagen tarda 62 segundos, una cifra que habla sola.",
+            "Es el tipo de «receta de cocina» que hace de la comunidad la verdadera documentación de los modelos de pesos abiertos: no el informe, sino las banderas exactas, las cifras medidas y los errores cometidos, para que el siguiente no tenga que repetirlos."
+          ],
+          "links": [
+            {
+              "label": "denzilferreira.com — nota del 20 de diciembre",
+              "url": "https://denzilferreira.com/notes/2026-12-20-mistral-5-nano-rx9070/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Píldoras para aprender",
+      "notes": [
+        {
+          "title": "Píldora 1 — Red neuronal: la pila de sumas que lo explica todo",
+          "summary": "Una red neuronal es una pila de capas de «neuronas»: cada una multiplica los números que recibe por sus propios pesos, los suma, y si la suma pasa un umbral, «se enciende» y pasa el resultado a la capa siguiente. Trivial por neurona; apiladas por decenas de millones, la red detecta patrones cada vez más complejos. La clave de la jerga de hoy: un *MoE* como *MiniCPM-o 5.5* deja la mayoría de esos pesos «dormidos» y solo despierta un par de miles de millones por *token*.",
+          "body": [
+            "Imagina una red neuronal como una pila de capas. En cada capa hay un montón de «neuronas», y cada neurona hace la operación más simple del mundo: toma los números que le llegan de la capa anterior, multiplica cada uno por un número propio —los **pesos** de la red—, los suma, y si la suma supera cierto umbral, «se enciende» y pasa su resultado a la capa siguiente. Una sola neurona no sabe absolutamente nada. Pero cuando apilamos decenas de capas con millones de neuronas, cada capa aprende a detectar un patrón un poco más complejo que la anterior: las primeras ven sílabas y bordes, las intermedias, palabras y formas, y las últimas, ideas. «Entrenar» un modelo es, literalmente, ir ajustando esos miles de millones de pesos —casi siempre, para que prediga mejor lo que viene a continuación en un texto— hasta que la pila, vista desde el final, sabe lo suficiente.",
+            "¿Por qué aparece esto en la portada de hoy? Porque casi toda la jerga de la semana se explica con esta pila. *MiniCPM-o 5.5* es una red de 35,9 mil millones de pesos, y *Mistral 5 NemoChonk-Nano* otros 95.000 millones; ambos son *MoE* —de «mezcla de expertos»—, que es un truco de arquitectura: la pila no enciende todas las neuronas, la mayoría queda «dormida», y por *token* solo se despierta un subconjunto (3.000 de 35.900 millones, 7.000 de 95.000 millones). Así conservan la capacidad de una red enorme y gastan como una red pequeña: por eso *NemoChonk-Nano* cabe en una *RTX 3090* de 24 GB, como cuenta la nota de campo de hoy. La próxima píldora: qué es exactamente un **peso**, y cómo se ajustan durante el **entrenamiento**.",
+            "Para seguir: [Kaggle Learn — Deep Learning (capítulo «Neural networks»)](https://www.kaggle.com/learn/deep-learning) y [3Blue1Brown — Neural Networks](https://www.3blue1brown.com/topics/neural-networks)."
+          ],
+          "links": [
+            {
+              "label": "Kaggle Learn — Deep Learning (capítulo «Neural networks»)",
+              "url": "https://www.kaggle.com/learn/deep-learning"
+            },
+            {
+              "label": "3Blue1Brown — Neural Networks (serie animada)",
+              "url": "https://www.3blue1brown.com/topics/neural-networks"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "Aero-by-AI/demiurge",
+        "stars": "★ 53",
+        "meta": "C++",
+        "desc": "una herramienta sobre *MCP* que «abre» el modelo en marcha: escucha candidatos de próximo token, desactiva cabezas o expertos por su nombre y deja re-decidir al modelo.",
+        "url": "https://github.com/Aero-by-AI/demiurge"
+      },
+      {
+        "name": "elsyegvirre/ClipBrain",
+        "stars": "★ 223",
+        "meta": "",
+        "desc": "un gestor de portapapeles con IA que corre 100 % en local: corrige, extrae, traduce y formatea el texto con una tecla de atajo.",
+        "url": "https://github.com/elsyegvirre/ClipBrain"
+      },
+      {
+        "name": "elsyegvirre/claw-shield",
+        "stars": "★ 149",
+        "meta": "",
+        "desc": "un firewall y sándwich de confianza cero para agentes locales: evita que el agente borre la producción o filtre el archivo *env*.",
+        "url": "https://github.com/elsyegvirre/claw-shield"
+      },
+      {
+        "name": "hilligy262/ai-secret-guard",
+        "stars": "★ 108",
+        "meta": "",
+        "desc": "un scanner rápido, CLI y hook de *pre-commit* de git, que impide que claves de API y secretos de alta entropia lleguen al repositorio o a *CI/CD*.",
+        "url": "https://github.com/hilligy262/ai-secret-guard"
+      },
+      {
+        "name": "vibheksoni/skydive-sdk",
+        "stars": "★ 36",
+        "meta": "Python",
+        "desc": "corre el client de *computer use* de *Skydive* (el de *ChatGPT*) contra tu propio servidor: SDK de Python, *MCP* y captura de pantalla y audio, con cualquier modelo de visión.",
+        "url": "https://github.com/vibheksoni/skydive-sdk"
+      }
+    ],
+    "papers": [
+      {
+        "title": "When Agents Can Rewrite Model Weights",
+        "authors": "51 upvotes",
+        "url": "https://arxiv.org/abs/2612.44245"
+      },
+      {
+        "title": "PixelWorld: Physically Consistent Video Generation with Pixel Programming",
+        "authors": "17 upvotes",
+        "url": "https://arxiv.org/abs/2612.47147"
+      },
+      {
+        "title": "LossSlice: Decoupling Context Access from Token Updates in Shared-KV Transformers",
+        "authors": "11 upvotes",
+        "url": "https://arxiv.org/abs/2612.46746"
+      },
+      {
+        "title": "ChangeJEPA: Learning and Planning in the Space of Changes",
+        "authors": "8 upvotes",
+        "url": "https://arxiv.org/abs/2612.32781"
+      },
+      {
+        "title": "SWE-Xplorer: Scaling Coding Agents through Iterative Tree Search",
+        "authors": "6 upvotes",
+        "url": "https://arxiv.org/abs/2612.44936"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "*MiniCPM-o 5.5* acaba de salir — modelo multimodal *full dúplex* 35B",
+        "note": "el primer hilo sobre el modelo de Tsinghua: la arquitectura de dúplex completo y sus números.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ywik73/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Ejecutando *Mistral 5 NemoChonk Nano* (*mxfp4*) en una *RTX 3090*",
+        "note": "la saga del *MoE* de 95B en hardware de consumo sigue esta semana.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ywdq4d/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "*GLM 5.4 Uncensored*",
+        "note": "468 votos para la versión sin recortar del modelo que encabezó la edición del martes.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yrwfsm/"
+      },
+      {
+        "src": "denzilferreira.com",
+        "title": "*Mistral 5 Nano* (*NemoChonk*) sobre una *RX 9070*",
+        "note": "banderas exactas de *llama.cpp*, cifras medidas y qué optimización funcionó — y cuál no.",
+        "url": "https://denzilferreira.com/notes/2026-12-20-mistral-5-nano-rx9070/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

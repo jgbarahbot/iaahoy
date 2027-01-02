@@ -1,0 +1,532 @@
+{
+  "date": "2 de enero de 2027",
+  "weekday_long": "sábado",
+  "edition": "Edición nº 87",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "Lightricks publica *LTX-2.5*: vídeo y sonido generados a la vez, hasta 4K, con pesos abiertos",
+    "summary": "Lightricks, el estudio detrás de la familia *LTX* de modelos de vídeo generativo, publica *LTX-2.5* en Hugging Face y se coloca de inmediato en lo más alto de la tendencia, con 18.500 me gusta y unos 3,3 millones de descargas. La novedad es la unificación: un solo modelo de difusión que cubre todo el mapa de modalidades —de texto a vídeo, de imagen a vídeo, de audio a vídeo— y que combina vídeo y sonido sincronizado en el mismo modelo. La arquitectura combina un transformador destilado, un codificador de texto *Gemma4-12B* y VAEs separados de vídeo y audio, con un pipeline de detallado que llega a 4K. Se puede ejecutar en hardware propio, clonando un repositorio, sin servicio en la nube. Un matiz a tener en cuenta: los pesos vienen con una «licencia de comunidad» y un repositorio con acceso condicionada, no es una licencia libre en el sentido estricto.",
+    "illustration": {
+      "file": "lead-illo-2027-01-02.jpg",
+      "alt": "Un estudio pequeño y poco iluminado: al centro, una torre de trabajo negra mate cuyo monitor muestra a una gaviota planeando baja sobre un puerto calmo al atardecer, con el agua reflejando un tono naranja; a ambos lados del monitor, dos altavoces de estudio con una barra de nivel ámbar encendida a medias; al fondo, un estante bajo de discos de almacenamiento al que llega un manojo de cables; luz cálida de una lámpara a la izquierda y el resplandor azulado de la pantalla sobre la mesa.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: un estudio en penumbra donde un equipo local genera vídeo y sonido a la vez —un monitor con una gaviota sobre el puerto y dos altavoces con su barra de nivel encendida."
+    },
+    "body": [
+      "Lightricks, el estudio que ha encabezado la línea abierta de *LTX-Video* y *LTX-2*, publica su versión más reciente, *LTX-2.5*, en Hugging Face, y el modelo se vuelve en pocas fechas el descargado más destacado de la plataforma: el repositorio acumula ya unos 3,3 millones de descargas (la familia *LTX* en su conjunto, según el blog del estudio, se ha pasado de los 33 millones) y la tarjeta ha reunido 18.500 me gusta. El informe técnico (arXiv 2601.03233) documenta lo que diferencia este modelo de la mayoría de sus rivales: un solo modelo cubre todo el mapa de modalidades generativas. Puede ir de texto a vídeo, de imagen a vídeo, de un vídeo a otro, de audio a vídeo, y también a la inversa: generar audio a partir de vídeo, o producir vídeo con sonido desde una sola descripción escrita. La tarjeta lista once combinaciones de entradas y salidas, entre ellas las de texto e imagen a «audio-vídeo», que la mayoría de los sistemas actuales necesitan dos modelos distintos para producir. En la práctica, es un modelo que, dado un único prompt, produce un clip con imagen y sonido, y que se integra en *ComfyUI* o se ejecuta a través del repositorio *LTX-2* del estudio.",
+      "Por dentro, la versión reutiliza la arquitectura de la línea *LTX-2* y la destila: el pipeline rápido emplea un transformador destilado, un codificador de texto *Gemma4-12B* (con una proyección específica para el modelo), un VAE de vídeo y un VAE de audio que trabajan en paralelo, y elevadores latentes espaciales y temporales. Un segundo pipeline de «detallado» (DFR) añade un elevador *IC-LoRA* de 22B que refina la salida en el espacio (y, opcionalmente, en el tiempo) y llega a resolución 4K (3840 × 2176) en clips de 121 fotogramas. La ejecución es enteramente local: la tarjeta muestra clonar el repositorio *Lightricks/LTX-2*, instalar las dependencias con *uv* y descargar los pesos con un solo comando; la variante destilada apunta a la velocidad y la de detallado a la máxima fidelidad. La misma tarjeta incluye además una demo interactiva en los espacios de Hugging Face, donde se escribe una descripción —o se sube una imagen— y se recibe el clip.",
+      "El punto que el lector de IA abierta debe retener es la licencia. *LTX-2.5* no se publica bajo *Apache 2.0* ni bajo *MIT*, sino bajo un «LTX-2.x Community License Agreement», y el repositorio es condicionado: antes de descargar, hay que pulsar «Agree and Access», un formulario que comparte los datos de contacto con el estudio. ¿Qué significa esto en la práctica? Que los pesos son abiertos —pueden descargarse, ejecutarse en hardware propio y ajustarse—, pero los términos dependen de un acuerdo cuyo texto conviene leer antes de un uso comercial, y que el acceso no es tan friccional como el de una licencia libre. Este patrón de «pesos públicos, no libres» se ha vuelto habitual en los modelos más ambiciosos de la línea generativa, y es una recordación de que «abierto» es un espectro: entre una API cerrada y un modelo verdaderamente libre hay muchos acuerdos de este tipo. El nombre del acuerdo —referido a la familia 2.x— sugiere que cubre también a las versiones anteriores, de modo que *LTX-2.5* sigue la trayectoria del estudio sin romperla."
+    ],
+    "tags": [
+      "ltx-2.5",
+      "lightricks",
+      "generacion-video",
+      "pesos-abiertos",
+      "audio"
+    ],
+    "links": [
+      {
+        "label": "Hugging Face — Lightricks/LTX-2.5",
+        "url": "https://huggingface.co/Lightricks/LTX-2.5"
+      },
+      {
+        "label": "Informe técnico — arXiv 2601.03233",
+        "url": "https://arxiv.org/abs/2601.03233"
+      },
+      {
+        "label": "Repositorio — GitHub Lightricks/LTX-2",
+        "url": "https://github.com/Lightricks/LTX-2"
+      },
+      {
+        "label": "Demo — Space Lightricks/LTX-2.5",
+        "url": "https://huggingface.co/spaces/Lightricks/LTX-2.5"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "Mistral 5 Nano (*NemoChonk* 95B): rendimiento de frontera con solo 6.7B parámetros activos",
+          "summary": "Mistral adelanta su quinta familia con un modelo de mezcla de expertos de 95.2B parámetros en total, de los cuales solo 6.7B son activos por token, y que cabe en una GPU de gama alta. La tarjeta promete inteligencia al nivel de las actuales fronteras abiertas, ventana de contexto de un millón de tokens, entrada multimodal (texto e imagen) y esfuerzo de razonamiento ajustable por petición. Es el primer modelo que Mistral preentrena junto a NVIDIA, a través de la coalición Nemotron, y ya llegan cuantizaciones para *llama.cpp*, *Ollama* y *LM Studio*.",
+          "body": [
+            "La previsualización de *Mistral 5 Nano* —nombre interno *NemoChonk* 95B— apuesta por la receta de mezcla de expertos que domina el año: 95.2B parámetros en total, de los cuales solo 6.7B participan en el cálculo de cada token. El resultado es un modelo que promete «inteligencia de clase frontera» pero que cabe en una *H100* o una *H200* (en *FP8*), con una ventana de contexto de un millón de tokens y entrada multimodal: texto e imagen de entrada, texto de salida. La precisión nativa es *MXFP4* y el tokenizador *n4-v6* trae un vocabulario de unas 262.000 entradas.",
+            "Dos detalles sobresalen en la tarjeta. Primero, que es el primer modelo que Mistral ha preentreno junto a NVIDIA a través de la coalición Nemotron, un esfuerzo conjunto poco habitual entre un modelo abierto independiente y el gigante de los chips. Segundo, que la tarjeta publica los benchmarks de los índices de Artificial Analysis (inteligencia, agente de código, ciber) y una «Mistral 5 Ecosystem Open-Weight License», otra vez una licencia de familia y no una licencia libre. Para el que se autoloja, la noticia práctica es que ya hay cuantizaciones para *llama.cpp*, *Ollama* y *LM Studio*, y que el modelo declara unas 50 idiomas soportados y un esfuerzo de razonamiento ajustable (*low*, *high*, *max*)."
+          ],
+          "tags": [
+            "mistral-5-nano",
+            "nemochonk",
+            "moe",
+            "contexto-1m",
+            "pesos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — mistralai/NemoChonk-Nano-95B-A7B-Preview",
+              "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+            }
+          ]
+        },
+        {
+          "title": "*TinyASR*: transcripción de voz en 75 idiomas que cabe en 38 MiB",
+          "summary": "Una biblioteca en Rust sin dependencias trae una familia de *Zipformer* cuantizados a *INT4* con precisión ASR multilingüe competitiva en modelos de 30 a 38 MiB. Corre en móvil (39× tiempo real), en chips *Apple* (120×) y en el navegador vía WebAssembly, con streaming, marcas de tiempo por palabra e identificación de idioma incluida.",
+          "body": [
+            "El repositorio *TinyASR* (publicado bajo la organización *TelegramMessenger* en Hugging Face, con 4.300 me gusta y casi 285.000 descargas) es una biblioteca ligera de reconocimiento automático del habla y una colección de modelos *Zipformer* cuantizados a *INT4* —con sus correspondientes puntos de control *float32*. Cada modelo ocupa entre 30 y 38 megabytes comprimido y consume unos 100 megabytes de RAM, y la familia cubre 75 idiomas. Los números de velocidad que publican los autores: unas 39 veces el tiempo real en un *Galaxy Z Fold7* de Samsung, unas 120 veces en un chip *M5 Pro* con 4 hilos, y unas 60 veces en *Chrome* ejecutando el mismo modelo como WebAssembly.",
+            "El paquete trae todo lo que necesita un producto: un modo de streaming con un segundo pase de contexto completo para las grabaciones terminadas, puntuación, mayúsculas, marcas de tiempo por palabra, división automática de párrafos en textos largos, un detector de actividad de voz Silero y detección de fin de turno. La identificación del idioma va incluida como un modelo de 4 megabytes (*tinylid*, sobre un codificador *Whisper-tiny* a 4 bits, 78 idiomas). Todo ello es una biblioteca Rust con kernels SIMD para ARM y x86-64, publicada con API en C y bindings WebAssembly, demo en vivo y página de benchmark por idioma en el GitHub del proyecto."
+          ],
+          "tags": [
+            "tinyasr",
+            "asr",
+            "zipformer",
+            "on-device",
+            "rust"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — TelegramMessenger/TinyASR",
+              "url": "https://huggingface.co/TelegramMessenger/TinyASR"
+            },
+            {
+              "label": "GitHub — dkaraush/tinyasr",
+              "url": "https://github.com/dkaraush/tinyasr"
+            },
+            {
+              "label": "Demo en vivo",
+              "url": "https://dkaraush.github.io/tinyasr/web/"
+            }
+          ]
+        },
+        {
+          "title": "DeepSeek publica el *V4.1-Flash* 1214: MoE de 552B con razonamiento ajustable y entrada visual",
+          "summary": "El instantánea del 14 de diciembre de la línea Flash de DeepSeek V4.1 llega a lo más alto de la tendencia de Hugging Face con más de 5.800 me gusta. La tarjeta documenta un modo dual *thinking*/*chat*, un esfuerzo de razonamiento ajustable por petición (un valor de 1 a 100, o los niveles *low* a *max*), entrada de imagen y llamadas a herramientas mediante su propio marcado *DSML*.",
+          "body": [
+            "*DeepSeek-V4.1-Flash* se presentó en septiembre como el miembro más eficiente de la nueva arquitectura de la compañía: una mezcla de expertos multimodal con un esqueleto de 552B parámetros, pensada para ser la capa barata y rápida de las cargas de agentes a gran volumen. La instantánea «1214» (14 de diciembre) es la versión actual en Hugging Face, y es la que está en tendencia esta semana con unos 5.800 me gusta.",
+            "Lo más útil de la tarjeta para quien desarrolla es la plantilla de diálogo: documenta con detalle cómo pedirle al modelo más o menos razonamiento en cada petición —un valor numérico de 1 a 100, o los niveles *none*, *low*, *medium*, *high*, *xhigh* y *max*—, y cómo alternar entre el modo *thinking* (razona dentro de un bloque antes de responder) y el modo *chat*, que responde directo. La plantilla también define la entrada de imagen y las llamadas a herramientas mediante el marcado *DSML*, el formato que la casa emplea en sus agentes."
+          ],
+          "tags": [
+            "deepseek-v4.1-flash",
+            "moe",
+            "pesos-abiertos",
+            "razonamiento"
+          ],
+          "links": [
+            {
+              "label": "Hugging Face — deepseek-ai/DeepSeek-V4.1-Flash-1214",
+              "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+            },
+            {
+              "label": "Anuncio — deepseek.com",
+              "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "Hugging Face publica *Banyan* y el protocolo *ARD* 1.0: agentes que encuentran datos abiertos sin conectores",
+          "summary": "El protocolo Agentic Resource Discovery alcanza una versión 1.0 estable, con un catálogo estándar (*AI Catalog*), metadatos tipados vía *JSON-LD* y búsqueda federada con procedencia. Sobre él se apoya *Banyan*, un servicio de descubrimiento que describe 125.000 variables públicas del SEC, el Banco Mundial, Eurostat y el censo de EE. UU. en el nuevo formato Open Knowledge Format, y que deja al agente con cliente MCP consultando en vivo al propio editor, sin clave de API.",
+          "body": [
+            "En junio, Hugging Face introdujo Agentic Resource Discovery (*ARD*) para que los agentes encuentren servidores MCP, habilidades y espacios en tiempo de ejecución, sin hardcodear cada capacidad en la configuración. Esta semana el protocolo llega a la versión 1.0: cada entrada es un *AI Catalog* estándar (*ai-catalog.json*), con identificadores *urn:air*, resolución de versiones semánticas y manifiestos de confianza para la identidad, la procedencia y las certificaciones de cumplimiento de los contribuyentes. Los sobres aceptan metadatos tipados en *JSON-LD*, y los registros pueden federar consultas entre servicios preservando la atribución de la fuente y el alcance de las credenciales por cada frontera.",
+            "La pieza nueva es el Open Knowledge Format (*OKF*): si MCP describe herramientas y las habilidades describen instrucciones, *OKF* describe datos —qué mide una variable, sus unidades y matices, de dónde viene y cómo consultarla— en Markdown y frontmatter planos que un modelo de lenguaje lee sin esfuerzo. El servicio de descubrimiento *Banyan* lo aplica a la estadística: cubre más de 125.000 variables públicas del SEC, el Banco Mundial, Eurostat y el censo de Estados Unidos, y en vez de copiar las tablas describe las fuentes, de modo que el agente busca la variable exacta y descarga los números en vivo del propio editor. Basta apuntar el propio cliente MCP al espacio que Hugging Face aloja y preguntarle cosas como «¿gastó Apple más en I+D en 2023 que España entera?», sin ningún conector preconfigurado."
+          ],
+          "tags": [
+            "banyan",
+            "agentic-resource-discovery",
+            "okf",
+            "mcp",
+            "datos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "Blog — Agentic Resource Discovery 1.0 y Banyan",
+              "url": "https://huggingface.co/blog/agentic-resource-discovery"
+            },
+            {
+              "label": "Endpoint MCP del catálogo",
+              "url": "https://huggingface-banyan-search.hf.space/mcp"
+            }
+          ]
+        },
+        {
+          "title": "*SmolSwarm*: cuatro agentes autodestilados rivalizan con un enjambre de dieciséis",
+          "summary": "Hugging Face abre la receta de un entrenamiento que enseña a modelos pequeños a colaborar sobre un tablón de mensajes: afina *Qwen3.5-9B* sobre trayectorias de sus propias colaboraciones exitosas, una forma simple de autodistilación. El resultado: un equipo de cuatro agentes postentrenados logra la precisión de dieciséis modelos base, con muchos menos tokens y un aceleración de latencia de 2,4×.",
+          "body": [
+            "Un enjambre de agentes que trabaja en paralelo hacia un objetivo común puede resolver problemas complejos más rápido, pero consume una cantidad enorme de tokens: el post cita el caso de *PyBot*, un chatbot en Python puro que requirió 1.000 agentes y casi medio billón de tokens. *SmolSwarm* pregunta cuánto se gana entrenando a los agentes para colaborar mejor: la receta afina *Qwen3.5-9B* sobre ejemplos de sus propias colaboraciones exitosas —una forma simple de autodistilación— y evalúa el modelo resultante en enjambres de hasta 16 agentes en dos benchmarks de matemáticas.",
+            "Los hallazgos: un equipo de cuatro agentes postentrenados alcanza una precisión comparable a un equipo de dieciséis modelos base mientras consume sustancialmente menos tokens; el beneficio persiste al escalar de 4 a 16 (una diferencia de 11,2 puntos en los problemas más duros de *AoPS*); y cuatro agentes colaborando superan a un agente solo con el mismo presupuesto de tokens, con un aceleración de 2,4× en la latencia derivada. Una lección adicional: un mejor resuelve-problemas no es necesariamente un mejor compañero de equipo —afinar sobre soluciones individuales mejora el rendimiento solo, pero empeora el de equipo. La receta completa es abierta: el modelo *SmolSwarm-9B*, los conjuntos de datos de trayectorias curadas y el código de entrenamiento y evaluación."
+          ],
+          "tags": [
+            "smolswarm",
+            "qwen3.5-9b",
+            "enjambres",
+            "autodestilacion",
+            "multiagente"
+          ],
+          "links": [
+            {
+              "label": "Blog — SmolSwarm",
+              "url": "https://huggingface.co/blog/smolswarm"
+            }
+          ]
+        },
+        {
+          "title": "*Paddock*: agentes que se mejoran a sí mismos, siempre despiertos, cada uno en su sandbox",
+          "summary": "Una plataforma abierta en Go (un único binario, sin Docker) ejecuta *Claude Code*, *Codex* o *Pi* como agentes que no duermen: cada agente es un repositorio git que puede editar sus propias instrucciones, habilidades, herramientas y disparadores, y la plataforma verifica cada commit, lo aplica en vivo y lo revierte si se rompe. Un webhook de GitHub, un mensaje de Slack, una alerta o un calendario lo despiertan, y se gobiernan a escala por SDKs o API HTTP.",
+          "body": [
+            "El proyecto *Paddock* (218 estrellas en GitHub) se presenta como «la plataforma abierta para construir agentes que se auto-mejoran, que no duermen, a escala». La idea central: el agente es un repositorio git con una carpeta *.paddock*. Le dices algo una vez, y él edita sus propias instrucciones, habilidades, herramientas y disparadores, y lo commita. *Paddock* verifica cada commit, lo aplica en vivo y revierte la versión que no arranca: auto-mejora con retorno, no a pelo.",
+            "En el lado «que no duerme»: un webhook de GitHub, un mensaje de Slack, una alerta, un calendario cron o tu propio backend lo despierta; duerme cuando está ocioso, trabaja días enteros y se recupera de los fallos sin perder mensajes. A escala se estampan flotas de agentes desde plantillas versionadas, cada uno en su sandbox (E2B, InstaBox o tus máquinas por SSH), y se gobiernan desde el SDK de TypeScript o la API HTTP, streaming cada sesión a tu interfaz. El servidor es un único binario para macOS o Linux, sin cuenta ni contenedores."
+          ],
+          "tags": [
+            "paddock",
+            "agentes",
+            "self-improving",
+            "go",
+            "sandbox"
+          ],
+          "links": [
+            {
+              "label": "GitHub — wenfengwang/paddock",
+              "url": "https://github.com/wenfengwang/paddock"
+            },
+            {
+              "label": "Sitio — paddockai.dev",
+              "url": "https://paddockai.dev"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*tokenizers* 1.0.0: un año de optimizaciones en el motor que tokeniza casi todo",
+          "summary": "La biblioteca de Hugging Face que convierte texto en tokens para la mayoría de los modelos abiertos alcanza la versión 1.0.0 tras un año de trabajo: bitstreams SIMD, la dependencia de Unicode fuera, búsqueda de vocabulario por hash perfecto y cero asignaciones en el camino crítico. La promesa: más rápido, más correcto, en todas partes —cada dispositivo, cada idioma, con menor huella.",
+          "body": [
+            "Tres meses después del primer candidato a release, *tokenizers* llega a la 1.0.0. El post la presenta como «un año de mejorar el rendimiento de tokenizers» y enumera los cambios principales: bitstreams SIMD vía el proyecto *bitcannon* y la eliminación de la dependencia de Unicode; *PtrHash*, búsqueda de vocabulario compacta por hash perfecto; un escaneo SIMD «del primer byte» para encontrar los tokens añadidos; un caché delante de la fusión BPE (de *Byte-Pair Encoding*); un renumerado interno con una «rejilla caliente» de 512×512 y motores híbridos para las fusiones; y cero asignaciones de memoria en el camino crítico, gracias a búferes de trabajo reutilizables.",
+            "La release también reorganiza el modelo de multihilo y añade un apéndice para reproducir los números (rendimiento y comprobaciones de paridad). Importa para todo el ecosistema: esta biblioteca en Rust es la que usa *transformers* y la mayoría de las pilas de inferencia para convertir texto en tokens, así que la aceleración llega a todo, desde el chat en el portátil hasta el ajuste fino en el clúster."
+          ],
+          "tags": [
+            "tokenizers",
+            "rust",
+            "bpe",
+            "transformers",
+            "rendimiento"
+          ],
+          "links": [
+            {
+              "label": "Blog — tokenizers v1.0.0",
+              "url": "https://huggingface.co/blog/tokenizers-v1-release"
+            },
+            {
+              "label": "GitHub — huggingface/tokenizers",
+              "url": "https://github.com/huggingface/tokenizers"
+            }
+          ]
+        },
+        {
+          "title": "*DFlash2*: la decodificación especulativa acelera *LFM3* 4,5× en el móvil, con salida idéntica",
+          "summary": "Liquid AI publica una familia de modelos borrador (338,8M parámetros, 15 tokens por pase) para los modelos LFM3, afinada para las versiones a 4 bits que corren en dispositivos de borde. En un *M5 Max*, 1.353 tokens por segundo (3,4× más rápido); en un *Galaxy S26 Ultra*, 178 tokens por segundo (4,5×), con la misma distribución de salida que el modelo objetivo solo.",
+          "body": [
+            "En la decodificación especulativa, un pequeño «modelo borrador» adivina varios tokens por delante y el modelo objetivo grande los verifica todos en un solo pase, conservando las conjeturas hasta la primera en la que discrepa. *DFlash2* extiende la idea: en vez de conjeturar un solo camino, conserva varios candidatos por posición, puntúa cada uno por la probabilidad de su camino completo y construye un árbol con los mejores —largo si el borrador es confiado, ramificado si está indeciso. El modelo objetivo verifica el árbol entero en una única pasada, y con un muestreo de rechazo modificado la distribución final resulta idéntica a la del objetivo solo.",
+            "Los borradores publicados —*LFM3-1.7B-DFlash2* y *LFM3-VL-2B-DFlash2*— tienen 338,8M parámetros y borran 15 tokens por pase (tamaño de bloque 16). Se entrenaron sobre rollouts de la versión *BF16*, pero se afinaron y eligieron midiendo la tasa de aceptación contra el objetivo a 4 bits que se ejecuta en el chip: en un *Apple M5 Max*, *LFM3-1.7B* alcanza 1.353 tokens por segundo con la muestreo recomendada (3,4× más rápido que sin borrador), y en un *Galaxy S26 Ultra* de Samsung, 178 tokens por segundo (4,5×). Las mediciones salen de *lfm3-metal*, el motor de inferencia de la casa para silicio *Apple*."
+          ],
+          "tags": [
+            "dflash2",
+            "lfm3",
+            "liquid-ai",
+            "decodificacion-especulativa",
+            "on-device"
+          ],
+          "links": [
+            {
+              "label": "Blog — Liquid AI LFM3-DFlash2",
+              "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+            }
+          ]
+        },
+        {
+          "title": "Allen AI lleva *Molmo 3* a *vLLM*: segmentación y apuntado por atención, sin texto",
+          "summary": "El nuevo modelo de visión-lenguaje de Allen AI apunta y segmenta con cabezas de atención en vez de imprimir coordenadas como texto. El portado a *vLLM* —«una serie de trampas» para colar las cabezas de apuntado y de máscara en el pipeline— se publica como plugin, junto con los modelos, los datos y el informe técnico.",
+          "body": [
+            "*Molmo 3* es la sucesora de *Molmo 2*, con un enfoque nuevo para la localización: en vez de emitir coordenadas como texto (el típico «x=64.2, y=45.2»), el modelo emplea cabezas de apuntado y segmentación basadas en atención. Se construyen claves de imagen en tres niveles de granularidad — parches de 28×28, subparches de 14×14 y 16 ubicaciones por subparche —, y tokens de localización del vocabulario (*PATCH*, *SUBPATCH*, *LOCATION*, *MASK*) activan las cabezas, que puntúan las claves por producto escalar y devuelven un índice.",
+            "El post cuenta la faena de portar todo ello a *vLLM*, un motor de inferencia no pensado para este tipo de componentes: «una serie de trampas para colar en su pipeline de modelo lo que *Molmo 3* necesita». La autora usa el ejercicio para reflexionar sobre un problema más amplio: cómo la infraestructura de código condiciona el diseño de los modelos. El post enlaza al informe técnico, a los modelos y datos en Hugging Face y al plugin de *vLLM*."
+          ],
+          "tags": [
+            "molmo-3",
+            "vllm",
+            "allen-ai",
+            "segmentacion",
+            "pointing"
+          ],
+          "links": [
+            {
+              "label": "Blog — Molmo 3 en vLLM",
+              "url": "https://huggingface.co/blog/allenai/molmo3-vllm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*MetaEnv*: adaptar el mundo a los agentes, no al revés",
+          "summary": "El paper con más puntos de la semana invierte la premisa de la investigación de agentes: en vez de preguntar cómo adaptarse los agentes a un mundo que no está hecho para ellos, propone adaptar el propio mundo para apoyar mejor a los agentes, y presenta un entorno «nativo de agentes» donde construirlo.",
+          "body": [
+            "Gran parte de la investigación en agentes pregunta cómo los agentes pueden adaptarse al mundo real. *MetaEnv* da la vuelta a la pregunta: el mundo no está necesariamente bien adaptado para los agentes, y por eso el propio mundo puede adaptarse para soportarlos mejor. El paper introduce un entorno «nativo de agentes» —un mundo sintético construido para que los agentes operen en él— como vía para estudiar y mejorar el comportamiento de los agentes en condiciones controladas.",
+            "Es el paper más votado de la semana en Hugging Face (47 puntos), y enlaza con una tendencia que está llenando el boletín diario: en vez de modelos que funcionen en un mundo construido para humanos, entornos que sean legibles para agentes —desde interfaces de red hasta escenas 3D o, como en el caso de *Banyan* de hoy, las estadísticas de las instituciones públicas."
+          ],
+          "tags": [
+            "metaenv",
+            "agentes",
+            "entornos",
+            "investigacion"
+          ],
+          "links": [
+            {
+              "label": "arXiv — MetaEnv",
+              "url": "https://arxiv.org/abs/2612.39189"
+            }
+          ]
+        },
+        {
+          "title": "*ReconViaGen-Agent*: un agente de código reconstruye escenas 3D editables",
+          "summary": "Un agente de código puede reconstruir una escena doméstica como un programa ejecutable, en el que cada objeto, material y luz sigue siendo editable. El paper mejora los modelos de visión-lenguaje de pesos abiertos, que todavía van por detrás de los cerrados en precisión geométrica, para hacer que esta tarea funcione.",
+          "body": [
+            "La idea: dado un conjunto de fotos de una escena interior, un agente de código la reconstruye como un programa ejecutable —no como una nube de puntos o una malla, sino como un programa en el que cada objeto, material y fuente de luz sigue siendo editable. Es una forma de entendimiento 3D que emite algo que un humano puede modificar a mano, lo que la hace interesante para aplicaciones de arquitectura y producción.",
+            "El problema: los modelos de visión-lenguaje de pesos abiertos siguen por detrás de los modelos cerrados en la precisión geométrica que esta tarea exige. El paper —el segundo más votado de la semana, con 35 puntos— trabaja en mejorar los VLM de pesos abiertos para el fin, y sigue la línea de «agentes que programan el mundo» que ha estado presente en las últimas semanas."
+          ],
+          "tags": [
+            "reconviagen-agent",
+            "vlm",
+            "escenas-3d",
+            "pesos-abiertos"
+          ],
+          "links": [
+            {
+              "label": "arXiv — ReconViaGen-Agent",
+              "url": "https://arxiv.org/abs/2612.48539"
+            }
+          ]
+        },
+        {
+          "title": "*ABForge*: razonamiento experimental, del objetivo verificable al diseño de ablation",
+          "summary": "Un estudio de ablation prueba qué componentes de un método producen sus resultados, y diseñarlo exige dos decisiones: qué probar, y cómo probarlo con una comparación controlada que cambie solo el factor objetivo. El paper formula ambas como objetivos verificables para avanzar el razonamiento experimental de los modelos de lenguaje.",
+          "body": [
+            "Cuando un método científico funciona, a menudo no queda claro qué pieza de él es la responsable del resultado. Los estudios de ablation responden: se retira un componente, se mantiene el resto y se compara. Pero diseñar una ablation buena exige dos decisiones duras —qué probar, y cómo probarlo con una comparación controlada que cambie solo el factor objetivo. *ABForge* formula ambas como objetivos verificables y las usa para avanzar el razonamiento experimental de los modelos de lenguaje (28 puntos, el tercer paper más votado de la semana)."
+          ],
+          "tags": [
+            "abforge",
+            "ablation",
+            "razonamiento-experimental",
+            "llm"
+          ],
+          "links": [
+            {
+              "label": "arXiv — ABForge",
+              "url": "https://arxiv.org/abs/2612.49973"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "r/LocalLLaMA: «*Qwen3 TTS* está infrautilizada»: voz natural en tiempo real, en local",
+          "summary": "Un hilo del subreddit sostiene que el modelo de síntesis de voz de Qwen está infravalorado: su autor logró ejecutarlo en local en tiempo real, lo que abre la puerta a voces naturales sin enviar el audio a una API en la nube.",
+          "body": [
+            "El hilo (en el subreddit *r/LocalLLaMA*) es un recordatorio de que algunos de los modelos abiertos más útiles son los menos celebrados: el autor logró ejecutar *Qwen3 TTS* en su propio hardware en tiempo real, y argumenta que el modelo está infravalorado respecto a lo que ofrecen los sintetizadores de la nube. La conversación gira en torno al comercio de calidad por esfuerzo de ejecutarlo en local: no se pierde nada en sonido y no se envía la propia voz ni el propio audio a un tercero. Es la misma clase de modelo que alimenta a este mismo programa."
+          ],
+          "tags": [
+            "qwen3-tts",
+            "localllama",
+            "tts",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "Reddit — hilo del post",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ssugid/qwen3_tts_is_seriously_underrated_i_got_it/"
+            }
+          ]
+        },
+        {
+          "title": "r/LocalLLM: *NewsGator*, un agregador de noticias para self-hosting",
+          "summary": "Un hilo del subreddit presenta *NewsGator*, un agregador de noticias que se autoloja: feeds, resumen y cola de lectura en el propio servidor, en la línea de las herramientas «que leen por ti» que la comunidad lleva años construyendo.",
+          "body": [
+            "La comunidad del self-hosting nunca escasea de alternativas a los agregadores que leen por ti: esta semana *r/LocalLLM* discute *NewsGator*, un agregador de noticias que se autoloja. El hilo recorre la configuración básica y los casos de uso que le dan sus participantes —recoger feeds, filtrar y leer todo en un solo lugar—, y es un buen ejemplo de la tendencia de llevar la clase de herramientas «que leen por ti» a los servidores domésticos, cada vez más combinadas con modelos locales."
+          ],
+          "tags": [
+            "newsgator",
+            "localllm",
+            "self-hosting",
+            "noticias"
+          ],
+          "links": [
+            {
+              "label": "Reddit — hilo del post",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1w0tp5s/newsgator_a_selfhosted_news_aggregator_that/"
+            }
+          ]
+        },
+        {
+          "title": "Hacker News: ¿para qué usáis en casa vuestros LLMs self-hosted?",
+          "summary": "Un hilo de Hacker News recoge los casos de uso reales que la gente ejecuta en su hardware doméstico: asistentes, resúmenes, experimentos. En los comentarios se mezclan la entusiasmo por la autonomía local y la fricción práctica de correr modelos en casa.",
+          "body": [
+            "La pregunta —«a los que autoalojan LLMs en casa, ¿qué casos de uso corréis?»— produce siempre una lista útil: asistentes personales, resúmenes, experimentos con cuantizaciones, herramientas domésticas. El hilo en Hacker News sigue la tradición, y en los comentarios se mezclan la entusiasmo por la autonomía (tus datos se quedan en casa, sin coste por token) y la fricción práctica: hardware, mantenimiento y la brecha con los modelos frontera de la nube."
+          ],
+          "tags": [
+            "self-hosting",
+            "hacker-news",
+            "llm-local",
+            "comunidad"
+          ],
+          "links": [
+            {
+              "label": "Hacker News — hilo",
+              "url": "https://news.ycombinator.com/item?id=41856567"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Píldoras para aprender",
+      "notes": [
+        {
+          "title": "Píldora 4 — Entrenamiento (pre-entrenamiento)",
+          "summary": "Cómo aprende un modelo: predecir el siguiente token sobre una montaña de texto hasta que los pesos se asientan. Una explicación corta y amable para quien quiere entender el paso más caro de la vida de un modelo.",
+          "body": [
+            "El pre-entrenamiento es la primera y la etapa más cara de la vida de un modelo. Durante ella, el modelo lee una cantidad enorme de texto —libros, código, páginas web— y hace repetidamente una sola cosa: adivinar qué sigue. Cada vez que lo intenta, compara su predicción con lo que aparece de verdad, mide el error y mueve un poquito, por gradiente, millones de números —los pesos— en la dirección que habría dado una predicción mejor. Tras trillones de tokens, los pesos se han «asentado»: han comprimido, lo mejor que pueden, cómo funciona el lenguaje y lo que el texto dice del mundo.",
+            "Una analogía útil: imagina a un estudiante sin profesor, al que solo le dan una montaña de periódicos y, en cada página, debe adivinar el final de cada frase antes de leerla. Nadie le explica las reglas: aprende la gramática, el vocabulario y los hechos que se repiten, por aciertos y errores acumulados. Cuando ese estudiante tiene que presentar después un examen concreto —una tarea en una empresa, un agente—, hace un curso intensivo de exámenes de años anteriores: eso es el ajuste fino, mucho más barato, porque el estudiante ya habla.",
+            "Hoy la portada está llena de huellas de esta etapa: *Mistral 5 Nano* es el primer modelo preentrenado en común por Mistral y NVIDIA, a través de la coalición Nemotron, y la pequeña autodestilación de *SmolSwarm* solo funciona porque *Qwen3.5-9B* ya hizo antes su pre-entrenamiento. Para seguir: el curso LLM de Hugging Face (capítulos gratuitos, paso a paso) y *The Illustrated GPT-2* de *Jay Alammar*, la explicación diagramada clásica."
+          ],
+          "tags": [
+            "pildora",
+            "pre-entrenamiento",
+            "entrenamiento",
+            "fundamentos"
+          ],
+          "links": [
+            {
+              "label": "Curso LLM — Hugging Face",
+              "url": "https://huggingface.co/learn/llm-course"
+            },
+            {
+              "label": "The Illustrated GPT-2 — Jay Alammar",
+              "url": "https://jalammar.github.io/illustrated-gpt2/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "wenfengwang/paddock",
+        "stars": "★ 218",
+        "desc": "Plataforma de agentes que se auto-mejoran y no duermen: cada agente es un repositorio git que commita sus propios cambios y la plataforma los verifica y revierte si fallan",
+        "meta": "Go",
+        "url": "https://github.com/wenfengwang/paddock"
+      },
+      {
+        "name": "RodolfoNavarro4251/token-meter",
+        "stars": "★ 138",
+        "desc": "CLI sin dependencias que estima tokens y coste de API de *GPT*, *Claude* y *Gemini* antes de enviar el prompt",
+        "meta": "Python",
+        "url": "https://github.com/RodolfoNavarro4251/token-meter"
+      },
+      {
+        "name": "dyalith/dyalith",
+        "stars": "★ 14",
+        "desc": "Motor de inferencia bare-metal, exacto a nivel de bit, en Rust puro: 626 kernels SASS auditados para 10 arquitecturas NVIDIA, sin CUDA ni dependencias",
+        "meta": "Rust",
+        "url": "https://github.com/dyalith/dyalith"
+      },
+      {
+        "name": "Skimmer-B-5/llama-hkv",
+        "stars": "★ 4",
+        "desc": "Caché KV dispersa con VRAM constante para *llama.cpp*: paginación NVMe/RAM (Vulkan + CPU híbrido) con un motor en Rust puro AVX2+FMA",
+        "meta": "C++",
+        "url": "https://github.com/Skimmer-B-5/llama-hkv"
+      },
+      {
+        "name": "krishhna24/kcook",
+        "stars": "★ 2",
+        "desc": "Agente CLI en Go que escribe funciones nativas de *SQLite* en C con un LLM, y solo las conserva si el motor compila y los resultados SQL son correctos",
+        "meta": "Go",
+        "url": "https://github.com/krishhna24/kcook"
+      }
+    ],
+    "papers": [
+      {
+        "title": "MetaEnv: Learning to Build an Agent-Native World",
+        "authors": "47 upvotes",
+        "url": "https://arxiv.org/abs/2612.39189"
+      },
+      {
+        "title": "ReconViaGen-Agent: Enhancing Open-Weight VLMs for Editable Scene Reconstruction",
+        "authors": "35 upvotes",
+        "url": "https://arxiv.org/abs/2612.48539"
+      },
+      {
+        "title": "ABForge: Advancing Experimental Reasoning in LLMs from Verification Targets to Controlled Ablation Design",
+        "authors": "28 upvotes",
+        "url": "https://arxiv.org/abs/2612.49973"
+      },
+      {
+        "title": "ARM-FAT: Adaptive veRtex Mixup Federated Adversarial Training Against Adversarial Attacks",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.51060"
+      },
+      {
+        "title": "Serbian Parliament 2013-2022: 2,150.7 Hours of Speech with the Time of Every Word and Every Letter",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2612.49429"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLaMA",
+        "title": "*Qwen3 TTS* está infrautilizada: voz en tiempo real en local",
+        "note": "El autor la ejecuta en su hardware en tiempo real y defiende que el modelo está infravalorado frente a la nube",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ssugid/qwen3_tts_is_seriously_underrated_i_got_it/"
+      },
+      {
+        "src": "r/LocalLLM",
+        "title": "*NewsGator*: un agregador de noticias para self-hosting",
+        "note": "Hilo que presenta el proyecto y sus casos de uso en servidor propio",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1w0tp5s/newsgator_a_selfhosted_news_aggregator_that/"
+      },
+      {
+        "src": "Hacker News",
+        "title": "¿Qué usos hacéis de vuestros LLMs autoalojados en casa?",
+        "note": "Lista de casos de uso reales: asistentes, resúmenes, experimentos —y las fricciones de correrlo todo en casa",
+        "url": "https://news.ycombinator.com/item?id=41856567"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "Megahilo quincenal de proyectos",
+        "note": "El espacio habitual para mostrar proyectos con modelos locales a la comunidad",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x9yg86/biweekly_megathread_project_showcase/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

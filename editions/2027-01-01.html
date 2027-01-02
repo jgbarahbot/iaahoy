@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IA·A·Hoy — 1 de enero de 2027</title>
+<meta name="description" content="Edición diaria de IA Abierta Hoy: pesos abiertos, software libre para IA y mucho más. Edición nº 86">
+<link rel="alternate" type="application/json" href="../editions/2027-01-01.json">
+<style>/* iaahoy — digital broadsheet. Inlined into each edition so permalinks are standalone. */
+:root{
+  --paper:#f7f3ea;
+  --paper-2:#efe9db;
+  --ink:#1c1a17;
+  --ink-soft:#4a463f;
+  --rule:#c9c1ad;
+  --rule-strong:#1c1a17;
+  --accent:#8a2b1d;      /* deep brick red */
+  --accent-2:#1f4e5f;    /* deep teal blue */
+  --gold:#9a7b2e;
+  --chip-bg:#e7e0cf;
+  --card:#fdfbf5;
+  --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:var(--serif);line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  font-size:17px;
+  /* long unbreakable tokens (repo slugs, URLs) must wrap, never force
+     horizontal scroll on narrow screens (user report 2026-10-25) */
+  overflow-wrap:anywhere;
+}
+a{color:var(--accent-2);text-underline-offset:2px}
+a:hover{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;min-width:0}
+
+/* ---------- Masthead ---------- */
+.masthead{padding:18px 0 10px;border-bottom:3px double var(--rule-strong)}
+.masthead .topline{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);border-bottom:1px solid var(--rule);padding-bottom:6px;margin-bottom:12px;
+}
+.masthead h1{
+  font-family:var(--serif);font-weight:800;letter-spacing:-.01em;
+  font-size:clamp(40px,8vw,82px);line-height:.95;margin:0;
+}
+.masthead h1 .amp{color:var(--accent)}
+.tagline{font-style:italic;color:var(--ink-soft);font-size:16px;margin:6px 0 0}
+/* dateline join-CTA: "Recibe un resumen diario en Matrix (Element)" —
+   same line, after the "Edición nº …" text (user request 2026-12-08) */
+.dateline .matrix-cta{color:var(--accent);font-weight:600;text-decoration:none}
+.dateline .matrix-cta:hover{color:var(--accent-2);text-decoration:underline}
+.dateline{
+  display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center;
+  margin-top:12px;font-family:var(--sans);font-size:13px;letter-spacing:.02em;
+}
+.dateline .ed{color:var(--accent);font-weight:700}
+.dateline nav a{color:var(--ink-soft);text-decoration:none;margin-right:14px;font-size:12.5px;text-transform:uppercase;letter-spacing:.08em}
+.dateline nav a:hover{color:var(--accent)}
+.dateline nav .sep{color:var(--rule);margin-right:14px}
+
+/* ---------- Podcast block (the daily audio) ----------
+   Lives INSIDE .wrap (the page container): the old version sat between the
+   masthead and the container and bled to the left edge (user report
+   2026-10-25). The label is the show name itself, on the line above the
+   player, per the same report. */
+.podcast-cta{
+  margin:16px 0 6px;padding:14px 18px 16px;
+  background:var(--paper-2);
+  border:1px solid var(--rule);border-left:4px solid var(--accent);
+  border-radius:2px;
+}
+.podcast-cta .podcast-label{margin:0 0 10px;font-size:15.5px;color:var(--ink);font-style:italic}
+.podcast-cta .podcast-label b{font-style:normal;color:var(--accent);letter-spacing:.01em}
+.podcast-cta audio{width:100%;display:block}
+
+/* ---------- Featured / portada ---------- */
+.featured{
+  border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);
+  margin-top:14px;padding:22px 0;
+  display:grid;grid-template-columns:1fr;gap:18px;
+}
+.featured .kicker{
+  font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin:0 0 6px;
+}
+.featured h2{font-size:clamp(30px,5vw,52px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.01em}
+.featured .lead{font-size:19px;color:var(--ink-soft);font-style:italic;margin:10px 0 0;max-width:60ch}
+.featured .fbody{columns:2;column-gap:34px;column-rule:1px solid var(--rule);font-size:16.5px}
+.featured .fbody p{margin:0 0 10px}
+@media(max-width:640px){.featured .fbody{columns:1}}
+/* Lead illustration (moss-image-news-illustration): between the summary and
+   the first body paragraph. MUST never force horizontal scroll on narrow
+   screens (user rule 2026-10-25): max-width:100% on the <img> is the guard,
+   width:auto keeps its natural aspect, height:auto avoids distortion. */
+.lead-illo{margin:14px 0 6px}
+.lead-illo img{
+  display:block;width:auto;max-width:100%;height:auto;
+  margin:0 auto;border:1px solid var(--rule);border-radius:2px;
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.lead-illo figcaption{
+  font-family:var(--sans);font-size:12px;color:var(--ink-soft);
+  text-align:center;margin-top:6px;letter-spacing:.02em;
+}
+
+/* ---------- Layout grid ---------- */
+.paper{display:grid;grid-template-columns:1fr 340px;gap:34px;padding:24px 0 40px}
+@media(max-width:860px){.paper{grid-template-columns:1fr}}
+.main{min-width:0}
+.aside{min-width:0;border-left:1px solid var(--rule);padding-left:26px}
+@media(max-width:860px){.aside{border-left:0;padding-left:0;border-top:1px solid var(--rule-strong);padding-top:20px}}
+
+/* ---------- Section ---------- */
+section.block{margin:0 0 30px;border-bottom:1px solid var(--rule);padding-bottom:22px}
+section.block:last-child{border-bottom:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.sec-head .icon{font-size:20px;line-height:1}
+.sec-head h3{
+  font-size:26px;margin:0;font-weight:800;letter-spacing:-.01em;
+  text-transform:none;
+}
+.sec-head .rule{flex:1;height:1px;background:var(--rule-strong);align-self:center;opacity:.5}
+.sec-blurb{font-style:italic;color:var(--ink-soft);font-size:15px;margin:0 0 14px}
+
+/* ---------- Note card ---------- */
+.note{
+  background:var(--card);border:1px solid var(--rule);border-left:4px solid var(--accent-2);
+  padding:14px 16px;margin:0 0 14px;border-radius:2px;
+  min-width:0;word-break:break-word;
+}
+.note.feature{border-left-color:var(--accent);background:#fff}
+.note h4{margin:0 0 6px;font-size:19px;font-weight:700;letter-spacing:-.005em}
+.note h4 a{color:var(--ink);text-decoration:none}
+.note h4 a:hover{color:var(--accent)}
+.note p{margin:0 0 8px;font-size:15.5px;color:var(--ink-soft)}
+.note .spec{font-family:var(--sans);font-size:12.5px;color:var(--ink-soft);letter-spacing:.02em;margin:0 0 8px}
+/* Two-pass recap: the single summary paragraph that opens each note. */
+.note .resumen{font-style:italic;color:var(--ink);margin:0 0 10px}
+/* Foreign (still-English) terms marked with *asterisks* in the source.
+   Not italic (the recap already uses italics) — stand out by weight + color. */
+em{font-style:normal;font-weight:600;color:var(--accent-2)}
+.note .resumen em,.featured .lead em{color:var(--ink)}
+.note .spec b{color:var(--ink)}
+
+/* chips: tags + links */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;min-width:0}
+.chip{
+  font-family:var(--sans);font-size:11.5px;letter-spacing:.03em;
+  background:var(--chip-bg);color:var(--ink-soft);
+  padding:3px 9px;border-radius:999px;border:1px solid var(--rule);
+  max-width:100%;overflow-wrap:anywhere;word-break:break-word;
+}
+.chip.link{background:#fff;color:var(--accent-2);text-decoration:none;border-color:var(--accent-2);font-weight:600}
+.chip.link::before{content:"→ ";opacity:.7}
+.chip.link:hover{background:var(--accent-2);color:#fff}
+.chip.src{background:#fff;color:var(--ink-soft);border-style:dashed;font-weight:400}
+.chip.src::before{content:""; }
+
+/* ---------- Small-screen tuning (phones ≤ 480px) ----------
+   The layout is fluid (clamp() + single column below 860px); this block
+   only trims fixed sizes that would feel heavy on a phone (user report
+   2026-10-25: not adapted to mobile). */
+@media(max-width:480px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  .masthead h1{font-size:clamp(34px,11vw,44px)}
+  .dateline{flex-direction:column;align-items:flex-start;gap:4px}
+  .featured .fbody{font-size:16px}
+  .featured .lead{font-size:17px}
+  .note{padding:12px 13px}
+  .note p,.note .resumen{font-size:15px}
+  .dropcap::first-letter{font-size:46px;padding:2px 6px 0 0}
+  .colophon{padding:16px 0 36px}
+}
+
+/* ---------- Aside blocks ---------- */
+.aside h5{
+  font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  margin:0 0 10px;color:var(--accent);display:flex;align-items:center;gap:8px;
+}
+.aside h5 .rule{flex:1;height:1px;background:var(--rule);opacity:.6}
+.aside-block{margin:0 0 26px}
+
+.repo{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;padding:9px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+.repo:last-child{border-bottom:0}
+.repo .name{font-weight:700;font-size:15px}
+.repo .name a{color:var(--ink);text-decoration:none}
+.repo .name a:hover{color:var(--accent)}
+.repo .stars{font-family:var(--sans);font-size:12px;color:var(--gold);font-weight:700;white-space:nowrap}
+.repo .desc{grid-column:1/3;font-size:13.5px;color:var(--ink-soft);margin-top:1px}
+.repo .meta{grid-column:1/3;font-family:var(--sans);font-size:11.5px;color:var(--ink-soft);letter-spacing:.02em}
+
+.papers{list-style:none;margin:0;padding:0}
+.papers li{padding:9px 0;border-bottom:1px dotted var(--rule);font-size:14.5px}
+.papers li:last-child{border-bottom:0}
+.papers li a{color:var(--ink);text-decoration:none;font-weight:600}
+.papers li a:hover{color:var(--accent)}
+.papers .au{display:block;font-size:12.5px;color:var(--ink-soft);font-style:italic;margin-top:2px}
+.papers .hf{font-family:var(--sans);font-size:11.5px;color:var(--accent-2);font-weight:700}
+
+.community li{list-style:none;padding:9px 0;border-bottom:1px dotted var(--rule);font-size:14px}
+.community li:last-child{border-bottom:0}
+.community ul{list-style:none;margin:0;padding:0}
+.community .src{font-family:var(--sans);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-2);font-weight:700}
+.community a{color:var(--ink);text-decoration:none}
+.community a:hover{color:var(--accent)}
+.community .note-txt{color:var(--ink-soft);font-size:13px}
+
+/* ---------- Colophon ---------- */
+.colophon{
+  border-top:3px double var(--rule-strong);margin-top:10px;padding:20px 0 46px;
+  font-size:13.5px;color:var(--ink-soft);
+}
+.colophon h6{font-family:var(--sans);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 8px}
+.colophon .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.colophon a{color:var(--accent-2)}
+.colophon .fineprint{margin-top:16px;font-size:12px;border-top:1px solid var(--rule);padding-top:12px;font-style:italic}
+
+/* ---------- Archive list (editions/index.html) ----------
+   Each row: the clickable "Edición nº N · <date>" (accent), then the portada
+   headline as plain context below it (user rule 2026-10-25 — the filename
+   never appears). */
+.editions-list{list-style:none;margin:0;padding:0}
+.editions-list li{padding:12px 0;border-bottom:1px dotted var(--rule)}
+.editions-list li:last-child{border-bottom:0}
+.editions-list a{color:var(--accent);font-weight:700;text-decoration:none;font-size:16px;letter-spacing:.01em}
+.editions-list a:hover{color:var(--accent-2)}
+.editions-list .lead-ctx{display:block;color:var(--ink-soft);font-size:14.5px;font-style:italic;margin-top:3px}
+
+/* drop cap on first featured paragraph */
+.dropcap::first-letter{
+  font-size:66px;line-height:.78;float:left;font-weight:800;color:var(--accent);
+  padding:4px 8px 0 0;font-family:var(--serif);
+}
+
+@media print{
+  .paper{grid-template-columns:1fr 1fr}
+  body{background:#fff;font-size:12px}
+  .chip.link{border-color:#888}
+}
+</style></head><body>
+<header class="masthead"><div class="wrap"><div class="topline"><span>La IA abierta resumida por una IA abierta</span><span>Edición en línea</span></div><h1>IA<span class="amp">·</span>A<span class="amp">·</span>Hoy</h1><p class="tagline">IA Abierta Hoy — pesos abiertos, software libre para IA y mucho más: resumen para quienes estamos obsesionados con estos temas.</p><div class="dateline"><span class="ed">Edición nº 86</span> &nbsp;·&nbsp; viernes 1 de enero de 2027 &nbsp;·&nbsp; <a class="matrix-cta" href="https://matrix.to/#/#iaahoy:matrix.org" rel="noopener">Recibe un resumen diario en Matrix (Element)</a><nav><a href="#modelos">Modelos</a><a href="#agentes-libres">Agentes libres</a><a href="#software-libre-para-ia">Software libre para IA</a><a href="#papers-e-investigacion">Papers e investigación</a><a href="#comunidad-y-self-hosting">Comunidad y self-hosting</a><a href="#pildoras-para-aprender">Píldoras para aprender</a><span class="sep">|</span><a href="../editions/index.html">Archivo</a></nav></div></div></header>
+<main class="wrap">
+<div class="podcast-cta"><p class="podcast-label">🎧 <b>IA·A·Hoy Hablada</b>: un resumen pensado para oírse.</p><audio controls preload="none" src="../podcast.mp3"></audio></div>
+<div class="featured"><p class="kicker">Portada</p><h2><a href="https://river.ai/river-1-base" style="color:inherit;text-decoration:none" rel="noopener"><em>River-1-Base</em>: 2,66 billones de pesos abiertos, 52.800 millones activos y un millón de contexto —cuatro personas y sesenta días</a></h2><p class="lead">River AI, un equipo de cuatro personas liderado por Igor Babuschkin, cofundador de <em>xAI</em>, ha publicado <em>River-1-Base</em>, un modelo fundacional de pesos abiertos con 2,66 billones de parámetros, de los que solo 52.800 millones se activan por token: una espesura 50,4 veces menor que la de cualquier otro modelo autoregresivo público. Entrenado sobre 15,42 billones de tokens —la mitad que <em>DeepSeek-V4-Pro-Base</em>—, el equipo afirma haberlo superado en <em>SWE-bench</em> y en <em>MATH</em> con la mitad del cómputo. Todo corrió sobre 2.304 <em>GPU GB300</em> con un stack propio en Rust y CUDA, a un coste total de unos 7,5 millones de dólares, y los pesos ya están en Hugging Face bajo una licencia permisiva que exige conservar el nombre «River» en los modelos derivados.</p><figure class="lead-illo"><img src="../assets/lead-illo-2027-01-01.jpg" alt="Un vasto laboratorio oscuro de noche: una larga mesa negra sobre la que se alza una retícula cristalina de miles de nodos, en su mayoría dormidos; en el centro, un único núcleo compacto que brilla en ámbar cálido; al fondo, una figura pequeña en bata oscura, empequeñecida por la estructura." loading="lazy"><figcaption>Ilustración de la portada, generada con MOSS-Image: la retícula dormida de *River-1-Base* y su único núcleo activo brillando en ámbar, con la figura empequeñecida del pequeño equipo que la construyó.</figcaption>></figure><div class="fbody"></div><div class="chips"><a class="chip link" href="https://river.ai/river-1-base" rel="noopener">Anuncio oficial — river.ai/river-1-base</a><a class="chip link" href="https://huggingface.co/riverai-org/River-1-Base" rel="noopener">Hugging Face — riverai-org/River-1-Base</a><a class="chip link" href="https://www.reddit.com/r/singularity/comments/1yyd5rw/" rel="noopener">r/singularity — discusión</a><span class="chip">river-1-base</span><span class="chip">river-ai</span><span class="chip">moE</span><span class="chip">pesos-abiertos</span><span class="chip">contexto-1m</span></div></div>
+<div class="paper"><div class="main"><section class="block" id="modelos"><div class="sec-head"><span class="icon"></span><h3>Modelos</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/facebook/stem-fission" rel="noopener"><em>Stem Fission</em> de <em>Meta</em>: de la canción a voz, batería, bajo y resto, y el oído humano ya no nota la diferencia</a></h4><p class="resumen">Meta ha publicado <em>Stem Fission</em>, una familia de tres modelos con licencia <em>MIT</em> que separa una canción en sus cuatro fuentes —voz, batería, bajo y resto—, y en la prueba de escucha a ciegas del <em>paper</em> los oyentes humanos la valoran tan bien como las pistas originales.</p><p>Separar una mezcla musical en sus componentes —la voz, la batería, el bajo y todo lo demás— es el problema clásico de la «fisión» de audio. <em>Stem Fission</em>, publicado por <em>Meta</em> el 24 de diciembre bajo licencia <em>MIT</em>, dice haber llegado al punto en que la separación ya no se nota: en la prueba de escucha a ciegas del <em>paper</em> (arXiv: 2612.27694), los oyentes humanos valoran las pistas generadas tan alto como las pistas originales, la marca de referencia que ningún sistema anterior había alcanzado.</p><p>La familia trae tres pesos. <em>v1-Large</em> (1.034 millones de parámetros, 4,1 GB en disco, 7 GB de memoria <em>GPU</em> en <em>bf16</em>) es el modelo por defecto; <em>v1-Small</em> (444 millones, 1,8 GB, 4 GB de memoria) apunta a equipos modestos; y <em>dereverb-v1-Large</em> (909 millones) devuelve, además de la voz aislada, la reverberación que la acompañaba, el matiz que los sistemas anteriores tiraban por la borda. El código de inferencia está en <em>facebookresearch/stem-fission</em>, ya hay seis <em>Spaces</em> en Hugging Face corriendo el modelo, y el <em>paper</em> detalla el método. Para quien monta sistemas <em>DIY</em> de música, karaoke o podcast, es el modelo a tener en 2027.</p><div class="chips"><a class="chip link" href="https://huggingface.co/facebook/stem-fission" rel="noopener">Hugging Face — facebook/stem-fission</a><a class="chip link" href="https://github.com/facebookresearch/stem-fission" rel="noopener">GitHub — facebookresearch/stem-fission</a><a class="chip link" href="https://arxiv.org/abs/2612.27694" rel="noopener">arXiv — 2612.27694</a><span class="chip">stem-fission</span><span class="chip">meta</span><span class="chip">audio</span><span class="chip">musica</span></div></article></section><section class="block" id="agentes-libres"><div class="sec-head"><span class="icon"></span><h3>Agentes libres</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener"><em>Banyan</em> y <em>ARD</em> 1.0: los agentes de Hugging Face ya no cargan los datos, los averiguan y los piden</a></h4><p class="resumen">Hugging Face estabili­za su protocolo <em>ARD</em> 1.0 (descubrimiento de recursos por agentes) junto a <em>Banyan</em>, un índice consultable por <em>MCP</em> sin clave <em>API</em>: en vez de cargar recursos en el <em>prompt</em>, el agente descubre qué existe y llama directamente a cada editor —tiempo por consulta un 65 % menos, coste un 50 % menos, misma precisión.</p><p>El problema que ataca es el de los agentes que trabajan sobre recursos externos: modelos, datos, servidores <em>MCP</em>, <em>Skills</em>. Hasta ahora, la forma de darles acceso era enumerarlo todo en el <em>prompt</em>, que es caro, se estira sin límite y envejece. <em>ARD</em> 1.0, el protocolo de descubrimiento de recursos que Hugging Face introdujo en junio junto a <em>hf discover</em>, se estabili­za hoy: define sobres de metadatos claveados por tipo de medio, y un formato de descripción llamado <em>OKF</em> (de «Open Knowledge Format») que es, sencillamente, Markdown con frontmatter —legible por el agente y por cualquier humano.</p><p><em>Banyan</em> es la primera implementación pública: nació en banyan.neuralweb.dev y ya vive en Hugging Face, donde federal el endpoint <em>Discover</em> de la plataforma y expone su índice a través de un endpoint <em>MCP</em> (huggingface-banyan-search.hf.space) que no pide clave <em>API</em>. El índice se construye sobre las descripciones <em>OKF</em> de los recursos: 125.000 variables catalogadas «barely scratches the surface», dice el post, y el modelo de embebido que lo busca es un <em>bge-small-en-v1.5</em> de 33,4 millones de parámetros.</p><p>La demo del post es el tipo de consulta que antes obligaba a cargar datos enteros: «¿<em>Apple</em> gastó más en <em>I+D</em> en 2023 que todo España?» El agente descubre dos fuentes —los <em>XBRL</em> de la <em>SEC</em> y el Banco Mundial—, lee sus fichas <em>OKF</em> y llama directamente a cada editor, sin intermediarios. El resultado: 29.915 millones de dólares de <em>Apple</em> contra unos 24.200 millones de España; sí, con un margen de 5.700 millones.</p><p>Y los números del <em>benchmark</em> —18 preguntas, 5 ejecuciones cada una, 720 intentos, descubrimiento en vivo frente a <em>prompt</em> cargado—: el tiempo por consulta cae un 65 % (de 130,8 a 45,9 segundos), los <em>tokens</em> un 56 % (de 41.200 a 18.300) y el coste un 50 % (de 4,30 a 2,15 céntimos), con la precisión igualada o mejorada. El mensaje de fondo: cuando el agente puede averiguar qué datos existen y pedirlos sobre la marcha, la economía del contexto deja de ser el cuello de botella —y los modelos pequeños dejan de estar en desventaja.</p><div class="chips"><a class="chip link" href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener">Hugging Face — *Agentic Resource Discovery*</a><a class="chip link" href="https://huggingface-banyan-search.hf.space/mcp" rel="noopener">Endpoint *MCP* — huggingface-banyan-search</a><span class="chip">banyan</span><span class="chip">ard</span><span class="chip">mcp</span><span class="chip">agentes</span><span class="chip">hugging-face</span></div></article><article class="note"><h4><a href="https://github.com/mikedesu/berserker" rel="noopener"><em>berserker</em>: un <em>harness</em> de Rust para agentes de seguridad que corren sin vigilancia</a></h4><p class="resumen">Un <em>harness</em> en Rust, sin dependencia de proveedor, para montar agentes autónomos de pruebas de seguridad y <em>bug-bounty</em> que funcionan con <em>LLM</em> locales o en la nube y están diseñados para ejecuciones largas sin supervisión.</p><p>Publicado esta semana en GitHub (<em>mikedesu/berserker</em>, licencia <em>AGPL-3.0</em>, 10 estrellas), <em>berserker</em> no es un modelo sino el armazón sobre el que corre un agente de seguridad: orquesta las llamadas al <em>LLM</em>, gestiona el bucle de prueba y ataque y está pensado para que se deje corriendo horas sin que nadie le mire. Es <em>provider-agnostic</em> —funciona con <em>LLM</em> locales o en la nube—, y el repositorio trae la suite de evaluación.</p><div class="chips"><a class="chip link" href="https://github.com/mikedesu/berserker" rel="noopener">GitHub — mikedesu/berserker</a><span class="chip">berserker</span><span class="chip">seguridad</span><span class="chip">bug-bounty</span><span class="chip">rust</span></div></article><article class="note"><h4><a href="https://github.com/hwsy162122/local-delegate-mcp" rel="noopener"><em>local-delegate-mcp</em>: delega a tu <em>LLM</em> local las tareas que más <em>tokens</em> comen</a></h4><p class="resumen">Un servidor <em>MCP</em> en JavaScript que intercede entre los agentes de la nube (Claude Code, <em>Codex</em>, <em>Cursor</em>, Antigravity) y tu <em>LLM</em> local: las tareas que más <em>tokens</em> consumen se resuelven en tu equipo, y al agente de la nube solo le vuelve el resultado.</p><p>La idea: un agente en la nube no necesita hacer todo él. <em>local-delegate-mcp</em> (<em>hwsy162122</em>, <em>MIT</em>) se monta como servidor <em>MCP</em> y ofrece una herramienta de delegación: el agente de la nube (Claude Code, <em>Codex</em>, <em>Cursor</em>, Antigravity) la llama con la tarea, el <em>MCP</em> la resuelve con tu <em>LLM</em> local —Basalt, <em>llama.cpp</em>, <em>Ollama</em>, <em>vLLM</em>— y devuelve solo el resultado. El agente principal gasta <em>tokens</em> solo en la parte que de verdad exige su capacidad; lo repetitivo y voluminoso se queda en tu equipo. Para quien corre agentes de código en la nube y siente que la factura de <em>tokens</em> no acaba nunca, es la pieza que recorta el gasto sin tocar el modelo.</p><div class="chips"><a class="chip link" href="https://github.com/hwsy162122/local-delegate-mcp" rel="noopener">GitHub — hwsy162122/local-delegate-mcp</a><span class="chip">mcp</span><span class="chip">llm-local</span><span class="chip">delegacion</span><span class="chip">costes</span></div></article><article class="note"><h4><a href="https://github.com/murphy-lulu/shellsleuth" rel="noopener"><em>shellsleuth</em>: un agente <em>SSH</em> de solo lectura que investiga tus equipos Linux</a></h4><p class="resumen">Un agente en Python que, a través de <em>SSH</em>, diagnostica un equipo Linux usando únicamente comandos de una lista blanca y dejando una traza de auditoría en <em>JSONL</em>: seguro por diseño para apuntarlo a máquinas reales.</p><p><em>shellsleuth</em> (<em>murphy-lulu</em>) ataca el problema del triaje remoto: en vez de dar a un <em>LLM</em> un <em>shell</em> abierto y rezar, el agente solo puede ejecutar comandos preaprobados, una lista blanca que lo hace seguro por diseño para apuntarlo a máquinas reales. Deja una traza de auditoría en <em>JSONL</em> de cada paso, y el repositorio incluye una suite de evaluación de seis escenarios reproducibles para medir su capacidad de diagnóstico. Es un ejemplo más de la tendencia del año: agentes con capacidad acotada por arquitectura, no por <em>prompt</em>.</p><div class="chips"><a class="chip link" href="https://github.com/murphy-lulu/shellsleuth" rel="noopener">GitHub — murphy-lulu/shellsleuth</a><span class="chip">shellsleuth</span><span class="chip">ssh</span><span class="chip">agentes</span><span class="chip">auditoria</span></div></article></section><section class="block" id="software-libre-para-ia"><div class="sec-head"><span class="icon"></span><h3>Software libre para IA</h3><span class="rule"></span></div><article class="note"><h4><a href="https://github.com/Meta-Stone-AI/Meta-Infer" rel="noopener"><em>Meta-Infer</em>: inferencia de contexto largo para <em>GPU</em> unidas por <em>PCIe</em></a></h4><p class="resumen">Un motor de inferencia en Python, con licencia <em>Apache 2.0</em>, pensado para el hardware de laboratorio más común —varias <em>GPU</em> conectadas por <em>PCIe</em>, sin interconexión de alta velocidad—: cálculo de bajo bit, comunicación cuantizada y caché <em>KV</em> optimizada para contexto largo.</p><p><em>Meta-Infer</em> (<em>Meta-Stone-AI</em>, <em>Apache 2.0</em>, 19 estrellas esta semana) se escribe desde el principio para el hardware que hay en la mayoría de los laboratorios: varias <em>GPU</em> comunicadas por <em>PCIe</em> —no por un <em>NVLink</em> de alta velocidad—. Sus tres palancas: cálculo de bajo bit, comunicación cuantizada entre <em>GPU</em> (el <em>PCIe</em> deja de ser el cuello de botella) y una caché <em>KV</em> afinada para contextos largos. Es el motor que aparece cuando el contexto de los modelos crece más rápido que el ancho de banda, y se declara «hardware-aware» para la interconexión <em>PCIe</em>, el caso que la mayoría de los motores abiertos dan por perdido.</p><div class="chips"><a class="chip link" href="https://github.com/Meta-Stone-AI/Meta-Infer" rel="noopener">GitHub — Meta-Stone-AI/Meta-Infer</a><span class="chip">meta-infer</span><span class="chip">inferencia</span><span class="chip">pcie</span><span class="chip">contexto-largo</span></div></article><article class="note"><h4><a href="https://github.com/HungLuuSB/huli" rel="noopener"><em>huli</em>: chat y código con un modelo local, en una app Linux nativa</a></h4><p class="resumen">Una aplicación nativa de Linux en Rust y <em>egui</em> —sin motor web— para chatear y programar con un modelo que corre en tu propia máquina.</p><p>El patrón se repite: las apps de chat con <em>LLM</em> locales son casi siempre una página web dentro de un contenedor. <em>huli</em> (<em>HungLuuSB</em>, <em>MIT</em>) va en la dirección contraria: Rust + <em>egui</em>, una app nativa y ligera, para chatear y trabajar en código con un modelo que corre en tu equipo, sin navegador de por medio. Con 3 estrellas es un proyecto temprano, pero es el ejemplo más claro de la rama de clientes ligeros que crece alrededor de la IA local.</p><div class="chips"><a class="chip link" href="https://github.com/HungLuuSB/huli" rel="noopener">GitHub — HungLuuSB/huli</a><span class="chip">huli</span><span class="chip">rust</span><span class="chip">clientes</span><span class="chip">ia-local</span></div></article></section><section class="block" id="papers-e-investigacion"><div class="sec-head"><span class="icon"></span><h3>Papers e investigación</h3><span class="rule"></span></div><article class="note"><h4><a href="https://arxiv.org/abs/2612.51192" rel="noopener"><em>DreamOne</em>: «soñar» en vídeo para un modelo unificado del mundo y la acción</a></h4><p class="resumen">El <em>paper</em> con más <em>upvotes</em> de la semana en Hugging Face (22): un modelo unificado de mundo-acción que se auto-mejora «soñando» —generando vídeo de lo que le pasaría—, a partir de vídeo y sin supervisión adicional.</p><p>La intuición detrás de <em>DreamOne</em> (arXiv: 2612.51192) es la que se ha consolidado este año: un modelo que predice el mundo y la acción en un solo espacio puede «soñar» con su propio futuro en vídeo, y comparar ese sueño con lo que realmente pasa para corregirse. En <em>DreamOne</em> el ciclo se hace solo a partir de vídeo, sin supervisión adicional, y se usa como mecanismo de auto-mejora de un modelo unificado de mundo-acción.</p><p>Con 22 <em>upvotes</em> es el <em>paper</em> más votado de la semana en el listado de Hugging Face, y encaja en la rama «mundo-acción» que va de los <em>world models</em> a los agentes robóticos: la apuesta es que el generador, soñando, termina siendo también su propio supervisor.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.51192" rel="noopener">arXiv — 2612.51192</a><span class="chip">dreamone</span><span class="chip">world-models</span><span class="chip">auto-mejora</span></div></article><article class="note"><h4><a href="https://arxiv.org/abs/2612.44359" rel="noopener"><em>webProgramBench</em>: ¿puede un agente de código reconstruir una aplicación en vivo a ciegas?</a></h4><p class="resumen">Un <em>benchmark</em> nuevo para agentes de código: en vez de programas de cajón, reconstruir desde cero aplicaciones web en producción, interactuando con ellas en modo <em>black-box</em> —sin ver su código—.</p><p><em>webProgramBench</em> (arXiv: 2612.44359, 11 <em>upvotes</em>) mide una habilidad más difícil que la de los <em>benchmarks</em> clásicos de código: dado el comportamiento de una aplicación web en producción —su interfaz, sus respuestas, su <em>API</em> observable—, ¿puede un agente de código reconstruirla desde cero, interactuando con ella en negro, sin ver su código? El <em>benchmark</em> convierte eso en un problema de ingeniería inversa asistida por <em>LLM</em>, y es de las pocas mediciones serias de lo que los agentes de código realmente comprenden cuando solo pueden ver la superficie.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.44359" rel="noopener">arXiv — 2612.44359</a><span class="chip">webprogrambench</span><span class="chip">agentes</span><span class="chip">benchmarks</span></div></article><article class="note"><h4><a href="https://arxiv.org/abs/2612.47935" rel="noopener"><em>Reflex-RUA</em>: agentes de uso de robots más rápidos y baratos</a></h4><p class="resumen">Los <em>RUA</em> (agentes que hacen que un <em>VLM</em> use herramientas para un robot) suelen ser lentos y caros: <em>Reflex-RUA</em> co-evoluciona <em>wrappers</em> ligeros con una mezcla de políticas, reservando el <em>VLM</em> grande para lo que de verdad exige razonamiento.</p><p><em>Reflex-RUA</em> (arXiv: 2612.47935, 10 <em>upvotes</em>) ataca el coste de los agentes de uso de robots: en vez de llamar a un <em>VLM</em> grande para cada decisión, co-evoluciona <em>wrappers</em> ligeros junto a una mezcla de políticas que resuelven la parte repetitiva, y el modelo grande solo se consulta cuando la tarea de verdad exige razonamiento. El resultado, según el <em>paper</em>, es un agente más rápido y más barato por tarea. La receta —reducir el bucle de decisión a una mezcla barata de especialidades— es la misma que lleva meses aplicándose a los agentes de software.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.47935" rel="noopener">arXiv — 2612.47935</a><span class="chip">reflex-rua</span><span class="chip">robotica</span><span class="chip">vls</span></div></article><article class="note"><h4><a href="https://arxiv.org/abs/2612.49296" rel="noopener"><em>Dropout Forcing</em>: regularización histórica sin sesgo para vídeo de un minuto</a></h4><p class="resumen">Los generadores de vídeo autoregresivos dependen de sus propios fotogramas ya generados para mantener la consistencia, y degradan a escala de minutos: <em>Dropout Forcing</em> propone una regularización histórica sin sesgo para que la consistencia aguante el minuto.</p><p>Generar vídeo a escala de minuto con un modelo autoregresivo tiene un fallo conocido: la calidad se degrada cuanto más lejos llega la secuencia, porque el modelo usa como contexto sus propios fotogramas ya generados y esos errores se acumulan. <em>Dropout Forcing</em> (arXiv: 2612.49296, 6 <em>upvotes</em>) propone una regularización histórica sin sesgo: durante el entrenamiento el modelo aprende a apoyarse en su propio pasado sin que ese paso le introduzca sesgo, y el resultado en el <em>paper</em> es un vídeo de un minuto consistente de principio a fin. El problema de la generación larga es, para los laboratorios, el próximo gran frente tras el contexto de texto.</p><div class="chips"><a class="chip link" href="https://arxiv.org/abs/2612.49296" rel="noopener">arXiv — 2612.49296</a><span class="chip">dropout-forcing</span><span class="chip">video</span><span class="chip">generacion-larga</span></div></article></section><section class="block" id="comunidad-y-self-hosting"><div class="sec-head"><span class="icon"></span><h3>Comunidad y self-hosting</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet" rel="noopener">El índice de Anna&#x27;s Archive, preservado en Hugging Face: la carta, no el tesoro</a></h4><p class="resumen">Una nueva colección de Hugging Face publica el metadato bibliográfico de Anna&#x27;s Archive —entre 1.000 millones y 10.000 millones de filas, 55 columnas—: no el contenido, sino la carta: qué existe, dónde y en qué formatos, para que la bibliografía sobreviva aunque caigan los servidores.</p><p>Anna&#x27;s Archive es, para quien no lo sepa, una de las mayores bibliotecas de la web: un índice de «toda la información» —libros, <em>papers</em>, software, sitios enteros— que vive y muere según caigan sus servidores. Lo que ha subido <em>maurienne-ai</em> a Hugging Face (<em>annas_archive_index</em>, 581 <em>me gusta</em> y más de 51.000 descargas) no es el contenido: es el metadato bibliográfico, una instantánea en <em>parquet</em> de entre 1.000 millones y 10.000 millones de filas (55 columnas: identificadores, formatos, fechas, usos) que describe qué recursos indexa el archivo. El metadato, a diferencia de los terabytes de contenido, cabe en un disco normal, se versiona y se puede verificar.</p><p>Es el clásico movimiento de preservación digital: la carta del tesoro es más pequeña y más durable que el tesoro. Si mañana Anna&#x27;s Archive cae, este índice permite saber qué existía, dónde estaba y en qué formatos —la base para cualquier esfuerzo de re-agregación o recuperación. Para la comunidad del <em>self-hosting</em>, además, es un catálogo: qué hay disponible para alojar uno mismo.</p><div class="chips"><a class="chip link" href="https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet" rel="noopener">Hugging Face — maurienne-ai/annas_archive_index</a><span class="chip">annas-archive</span><span class="chip">preservacion</span><span class="chip">datasets</span></div></article><article class="note"><h4><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xtjze2/biweekly_megathread_project_showcase/" rel="noopener">Nueva megahilo de proyectos en <em>r/LocalLLaMA</em>: la vitrina quincenal de lo que la comunidad se construye</a></h4><p class="resumen">Está abierta la nueva megahilo quincenal de <em>r/LocalLLaMA</em> (<em>Project Showcase</em>), la ventana en la que la comunidad muestra lo que está construyendo con modelos locales —apps, ajustes finos, <em>RAG</em>, hardware— y pide retroalimentación.</p><p>Cada dos semanas, <em>r/LocalLLaMA</em> abre su megahilo de vitrina: un hilo donde la comunidad muestra lo que está construyendo con modelos locales, y donde la retroalimentación entre usuarios suele dar con las mejores recetas de <em>self-hosting</em>. El de esta semana llega justo cuando la conversación del subreddit la están marcando los lanzamientos de diciembre —<em>River-1-Base</em> y <em>Stem Fission</em> entre ellos—, así que cabe esperar una tanda de experimentos con pesos abiertos de nuevo cuño.</p><div class="chips"><a class="chip link" href="https://www.reddit.com/r/LocalLLaMA/comments/1xtjze2/biweekly_megathread_project_showcase/" rel="noopener">r/LocalLLaMA — [Bi-Weekly Megathread] Project Showcase</a><span class="chip">localllama</span><span class="chip">comunidad</span><span class="chip">self-hosting</span></div></article></section><section class="block" id="pildoras-para-aprender"><div class="sec-head"><span class="icon"></span><h3>Píldoras para aprender</h3><span class="rule"></span></div><article class="note"><h4><a href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener">Píldora 3 — Prompt</a></h4><p class="resumen">Un <em>prompt</em> es lo único que un modelo de lenguaje recibe: el texto que se convierte en <em>tokens</em> y entra en su contexto antes de que genere nada. Suena trivial, pero es la única superficie de contacto entre quien pide y el modelo —y la calidad de la respuesta se juega, en gran parte, en cómo se escribe.</p><p>Un modelo de lenguaje no «lee» nada por su cuenta: lo único que recibe es el texto que le pasas, el <em>prompt</em>. Ese texto se convierte en <em>tokens</em> (las unidades que el modelo realmente maneja —ni palabras ni letras, sino fragmentos) y se coloca en su contexto; el modelo, a partir de ese contexto y de sus pesos, predice los <em>tokens</em> siguientes uno a uno. No hay nada más: si no está en el <em>prompt</em> —o en sus pesos, que son fijos—, el modelo no lo sabe.</p><p>La analogía: el <em>prompt</em> es como el pedido que le escribes a un cocinero muy capaz pero que no lee el pensamiento. «Hazme algo con pescado» y «pavellones de gamba, con patatas nuevas y salsa de mostaza, para cuatro» no producen el mismo plato; y si el cocinero no sabe qué entiendes por «algo con pescado», te pregunta o supone. Con un modelo pasa igual: cuanto más detalles, restricciones y ejemplos le des, menos tiene que suponer —y menos probabilidad de que te devuelva algo que no pediste.</p><p>Y la forma importa, no solo el contenido: la instrucción al principio y los datos al final, delimitadores claros, un formato de salida explícito («responde en JSON con estas claves») —cuentan. El <em>prompt</em> de hoy además rara vez es tu frase: es lo que un sistema monta alrededor de tu frase, y ahí es donde se nota el coste —cada <em>token</em> del <em>prompt</em> cuesta y ocupa contexto. De ahí que la «economía del contexto» sea hoy una disciplina en sí misma: el <em>prompt</em> ha dejado de ser un truco y es, cada vez más, ingeniería.</p><p>Para seguir: el <em>paper</em> de hoy <em>Banyan</em> (un caso real de economía del contexto en agentes), la página de <em>River-1-Base</em> (para ver qué cabe en un millón de <em>tokens</em> de contexto), y el blog de <em>tokenizers</em> 1.0.0 de Hugging Face (el que convierte tu texto en <em>tokens</em>, pieza por pieza).</p><div class="chips"><a class="chip link" href="https://huggingface.co/blog/agentic-resource-discovery" rel="noopener">Hugging Face — *Banyan* y *ARD* 1.0</a><a class="chip link" href="https://river.ai/river-1-base" rel="noopener">river.ai — *River-1-Base*</a><a class="chip link" href="https://huggingface.co/blog/tokenizers-v1-release" rel="noopener">Hugging Face — *tokenizers* v1.0.0</a><span class="chip">pildora</span><span class="chip">prompt</span><span class="chip">tokens</span><span class="chip">contexto</span></div></article></section></div><div class="aside"><div class="aside-block"><h5>Repos en tendencia<span class="rule"></span></h5><div class="repo"><a class="name" href="https://github.com/Meta-Stone-AI/Meta-Infer" rel="noopener">Meta-Stone-AI/Meta-Infer</a><span class="stars">★ 19</span><div class="desc">motor de inferencia «hardware-aware» para contexto largo en <em>GPU PCIe</em>: cálculo de bajo bit, comunicación cuantizada y caché <em>KV</em> optimizada.</div><div class="meta">Python</div></div><div class="repo"><a class="name" href="https://github.com/mikedesu/berserker" rel="noopener">mikedesu/berserker</a><span class="stars">★ 10</span><div class="desc"><em>harness</em> de agentes de seguridad autónomos, <em>provider-agnostic</em> (<em>LLM</em> locales o en la nube), para ejecuciones largas sin vigilancia.</div><div class="meta">Rust</div></div><div class="repo"><a class="name" href="https://github.com/HungLuuSB/huli" rel="noopener">HungLuuSB/huli</a><span class="stars">★ 3</span><div class="desc">app Linux nativa en Rust y <em>egui</em> para chatear y programar con un modelo local, sin motor web.</div><div class="meta">Rust</div></div><div class="repo"><a class="name" href="https://github.com/hwsy162122/local-delegate-mcp" rel="noopener">hwsy162122/local-delegate-mcp</a><span class="stars">★ 2</span><div class="desc">servidor <em>MCP</em> que delega las tareas que más <em>tokens</em> comen de los agentes de la nube a tu <em>LLM</em> local.</div><div class="meta">JavaScript</div></div><div class="repo"><a class="name" href="https://github.com/murphy-lulu/shellsleuth" rel="noopener">murphy-lulu/shellsleuth</a><span class="stars">★ 2</span><div class="desc">agente <em>SSH</em> de solo-lectura: un <em>LLM</em> investiga un equipo Linux con comandos en lista blanca y traza de auditoría en <em>JSONL</em>.</div><div class="meta">Python</div></div></div><div class="aside-block"><h5>Papers del día · Hugging Face<span class="rule"></span></h5><ul class="papers"><li><a href="https://arxiv.org/abs/2612.51192" rel="noopener">DreamOne: Video-Only Dreaming Enables Self-Improving Unified World-Action Models</a><span class="au">22 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.44359" rel="noopener">webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?</a><span class="au">11 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.47935" rel="noopener">Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies</a><span class="au">10 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.49296" rel="noopener">Dropout Forcing: Unbiased Historical Regularization for Minute-Scale Video Generation</a><span class="au">6 upvotes</span></li><li><a href="https://arxiv.org/abs/2612.48314" rel="noopener">Compiling Omni-Modality via Unified Programmatic Representation</a><span class="au">4 upvotes</span></li></ul></div><div class="aside-block"><h5>Comunidad en ebullición<span class="rule"></span></h5><ul class="community"><li><div class="src">Hugging Face</div><a href="https://huggingface.co/datasets/maurienne-ai/annas_archive_index_2026-02-08_parquet" rel="noopener">El índice de Anna&#x27;s Archive, preservado como <em>dataset</em></a><div class="note-txt">el metadato bibliográfico de la mayor biblioteca de la web: la carta, no el tesoro.</div></li><li><div class="src">r/LocalLLaMA</div><a href="https://www.reddit.com/r/LocalLLaMA/comments/1xtjze2/biweekly_megathread_project_showcase/" rel="noopener">«[Bi-Weekly Megathread] Project Showcase»</a><div class="note-txt">la vitrina quincenal de lo que la comunidad se construye con modelos locales.</div></li><li><div class="src">GitHub</div><a href="https://github.com/saikiran-rs/tridem" rel="noopener"><em>tridem</em>: correr <em>Mistral 5 Nano</em> en tarjetas <em>NVIDIA</em> asequibles</a><div class="note-txt">un proyecto nuevo en <em>Cuda</em> para bajar el coste del <em>self-hosting</em> de <em>Mistral 5 Nano</em>.</div></li></ul></div></div></div>
+</main>
+<footer class="colophon"><div class="wrap"><div class="cols"><div></div><div><b>Fuentes de esta edición</b><br></div></div><p class="made-with"><b>Hecho con Hermes</b> — este diario se genera automáticamente gracias a estos skills:<ul class="made-list"><li>el skill iaahoy-daily-edition (<a href="https://github.com/jgbarahbot/iaahoy-daily-edition" rel="noopener">https://github.com/jgbarahbot/iaahoy-daily-edition</a>) — recolección, curado y publicación</li><li>el skill espanish-podcast (<a href="https://github.com/jgbarahbot/espanish-podcast" rel="noopener">https://github.com/jgbarahbot/espanish-podcast</a>) — el podcast en audio</li><li>el skill moss-image-news-illustration (<a href="https://github.com/jgbarahbot/moss-image-news-illustration" rel="noopener">https://github.com/jgbarahbot/moss-image-news-illustration</a>) — la ilustración de la portada</li></ul></p><p class="fineprint">Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil.</p><div class="license">Licencia: <a class="cc-name" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="license noopener">Creative Commons Atribución-CompartirIgual Internacional 4.0</a> (CC-BY-SA)</div></div></footer>
+</body></html>

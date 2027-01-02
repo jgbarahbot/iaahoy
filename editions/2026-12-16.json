@@ -1,0 +1,251 @@
+{
+  "date": "16 de diciembre de 2026",
+  "weekday_long": "miércoles",
+  "edition": "Edición nº 71",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*Freefall*: la respuesta abierta a *Skydive*, el nuevo agente de voz y pantalla de OpenAI",
+    "summary": "El 14 de diciembre, OpenAI presentó *Skydive*, la nueva interfaz de su aplicación para *macOS*: hablas, y el asistente lee la pantalla y actúa —clics, tecleo, navegación— a más de diez veces la velocidad de su anterior uso de ordenadores, ahora con *GPT-6*. La respuesta de la comunidad abierta llegó en días. *Freefall*, con licencia *MIT* y más de diez mil estrellas en *GitHub*, funciona con cualquier modelo —de la nube o de tu propia máquina— y ejecuta cada comando en el momento en que el modelo lo escribe. *localdive* lleva la misma idea al cien por cien local, y *NanoSkydive* demuestra que el mismo bucle cabe en unas novecientas líneas.",
+    "illustration": {
+      "file": "lead-illo-2026-12-16.jpg",
+      "alt": "Vista por encima del hombro de una persona que habla frente a un portátil encendido, en una oficina doméstica nocturna: la pantalla desenfocada muestra una zona rectangular iluminada alrededor del cursor, un pequeño micrófono de sobremesa junto al teclado y la mano de la persona cerca de la zona táctil; luz cálida de una lámpara a la izquierda y luz azul de la ventana a la derecha",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: tu voz entra, el cursor va, y la zona de la pantalla donde va a actuar se ilumina."
+    },
+    "tags": ["computer-use", "agentes-de-voz", "freefall", "skydive", "localdive", "nanoskydive", "macos", "self-hosting"],
+    "links": [
+      {"label": "OpenAI — Meet Skydive (14-12-2026)", "url": "https://openai.com/index/meet-skydive/"},
+      {"label": "GitHub — walidboulanouar/freefall", "url": "https://github.com/walidboulanouar/freefall"},
+      {"label": "GitHub — EschatiaLabs/localdive", "url": "https://github.com/EschatiaLabs/localdive"},
+      {"label": "GitHub — TianyuCodings/NanoSkydive", "url": "https://github.com/TianyuCodings/NanoSkydive"}
+    ],
+    "body": [
+      "*Skydive* es la forma de usar el ordenador que OpenAI estrenó el lunes en la aplicación de escritorio de *ChatGPT* para *macOS*. En vez de esperar una instrucción completa, el asistente escucha tu voz mientras hablas, lee lo que hay en la pantalla y convierte las palabras en acciones: clics, tecleo, navegación. OpenAI la presenta como diez veces más rápida que el uso de ordenadores previo de *ChatGPT*, y la potencia ahora el modelo *GPT-6*. Lo que se ve en pantalla son gráficos superpuestos: capas translúcidas que muestran lo que el asistente está haciendo y dónde va a actuar, de modo que quien está frente al equipo siempre ve el plan antes de que se ejecute.",
+      "La comunidad no esperó. En cuestión de días aparecieron varias alternativas libres, y la más completa es *Freefall*, una aplicación de barra de menú para *macOS* 14 o superior —con versiones de prueba para *Windows* y *Linux*— publicada bajo la licencia *MIT* y con más de diez mil estrellas. El flujo responde directamente a *Skydive*: pulsas una tecla (por defecto *control* + *espacio*), hablas, y el agente transmite la pantalla solo cuando cambia —marcos capturados con *ScreenCaptureKit*, con marca temporal— junto a la transcripción parcial de tu voz. Así empieza a actuar mientras todavía estás hablando. Un modelo decisor rápido juzga en cada instante si la petición es para él, si ya se ha cumplido o si es arriesgada; el planificador, por su parte, escribe un comando por línea —clic, tecleo, pulsación, arrastre, desplazamiento— y cada línea se ejecuta en cuanto se escribe, sin esperar al plan completo.",
+      "Lo que separa a *Freefall* de un agente cerrado es que funciona con cualquier modelo: *OpenAI*, *Anthropic*, *Gemini*, *OpenRouter*, *Ollama*, *LM Studio*, *vLLM* o cualquier servidor compatible con la *API* de *OpenAI* —incluso tu plan de *ChatGPT* a través del *Codex CLI*, sin clave de *API*. Y si quieres que todo se quede en la *Mac*, el canal de voz también puede ser local: la opción *whisper-local* apunta a un servidor de *Whisper* en *127.0.0.1*, sin redirecciones ni claves, y las respuestas habladas se sintetizan en el propio equipo, sin red. Hay cuatro modos: *Drive*, que toma el puntero; *Background*, que actúa mientras trabajas en otra aplicación sin moverlo; *Dry-run*, que muestra lo que haría sin hacerlo; y *Guide*, que explica y señala sin tocar nada. La puerta de seguridad es explícita: pide confirmación antes de enviar mensajes, borrar, pagar o teclear contraseñas; dos pulsaciones de *Esc* lo detienen, y tocar el ratón o el teclado lo pausa. Los comandos instantáneos —bajar, pestaña siguiente, acercar, *cmd-t*— se resuelven en un milisegundo, sin llamar a ningún modelo.",
+      "El resto de la réplica refuerza la misma idea. *localdive*, bajo licencia *Apache 2.0*, corre todo en tu propia máquina a través de *Ollama*: su decisor lee los *logprobs* del primer token del modelo, y trae bandeja de sistema en *macOS* y *Windows* y soporte *X11* en *Linux* (*Wayland* queda restringido). *NanoSkydive* es la versión mínima: unas novecientas líneas de *Python* core, sin aplicación envolvente y sin ningún paso de entrenamiento, que funciona con cualquier modelo de visión servido por una interfaz compatible con la de *OpenAI* —y conduce el escritorio, un navegador sin interfaz y hasta un robot de *MuJoCo* con el mismo pequeño bucle de observar y actuar, a un coste de uno o dos céntimos de dólar por petición.",
+      "El patrón se repite: cuando un laboratorio cerrado estrena una interfaz de agente, la comunidad la reproduce en días —y esta vez con un giro *local-first* que importa. Quien autoaloja ya puede controlar su propio ordenador por voz con un modelo que no sale de la máquina, con registro de auditoría de cada acción (seis marcas de tiempo por operación) y con un servidor *MCP* que deja a otros agentes —*Claude Code*, *Codex*, *Cursor*— ver la pantalla y lanzar tareas a través de la misma puerta de seguridad. La instalación es una línea con verificación *SHA-256* y sin *sudo*: el listón de la semana es haber hablado con tu *Mac* en tu propio idioma, con tus propios modelos."
+    ]
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Ideogram 4.6 Dev*: pesos abiertos para editar imágenes, con licencia no comercial",
+          "summary": "Ideogram abrió los pesos de *Ideogram 4.6 Dev* en *Hugging Face*: un modelo de imagen orientado tanto a la generación como, sobre todo, a la edición —cambiar un objeto, sustituir un fondo, recomponer una escena—, ya integrado en *ComfyUI*, *GGUF* y *LoRA*, y una de las ocho familias que *Diffusers.js* ejecuta directamente en el navegador. Más de mil doscientos me gusta y ocho mil descargas en el modelo base, y más de trescientas ochenta mil en la variante para *ComfyUI*.",
+          "tags": ["ideogram", "imagen", "edicion", "comfyui", "gguf"],
+          "links": [
+            {"label": "Hugging Face — ideogram-ai/Ideogram-4.6-dev", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev"},
+            {"label": "Variante ComfyUI", "url": "https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy"},
+            {"label": "Hugging Face blog — Diffusers.js", "url": "https://huggingface.co/blog/diffusersjs"}
+          ],
+          "body": [
+            "La noticia es el equilibrio entre dos cosas que rara vez van juntas en la misma familia: pesos abiertos y edición de imagen como objetivo de primer nivel. *Ideogram* lleva años posicionada en la edición —sustituir un producto, quitar un fondo, mantener la coherencia de un personaje a lo largo de varias tomas—, y con *4.6 Dev* esa orientación llega al ecosistema abierto. El paquete trae lo que la comunidad pide: variantes *GGUF* para correr con poca memoria, soporte *LoRA* para afinar estilo, y una integración lista en *ComfyUI* —de hecho, la variante empaquetada *Ideogram-4.6-dev-Comfy* ya acumula más de trescientas ochenta mil descargas, casi cincuenta veces las del modelo base.",
+            "El detalle de la licencia importa y conviene leerlo: los pesos son abiertos, pero la licencia es no comercial. Se puede descargar, estudiar, derivar y ejecutar, pero el uso comercial está restringido —el tipo de condición que se está volviendo habitual en los modelos de imagen, que concentran derechos de autor en el corpus de entrenamiento. Para quien quiere probar edición local sin pagar por *API*, sigue siendo una de las mejores opciones disponibles."
+          ]
+        },
+        {
+          "title": "*NVIDIA Kumo-Labs TLP*: un modelo fundacional para datos tabulares, que aprende *in-context*",
+          "summary": "NVIDIA publica *TLP* (*Tabular Language Prediction*), un modelo fundacional de pesos abiertos que trata las tablas como si fueran texto: acepta descripciones en lenguaje natural junto a la tabla y responde mediante aprendizaje *in-context*, sin ajuste fino. La licencia es *OpenMDW 1.1* y el pre-entrenamiento se hizo solo con datos sintéticos.",
+          "tags": ["nvidia", "kumo-labs", "tabular", "in-context", "openmdw"],
+          "links": [
+            {"label": "Hugging Face blog — Kumo-Labs TLP", "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model"}
+          ],
+          "body": [
+            "Los modelos de lenguaje dominan el texto, pero los datos tabulares —bases de datos, planillas, registros clínicos y financieros— siguen siendo el formato real de la mayor parte del conocimiento estructurado. *TLP* aborda ese hueco como si fuera un problema de lenguaje: el modelo recibe la tabla y una descripción en texto, y responde preguntas o completa predicciones mediante aprendizaje *in-context* —extrayendo el patrón de los ejemplos que se le muestran en el propio *prompt*, sin reentrenarlo.",
+            "Dos detalles hacen la pieza interesante para quien autoaloja. Primero, la licencia *OpenMDW 1.1*, la nueva licencia abierta de *NVIDIA*, que cubre el modelo y los pesos. Segundo, el pre-entrenamiento sobre 99.717 filas sintéticas —sin tocar datos privados de ninguna organización—: se puede estudiar y reproducir libremente. El blog lo enmarca como el primer paso de *Kumo-Labs* hacia modelos fundacionales para cada tipo de dato, y lo publica con todo el ecosistema de *Hugging Face* a su alrededor."
+          ]
+        },
+        {
+          "title": "*Thinking Machines* abre los pesos de *Inkling 2 Mini*, el *looped transformer* que cabe en un portátil",
+          "summary": "Con 26.400 millones de parámetros totales y 3.400 millones activos, *Inkling 2 Mini* es el modelo más pequeño del laboratorio: un *looped transformer* multimodal (texto e imagen a texto) bajo licencia *Apache 2.0* que corre en un portátil y encabeza, entre los modelos abiertos de menos de 100B, *benchmarks* como *DeepSWE v1.1* (48,2 %).",
+          "tags": ["thinking-machines", "inkling", "looped-transformer", "agentic-coding", "apache-2.0"],
+          "links": [
+            {"label": "Thinking Machines — Inkling 2 Mini", "url": "https://thinkingmachines.ai/news/inkling-2-mini/"},
+            {"label": "Hugging Face — thinkingmachines/Inkling-2-Mini-Base", "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"}
+          ],
+          "body": [
+            "*Thinking Machines*, el laboratorio de *Mira Murati*, presentó *Inkling 2 Mini* el 20 de noviembre y ha abierto ahora sus pesos en *Hugging Face*: la variante *Mini* y la *Mini-Base* (esta última, la que aparece en las tendencias, subió el 9 de diciembre). La arquitectura es un *looped transformer* —un transformer que repite sus capas sobre el mismo bloque de estados para comprimir el coste de inferencia— con 26,4B de parámetros totales y solo 3,4B activos por *token*, el tamaño que permite correrlo en un portátil.",
+            "En *benchmarks*, el laboratorio sitúa a *Inkling 2 Mini* a la cabeza de los modelos abiertos con menos de 100B de parámetros totales, con un 48,2 % en *DeepSWE v1.1* (resolución de problemas de código) y una buena posición en el *Vals Index*. El modelo es multimodal —acepta texto e imágenes y genera texto—, licencia *Apache 2.0*, y se distribuye también en 8 bits, compatible con *ModelOpt*. Quien busque un modelo de código agéntico para correr en local, con pesos abiertos de verdad, acaba de ganarse una opción seria."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*localdive*: el *Skydive* que no manda nada fuera de tu máquina",
+          "summary": "Licencia *Apache 2.0*, modelos locales vía *Ollama* y el mismo bucle de voz y pantalla que la interfaz de *OpenAI*: *localdive* se instala con una línea (*npx*), vive en la bandeja de *macOS*, *Windows* o *Linux* (*X11*) y decide con los *logprobs* del primer *token*.",
+          "tags": ["localdive", "ollama", "local-first", "apache-2.0"],
+          "links": [
+            {"label": "GitHub — EschatiaLabs/localdive", "url": "https://github.com/EschatiaLabs/localdive"}
+          ],
+          "body": [
+            "De las tres respuestas abiertas a *Skydive* que repasamos hoy, *localdive* es la más estrictamente local: el decisor, el planificador y el ejecutor corren con un modelo que vive en tu máquina, descargado por *Ollama* (versión 0.12.11 o posterior, que soporta lo que el decisor necesita: leer la probabilidad del primer *token*). Se instala con *npx localdive*, *Homebrew* o *Scoop*; *localdive setup* descarga el modelo y prepara el arranque automático, y después vive en la bandeja del sistema —o en un *CLI*— escuchando como *Skydive*, pero sin salir jamás de tu red.",
+            "El alcance es el mismo de su referencia: clics, tecleo y navegación desde la voz, en *macOS*, *Windows* y *Linux* —con la salvedad, honesta, de que en *Linux* el soporte es *X11* y *Wayland* queda restringido. El coste es el de tu propia electricidad: no hay suscripción, no hay clave de *API*, y todo el registro de lo que hace el agente queda en tu disco."
+          ]
+        },
+        {
+          "title": "*NanoSkydive*: el bucle de *Skydive* en unas novecientas líneas",
+          "summary": "Sin aplicación, sin entrenamiento y con cualquier modelo de visión servido por una *API* compatible con *OpenAI*: *NanoSkydive* es un proyecto de unas novecientas líneas de *Python* que conduce el escritorio, un navegador sin interfaz y un robot de *MuJoCo* con un único bucle de observar y actuar.",
+          "tags": ["nanoskydive", "vision-model", "minimal", "mujoco"],
+          "links": [
+            {"label": "GitHub — TianyuCodings/NanoSkydive", "url": "https://github.com/TianyuCodings/NanoSkydive"}
+          ],
+          "body": [
+            "Si *Freefall* es la respuesta completa y *localdive* la respuesta local, *NanoSkydive* es la respuesta mínima: unas novecientas líneas de *Python* core que implementan el mismo patrón —capturar la pantalla, enviarla con una instrucción de voz o texto a un modelo de visión, y ejecutar la acción que devuelve—, sin aplicación envolvente y sin ningún paso de entrenamiento. Funciona en *macOS* y *Linux* (*X11*), se usa con un flag *dry-run* para ver lo que haría antes de dejarlo actuar, y el coste por petición con un modelo de *API* habitual está entre uno y dos céntimos de dólar.",
+            "Lo más curioso es que ese bucle pequeño no está atado al escritorio: el mismo *observe-act* conduce un navegador sin interfaz y un robot de *MuJoCo* en simulación. Es el recordatorio de que la capacidad que *OpenAI* presentó como interfaz es, al fondo, un lazo de percepción y acción del tamaño de una tarde de programación —y que ese lazo, una vez escrito, no distingue entre un monitor y un brazo robótico."
+          ]
+        },
+        {
+          "title": "*obliterate-model*: una *skill* que abla la dirección de rechazo de un modelo, sobre su cuantización nativa",
+          "summary": "Bajo licencia *MIT* y pensada para correrla desde cualquier agente de código, *obliterate-model* aplica la ablación de la dirección de rechazo —el método *OBLITERATUS*— directamente sobre el modelo en su formato cuantizado nativo. En su corrida de referencia sobre la versión cuantizada de 476 GB de *DeepSeek-V4.1-Flash-1214*, el índice de rechazo cae del 90 % al 8 % sin variación medible en *MMLU* ni *GSM8K*.",
+          "tags": ["ablation", "obliteratus", "modificacion-pesos", "mit"],
+          "links": [
+            {"label": "GitHub — 0xSero/obliterate-model", "url": "https://github.com/0xSero/obliterate-model"}
+          ],
+          "body": [
+            "La ablación de la dirección de rechazo es una técnica ya estudiada en investigación: identificar el vector de la red asociado al comportamiento de rechazar y anularlo. *obliterate-model* empaqueta el método *OBLITERATUS* como una *skill* para agentes —*Codex*, *Claude Code*, *Cursor* u otro— que trabaja directamente sobre el modelo en su formato cuantizado nativo (*BF16*, *FP8*, *MXFP4/NVFP4*, MoE), sin descuantizar el checkpoint y sin perder la velocidad de la inferencia original. La corrida de referencia del proyecto, sobre la versión cuantizada de 476 GB de *DeepSeek-V4.1-Flash-1214*, documenta el resultado con evaluación antes y después: el índice de rechazo cae del 90 % al 8 %, mientras *MMLU* y *GSM8K* no muestran variación medible —unos 14.800 *tokens* de instrucciones de ablación por corrida.",
+            "Conviene leerlo con el contexto adecuado: es una herramienta de modificación de pesos, con sus implicaciones de seguridad y de uso. Lo notable para la comunidad es técnico: la ablación sobre cuantización nativa, con el 99,8 % de las ediciones direccionales sobreviviendo al redondeo a 4 bits y más del 97 % de los pesos bit a bit idénticos al original, es el tipo de resultado que cambia lo que cabe esperar de modificar un modelo ya desplegado."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Diffusers.js*: generación de imagen, vídeo y música local, directamente en el navegador",
+          "summary": "La biblioteca de difusión de *Hugging Face* aterriza en *JavaScript*: corre los modelos en la *GPU* del navegador vía *WebGPU*, sin servidor, sin clave de *API* y sin registro. Ocho familias —de *Qwen-Image 2.1* a *Wan 2.1* de vídeo y *ACE-Step 1.5* de música—, lectura de *safetensors*, *GGUF* y *MLX*, y salida reproducible con la misma semilla.",
+          "tags": ["diffusers-js", "webgpu", "navegador", "diffusion"],
+          "links": [
+            {"label": "Hugging Face blog — Diffusers.js", "url": "https://huggingface.co/blog/diffusersjs"}
+          ],
+          "body": [
+            "Hasta ahora, correr un modelo de difusión implicaba instalar un entorno: *Python*, dependencias, un *runtime* de inferencia. *Diffusers.js* elimina ese paso para el navegador: los modelos corren en la *GPU* del propio equipo a través de *WebGPU*, la biblioteca lee *safetensors*, *GGUF* y *MLX*, y su *API* de *JavaScript* expone la misma semilla para reproducir la salida que daría *Diffusers* en *Python*. No hay servidor, no hay clave de *API* y no hay registro: la página del proyecto incluye una demo en la que ocho familias —*Qwen-Image 2.1*, *FLUX.3 Klein*, *Ideogram 4.6*, *DreamLite*, *Bonsai*, *Kandinsky ImageSR 2.0*, *Wan 2.1* (vídeo) y *ACE-Step 1.5* (música)— se prueban sin tocar nada más.",
+            "El valor para el público de este periódico es doble. Primero, la puerta de entrada: quien nunca ha autoalojado nada puede generar y editar imágenes, cortar y extender vídeos y sintetizar música en el navegador, sin instalar nada. Segundo, el destino: *Diffusers.js* apunta a lo que *Wasm* ya ha hecho con otras cargas —mover la inferencia ligera al navegador, con la privacidad como efecto de la arquitectura (no sale de tu máquina) en lugar de como promesa."
+          ]
+        },
+        {
+          "title": "*QALT*: el *DeepSeek-V4.1-Flash* de 223 GB corriendo en una *GPU* de portátil de 24 GB",
+          "summary": "Secuela de la portada de ayer: *QALT* es un motor de inferencia en *Rust* y *CUDA*, sin *PyTorch*, que sube el modelo MoE cuantizado de 223 GB a una *RTX 5090 Laptop* de 24 GB con un esquema de memoria de tres niveles (*VRAM*, *RAM* anclada y *NVMe*) —58 *tokens* por segundo en matemáticas y 682 en *prefill* de 4K, con *API* compatibles con *OpenAI* y *Anthropic*.",
+          "tags": ["qalt", "inference-engine", "rust", "deepseek-v4-1"],
+          "links": [
+            {"label": "GitHub — kea9997/QALT", "url": "https://github.com/kea9997/QALT"}
+          ],
+          "body": [
+            "Ayer la portada hablaba de *DeepSeek-V4.1-Flash-1214*, el modelo de pesos abiertos que toma el volante de tu ordenador. Hoy aparece la otra mitad de la historia: *QALT*, el motor que lo hace correr donde antes era impensable. La clave es un esquema de memoria de tres niveles —*VRAM* de la *GPU*, *RAM* del sistema anclada y *NVMe*— que, con un 84 % de los *tokens* viviendo en *VRAM*, sube el modelo cuantizado de 223 GB a una *RTX 5090 Laptop* de 24 GB (con 64 GB de *RAM* y dos discos). Está escrito en *Rust* con kernels *CUDA* propios, sin *PyTorch* y con solo tres dependencias de *runtime*, y libera la *GPU* hasta 0 MiB cuando el temporizador de inactividad expira, manteniendo la *API* local escuchando.",
+            "Los números del *README*: 58,05 *tokens* por segundo en generación de matemáticas y 682,5 en *prefill* de 4K, con *API* compatibles con *OpenAI* y *Anthropic* que encajan en el stack que ya tienes. El aviso, también honesto: es un proyecto personal, no una fundación —lo dice su propio autor en el *README*—, pero el truco de memoria de tres niveles es el que, según la guía de motores que circula estos días, se convertirá en la referencia para la semana que viene."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "«*AI Science Navigator*»: una IA que busca dónde puede avanzar la ciencia",
+          "summary": "Con 24.349 registros de preguntas en 24 campos, el sistema de esta semana identifica oportunidades de investigación para *IA* en la literatura científica: de los 5.261 registros que cumplían el criterio de «preparación para *IA*» y mostraban progreso limitado, un 47,2 % ya había avanzado sustancialmente cuando se consideraban todos los métodos científicos, y la evidencia a nivel de tarea mejoró las calificaciones de los planes de investigación generados por modelos.",
+          "tags": ["ai-science", "oportunidades", "survey"],
+          "links": [
+            {"label": "arXiv 2612.23625", "url": "https://arxiv.org/abs/2612.23625"},
+            {"label": "Hugging Face paper", "url": "https://huggingface.co/papers/2612.23625"}
+          ],
+          "body": [
+            "La *IA* ha avanzado la ciencia resolviendo tareas ya definidas; el paso más duro sigue siendo decidir dónde apuntar. *AI Science Navigator* aborda ese paso: recorre la literatura, identifica preguntas científicas donde la *IA* podría avanzar el conocimiento, y las filtra por un criterio de «preparación para *IA*» —qué parte del problema ya está resuelta por métodos no-*IA* y cuánto hueco queda. De 24.349 registros en 24 campos, la mayoría de los planes priorizó establecer condiciones de aprendizaje y validación; de 5.261 registros que cumplían el criterio y mostraban progreso limitado, el 47,2 % sí había avanzado sustancialmente cuando se consideraban todos los métodos científicos —una señal de que el «hueco» a veces es aparente, y de que la selección importa.",
+            "El resultado práctico que reportan: seleccionar cuatro preguntas de la lista de candidatas del sistema y trabajarlas dio mejoras medibles, y la evidencia específica de cada tarea —ensambada por el navegador— mejoró las calificaciones de los planes de investigación generados por modelos. El paper propone hacer de la selección de objetivos científicos un paso sistemático y basado en evidencia, en vez de un tiro al aire: el mismo razonamiento que la comunidad aplica a los modelos, pero aplicado a la propia investigación."
+          ]
+        },
+        {
+          "title": "Una revisión jerárquica de la manipulación *dexterous*: *System 2*, *System 1* y *System 0*",
+          "summary": "El *survey* de esta semana ordena la manipulación con manos de varios dedos por capas de responsabilidad: decisión de tarea (*System 2*), generación de movimiento (*System 1*) y ejecución de contacto (*System 0*) —y sitúa el cuello de botella de la disciplina en la capa más baja, donde el dato de contacto será el recurso que la frene.",
+          "tags": ["survey", "robotica", "dexterous", "vla"],
+          "links": [
+            {"label": "arXiv 2612.24999", "url": "https://arxiv.org/abs/2612.24999"},
+            {"label": "Hugging Face paper", "url": "https://huggingface.co/papers/2612.24999"}
+          ],
+          "body": [
+            "Las manos de varios dedos, modeladas sobre la humana, pueden reutilizar directamente las herramientas y las estrategias pensadas para esa; por eso se consideran el efector clave de la manipulación general, tanto en humanoides como en brazos. El problema: el campo ha crecido con enfoques que actúan en niveles distintos —refuerzo en simulación, aprendizaje de demostración, modelos *VLA* y modelos mundo-acción (*WAM*)—, y las revisiones existentes rara vez los miraban desde el sistema. Este *survey* lo hace: divide el sistema en *System 2* (decide qué tarea), *System 1* (genera el movimiento) y *System 0* (ejecuta el contacto), y revisa los métodos y las interfaces de cada capa, incluidas las anotaciones de tarea, las trayectorias de movimiento y el dato de contacto que alimentan el entrenamiento.",
+            "Sus tres tesis: el sistema debería estratificarse por responsabilidad y por estructura del lazo de *feedback* —*System 1* y *System 0* separados por el lazo de interacción, *System 2* y *System 1* por responsabilidad—; el cuello de botella de la capacidad se está moviendo hacia abajo, desde la comprensión de la tarea hasta la ejecución del contacto; y el dato de contacto será el recurso que limite el progreso de aquí en adelante. Un mapa a seguir para cualquiera que trabaje con robots que tienen manos."
+          ]
+        },
+        {
+          "title": "*DRAWAM*: desacoplar la dinámica física de la apariencia en los modelos mundo-acción",
+          "summary": "Los modelos mundo-acción (*WAM*) adaptan generadores de vídeo pre-entrenados para la manipulación, pero la predicción a nivel de píxel entrelaza el cambio inducido por la acción con la apariencia de la escena. *DRAWAM* cambia la fuente de supervisión: alinea la política con objetivos latentes de acción que integran transiciones semánticas y geométricas, con un 83,7 % de éxito medio en *LIBERO-Plus* —9,7 puntos por encima del mejor *baseline*— y generalización *zero-shot*.",
+          "tags": ["world-action-models", "robotica", "libero"],
+          "links": [
+            {"label": "arXiv 2612.24271", "url": "https://arxiv.org/abs/2612.24271"},
+            {"label": "Hugging Face paper", "url": "https://huggingface.co/papers/2612.24271"}
+          ],
+          "body": [
+            "El problema documentado una y otra vez en los *WAM*: al predecir el futuro a nivel de píxel, el control se vuelve frágil ante cambios de distribución visual, porque lo que la acción cambia se mezcla con lo que simplemente es la apariencia de la escena. Alinear con representaciones estáticas del futuro (semánticas o geométricas) suena bien, pero esas representaciones pueden conservar información de fondo irrelevante. *DRAWAM* (alineación dinámica de representaciones) resuelve el entrelazamiento con *queries* de acción aprendibles que predicen los objetivos latentes que provee *UniLAM*, un modelo unificado que integra las transiciones semánticas y geométricas en un único espacio latente de acción.",
+            "Los resultados: rendimiento fuerte dentro de la distribución en el *benchmark* estándar *LIBERO*, y sobre todo generalización *zero-shot* fuera de distribución en *LIBERO-Plus* y en despliegues reales de robots —83,7 % de éxito medio en *LIBERO-Plus*, nueve puntos y siete por encima del *baseline* *Fast-WAM-Joint*. El código se publicará con el paper; es la misma comunidad de *WAM* que ha llenado los *papers* de los últimos meses, y este trabajo apunta a hacer que la robustez no dependa de la apariencia."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "*Ash* conduce un brazo real desde un *Jetson* de 8 GB, con *skills* aprendidas en simulación",
+          "summary": "Un brazo *SO-101* de unos 450 dólares sobre una *Jetson Orin Nano Super* de 8 GB: el proyecto documentado ayer entrena en *MuJoCo*, pasa al hardware real sin ejemplos y añade un modelo de vídeo que imita demostraciones humanas —90 % de éxito en *pick-and-place*, con toda la inferencia en el propio dispositivo.",
+          "tags": ["robotica", "jetson", "sim-to-real", "self-hosting"],
+          "links": [
+            {"label": "Hugging Face blog — Ash on a real robot arm", "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"}
+          ],
+          "body": [
+            "El post de *Hugging Face* de ayer documenta el salto de simulación a real del proyecto *Ash*: un brazo robótico *SO-101* —el kit de unos 450 dólares que la comunidad de robots domésticos ya conoce— montado sobre una *Jetson Orin Nano Super* de 8 GB. La política se entrena en *MuJoCo* y se transfiere al brazo real sin ejemplos previos; encima, un modelo de vídeo pequeño que imita demostraciones humanas de recoger y colocar da un 90 % de éxito en esa tarea.",
+            "Lo que lo hace relevante para este lector: la inferencia corre en el propio *Jetson* —nada de nube, nada de *API*—, la entrada es una *webcam*, una cámara en la muñeca y texto, y con un sensor de profundidad el sistema reconstruye la escena en 3D para localizar objetos. Es el patrón que la comunidad de *self-hosting* viene pidiendo: IA robótica que cabe en un dispositivo del precio de una consola, con datos que no salen de casa."
+          ]
+        },
+        {
+          "title": "*Phonon* se hace pequeño: tres modelos *TTS* abiertos de 12 a 22 MB",
+          "summary": "La familia *Phonon* de *Gradium* añade tres modelos *TTS* de 4,5 a 13 millones de parámetros (11,5 MB el más pequeño) que corren en el dispositivo sin servidor ni red, con voz personalizada a partir de una descripción de cuatro segundos. El modelo de 13M baja el *WER* al 1,83 %, mejor que el de 31M; por ahora, solo inglés.",
+          "tags": ["tts", "phonon", "edge", "gradium"],
+          "links": [
+            {"label": "Hugging Face blog — Phonon small", "url": "https://huggingface.co/blog/phonon-small"},
+            {"label": "Hugging Face blog — Phonon 15 idiomas", "url": "https://huggingface.co/blog/phonon-15-languages"}
+          ],
+          "body": [
+            "El blog de *Hugging Face* de ayer anuncia la rama pequeña de *Phonon*, la familia de síntesis de voz de *Gradium*: tres modelos de 4,5, 6,8 y 13 millones de parámetros, que ocupan de 12 a 22 MB. El punto de la familia es que corren en el dispositivo sin servidor, sin red y sin *API* —pensados para asistentes personales, *wearables* y dispositivos propios—, y la voz se personaliza con una descripción de cuatro segundos en texto, o clonando una muestra, sin entrenamiento.",
+            "El dato que más llama la atención: el modelo de 13M (22 MB) baja el *WER* al 1,83 %, frente al 2,08 % del *Phonon* de 31M —pequeño y mejor, el tipo de resultado que la compresión no daba por garantizado. La limitación declarada: por ahora solo inglés (la familia mayor habla 15 idiomas desde el 10 de diciembre). Para quien autoaloja: es el *TTS* que cabe en hardware modesto, con licencia abierta."
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {"name": "walidboulanouar/freefall", "stars": "★ 10,750", "desc": "Agente de voz y pantalla para *macOS*: hablas y actúa sobre tu ordenador, con cualquier modelo", "meta": "Python · MIT", "url": "https://github.com/walidboulanouar/freefall"},
+      {"name": "EschatiaLabs/localdive", "stars": "★ 228", "desc": "La réplica local y gratuita de *Skydive*: modelos *Ollama*, nada sale de tu máquina", "meta": "JavaScript · Apache-2.0", "url": "https://github.com/EschatiaLabs/localdive"},
+      {"name": "0xSero/obliterate-model", "stars": "★ 144", "desc": "*Skill* para agentes que abla la dirección de rechazo de un modelo, sobre su cuantización nativa", "meta": "Python · MIT", "url": "https://github.com/0xSero/obliterate-model"},
+      {"name": "TianyuCodings/NanoSkydive", "stars": "★ 105", "desc": "El bucle de *Skydive* en unas novecientas líneas de *Python*: escritorio, navegador y *MuJoCo*", "meta": "Python · MIT", "url": "https://github.com/TianyuCodings/NanoSkydive"},
+      {"name": "kea9997/QALT", "stars": "★ 6", "desc": "Motor de inferencia *Rust*/*CUDA* que sube *DeepSeek-V4.1-Flash* de 223 GB a una *GPU* de portátil de 24 GB", "meta": "Rust · MIT", "url": "https://github.com/kea9997/QALT"}
+    ],
+    "papers": [
+      {"title": "Finding scientific opportunities for artificial intelligence", "authors": "12 upvotes", "url": "https://arxiv.org/abs/2612.23625"},
+      {"title": "Hierarchical Policy Learning for Dexterous Manipulation: Status and Future", "authors": "12 upvotes", "url": "https://arxiv.org/abs/2612.24999"},
+      {"title": "From States to Transitions: Revisiting Representation Alignment in World-Action Models", "authors": "5 upvotes", "url": "https://arxiv.org/abs/2612.24271"},
+      {"title": "Connecting the Dots: Turning Video Collections into Illustrated Learning Reports", "authors": "5 upvotes", "url": "https://arxiv.org/abs/2612.21700"},
+      {"title": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything", "authors": "3 upvotes", "url": "https://arxiv.org/abs/2612.24780"}
+    ],
+    "community": [
+      {"src": "r/LocalLLaMA", "title": "Ocho horas y nueve modelos: la prueba en una *RTX 3060* de 12 GB", "note": "El mismo *prompt* de *webdev* en nueve *LLMs*, y la comunidad vota el mejor", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1wljzix/i_tested_9_llms_on_the_exact_same_webdev_prompt/"},
+      {"src": "r/LocalLLaMA", "title": "Mega-hilo quincenal de proyectos", "note": "El *showcase* habitual: proyectos, cuantizaciones y *setups* de la comunidad", "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x9yg86/biweekly_megathread_project_showcase/"},
+      {"src": "Medium", "title": "Tu propia fuente de noticias con un *LLM* local, *RSS* y cero presupuesto", "note": "Guía de *self-hosting* para resumir tus fuentes sin pagar *APIs*", "url": "https://medium.com/@vmvini/build-your-own-news-feed-with-a-local-llm-rss-and-zero-budget-ea92931699dc"},
+      {"src": "Medium", "title": "Elegir un motor de inferencia en diciembre de 2026: una decisión de memoria, no de velocidad", "note": "La guía del mes para decidir entre motores locales según tu *VRAM*", "url": "https://medium.com/@roanmonteiro/picking-an-llm-inference-engine-in-december-2026-is-a-memory-decision-not-a-speed-contest-2153a72b6747"}
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}

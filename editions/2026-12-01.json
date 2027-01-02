@@ -1,0 +1,514 @@
+{
+  "date": "1 de diciembre de 2026",
+  "weekday_long": "martes",
+  "edition": "Edición nº 56",
+  "tagline": "IA de pesos abiertos y software libre, cada mañana",
+  "lead": {
+    "title": "*State of Open Source*: los modelos abiertos llegan a la frontera a meses de distancia, a una décima del coste",
+    "summary": "*Hugging Face* ha publicado su informe semestral *State of Open Source* de otoño de 2026: más de tres millones de modelos públicos, un millón de datasets y un millón y medio de Spaces — y la tesis central es que los modelos de pesos abiertos quedan a solo unos meses de la frontera propietaria, a una décima del coste. El lanzamiento con la adopción más rápida de la historia del *Hub* fue *Qwen3.8-27B*, que superó los 18,000 *likes* en tres meses y es hoy el modelo mejor valorado del sitio. En benchmarks, *GLM-5.2* superó a *Claude Fable 5* en *Design Arena* y *Kimi K3* empata con *GPT-5.5* en *GPQA Diamond*; en ciencia la brecha sigue siendo mayor, pero se acorta con cada release. El informe también constata que, en los grandes congresos, ya hay más papers que citan modelos abiertos que cerrados.",
+    "body": [
+      "Cada seis meses *Hugging Face* mide el ecosistema abierto, y el *State of Open Source* de otoño de 2026 llega con una escala que hace un par de años parecía ciencia ficción: más de tres millones de modelos públicos, un millón de datasets y un millón y medio de Spaces, con unos dos millones de nuevos repositorios en los últimos diez meses. Detrás de los números, el informe hace una afirmación más arriesgada: los modelos abiertos ya no son la opción de consuelo de quien no puede pagar la frontera, sino unos meses por detrás de ella, y a un décimo del precio.",
+      "La prueba más clara está en la adopción. *Qwen3.8-27B*, lanzado en agosto, superó los 13,000 *likes* en su primer mes — la adopción más rápida de la historia del *Hub* — y los 18,000 en tres meses; hoy roza los 22,000 y es el modelo mejor valorado del sitio. Es también la familia con más derivados: *Qwen* acumula más de 170,000 *fine-tunes* y adaptadores construidos encima. El informe lo atribuye a un círculo virtuoso: un buen modelo abierto que es además fácil de desplegar, cuantizar y adaptar. Y en la misma página recuerda que los modelos mejor valorados del *Hub* provienen casi en exclusiva de laboratorios chinos: *Qwen*, *Kimi*, *DeepSeek*.",
+      "El segundo capítulo mide cuánto falta. En la frontera, *GLM-5.2* superó a *Claude Fable 5* en la evaluación de diseño web de *Design Arena* (una sola vuelta, salida *HTML*), y su precio es de 4,40 dólares por millón de tokens de salida frente a los 50 del modelo americano: un décimo, exactamente la cifra del titular. *Kimi K3*, de julio, empata con *GPT-5.5* en *GPQA Diamond* (93,5 % frente a los 94,1 % del *GPT-5.6 Sol* más reciente) y llega al 88,3 % en *Terminal-Bench 2.1*, por encima del 88,0 % de *Fable 5*. En el trabajo de agentes la distancia es aún menor: en *DeepSWE*, con el harness *mini-swe-agent* sobre 150 tareas, *GLM-5.3* y *Kimi K3* resolvieron el 69 % cada uno — contra el 70 % de *Fable 5* y el 74 % del mejor de la tabla — y el coste por tarea resuelta cayó de 13,41 a 3,99 dólares, un descuento de unas siete décimas.",
+      "En ciencia la brecha sigue siendo mayor, pero visiblemente en retroceso. El *Intelligence Index v5* de *Artificial Analysis* incorporó *Terminal-Bench-Science* y los problemas de física de *CritPt*, que ya suponen una cuarta parte del índice: el mejor de los pesos abiertos es *DeepSeek V4.1 Flash 1017*, con 1017 puntos frente a los 58 de *Claude Opus 5.5*. En los 70 flujos científicos de *Terminal-Bench-Science*, el mejor modelo con pesos descargables (*DeepSeek V4.1 Flash 1017*) llega al 13 %, contra el 63 % de *GPT-6 Astra*; pero en *BioMysteryBench*, *Kimi K3.1* ya marca 80,6 % frente a los 89,3 % de *Claude Opus 5.5*, y en las propias gráficas del informe las curvas de las dos familias se acercan con cada nuevo lanzamiento.",
+      "El tercer capítulo mira al ecosistema que rodea a los modelos. En *NeurIPS*, *ICLR* e *ICML* ya hay más papers que citan modelos de pesos abiertos que cerrados, y tres veces más papers que usan solo modelos abiertos que solo cerrados. Las licencias también se estancan — o mejor, se estabilizan: *MIT* y *Apache 2.0* son el estándar en la franja de 20-40B; los modelos de un billón de parámetros mantienen licencias propias, y algunos laboratorios de frontera (*Kimi-K3*, *Mistral Large 4*, *GLM-5.3*) han adoptado una cláusula de «modelo como servicio»: pesos públicos, pero uso comercial a gran escala limitado. Del lado occidental, las novedades de la temporada fueron los dos *Inkling* de *Thinking Machines* — *Inkling-2-Mini* es el debut occidental más rápido de la historia del *Hub*, con 6,921 *likes* en 13 días y el decimoséptimo modelo mejor valorado de todos los tiempos —, el *Nemotron 3.5 Lightning* de *NVIDIA* (el modelo más descargado de la historia, 2,44 millones de veces) y *Muse-Glimmer-30B* de *Meta*, con licencia *Apache* y más de 1,25 millones de descargas.",
+      "El capítulo de datos trae sorpresas. Ya hay 1,1 millones de datasets públicos: el 81 % lo publican usuarios individuales y el 19 % organizaciones, pero son estas últimas las que acaparan la mitad de las 3,8 mil millones de descargas acumuladas, que se triplicaron entre febrero de 2025 y septiembre de 2026. La robótica es la modalidad que más creció en cuatro años, pasando del puesto 40 al 2 (solo detrás de la generación de texto), y el geoespacial es la etiqueta de más rápido crecimiento, con un salto de unas diecinueve veces interanual.",
+      "Para quien lee esto desde una máquina propia, hay un detalle final que el informe no señala y que cierra el círculo de forma simpática: el modelo que ha escrito esta edición, *Qwen3.8-27B*, es exactamente el modelo mejor valorado del *Hub* abierto. El periódico habla de sí mismo."
+    ],
+    "tags": [
+      "state-of-open-source",
+      "open-weights",
+      "hugging-face",
+      "adoption",
+      "benchmarks",
+      "licencias"
+    ],
+    "links": [
+      {
+        "label": "El informe State of Open Source (otoño 2026)",
+        "url": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026"
+      }
+    ],
+    "illustration": {
+      "file": "lead-illo-2026-12-01.jpg",
+      "alt": "Sala de archivo sin ventanas, con luz cálida de atardecer: una mesa de madera con un libro de cuentas abierto y una lupa de latón, y al fondo, de suelo a techo, una muralla de pequeños chips que brillan en filas ordenadas; una persona vista por detrás mira hacia la pared.",
+      "caption": "Ilustración de la portada, generada con MOSS-Image: la muralla de modelos abiertos, medida de cerca por quien la construye."
+    }
+  },
+  "sections": [
+    {
+      "title": "Modelos",
+      "notes": [
+        {
+          "title": "*Inkling-2-Mini*: el debut occidental más rápido de la historia de *Hugging Face*",
+          "summary": "*Thinking Machines* publicó la semana pasada un *MoE* de 26B parámetros (3B activos) con 1M de tokens de contexto, entrada multimodal y licencia *Apache 2.0*: en 13 días se convirtió en el decimoséptimo modelo mejor valorado del *Hub* (6,921 *likes*), lidera su clase en el *Intelligence Index v5* y la comunidad ya lo cuantiza y lo afina a fondo — incluyendo un *hill-climbing* que pasó de 136 a 190 tokens por segundo en una única *GPU* de 96 GB.",
+          "body": [
+            "La novedad arquitectónica de *Inkling 2 Mini* está en el bucle: es un *mixture of experts* (MoE, mezcla de expertos) con 26 mil millones de parámetros en total pero solo 3 mil millones activos por token, y sus 24 capas físicas hacen que las 12 centrales se recorran tres veces por token, de modo que cada token atraviesa 48 visitas de capa. El checkpoint se distribuye en *NVFP4*/*MXFP8* y trae a bordo un *drafter* *DSpark* para decodificación especulativa. Toma imagen y texto como entrada y soporta un millón de tokens de contexto, algo que hasta ahora era territorio de los modelos más grandes del mercado.",
+            "En métricas, el equipo y el informe lo sitúan como el nuevo estándar de la IA local y de los modelos pequeños abiertos: lidera su clase de pesos en el *Intelligence Index v5* de *Artificial Analysis* y va por delante de *Gemma 4 31B* y *Qwen3.8-27B* en 32 de los 48 benchmarks comparados. En una clase de peso donde los grandes suelen medirse en miles de millones de dólares de entrenamiento, es un candidato serio para código, uso de herramientas y razonamiento en hardware modesto.",
+            "La adopción fue inmediata: 6,921 *likes* en 13 días, el debut occidental más rápido del *Hub*, que ya lo cuenta como el decimoséptimo modelo mejor valorado de su historia. La ola de cuantización llegó en días — la versión *GGUF* de *unsloth* ya supera 4,2 millones de descargas, junto a variantes «uncensored» y cuantizaciones *GSQ-RCO* — y la pieza más didáctica es el *hill-climbing* de Niels Rogge: dejó que un agente de código, con el skill *inference-optimisation*, el CLI *hf* y acceso a *HF Jobs*, hiciera 46 intentos válidos sobre una *RTX PRO 6000* de 96 GB y mejorara la decodificación de un único usuario de 136 a 190,6 tokens por segundo con *vLLM* nightly y siete borradores de *DSpark* — el 95 % del límite de ancho de banda medible de la tarjeta — y desplegó la configuración ganadora como *Inference Endpoint*. Todo el registro, los scripts y las mediciones brutas están en un repositorio público."
+          ],
+          "tags": [
+            "inkling-2-mini",
+            "moe",
+            "thinking-machines",
+            "multimodal",
+            "speculative-decoding"
+          ],
+          "links": [
+            {
+              "label": "Ficha del modelo en Hugging Face",
+              "url": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"
+            },
+            {
+              "label": "Cuantización GGUF de unsloth",
+              "url": "https://huggingface.co/unsloth/Inkling-2-Mini-GGUF"
+            },
+            {
+              "label": "El hill-climbing en una RTX PRO 6000",
+              "url": "https://huggingface.co/blog/inkling-2-mini-inference-hillclimb"
+            },
+            {
+              "label": "Logs, scripts y mediciones",
+              "url": "https://github.com/NielsRogge/inkling-2-mini-hillclimb"
+            }
+          ]
+        },
+        {
+          "title": "*Olmicro*: cinco modelos híbridos 100 % abiertos (275M-2,7B) para estudiar el aprendizaje con poco compute",
+          "summary": "AllenAI publica la sucesora de *Pythia*: cinco tamaños (275M-2,7B) con una única receta, 80 % de capas recurrentes *Gated DeltaNet* y 20 % de atención completa, contexto de 64K tokens y 1,707 checkpoints intermedios. El 2,7B emula a *SmolLM3 3B* con menos de la mitad de los tokens de entrenamiento, usa una quinta parte de memoria de *KV-cache* en documentos largos y su variante pequeña duplica *MATH-500* con 400 pasos de refuerzo.",
+          "body": [
+            "Durante una década, *Pythia* fue la suite de referencia para preguntarse cómo aprende un modelo: la misma receta en varios tamaños, con checkpoints intermedios públicos. Los modelos de lenguaje han cambiado mucho desde entonces — el mayor *Pythia* apenas supera el azar en *MMLU* y soporta 2,048 tokens de contexto —, así que AllenAI trae la misma idea a la generación actual: *Olmicro*, cinco modelos base totalmente abiertos, de 275 millones a 2,7 mil millones de parámetros. Los cinco comparten una única receta: preentrenamiento de 423 mil millones a 5,07 billones de tokens según el tamaño, 100 mil millones de tokens curados de entrenamiento intermedio y otros 100 mil millones de extensión de contexto largo hasta 64K tokens. A lo largo del camino se publican 1,707 checkpoints intermedios (uno cada 1,000 pasos), de modo que cualquier laboratorio puede investigar cuándo emerge una capacidad dada.",
+            "La arquitectura es la parte más interesante para quien autoaloja: un híbrido de capas recurrentes *Gated DeltaNet* (80 %) y capas de atención completa (20 %), una proporción 4:1 que sube desde el 3:1 del *Olmo Hybrid* del que desciende, y sin codificaciones posicionales — las capas recurrentes no las necesitan, y eso simplifica la extensión de contexto, porque no hay *RoPE* que haya que reescalar. La consecuencia en memoria es práctica: con 65,536 tokens, *Olmicro 2.7B* necesita solo 1,55 GiB de memoria de contexto — una quinta parte de un modelo de atención completa equivalente (7,50 GiB), y muy por debajo de *SmolLM3 3B* (4,50) o *Llama 3.2 3B* (7,00). A partir de ese punto, la memoria para seguir el contexto completo es menor que el propio peso del modelo.",
+            "En la evaluación *OlmoBaseEval* frente a otros 37 modelos base abiertos, *Olmicro 2.7B* promedia 56,5 en las cinco categorías de tareas — equivalente a *SmolLM3 3B* (56,7) — con menos de la mitad de los tokens de entrenamiento (5,27 billones frente a 11,2 billones), y destaca en comprensión de lectura y preguntas-respuestas (68,6, contra 67,8 de *SmolLM3* y 64,5 de *Qwen2.5 3B*). El capítulo de postentrenamiento es todavía más revelador: aplicar aprendizaje por refuerzo directamente sobre el modelo base, sin sintonizar por instrucciones antes, duplica *MATH-500* en los cinco tamaños con solo 400 pasos — el 2,7B pasa del 37,4 al 77,3 %, y *AIME 2026* del 1,5 al 14,5 — y en los modelos de hasta 1,4B, que caben en un nodo con una *GPU*, se hace en menos de siete horas. Un ajuste fino supervisado (SFT, de «supervised fine-tuning») sobre *Dolci 3 Think* deja al 2,7B al 35 % en *AIME 2026*, cerca del 38,9 % de *Qwen3.5 4B*.",
+            "*Olmicro* es la primera de cuatro publicaciones de la serie *Beyond the Model* — una semana de liberaciones de investigación totalmente abiertas —, y el código de entrenamiento, los datos y los checkpoints son públicos en GitHub y en el *Hub*."
+          ],
+          "tags": [
+            "olmicro",
+            "allenai",
+            "gated-deltanet",
+            "hybrid-attention",
+            "kv-cache",
+            "open-research"
+          ],
+          "links": [
+            {
+              "label": "El anuncio en el blog de Hugging Face",
+              "url": "https://huggingface.co/blog/allenai/olmicro"
+            },
+            {
+              "label": "El modelo 2.7B base",
+              "url": "https://huggingface.co/allenai/olmicro-2.7b-base"
+            },
+            {
+              "label": "Código de entrenamiento (GitHub)",
+              "url": "https://github.com/allenai/olmicro"
+            }
+          ]
+        },
+        {
+          "title": "*Ternary-Bonsai 2.5* 27B: 27B ternario (2 bits) que cabe en cualquier dispositivo",
+          "summary": "La segunda generación de la línea *ternary* de *Prism-ML* llega a 27B parámetros: un *GGUF* con pesos de 2 bits que mantiene la decodificación especulativa, el *tool-calling* y el razonamiento, y que ya acumula cientos de miles de descargas. Es el tipo de modelo que convierte «un *LLM* en cualquier dispositivo» en una apuesta creíble.",
+          "body": [
+            "*Prism-ML* lleva tiempo apostando por la cuantización ternaria: pesos restringidos a −1, 0 y +1, que reducen la huella de memoria a la mitad de un *int4* y a una sexta parte de un *int8*, a cambio de algo de capacidad. La generación 2.5 trae la línea a 27B parámetros, en *GGUF* compatible con *llama.cpp* (con *CUDA* y *Metal*, es decir, tanto *NVIDIA* como silicio *Apple*), y es una de las piezas que más crecen en la comunidad de modelos pequeños: el *GGUF* 2,5-27B y la variante *MLX* de 2 bits son públicos, y la familia completa (2B, 4B, 9B, 27B, en varias versiones) supera con holgura las 500,000 descargas.",
+            "La ficha del 2,5-27B promete tres cosas que lo hacen útil más allá de «cabe en el móvil»: atención híbrida, decodificación especulativa (pareja natural de un modelo mayor que use su salida como borrador) y capacidades agénticas marcadas — *tool-calling* y razonamiento. Hay una salvedad para quien quiera integrarlo en un producto: el repositorio base 2,5-27B hoy pide cuenta (acceso restringido), mientras que las versiones *GGUF* y *MLX* — y la variante «uncensored» de *AtomicChat* — son abiertas de cara al público. Antes de adoptarlo, vale la pena revisar la licencia *other* con calma."
+          ],
+          "tags": [
+            "ternary",
+            "2-bit",
+            "gguf",
+            "llama-cpp",
+            "edge",
+            "speculative-decoding"
+          ],
+          "links": [
+            {
+              "label": "GGUF 2.5-27B (público)",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF"
+            },
+            {
+              "label": "Variante MLX 2-bit",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit"
+            },
+            {
+              "label": "Ficha original (gated)",
+              "url": "https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Agentes libres",
+      "notes": [
+        {
+          "title": "*Swarms, Flocks, Gangs*: la serie comunitaria para construir y entrenar equipos de agentes",
+          "summary": "Dos autores del *Hub* abren una serie que trata los equipos de agentes como un problema de ingeniería reproducible: un experimento con cuatro agentes que ordenan números, un refuerzo de equipo con 8 intentos por problema, y un ejemplo en *TRL* que entrena el equipo completo en *HF Jobs* en unas 5 horas sobre dos *H200* (unos 50 dólares). La pregunta que se repite: ¿la cooperación de verdad dio valor, o solo gastamos más?",
+          "body": [
+            "La serie empieza con un diagnóstico honesto: añadir agentes cambia el contexto, el presupuesto y la complejidad de todo el sistema, y mezclar modelos distintos lo complica aún más. La promesa de cada entrega es concreta: ejemplos reproducibles que se corren sobre la infraestructura de *Hugging Face* (los *HF Jobs*, las GPUs del *Hub*), con modelos pequeños y asequibles — el ejemplo del primer post cuesta unas cinco horas sobre dos *H200*, unos 50 dólares —, no una papeleta sobre arquitecturas hipotéticas.",
+            "El experimento inaugural es pequeño pero bien escogido: cuatro agentes que deben ordenar números, con recompensa de equipo (todos suman o todos fallan) y ocho intentos por problema. El análisis no se conforma con ver si el equipo «funciona»: pregunta si la cooperación generó valor real o si simplemente se gastó más compute, y lo contrasta con una alternativa burda — más intentos en paralelo con el mismo modelo —, que a veces no se diferencia del refuerzo de equipo. La infraestructura queda completa y pública: un *bucket* con las ejecuciones, el ejemplo de *TRL* en *HF Jobs* y la lectura de los resultados, de modo que cualquiera puede repetirlo y proponer su propio «enjambre»."
+          ],
+          "tags": [
+            "multi-agent",
+            "rl",
+            "trl",
+            "hf-jobs",
+            "swarms"
+          ],
+          "links": [
+            {
+              "label": "El primer post de la serie (57 upvotes)",
+              "url": "https://huggingface.co/blog/training-swarms"
+            }
+          ]
+        },
+        {
+          "title": "Un skill de agente que hace el fine-tuning de *Inkling 2 Mini* con *LoRA* en *Tinker*",
+          "summary": "El repositorio *finetune-inkling-2-mini* (de *drost-ai*) es un skill para agentes que toma un corpus de ejemplos y conduce el ajuste fino del 26B-A3B de *Thinking Machines* — hiperparámetros, *LoRA* o *QAT*, entrenamiento y validación — sobre la plataforma *Tinker*. Su autor lo presenta como «la receta detrás de *Tess-4.5-26B-A3B*», el *fine-tune* público de la semana.",
+          "body": [
+            "La combinación de *Inkling 2 Mini* con el ecosistema de skills para agentes es una de las tendencias más interesantes de esta semana: el skill toma un corpus de ejemplos, propone los hiperparámetros y conduce el ajuste fino del modelo 26B-A3B con *LoRA* (low-rank adaptation) o *QAT* (quantization-aware training) sobre *Tinker*, la plataforma de entrenamiento, y valida la ejecución antes de entregar el resultado. En lugar de leer un informe de entrenamiento, se le dice al agente «aquí está mi dominio» y el agente hace el resto.",
+            "El propio repositorio se anuncia como «la receta detrás de *Tess-4.5-26B-A3B*», lo que indica que el *fine-tune* público que aparece en las tendencias se hizo con ese mismo procedimiento. Cuando la receta de un modelo derivado se convierte en un skill ejecutable, la distancia entre «un modelo que alguien hizo» y «un modelo que yo puedo hacer» se reduce drásticamente — y el *benchmark* implícito se vuelve: quién reproduce la misma receta mejor y más barato."
+          ],
+          "tags": [
+            "agent-skills",
+            "finetuning",
+            "lora",
+            "tinker",
+            "inkling"
+          ],
+          "links": [
+            {
+              "label": "El skill (GitHub)",
+              "url": "https://github.com/drost-ai/finetune-inkling-2-mini"
+            }
+          ]
+        },
+        {
+          "title": "*agent-ops-mini*: observabilidad para agentes de código, sin servidor ni *GPU*",
+          "summary": "*Xylos-Labs* publica una herramienta pequeña para la parte operativa de los agentes de código: seguimiento de costes, versionado de *prompts* y trazado de ejecuciones, todo en local, sin servidor y sin *GPU*, en el espíritu de la autoalojación.",
+          "body": [
+            "Los agentes se multiplican, pero su lado operativo sigue siendo artesanal: ¿cuánto costó esa ejecución, qué versión del *prompt* se usó, dónde se atascó el bucle? *agent-ops-mini* aborda justo eso: seguimiento de costes, versionado de *prompts* y trazado de ejecuciones, con una huella pequeña que corre en local.",
+            "Para quien trabaja con agentes locales, el valor es que nada sale de la máquina: sin *SaaS* de observabilidad, sin *API* en la nube. Con dos estrellas, es un proyecto joven, pero apunta a un hueco que la industria de agentes empieza apenas a explorar — la parte «*ops*» de la pila, hasta ahora casi exclusiva de los mundos *SaaS*."
+          ],
+          "tags": [
+            "agent-ops",
+            "observability",
+            "local",
+            "self-hosting"
+          ],
+          "links": [
+            {
+              "label": "El repositorio (GitHub)",
+              "url": "https://github.com/Xylos-Labs/agent-ops-mini"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Software libre para IA",
+      "notes": [
+        {
+          "title": "*Granite Docling V2*: dos modelos abiertos (500M y 2B) que convierten cualquier página en documento estructurado",
+          "summary": "El equipo *Docling* de IBM publica la nueva generación de modelos compactos para documentos: el 2B es el más preciso en diez benchmarks, y el 500M le pisa los talones a 18,49 páginas por segundo en una *GPU* única. Ambos leen la página completa en un solo paso y emiten *DocLang* — un formato abierto de un grupo de trabajo encabezado por IBM, *NVIDIA*, *Red Hat*, *ABBYY* y *HumanSignal* — bajo licencia *Apache 2.0*.",
+          "body": [
+            "Un documento es mucho más que texto: las tablas, las ecuaciones, el código, las listas y el orden de lectura llevan significado, y la mayoría de los convertidores pierden parte de él en el proceso. *Granite Docling V2* ataca el problema de punta a cabo: un único modelo pequeño que lee la página completa y devuelve la estructura íntegra, cada elemento con su tipo, su posición y su lugar en el orden de lectura — nada de texto plano aplanado —, y puede devolver solo lo que se pida (las tablas, las ecuaciones, un elemento concreto) sin reconstruir el resto.",
+            "Hay dos tamaños: el *2B* es el más preciso — primero en los diez benchmarks de conversión, fuerte en páginas densas, letra pequeña, tablas complejas y ecuaciones, desde papers científicos hasta formularios y diapositivas —, y el *500M* se acerca en precisión a 18,49 páginas por segundo en una *GPU* única, porque solo mira de cerca las páginas que lo necesitan. Ambos son la sucesión natural de *SmolDocling* y *Granite Docling 258M* (que ya supera el medio millón de descargas), y las variantes *Flash* (2B y 500M) ofrecen la misma precisión más rápido en *watsonx*.",
+            "La salida es *DocLang*, un formato abierto de documento creado por un grupo de trabajo encabezado por IBM, *NVIDIA*, *Red Hat*, *ABBYY* y *HumanSignal* bajo LF AI & Data: desde él, *Docling* convierte a *Markdown*, *HTML* o *JSON* con un solo paso, listo para búsqueda, *RAG* y agentes. La librería corre sobre *Transformers*, *vLLM* para servir a máxima velocidad, *MLX-VLM* en silicio *Apple* y *Docling* mismo; todo es *Apache 2.0*, con un *playground* y un explorador de benchmarks públicos."
+          ],
+          "tags": [
+            "docling",
+            "granite",
+            "document-understanding",
+            "doclang",
+            "apache-2.0",
+            "rag"
+          ],
+          "links": [
+            {
+              "label": "El anuncio en el blog de Hugging Face",
+              "url": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models"
+            },
+            {
+              "label": "El modelo 2B",
+              "url": "https://huggingface.co/ibm-granite/granite-docling-v2-2b"
+            },
+            {
+              "label": "Playground y benchmarks",
+              "url": "https://huggingface.co/spaces/ibm-granite/granite-docling-v2-playground"
+            }
+          ]
+        },
+        {
+          "title": "*llama.cpp* y *AMD* abren un dashboard público de benchmarks para *Ryzen* y *Radeon*",
+          "summary": "El equipo *ggml* publica en el *Hub* un dashboard que sigue el rendimiento de *llama.cpp* por builds, modelos y cuantizaciones sobre hardware *AMD*: se elige hardware, modelo y build, se comparan cuantizaciones y se sigue la evolución en el tiempo. El *workflow* y los resultados de los benchmarks son públicos.",
+          "body": [
+            "El rendimiento de la inferencia local depende del modelo, de los kernels y de la build — y en *AMD* ha habido históricamente pocos datos públicos para saber qué esperar. El nuevo *llama.cpp × AMD Benchmark Dashboard* tapa ese hueco: un dashboard en el *Hub* que sigue el procesado de *prompts* y la generación de texto a través de las builds de *llama.cpp*, sus modelos y sus cuantizaciones, sobre procesadores *Ryzen* y *GPUs* o iGPUs *Radeon*.",
+            "La diferencia con el «blog con un número» de siempre es el método: el *workflow* y los resultados detrás del dashboard son públicos, de modo que cualquiera con hardware *AMD* puede verificar cómo se produjeron las cifras, inspeccionar una comparación y seguir la evolución del hardware en el tiempo. Es un paso pequeño, pero del tipo que va haciendo la pila local de *AMD* más sólida con cada release."
+          ],
+          "tags": [
+            "llama-cpp",
+            "amd",
+            "benchmark",
+            "ryzen",
+            "radeon"
+          ],
+          "links": [
+            {
+              "label": "El dashboard y su metodología (Hugging Face)",
+              "url": "https://huggingface.co/blog/ggml-org/llamacpp-amd-bench"
+            }
+          ]
+        },
+        {
+          "title": "*verdict*: un modelo de decisión local en la barra de menús de *macOS*",
+          "summary": "El *verdict* de *PyModel* es una aplicación nativa de *macOS* (en *Swift*) que corre el modelo de decisiones *Decider v1.3* íntegramente en el dispositivo, con *llama.cpp*: sin servidor, sin nube, un modelo de decisiones en la barra de menús.",
+          "body": [
+            "La idea es poco común: en lugar de un *chatbot*, un modelo de decisiones — *Decider v1.3* — disponible desde la barra de menús de *macOS*. La aplicación es *Swift* nativo y corre el modelo con *llama.cpp*, de modo que todo se queda en la máquina: ni un *SaaS* que escuche las preguntas, ni una *GPU* dedicada, ni siquiera un daemon.",
+            "Los modelos de decisión (pequeños, entrenados para opciones estructuradas) son un nicho menos explorado que el chat, pero encajan bien con el uso local: rápidos, baratos y privados. Con 25 estrellas, *verdict* está temprano, pero representa la dirección «un modelo local que hace una sola cosa y la hace bien» — el mismo espíritu que el *embedding* en la *Apple Neural Engine* de la columna de comunidad."
+          ],
+          "tags": [
+            "macos",
+            "decision-model",
+            "llama-cpp",
+            "local"
+          ],
+          "links": [
+            {
+              "label": "El repositorio (GitHub)",
+              "url": "https://github.com/PyModel/verdict"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Papers e investigación",
+      "notes": [
+        {
+          "title": "*Youtu-VL 2.0*: *MoE* multimodal nativo de 32B (4B activos) con el *ViT* de *Qwen3-VL*",
+          "summary": "El laboratorio *Youtu* de Tencent publica un modelo de 32B parámetros en total con solo 4B activos por token: el *Vision Transformer* (ViT) de *Qwen3-VL* alimenta un decodificador compartido, en la misma ola de *MoE* multimodales nativos. El paper es el más votado del día en el *Hub* (25 *upvotes*).",
+          "body": [
+            "La arquitectura de *Youtu-VL 2.0* es un caso de estudio de la fórmula multimodal de este año: un *MoE* multimodal nativo de 32B parámetros en total (solo 4B activos por token), donde el codificador visual es el *ViT* de *Qwen3-VL* y las dos modalidades alimentan un único decodificador compartido — en lugar de la torre doble de costumbre —, de modo que el modelo ve y habla con el mismo cerebro.",
+            "La ventaja está en la reutilización: la parte de visión «hereda» un componente ya validado en un modelo de frontera, y el *MoE* mantiene el coste por token bajo. Que el paper aparezca como el más votado del diario del *Hub* (25 *upvotes*) marca lo que la comunidad espera de esta fórmula: multimodalidad sin multiplicar el coste de servir."
+          ],
+          "tags": [
+            "youtu-vl",
+            "moe",
+            "multimodal",
+            "vision-transformer"
+          ],
+          "links": [
+            {
+              "label": "El paper (arXiv)",
+              "url": "https://arxiv.org/abs/2611.25829"
+            }
+          ]
+        },
+        {
+          "title": "*DriveStreamBench*: «vigila y avisa» en vídeo de conducción en streaming",
+          "summary": "El primer benchmark de *watch-and-notify* condicionado por el usuario sobre vídeo de conducción en streaming: 160 clips reales y 126 escenarios, con seis modelos abiertos que generan 4,320 respuestas y se evalúan en un *pipeline* de detectar-comprender-actuar en un único paso. Veinte *upvotes* en el diario.",
+          "body": [
+            "El escenario es cotidiano y hasta ahora intocable por los benchmarks: un vehículo que mira la carretera en streaming y, según una condición que le da el usuario («avísame si me acerco a una escuela»), emite la alerta en el momento justo. *DriveStreamBench* es el primer benchmark que lo mide: 160 clips de conducción reales, 126 escenarios y la evaluación de seis modelos abiertos, con 4,320 respuestas generadas.",
+            "Los autores organizan los resultados en un *pipeline* de detección, comprensión y actuación en un único paso de adelante — que es lo que un sistema real necesitaría: el modelo no solo debe ver el evento, sino entender la condición y decidir cuándo actuar, todo en streaming, sin un *pipeline* de etapas separadas. Con 20 *upvotes*, es uno de los papers del día."
+          ],
+          "tags": [
+            "driving",
+            "video-understanding",
+            "benchmark",
+            "streaming"
+          ],
+          "links": [
+            {
+              "label": "El paper (arXiv)",
+              "url": "https://arxiv.org/abs/2611.27172"
+            }
+          ]
+        },
+        {
+          "title": "*Tracing LLM Bias*: cuándo aparece el sesgo durante el entrenamiento",
+          "summary": "Un estudio del laboratorio *McAuley* (UC San Diego) sobre 60M de muestras traza la aparición del sesgo en *LLMs* a lo largo del entrenamiento y propone una «frente de aparición del sesgo» en función del paso de entrenamiento y la fracción de datos: no solo medir el sesgo del resultado, sino saber cuándo empieza a consolidarse.",
+          "body": [
+            "Todos sabemos que los modelos heredan sesgos de sus datos, pero casi nadie sabe a qué paso del entrenamiento esa herencia se vuelve visible. El estudio de UC San Diego analiza 60M de muestras para trazar la aparición del sesgo y propone una «frente de aparición» en función de dos variables: el paso de entrenamiento y la fracción de datos.",
+            "El valor del trabajo no es solo diagnóstico: si la frente se puede mapear, se puede intervenir antes de que el sesgo se consolide — en los datos, en el objetivo, en el plan de entrenamiento — y no solo auditarse después. Tres *upvotes* por ahora, pero el enfoque (el sesgo como función de la trayectoria, no del resultado) lo separa de la mayoría de las auditorías del año."
+          ],
+          "tags": [
+            "bias",
+            "training-dynamics",
+            "empirical"
+          ],
+          "links": [
+            {
+              "label": "El paper (arXiv)",
+              "url": "https://arxiv.org/abs/2611.16818"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Comunidad y self-hosting",
+      "notes": [
+        {
+          "title": "«Metí un *embedding* en mi *Apple Neural Engine*»: *Gemma 300M* a velocidad nativa",
+          "summary": "El *thread* más caliente de esta mañana en r/LocalLLM: un usuario ha corrientado un *embedding* de *Gemma* de 300M en la *Apple Neural Engine* de sus máquinas *Apple*, y el resultado es «muy rápido, muy poco consumo» — recuperación en el dispositivo que no compite ni con la CPU ni con la *GPU*.",
+          "body": [
+            "La *Apple Neural Engine* es el coprocesador que *Apple* dedica a la máquina, y hasta ahora se había usado sobre todo para modelos pequeños y tareas concretas. Un usuario de r/LocalLLM (un *thread* que tiene unas pocas horas) ha conseguido correr un *embedding* de *Gemma* de 300M nativamente sobre la *ANE*, con la típica combinación de rapidez y bajo consumo de la unidad dedicada.",
+            "La implicación práctica es la recuperación en el dispositivo: si el *embedding* corre en la *ANE*, una pila *RAG* local sobre silicio *Apple* puede descargar la parte más repetitiva del *pipeline* a una unidad que no compite con la CPU ni con la *GPU* — y que no gasta batería. Para quien autoaloja todo en una máquina *Apple*, es el tipo de pieza que hace la pila local sostenible en el día a día."
+          ],
+          "tags": [
+            "apple-neural-engine",
+            "embedding",
+            "on-device",
+            "rag"
+          ],
+          "links": [
+            {
+              "label": "El thread en r/LocalLLM",
+              "url": "https://www.reddit.com/r/LocalLLM/comments/1y9tdjg/i_stuffed_embedding_into_my_apple_neural_engine/"
+            }
+          ]
+        },
+        {
+          "title": "«Un ranking abierto: el mejor modelo que tu máquina puede correr»",
+          "summary": "Un usuario de r/LocalLLaMA ha montado un *leaderboard* público que, dado tu hardware, dice cuál es el mejor modelo que puedes correr: no el «mejor del mundo» que nadie sirve, sino el mejor para tu *GPU*, tu *VRAM* y tu CPU.",
+          "body": [
+            "La pregunta recurrente del mundo local no es «¿cuál es el mejor modelo del mundo?», sino «¿cuál es el mejor modelo que puedo correr en mi máquina?». Un *thread* de r/LocalLLaMA (de mediados de octubre, todavía circulando) presenta un *leaderboard* abierto que responde exactamente eso: dado el hardware, indica qué corre y qué rinde mejor, con números verificables.",
+            "El valor de este tipo de ranking está en el filtro: elimina el ruido de los «modelos que solo tienen sentido en ocho *H100*» y señala la frontera práctica de la máquina del lector. Un buen complemento para la nota de *Olmicro* de hoy, que es exactamente un modelo hecho para ser estudiado y corrido con compute modesto."
+          ],
+          "tags": [
+            "leaderboard",
+            "hardware",
+            "local-inference"
+          ],
+          "links": [
+            {
+              "label": "El thread en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1x3wp8c/i_made_an_open_source_ai_leaderboard_that_shows/"
+            }
+          ]
+        },
+        {
+          "title": "«¿Qué modelo local te excita más?»",
+          "summary": "El *thread* clásico de r/LocalLLaMA (de mediados de septiembre) sigue sumando respuestas: qué esperar del próximo modelo pequeño. Mirando hacia atrás, esta semana dio tres de las respuestas que la comunidad estaba esperando: *Inkling 2 Mini*, *Olmicro* y *Ternary-Bonsai*.",
+          "body": [
+            "De vez en cuando aparece en r/LocalLLaMA un *thread* así, y se convierte en brújula de la comunidad: no lo que ya está publicado, sino lo que se viene. Las expectativas que más se repiten: arquitecturas híbridas que abaratan el contexto largo, *MoE* con pocos parámetros activos, y cuantizaciones que empujan más capacidad a hardware de consumo.",
+            "Mirando hacia atrás, el *thread* anticipó la semana que se está viviendo: *Inkling 2 Mini* (un *MoE* de 3B activos con un millón de tokens de contexto), *Olmicro* (el híbrido 4:1 con una quinta parte de *KV-cache*) y *Ternary-Bonsai 2.5* (27B a 2 bits) son exactamente las tres familias que la comunidad estaba esperando. El *thread* vale la pena como pronóstico que se cumplió."
+          ],
+          "tags": [
+            "community",
+            "expectations",
+            "small-models"
+          ],
+          "links": [
+            {
+              "label": "El thread en r/LocalLLaMA",
+              "url": "https://www.reddit.com/r/LocalLLaMA/comments/1whiz3y/whats_the_next_local_model_youre_excited_about/"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "aside": {
+    "trending": [
+      {
+        "name": "drost-ai/finetune-inkling-2-mini",
+        "stars": "★ 30",
+        "desc": "Skill de agente que ajusta el *Inkling 2 Mini* (26B-A3B) con *LoRA*/*QAT* sobre *Tinker*",
+        "meta": "Python · other",
+        "url": "https://github.com/drost-ai/finetune-inkling-2-mini"
+      },
+      {
+        "name": "PyModel/verdict",
+        "stars": "★ 25",
+        "desc": "App de la barra de menús de *macOS*: corre el modelo de decisiones *Decider v1.3* en local con *llama.cpp*",
+        "meta": "Swift · other",
+        "url": "https://github.com/PyModel/verdict"
+      },
+      {
+        "name": "N0b1e6/Ncode",
+        "stars": "★ 9",
+        "desc": "Agente de pentesting autorizado en chino, evaluado en *TSecBench*, *XBOW* y *Cybench*",
+        "meta": "TypeScript · Apache 2.0",
+        "url": "https://github.com/N0b1e6/Ncode"
+      },
+      {
+        "name": "maxgrev/muse-spark-open-kernel-challenge-2026",
+        "stars": "★ 9",
+        "desc": "Un *MoE* de 816B servido 3,23× más rápido en 8×H200: un agente autónomo escribe los kernels *CUDA* para *Hopper*",
+        "meta": "Apache 2.0",
+        "url": "https://github.com/maxgrev/muse-spark-open-kernel-challenge-2026"
+      },
+      {
+        "name": "MemTensor/agent-memory-security-papers",
+        "stars": "★ 2",
+        "desc": "Material de compañía del estudio *EMNLP 2026* sobre la seguridad de la memoria a largo plazo de agentes *LLM*",
+        "meta": "— · —",
+        "url": "https://github.com/MemTensor/agent-memory-security-papers"
+      }
+    ],
+    "papers": [
+      {
+        "title": "Youtu-VL 2.0: Native Multimodal MoE with 32B Total and 4B Active Parameters",
+        "authors": "25 upvotes",
+        "url": "https://arxiv.org/abs/2611.25829"
+      },
+      {
+        "title": "DriveStreamBench: User-Conditional Watch-and-Notify for Streaming Driving Video Understanding",
+        "authors": "20 upvotes",
+        "url": "https://arxiv.org/abs/2611.27172"
+      },
+      {
+        "title": "ThinkerBell: Track-Conditioned Video Motion Editing via Think-Before-Render",
+        "authors": "8 upvotes",
+        "url": "https://arxiv.org/abs/2611.27101"
+      },
+      {
+        "title": "Tracing LLM Bias across Training: When Does Bias Emerge?",
+        "authors": "3 upvotes",
+        "url": "https://arxiv.org/abs/2611.16818"
+      },
+      {
+        "title": "Ref-Renderer: Bridging Code and Visual Worlds through Instruction-Driven Reasoning",
+        "authors": "2 upvotes",
+        "url": "https://arxiv.org/abs/2611.26802"
+      }
+    ],
+    "community": [
+      {
+        "src": "r/LocalLLM",
+        "title": "NewsGator — un agregador de noticias para autoalojar, filtrado y resumido por un *LLM* local",
+        "note": "Un *pipeline* local para RSS, sin enviar el *feed* a la nube.",
+        "url": "https://www.reddit.com/r/LocalLLM/comments/1u349l1/newsgator_an_selfhostable_news_aggregator_that_uses/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«Unsloth Desktop» (para Mac) ya está",
+        "note": "La herramienta de cuantización llega a la barra de menús del Mac; *thread* de agosto.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1mz392h/unsloth_desktop_for_mac_is_out_if_you_want_to/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "16384 de contexto en 6 GB de *VRAM*",
+        "note": "Cuánto contexto cabe en *VRAM* de consumo, con números reales de la comunidad.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1n3355c/16384_context_with_6gb_vram/"
+      },
+      {
+        "src": "r/LocalLLaMA",
+        "title": "«¿Hay una versión open source de *ChatGPT*?»",
+        "note": "La pregunta clásica de r/openclaw, con respuestas que apuntan a modelos locales y *vLLM*.",
+        "url": "https://www.reddit.com/r/LocalLLaMA/comments/1jxq745/so_theres_no_open_source_version_of_chatgpt/"
+      }
+    ]
+  },
+  "colophon": {
+    "title": "IA Abierta Hoy",
+    "short_title": "IA*A*Hoy",
+    "made_with": [
+      "el skill iaahoy-daily-edition (https://github.com/jgbarahbot/iaahoy-daily-edition) — recolección, curado y publicación",
+      "el skill espanish-podcast (https://github.com/jgbarahbot/espanish-podcast) — el podcast en audio",
+      "el skill moss-image-news-illustration (https://github.com/jgbarahbot/moss-image-news-illustration) — la ilustración de la portada"
+    ],
+    "fineprint": "Contenido generado automáticamente a partir de fuentes públicas por Hermes, usando Qwen3.8-27B, para que lo disfrutes y te sea útil."
+  }
+}
